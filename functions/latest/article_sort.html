@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-11-29",
   "headline": "SORT / SORTBY関数（2021～）",
   "author": {
     "@type": "Person",
@@ -89,7 +89,7 @@
 </div>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-11-04</span></div>
+<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-11-29</span></div>
 <h1 class="article-title">SORT / SORTBY：数式で動的に「並び替え」を実現する</h1>
 </div>
 <details class="auto-toc" open><summary>目次（9項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 やりたいこと</a></li><li><a href="#sec-2">🔍 SORT vs SORTBY &boxh;&boxh; どう使い分ける？</a></li><li><a href="#sec-3">📘 SORT関数 &boxh;&boxh; 引数と挙動を深掘り</a></li><li><a href="#sec-4">📗 SORTBY関数 &boxh;&boxh; SORTにはできない技</a></li><li><a href="#sec-5">🔒 知っておくべき：安定ソート（Stable Sort）</a></li><li><a href="#sec-6">🚀 他の関数との組み合わせ &boxh;&boxh; 実務で使える組み合わせ集</a></li><li><a href="#sec-7">⚡ SORTが切り拓く「バイナリ検索」&boxh;&boxh; 大規模データの速度革命</a></li><li><a href="#sec-8">⚠️ よくあるエラーと注意点</a></li><li><a href="#sec-9">📌 まとめ：SORT / SORTBY 使い分けチャート</a></li></ol></nav></details>
@@ -599,10 +599,10 @@
 <div style="margin:1em 0; padding:14px 18px; background:#e8eaf6; border-left:4px solid #5c6bc0; border-radius:4px;">
 <strong style="color:#283593;">シート「_sorted」のA1セルに入力する数式（1つだけ）</strong>
 <div class="code-block mt-8" data-lang="excel">
-<span class="code-line">=SORT(rawData[#All], 1, 1)</span>
+<span class="code-line">=SORT(rawData, 1, 1)</span>
 </div>
 <p style="font-size:0.85em; margin:6px 0 0; line-height:1.7;">
-<code>rawData</code> はExcelテーブル名。1列目（例：商品ID）の昇順でソートされた全データが、作業シートにスピルで展開されます。<br>
+<code>rawData</code> はExcelテーブル名。1列目（例：商品ID）の昇順でソートされたデータ行（見出し・集計行を除く）が、作業シートにスピルで展開されます。<br>
             元データが更新されるたびにこのシートも自動更新されるので、手動でソートし直す必要はありません。
           </p>
 </div>
@@ -610,10 +610,10 @@
 <div style="margin:1em 0; padding:14px 18px; background:#f1f8e9; border-left:4px solid #43a047; border-radius:4px;">
 <strong class="color-2e7d32">検索シートの各行に入力する数式</strong>
 <div class="code-block mt-8" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, _sorted!A:A, _sorted!C:C, "", 0, 2)</span>
+<span class="code-line">=XLOOKUP(A2, INDEX(_sorted!$A$1#, 0, 1), INDEX(_sorted!$A$1#, 0, 3), "", 0, 2)</span>
 </div>
 <p style="font-size:0.85em; margin:6px 0 0; line-height:1.7;">
-<code>_sorted!A:A</code>（ソート済みの商品ID列）に対して、<code>search_mode = 2</code>（バイナリ検索・昇順）を指定。<br>
+<code>INDEX(_sorted!$A$1#, 0, 1)</code>（A1から展開したデータの1列目である商品ID列）に対して、<code>search_mode = 2</code>（バイナリ検索・昇順）を指定。<br>
             見つからない場合は空文字 <code>""</code> を返す。
           </p>
 </div>
@@ -638,15 +638,15 @@
 </div>
 <div class="xdemo-note">
 <strong>💡 なぜ「作業シート」なのか？</strong><br>
-          XLOOKUP の中に直接 SORT を入れる（<code>=XLOOKUP(A2, SORT(rawData[ID]), SORTBY(rawData[金額], rawData[ID]), "", 0, 2)</code>）ことも可能ですが、<strong>検索の数式1つごとにSORT計算が走る</strong>ため、数百行にコピーすると逆に遅くなる場合があります。<br>
+          XLOOKUP の中に直接 SORT を入れる（<code>=XLOOKUP(A2, SORT(rawData[商品ID]), SORTBY(rawData[金額], rawData[商品ID]), "", 0, 2)</code>）ことも可能ですが、<strong>検索の数式1つごとにSORT計算が走る</strong>ため、数百行にコピーすると逆に遅くなる場合があります。<br>
           作業シートに SORT を1回だけスピルさせ、その結果を参照する構成にすれば、ソート処理は1回きりで済みます。
         </div>
 <!-- ----- INDEX + XMATCH パターン ----- -->
 <h3>⑭ INDEX + XMATCH でもバイナリ検索が可能</h3>
 <div class="code-block" data-lang="excel">
-<span class="code-line">=INDEX(_sorted!C:C, XMATCH(A2, _sorted!A:A, 0, 2))</span>
+<span class="code-line">=INDEX(INDEX(_sorted!$A$1#, 0, 3), XMATCH(A2, INDEX(_sorted!$A$1#, 0, 1), 0, 2))</span>
 </div>
-<p class="code-comment">XMATCHの第4引数 <code>2</code> でバイナリ検索を有効化。XLOOKUPと同じ速度で動作する。<br>見つからない場合のハンドリングは IFNA で囲む：<br><code>=IFNA(INDEX(_sorted!C:C, XMATCH(A2, _sorted!A:A, 0, 2)), "")</code></p>
+<p class="code-comment">XMATCHの第4引数 <code>2</code> でバイナリ検索を有効化。XLOOKUPと同じ速度で動作する。<br>見つからない場合のハンドリングは IFNA で囲む：<br><code>=IFNA(INDEX(INDEX(_sorted!$A$1#, 0, 3), XMATCH(A2, INDEX(_sorted!$A$1#, 0, 1), 0, 2)), "")</code></p>
 <!-- ----- Self-Sorting Binary XLOOKUP ----- -->
 <h3>⑮ 応用：数式内で完結する「自己ソート型」バイナリ検索</h3>
 <p>作業シートを作りたくない場合、XLOOKUP の検索配列・戻り配列を数式内で直接ソートする方法もあります。</p>
