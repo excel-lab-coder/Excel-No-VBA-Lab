@@ -67,6 +67,31 @@
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+.extract-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+.extract-header-tools .article-meta { flex: 1 1 320px; margin-bottom: 0; }
+.extract-header-tools .video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  margin-left: auto;
+  border-radius: 8px;
+  background: #b42327;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.extract-header-tools .video-link:hover { background: #901b1e; }
+.extract-header-tools .video-link:focus-visible { outline: 3px solid #174b78; outline-offset: 3px; }
+</style>
 </head>
 
 <body class="article-layout">
@@ -90,11 +115,14 @@
 
 <article class="article-body">
 <div class="article-header">
+  <div class="extract-header-tools">
   <div class="article-meta">
     <span class="badge badge-all">Excel 2016以降対応</span>
     <span style="display:inline-block;background:#e53935;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">CSE不要</span>
     <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
   <span class="article-date">更新日: 2026-11-29</span></div>
+  <a class="video-link" href="https://youtu.be/Ovmx8tNG8ns" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 参考動画をYouTubeで見る<span class="sr-only">（別タブで開きます）</span></a>
+  </div>
   <h1 class="article-title">旧ExcelでFILTER関数を代用する方法<br>&horbar; ROW・SMALL・INDEXで複数行抽出する仕組み</h1>
 </div>
 
@@ -117,7 +145,6 @@
 抽出側：<code>=IFERROR(INDEX(B:B,SMALL($A:$A,ROW(A1))),"")</code><br><br>
 この記事では、この2本がなぜ動くのかをセル単位で最後まで追いかけます。
 </div>
-<p><a href="https://youtu.be/Ovmx8tNG8ns" target="_blank" rel="noopener">参考動画をYouTubeで見る（別タブで開きます）</a></p>
 </section>
 
 <section class="method-section">
