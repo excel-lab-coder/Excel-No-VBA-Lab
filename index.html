@@ -48,8 +48,9 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 
 <link href="common.css?v=20261103" rel="stylesheet">
-    <link href="index.css?v=20261103" rel="stylesheet">
+    <link href="index.css?v=20261129" rel="stylesheet">
 <link href="unlocked/ai-theme.css" rel="stylesheet">
+<link href="functions/old/article-video.css" rel="stylesheet">
 
 <script>
   window.ExcelLab = window.ExcelLab || {};
@@ -306,6 +307,16 @@
       role="tab"
       tabindex="0">
       🏠 ホーム
+    </button>
+    <button
+      aria-selected="false"
+      aria-controls="videos"
+      class="tab-btn"
+      data-tab="videos"
+      id="tab-btn-videos"
+      role="tab"
+      tabindex="-1">
+      ▶ 動画
     </button>
     <button
       aria-selected="false"
@@ -1240,6 +1251,48 @@
 
 </div>
 <!-- /tab-panel#home -->
+
+<div aria-labelledby="tab-btn-videos" class="tab-panel" id="videos" role="tabpanel" tabindex="-1">
+  <section class="video-library" aria-labelledby="video-library-title">
+    <h2 id="video-library-title">Excel解説動画</h2>
+    <p class="video-library-intro">Excel 2016・2019で、FILTER関数を使わずに条件に合う複数行を抽出する方法を、基本の作り方と計算速度の比較に分けて紹介します。</p>
+    <div class="video-library-grid">
+      <article class="video-library-card">
+        <a class="video-library-watch" href="https://youtu.be/Ovmx8tNG8ns" target="_blank" rel="noopener" aria-labelledby="excel-video-1-title excel-video-1-watch">
+          <span class="extract-video-preview" aria-hidden="true">
+            <img src="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ovmx8tNG8ns/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 620px) 100vw, 50vw" width="320" height="180" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">
+            <span class="extract-video-play">▶</span>
+          </span>
+          <span class="extract-video-caption" id="excel-video-1-watch">YouTubeで見る<span class="sr-only">（別タブで開きます）</span></span>
+        </a>
+        <div class="video-library-details">
+          <h3 id="excel-video-1-title">第1回　部署を選んで複数行を抽出する</h3>
+          <p>ドロップダウンで部署を選ぶと、該当する行だけが一覧に表示されます。ROW・SMALL・INDEXを組み合わせて、その仕組みを作ります。</p>
+          <a href="functions/old/article_small_row_index_extract.html">ROW・SMALL・INDEXの解説記事を読む<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+      <article class="video-library-card">
+        <a class="video-library-watch" href="https://youtu.be/7mgTZuxWgpI" target="_blank" rel="noopener" aria-labelledby="excel-video-2-title excel-video-2-watch">
+          <span class="extract-video-preview" aria-hidden="true">
+            <img src="https://i.ytimg.com/vi/7mgTZuxWgpI/mqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/7mgTZuxWgpI/mqdefault.jpg 320w, https://i.ytimg.com/vi/7mgTZuxWgpI/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 620px) 100vw, 50vw" width="320" height="180" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">
+            <span class="extract-video-play">▶</span>
+          </span>
+          <span class="extract-video-caption" id="excel-video-2-watch">YouTubeで見る<span class="sr-only">（別タブで開きます）</span></span>
+        </a>
+        <div class="video-library-details">
+          <h3 id="excel-video-2-title">第2回　4つの抽出方式を計算速度で比較する</h3>
+          <p>1万・10万・100万行のデータから1,000行を抽出し、4方式の再計算時間を比較します。作業列の有無、MATCHの使い方、部分一致も扱います。</p>
+          <a href="functions/old/article_countif_extract.html">複数行抽出の比較記事を読む<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+<!-- /tab-panel#videos -->
 
 <!-- ==========================================
      後半タブ: 厳選記事集
