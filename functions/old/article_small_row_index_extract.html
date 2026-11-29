@@ -68,29 +68,63 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <style>
-.extract-header-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  margin-bottom: 12px;
+.extract-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  align-items: start;
+  gap: 16px 24px;
 }
-.extract-header-tools .article-meta { flex: 1 1 320px; margin-bottom: 0; }
-.extract-header-tools .video-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  margin-left: auto;
-  border-radius: 8px;
+.extract-header .video-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
   background: #b42327;
+  box-shadow: 0 4px 14px rgb(22 35 50 / 20%);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
 }
-.extract-header-tools .video-link:hover { background: #901b1e; }
-.extract-header-tools .video-link:focus-visible { outline: 3px solid #174b78; outline-offset: 3px; }
+.extract-header .video-link:hover { background: #901b1e; }
+.extract-header .video-link:focus-visible { outline: 3px solid #174b78; outline-offset: 3px; }
+.extract-video-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #182539;
+}
+.extract-video-preview img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.extract-video-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: #b42327;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+  line-height: 1;
+}
+.extract-video-caption {
+  display: block;
+  padding: 10px 12px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .extract-header { grid-template-columns: minmax(0, 1fr); }
+  .extract-header .video-link {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+}
 </style>
 </head>
 
@@ -114,16 +148,27 @@
 </div>
 
 <article class="article-body">
-<div class="article-header">
-  <div class="extract-header-tools">
-  <div class="article-meta">
-    <span class="badge badge-all">Excel 2016以降対応</span>
-    <span style="display:inline-block;background:#e53935;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">CSE不要</span>
-    <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
-  <span class="article-date">更新日: 2026-11-29</span></div>
-  <a class="video-link" href="https://youtu.be/Ovmx8tNG8ns" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 参考動画をYouTubeで見る<span class="sr-only">（別タブで開きます）</span></a>
+<div class="article-header extract-header">
+  <div>
+    <div class="article-meta">
+      <span class="badge badge-all">Excel 2016以降対応</span>
+      <span style="display:inline-block;background:#e53935;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">CSE不要</span>
+      <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
+      <span class="article-date">更新日: 2026-11-29</span>
+    </div>
+    <h1 class="article-title">旧ExcelでFILTER関数を代用する方法<br>&horbar; ROW・SMALL・INDEXで複数行抽出する仕組み</h1>
   </div>
-  <h1 class="article-title">旧ExcelでFILTER関数を代用する方法<br>&horbar; ROW・SMALL・INDEXで複数行抽出する仕組み</h1>
+  <a class="video-link" href="https://youtu.be/Ovmx8tNG8ns" target="_blank" rel="noopener">
+    <span class="extract-video-preview" aria-hidden="true">
+      <img src="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg"
+           srcset="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ovmx8tNG8ns/maxresdefault.jpg 1280w"
+           sizes="(max-width: 410px) calc(100vw - 40px), (max-width: 760px) 360px, 320px"
+           width="320" height="180" alt="" referrerpolicy="no-referrer">
+      <span class="extract-video-play">▶</span>
+    </span>
+    <span class="extract-video-caption">参考動画をYouTubeで見る</span>
+    <span class="sr-only">（別タブで開きます）</span>
+  </a>
 </div>
 
 <section class="goal-section">
