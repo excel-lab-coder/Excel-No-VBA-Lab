@@ -55,10 +55,16 @@
 <div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-13</span></div>
 <h1 class="article-title">パラメータクエリ実践｜12万件の住所をセル1つで検索する</h1>
 </div>
+<p><strong>「抽出」シートのB3に地名を入力し、結果表を右クリックして［更新］。</strong>この2つの操作で住所一覧を作り直せる検索表を、実際のExcel画面を見ながら作ります。</p>
+<p><a href="#tables">手順1から作り始める ↓</a>　画像をタップすると別のタブで開きます。</p>
 <p>「名古屋」で検索したら、先頭に出てきたのは<strong>千葉県成田市名古屋</strong>でした。住所のどこかに「名古屋」があれば、県を問わず拾うからです。愛知県内の名古屋市に絞るには、検索欄に「愛知県名古屋市」と入力します。</p>
-<p>今回は、同じブックにある郵便番号と住所の一覧124,845件を使います。「名古屋」に一致したのは1,924件。検索条件をセルからPower Queryに渡す仕組みを一度作れば、次からは<strong>B3に地名を入力し、結果表の中を右クリックして［更新］</strong>の2操作で一覧を作り直せます。</p>
+<p>今回は、同じブックにある郵便番号と住所の一覧124,845件を使います。「名古屋」に一致したのは1,924件。このように、セルに入力した値をPower Queryの条件として渡す仕組みを、ここでは「パラメータクエリ」と呼びます。</p>
 <p>対象はWindows版Excel 2016以降です。件数は今回使った住所一覧での結果です。</p>
 <style>
+.article-body .pq-shot{margin:1rem 0 1.7rem;padding:12px;background:#f1f7f8;border:1px solid #cbdfe3;border-radius:10px;break-inside:avoid}
+.article-body .pq-shot img{display:block;max-width:100%;height:auto;margin:auto;box-shadow:0 1px 5px #17374a22}
+.article-body .pq-shot figcaption{margin:.75em auto 0;color:#154357;font-size:1rem;line-height:1.75;text-align:left}
+
 .address-demo{margin:1.4em 0;padding:clamp(12px,3vw,24px);background:#f2f8fa;color:#16364b;border:1px solid #b6d5df;border-radius:12px}
 .address-demo label,.address-demo output{display:block;font-weight:bold}
 .address-demo input,.address-demo button{font:inherit;font-size:16px;padding:.5em;border-radius:5px}
@@ -117,34 +123,63 @@
 <tr><td>住所<br>A1:B124846</td><td>A1に「郵便番号」、B1に「住所」。2行目からデータ</td><td>郵便番号</td></tr>
 <tr><td>抽出<br>B2:B3</td><td>B2に「検索」、B3に「名古屋」</td><td>検索</td></tr>
 </tbody></table>
-<p>それぞれの範囲内をクリックし、<kbd>Ctrl</kbd>＋<kbd>T</kbd>を押します。範囲を確認し、［先頭行をテーブルの見出しとして使用する］にチェックを入れて［OK］。名前は［テーブル デザイン］の［テーブル名］で上の表に合わせます。</p></section>
+<h3>① 「住所」シートで一覧を選ぶ</h3>
+<p>住所一覧の中を1か所クリックし、<kbd>Ctrl</kbd>＋<kbd>T</kbd>を押します。［先頭行をテーブルの見出しとして使用する］にチェックを入れます。最終行は手元のデータに合わせてください。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/250.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/250.webp" width="382" height="256" loading="lazy" alt="住所一覧は見出しを含めて選び、テーブル名を「郵便番号」にします。"></a><figcaption>住所一覧は見出しを含めて選び、テーブル名を「郵便番号」にします。</figcaption></figure>
+<p>［OK］を押します。名前の入力欄がない場合は、作成後に［テーブル デザイン］の左上でテーブル名を変更します。</p>
+<h3>② 「抽出」シートに検索欄を作る</h3>
+<p>B2に見出しの「検索」、B3に地名の「名古屋」を入力します。B3を選び、もう一度 <kbd>Ctrl</kbd>＋<kbd>T</kbd> を押します。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/310.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/310.webp" width="382" height="256" loading="lazy" alt="検索欄はB2とB3だけを選び、テーブル名を「検索」にします。"></a><figcaption>検索欄はB2とB3だけを選び、テーブル名を「検索」にします。</figcaption></figure>
+<p>見出しのチェックを確認し、［OK］を押します。次の画像のように、B2が見出し、B3が入力欄になります。</p></section>
 <section><h2 id="parameter">2. B3の文字を取り出す</h2>
-<ol>
-<li>「抽出」シートのB3を選び、［データ］→［テーブルまたは範囲から］をクリックします。</li>
-<li>Power Queryエディターの右側で、クエリ名が「検索」になっていることを確認します。</li>
-<li>見出しの下にある<strong>「名古屋」の文字を右クリックして［ドリルダウン］</strong>を選びます。表の枠が消え、「名古屋」だけが残れば成功です。</li>
-<li>［ホーム］→［閉じて読み込む］の▼→［閉じて次に読み込む］を開き、［接続の作成のみ］を選んで［OK］を押します。</li>
-</ol>
-<p>ドリルダウンで、1行1列の表から検索に使う文字列を取り出しました。［適用したステップ］の最後に「検索1」と表示されても、次に使うのは右上の<strong>クエリ名「検索」</strong>です。</p></section>
+<h3>① 検索欄をPower Queryで開く</h3>
+<figure class="pq-shot"><a href="../../image/pq-address/334.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/334.webp" width="730" height="358" loading="lazy" alt="B3を選んだ状態で、［データ］タブの左側にある［テーブルまたは範囲から］を押します。"></a><figcaption>B3を選んだ状態で、［データ］タブの左側にある［テーブルまたは範囲から］を押します。</figcaption></figure>
+<p>Power Queryエディターが開いたら、右側の［クエリの設定］で名前が「検索」になっているか確認します。</p>
+<h3>② 「名古屋」を右クリックする</h3>
+<p>見出し「検索」のすぐ下にある<strong>「名古屋」</strong>にマウスを合わせます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/355.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/355.webp" width="360" height="238" loading="lazy" alt="「名古屋」を右クリック。メニューの下から2番目が［ドリルダウン］です。"></a><figcaption>「名古屋」を右クリック。メニューの下から2番目が［ドリルダウン］です。</figcaption></figure>
+<p>［ドリルダウン］を押すと、1行1列の表から、条件に使う文字だけを取り出せます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/365.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/365.webp" width="400" height="100" loading="lazy" alt="表の枠が消え、「名古屋」だけが残れば成功です。"></a><figcaption>表の枠が消え、「名古屋」だけが残れば成功です。</figcaption></figure>
+<p>右側の［適用したステップ］に「検索1」と出ても、そのままで大丈夫です。手順3で使うのは、右上の<strong>クエリ名「検索」</strong>です。</p>
+<h3>③ 検索語を「接続専用」にする</h3>
+<p>［ホーム］で［閉じて読み込む］の横の<strong>▼</strong>を押し、［閉じて次に読み込む］を選びます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/413.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/413.webp" width="404" height="390" loading="lazy" alt="検索語は条件として使うので、［接続の作成のみ］を選びます。"></a><figcaption>検索語は条件として使うので、［接続の作成のみ］を選びます。</figcaption></figure>
+<p>［OK］を押し、Excelの［クエリと接続］で「検索」の下に「接続専用」と表示されたら、検索欄の準備は完了です。</p></section>
 <section><h2 id="contains">3. 郵便番号の0を残し、住所を部分一致で絞る</h2>
-<h3>郵便番号をテキストにする</h3>
-<p>「住所」シートのテーブル内を選び、［データ］→［テーブルまたは範囲から］を開きます。郵便番号の左が「123」になっていたら、［変更された型］のステップで「123」をクリックし、［テキスト］→［現在のものを置換］を選びます。</p>
-<p>整数に変換した後でテキストにしても、消えた0は戻りません。整数に変換する処理そのものを置き換えます。元のセルが表示形式だけで0を補っている場合は、元データも確認してください。</p>
-<h3>仮の条件「旭町」を検索クエリに差し替える</h3>
-<p>住所列の▼から［テキスト フィルター］→［指定の値を含む］を選び、「旭町」と入力して［OK］を押します。［フィルターされた行］を選び、数式バーを確認します。見えない場合は［表示］タブで［数式バー］をオンにします。</p>
-<p>変更前の式の一部</p>
-<div class="code-block">Text.Contains([住所], "旭町")</div>
-<p><strong>「"旭町"」の両端の二重引用符も含めて選択し、検索と入力</strong>します。式の末尾の閉じかっこは2つとも残します。直前のステップが「変更された型」なら、式全体はこうなります。</p>
+<h3>① 郵便番号をテキストにする</h3>
+<p>今度は<strong>「住所」シート</strong>に戻り、住所一覧の中をクリックします。［データ］→［テーブルまたは範囲から］を開きます。</p>
+<p>郵便番号の左に「123」と出ていたら、右側の［変更された型］を選んでから、次の操作をします。すでにテキスト型で7桁が残っていれば②に進みます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/461.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/461.webp" width="380" height="374" loading="lazy" alt="郵便番号の「123」をクリックし、一覧の［テキスト］を選びます。"></a><figcaption>郵便番号の「123」をクリックし、一覧の［テキスト］を選びます。</figcaption></figure>
+<p>［列タイプの変更］が表示されたら、次のボタンを選びます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/470.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/470.webp" width="548" height="260" loading="lazy" alt="左の［現在のものを置換］で、整数への変換を取り消します。"></a><figcaption>左の［現在のものを置換］で、整数への変換を取り消します。</figcaption></figure>
+<p>たとえば「640000」が「0640000」に戻るか確認しましょう。先頭の0が戻らないときは、元の郵便番号が7桁の文字列で保存されているか確認してください。</p>
+<h3>② 住所に「旭町」を含む行を選ぶ</h3>
+<p>まず仮の地名で絞り込むと、Power Queryが式を作ってくれます。次に、その式の地名だけをB3の値に置き換えます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/495.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/495.webp" width="604" height="412" loading="lazy" alt="住所列の▼から［テキスト フィルター］を開き、右側の［指定の値を含む］を選びます。"></a><figcaption>住所列の▼から［テキスト フィルター］を開き、右側の［指定の値を含む］を選びます。</figcaption></figure>
+<figure class="pq-shot"><a href="../../image/pq-address/509.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/509.webp" width="772" height="394" loading="lazy" alt="上の入力欄に仮の地名「旭町」を入れ、［OK］を押します。"></a><figcaption>上の入力欄に仮の地名「旭町」を入れ、［OK］を押します。</figcaption></figure>
+<h3>③ 数式バーで "旭町" を 検索 に置き換える</h3>
+<p>右側の［フィルターされた行］を選びます。上に数式バーが見えなければ、［表示］タブで［数式バー］にチェックを入れます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/548.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/548.webp" width="704" height="106" loading="lazy" alt="変更前　青く選択した "旭町" が書き換える部分です。"></a><figcaption>変更前　青く選択した "旭町" が書き換える部分です。</figcaption></figure>
+<p><strong>両側の二重引用符ごと</strong><code>"旭町"</code>を選び、<code>検索</code>と入力します。引用符も数字の1も付けません。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/578.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/578.webp" width="704" height="106" loading="lazy" alt="変更後　検索の後ろに閉じかっこが2つ残っています。"></a><figcaption>変更後　検索の後ろに閉じかっこが2つ残っています。</figcaption></figure>
+<p>数式バー左の［✓］で確定します。先頭に「千葉県成田市名古屋」が表示されれば、B3の「名古屋」が条件として使われています。</p>
+<details><summary>式全体と、うまく絞り込めないときの確認ポイント</summary>
+<p>直前のステップが「変更された型」の場合、式全体は次のようになります。</p>
 <div class="code-block">= Table.SelectRows(変更された型, each Text.Contains([住所], 検索))</div>
-<p><code>Text.Contains</code>が各行の住所に検索語が含まれるかを調べ、<code>Table.SelectRows</code>が該当する行を残します。<code>"検索"</code>と書くと「検索」という文字を探してしまいます。引用符を付けずに確定し、プレビューが「旭町」から「名古屋」に切り替わることを確認します。</p></section>
+<p><code>Text.Contains</code>が各行の住所に検索語が含まれるかを調べ、<code>Table.SelectRows</code>が該当する行を残します。<code>"検索"</code>と書くと「検索」という文字を探してしまいます。引用符を付けずに確定し、プレビューが「旭町」から「名古屋」に切り替わることを確認します。</p></details></section>
 <section><h2 id="refresh">4. A7に読み込んで更新する</h2>
 <p>［ホーム］→［閉じて読み込む］の▼→［閉じて次に読み込む］を開きます。今度は［テーブル］と［既存のワークシート］を選び、「抽出」シートの<strong>A7</strong>をクリックして［OK］。A7とB7が見出しになり、8行目から郵便番号と住所が並びます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/615.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/615.webp" width="404" height="390" loading="lazy" alt="住所の一覧は［テーブル］を選び、出力先が「=抽出!$A$7」になったら［OK］を押します。"></a><figcaption>住所の一覧は［テーブル］を選び、出力先が「=抽出!$A$7」になったら［OK］を押します。</figcaption></figure>
+<h3>次回からはB3を変えて更新するだけ</h3>
 <p>B3を「愛知県名古屋市」に変えてEnterで確定します。この時点では、まだ千葉県の住所が残っています。<strong>結果表の中を右クリックして［更新］</strong>を選ぶと、先頭が名古屋市千種区に変わりました。今度は「札幌市中央区」で更新し、郵便番号が0から始まる7桁で残っているか確認しましょう。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/659.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/659.webp" width="666" height="558" loading="lazy" alt="緑の表の中を右クリックし、メニュー上部の［更新］を選びます。"></a><figcaption>緑の表の中を右クリックし、メニュー上部の［更新］を選びます。</figcaption></figure>
 <div class="tip-box"><strong>結果表に書いた「確認済み」は残る？</strong>
 <p>「名古屋」で抽出した先頭の住所を「確認済み」に書き換え、同じ条件で更新すると「千葉県成田市名古屋」に戻りました。更新のたびに元の一覧から取り直すためです。住所の訂正は元データに反映し、作業記録は別シートで管理しましょう。</p></div></section>
 <section><h2 id="notes">5. 結果の下と右に置いたメモはどうなる？</h2>
 <p>結果表の外でも、件数が増えるとメモが移動したり消えたりします。結果表を選び、［データ］→［プロパティ］で［外部データのプロパティ］を開くと、件数が変わったときの処理を選べます。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/727.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/727.webp" width="490" height="400" loading="lazy" alt="画面下部の3つの選択肢で、行が増減したときの動きが変わります。"></a><figcaption>画面下部の3つの選択肢で、行が増減したときの動きが変わります。</figcaption></figure>
 <p>比較用のコピーで「成田市名古屋」1件から「千種区東」4件に増やし、もう一度1件に戻しました。毎回、表の下の<strong>B10</strong>と右の<strong>D10</strong>にメモを置いてから試した結果です。</p>
+<figure class="pq-shot"><a href="../../image/pq-address/751.webp" target="_blank" rel="noopener"><img src="../../image/pq-address/751.webp" width="930" height="386" loading="lazy" alt="「千種区東」で4件に増えた例です。下のメモはB13へ移動し、右のメモはD10に残りました。"></a><figcaption>「千種区東」で4件に増えた例です。下のメモはB13へ移動し、右のメモはD10に残りました。</figcaption></figure>
 <table class="ref-table"><thead><tr><th>更新時の処理</th><th>4件に増やす</th><th>1件に戻す</th></tr></thead><tbody>
 <tr><td>セルを挿入・削除</td><td>下はB13<br>右はD10</td><td>下はB10<br>右はD10</td></tr>
 <tr><td>行全体を挿入</td><td>下はB12<br>右はD12</td><td>下はB12<br>右はD12</td></tr>
