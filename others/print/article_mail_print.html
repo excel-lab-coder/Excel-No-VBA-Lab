@@ -67,7 +67,7 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-11-04", "headline":"Excel 宛名1ページ1枚 案内文書印刷 ― スピンボタン＋Print_Areaで差し込み印刷風","description":"Excelだけで宛名差し込み印刷を実現。スピンボタン＋VLOOKUP＋Print_Areaで1ページ1件の案内文書を印刷する実務テクニック。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_mail_print.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-13", "headline":"Excel 宛名1ページ1枚 案内文書印刷 ― スピンボタン＋Print_Areaで差し込み印刷風","description":"Excelだけで宛名差し込み印刷を実現。スピンボタン＋VLOOKUP＋Print_Areaで1ページ1件の案内文書を印刷する実務テクニック。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_mail_print.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
@@ -88,7 +88,7 @@
 <div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../others/">現場実務ラボ</a><span>&gt;</span><a href="../../others/">小技</a><span>&gt;</span><strong>宛名1ページ1枚 案内文書印刷</strong></div>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-11-04</span></div>
+<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-12-13</span></div>
 <h1 class="article-title">Excel 宛名1ページ1枚 案内文書印刷 &horbar; スピンボタン＋Print_Areaで差し込み印刷風</h1>
 </div>
 <div class="toc">
@@ -111,6 +111,7 @@
 <h2 id="s1">1. この記事でできること</h2>
 <p>「&cir;&cir;のご案内」のような定型文書に宛名・住所・敬称を自動差し替えし、1宛先＝1ページで印刷します。Excelのスピンボタン（フォームコントロール）で表示開始番号を切り替え、10件ずつ一括印刷する仕組みです。VBAマクロは使いません。</p>
 <p>Wordの差し込み印刷に不慣れな同僚に渡しても「スピンボタンを回して印刷を押すだけ」で作業が完了します。ただし、1件1ページ分のテンプレートを10件分（＝10ページ分）シート上に仕込むため、ファイルサイズが通常より大きくなります。また、数式（VLOOKUPの列番号やIFの条件）を間違えるとズレたまま大量印刷してしまうリスクがあるため、事前に印刷プレビューで全ページを確認してください。</p>
+<div class="xdemo-note-info">第8回の動画と同じ様式で作る方は、<a href="article_print_area.html#sec-shipping">送り状を10件ずつ連続印刷する手順</a>をご覧ください。送り状は1枚30行で、K3の番号を使ってINDEXで宛名と送付物を取り出します。この記事の案内文書は1枚50行で、Z1の番号をVLOOKUPで検索します。</div>
 <!-- ===== s2 ===== -->
 <h2 id="s2">2. シート構成</h2>
 <p>ブックには「案内文書」と「宛先リスト」の2シートを使います。</p>

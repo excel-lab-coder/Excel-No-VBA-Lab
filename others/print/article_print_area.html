@@ -14,9 +14,9 @@
 
   gtag('config', 'G-596JZ3M97H');
 </script>
-<meta content="ExcelでVBAを使わずに印刷範囲を自動伸縮させる方法。名前の管理と数式でデータ量に応じてPrint_Areaが自動で広がる仕組みを解説。" name="description">
+<meta content="Excelの「名前の管理」でPrint_Areaを数式に変え、データに合わせて印刷範囲を調整します。VBAなしで25社分の送り状を10枚、10枚、5枚に分けて連続印刷する手順も紹介します。" name="description">
 <meta content="印刷範囲を数式で自動可変にする方法｜Excel &times; No VBA Lab" property="og:title">
-<meta content="ExcelでVBAを使わずに印刷範囲を自動伸縮させる方法。名前の管理と数式でデータ量に応じてPrint_Areaが自動で広がる仕組みを解説。" property="og:description">
+<meta content="Excelの「名前の管理」でPrint_Areaを数式に変え、データに合わせて印刷範囲を調整します。VBAなしで25社分の送り状を10枚、10枚、5枚に分けて連続印刷する手順も紹介します。" property="og:description">
 <meta content="article" property="og:type">
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
@@ -82,6 +82,31 @@
     .steps{counter-reset:step-counter;margin:1.2em 0}
     .step-item{position:relative;padding:0 0 1em 3.2em;margin-bottom:.2em}
     .step-item::before{counter-increment:step-counter;content:counter(step-counter);position:absolute;left:0;top:0;width:2.2em;height:2.2em;background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem}
+    .shipping-example li + li{margin-top:.45em}
+    .shipping-example ol,.shipping-example ul{padding-left:1.5em;margin:.75em 0}
+    .shipping-checks{background:#fff;border:1px solid #cfd8dc;border-radius:8px;padding:12px 16px}
+    .shipping-checks summary{cursor:pointer;font-weight:700;color:#1f3b57}
+    .shipping-demo{border:1px solid #a2c5b6;border-radius:10px;background:#fff;margin:16px 0;padding:16px;color:#163c45}
+    .shipping-controls{margin-top:10px}
+    .shipping-controls,.shipping-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+    .shipping-buttons{gap:8px}
+    .shipping-controls select,.shipping-controls button,#shipping-start{border:1px solid #87ae9e;border-radius:5px;background:white;color:#12523d;font:inherit;font-weight:700;padding:6px 10px}
+    .shipping-controls select,.shipping-controls button{min-height:42px;cursor:pointer}
+    .shipping-controls button:hover:not(:disabled){background:#e4f4ed}
+    .shipping-controls button:disabled{cursor:default;background:#f5f7f8;color:#677579;border-color:#d5dce0}
+    #shipping-start{display:inline-block;background:#ffed9f;border-color:#bd9b3b;text-align:center;min-width:3em}
+    .shipping-pages{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}
+    .shipping-pages span{background:#e4f4ed;border:1px solid #75ad98;border-top:5px solid #187353;border-radius:4px;padding:8px 0;text-align:center;font-weight:700}
+    .shipping-pages .unused{background:#f4f6f8;color:#697981;border-color:#cdd6da}
+    .shipping-demo [role="status"]{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+    .shipping-demo [role="status"] strong{color:#12523d}
+    .shipping-demo [role="status"] .empty{color:#ae3403}
+    @media(max-width:720px){
+      .shipping-pages{grid-template-columns:repeat(5,1fr)}
+      .shipping-demo{padding:12px;font-size:.9rem}
+      .shipping-controls{gap:10px}
+      .shipping-controls button{padding:6px 8px}
+    }
     @media(max-width:640px){
       .page-cards{flex-direction:column}
       .batch-flow{flex-direction:column;align-items:stretch}
@@ -92,7 +117,7 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-11-04", "headline":"🖨️ Excelの印刷範囲を数式で自動可変にする方法","description":"ExcelでVBAを使わずに印刷範囲を自動伸縮させる方法。名前の管理と数式でデータ量に応じてPrint_Areaが自動で広がる仕組みを解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-15", "headline":"🖨️ Excelの印刷範囲を数式で自動可変にする方法","description":"Excelの「名前の管理」でPrint_Areaを数式に変え、データに合わせて印刷範囲を調整します。VBAなしで25社分の送り状を10枚、10枚、5枚に分けて連続印刷する手順も紹介します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
@@ -125,19 +150,19 @@
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-15</span>
 </div>
 <h1 class="article-title">🖨️ Excelの印刷範囲を数式で自動可変にする方法</h1>
-<p style="color:#555;margin-top:.3em">Print_Area &times; 数式で"データがある所まで"を自動認識させるテクニック</p>
+<p style="color:#555;margin-top:.3em"><a href="#sec-shipping">第8回の実例　VBAなしで送り状を10件ずつ連続印刷する</a></p>
 </div>
-<details class="auto-toc" open><summary>目次（10項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 はじめに &horbar; 固定の印刷範囲が起こす問題</a></li><li><a href="#sec-2">基本：Print_Area に数式を入れる手順</a></li><li><a href="#sec-3">数式バリエーション（3種）</a></li><li><a href="#sec-4">⚠️ 最大の落とし穴 &horbar; 名前の管理の罠</a></li><li><a href="#sec-5">📄 活用例①：案内文書の差し込み印刷をExcelだけで実現</a></li><li><a href="#sec-6">🏷️ 活用例②：ラベル印刷で無駄な空白を印刷しない</a></li><li><a href="#sec-7">応用カスタマイズ</a></li><li><a href="#verify">確認した環境と検証結果</a></li><li><a href="#sec-9">トラブルシューティング</a></li><li><a href="#sec-10">まとめ</a></li></ol></nav></details>
+<details class="auto-toc" open><summary>目次（11項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 はじめに &horbar; 固定の印刷範囲が起こす問題</a></li><li><a href="#sec-2">基本：Print_Area に数式を入れる手順</a></li><li><a href="#sec-3">数式バリエーション（3種）</a></li><li><a href="#sec-4">⚠️ 最大の落とし穴 &horbar; 名前の管理の罠</a></li><li><a href="#sec-shipping">送り状を10件ずつ連続印刷する（第8回）</a></li><li><a href="#sec-5">📄 活用例①：案内文書の差し込み印刷をExcelだけで実現</a></li><li><a href="#sec-6">🏷️ 活用例②：ラベル印刷で無駄な空白を印刷しない</a></li><li><a href="#sec-7">応用カスタマイズ</a></li><li><a href="#verify">確認した環境と検証結果</a></li><li><a href="#sec-9">トラブルシューティング</a></li><li><a href="#sec-10">まとめ</a></li></ol></nav></details>
 <!-- ======================================================= -->
 <!-- はじめに -->
 <!-- ======================================================= -->
 <section class="goal-section">
 <h2 id="sec-1"><span class="icon">💡</span> はじめに &horbar; 固定の印刷範囲が起こす問題</h2>
 <p>Excelで印刷範囲を手動設定していると、データの増減に追従できず「空白ページが大量に出る」「最新データが切れる」といった問題が頻発します。</p>
-<p>本記事では<strong>Print_Area（印刷範囲の名前定義）に数式を直接入力</strong>して、常に"最終データのある行まで"を印刷範囲にする方法を解説します。さらに、この仕組みを応用した<strong>案内文書の差し込み印刷風テクニック</strong>や<strong>ラベル印刷の無駄紙削減</strong>も詳しく紹介します。</p>
+<p>Excelが印刷範囲を管理する名前 <strong>Print_Area</strong> に数式を入れると、売上一覧はデータの最終行まで、送り状や案内文書は必要な枚数分だけ印刷できます。ラベル用紙に複数の宛名を並べる場合も、同じ仕組みを使えます。</p>
 </section>
 <!-- ======================================================= -->
 <!-- 基本手順 -->
@@ -208,6 +233,182 @@
 <div class="xdemo-note-warn">
 <strong>💡 保険策：</strong>設定した数式は、印刷範囲外の離れたセル（例：Z1）などにテキストとして残しておきましょう。先頭にアポストロフィ <code>'</code> を付ければ計算されず文字列として保存できます。万が一消えても、そこからコピーして名前の管理に貼り直すだけで復旧できます。
         </div>
+</section>
+<!-- 第8回　送り状の連続印刷 -->
+<section class="method-section shipping-example">
+<h2 id="sec-shipping">第8回　VBAなしで送り状を10件ずつ連続印刷する</h2>
+<p>青葉商事には商品カタログを2部、みなと工業には見積書を1通。25社に違う書類を送るときも、Excelのひな形は1シートに10枚分あれば足ります。Wordの差し込み印刷を使わず、発送リストの同じ行から宛名・住所・送付物・数量をまとめて差し替えます。</p>
+<p>印刷開始番号を <strong>1 → 11 → 21</strong> と変えると、印刷枚数は <strong>10枚 → 10枚 → 5枚</strong> と切り替わります。Excelが変えるのは送り状の内容と印刷範囲です。<strong>印刷はその都度、宛先と枚数を確認してから手動で実行します。</strong></p>
+
+<h3>25件の印刷プレビュー</h3>
+<div class="shipping-demo" id="shipping-demo" hidden>
+  <p>25件で▲を2回押してみましょう。数字は印刷する宛先の番号です。12件でも試せます。</p>
+  <div class="shipping-controls">
+    <label>発送リスト <select id="shipping-total"><option value="25">25件</option><option value="12">12件</option></select></label>
+    <span>開始番号 K3 <strong id="shipping-start"></strong></span>
+    <div class="shipping-buttons">
+      <button type="button" id="shipping-next">▲ 次の10件</button>
+      <button type="button" id="shipping-prev">▼ 前の10件</button>
+    </div>
+  </div>
+  <div class="shipping-pages" aria-hidden="true"></div>
+  <div role="status" aria-atomic="true">
+    <strong id="shipping-result"></strong>
+    <span id="shipping-range"></span>
+  </div>
+</div>
+<ol>
+  <li>「送り状」シートで黄色の <strong>K3を1</strong> にして <kbd>Ctrl</kbd>＋<kbd>P</kbd> を押します。1枚目が青葉商事で、プレビュー下部が「1 / 10」なら全10ページです。試すだけなら <kbd>Esc</kbd> で戻ります。</li>
+  <li>▲を1回押して <strong>K3を11</strong> にすると、1枚目は北斗商会です。プレビューは再び「1 / 10」。宛先は11件目でも、今回の印刷は1ページ目から始まります。</li>
+  <li>もう一度▲を押して <strong>K3を21</strong> にすると、1枚目は森の時計社、表示は「1 / 5」です。下の矢印で最後まで進み、「5 / 5」が25件目の銀河出版で、次のページがないことを確かめます。</li>
+</ol>
+<figure class="article-screenshot">
+  <a href="../../image/articles/2026-12-13/print-area/start-21.jpg" target="_blank" rel="noopener" aria-label="画像を拡大　送り状シートでK3が21、残り件数が5件、今回の印刷枚数が5枚と表示されている"><img src="../../image/articles/2026-12-13/print-area/start-21.jpg" alt="送り状シートでK3が21、残り件数が5件、今回の印刷枚数が5枚と表示されている" width="1920" height="960" loading="lazy" decoding="async"></a>
+  <figcaption>第8回 5分29秒。印刷開始番号を21に変えたところです。翌日の発送が12件なら、11件目からは2枚だけになります。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption>
+</figure>
+
+<h3>1. 発送リストと10枚分のひな形を用意する</h3>
+<p>「宛先」シートの4行目に見出しを置き、<strong>B5:E1004</strong> に1社につき1行、最大1,000件を上から詰めて入力します。途中に空行があると、件数とリストの位置が合わなくなります。以下は架空の記入例です。</p>
+<div class="table-wrapper" role="region" aria-label="発送リストの入力例" tabindex="0">
+<table class="compare-table">
+  <thead><tr><th scope="col">行</th><th scope="col">B　宛先名</th><th scope="col">C　住所</th><th scope="col">D　送付物</th><th scope="col">E　数量</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">5</th><td>青葉商事</td><td>東京都新宿区西新宿…</td><td>商品カタログ</td><td>2部</td></tr>
+    <tr><th scope="row">6</th><td>みなと工業</td><td>神奈川県横浜市西区…</td><td>見積書</td><td>1通</td></tr>
+  </tbody>
+</table>
+</div>
+<p>「送り状」シートはA4縦にして、<strong>A1:H30が1ページ</strong>に収まるように調整します。2枚目はA31:H60、10枚目はA271:H300です。31、61、91、121、151、181、211、241、271行目をそれぞれ選び、［ページ レイアウト］→［改ページ］→［改ページの挿入］で、各行の直前に区切りを入れます。</p>
+
+<h3>2. スピンボタンでK3を10ずつ動かす</h3>
+<p>「送り状」のK3に <strong>1</strong> を入力します。［開発］→［挿入］からフォームコントロールの［スピン ボタン］を選び、K3の右隣に描きます。ボタンを右クリックして［コントロールの書式設定］を開きます。</p>
+<p>最小値は <strong>1</strong>、最大値は <strong>991</strong>、変化の増分は <strong>10</strong>、リンクするセルは <strong>$K$3</strong> です。1,000件を10件ずつ印刷すると、最後の10件は991件目から始まります。▲で10件進み、▼で10件戻ります。K3への直接入力でも切り替えられます。</p>
+<figure class="article-screenshot">
+  <a href="../../image/articles/2026-12-13/print-area/spin-settings.jpg" target="_blank" rel="noopener" aria-label="画像を拡大　スピンボタンの設定画面で変化の増分に10、リンクするセルに$K$3を指定"><img src="../../image/articles/2026-12-13/print-area/spin-settings.jpg" alt="スピンボタンの設定画面で変化の増分に10、リンクするセルに$K$3を指定" width="1920" height="960" loading="lazy" decoding="async"></a>
+  <figcaption>第8回 7分45秒。画面は開始番号を21まで進めた状態です。最初の10件から試すときはK3を1に戻します。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption>
+</figure>
+
+<h3>3. K7で今回の印刷枚数を求める</h3>
+<p>「宛先」のF2で宛先名の件数を数え、「送り状」のK5に表示します。25件のうち21件目からなら、21件目も含めて <strong>25 − 21 ＋ 1 ＝ 5件</strong>。K6でこの残り件数を求め、K7で10枚を上限にします。</p>
+<div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">宛先のF2　総件数</div>
+    <div class="formula-copy-code">=COUNTIF(B5:B1004,"?*")</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">送り状のK5　総件数</div>
+    <div class="formula-copy-code">=宛先!F2</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">送り状のK6　残り件数（基本式）</div>
+    <div class="formula-copy-code">=MAX(0,K5-K3+1)</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">送り状のK7　印刷枚数</div>
+    <div class="formula-copy-code">=MIN(10,K6)</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+<details class="shipping-checks">
+  <summary>動画と同じように、入力漏れがあるときは0枚にする</summary>
+  <p>動画のブックでは入力チェックも行います。「宛先」のA5とF5に次の式を入れ、それぞれ1004行目までコピーします。「送り状」のK6は上の基本式から下の式に差し替えます。</p>
+  <div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">宛先のA5　連番</div>
+    <div class="formula-copy-code">=ROW()-4</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">宛先のF5　入力確認</div>
+    <div class="formula-copy-code">=IF($A5&lt;=$F$2,IF(AND(ISTEXT($B5),LEN(TRIM($B5))&gt;0,COUNTA($B5:$E5)=4),"入力済","要確認"),IF(COUNTA($B5:$E5)&gt;0,"要確認",""))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">送り状のK6　入力確認付き</div>
+    <div class="formula-copy-code">=IFERROR(IF(OR(COUNTIF(宛先!F5:F1004,"要確認")&gt;0,K3&lt;1,K3&lt;&gt;INT(K3)),0,MAX(0,K5-K3+1)),0)</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+  <p>F列に「要確認」がある場合や、K3が1以上の整数でない場合は、K6とK7が0になります。B〜E列の空欄や途中の空行、開始番号を確認してください。</p>
+</details>
+
+<h3>4. 同じ番号で宛名と送付物を取り出す</h3>
+<p>各送り状の右上に、発送リストの何件目を使うかを表示します。1枚目は開始番号そのまま、2枚目は開始番号＋1、10枚目は開始番号＋9です。K7の枚数を超えたら番号を空欄にします。</p>
+<div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">G1　1枚目</div>
+    <div class="formula-copy-code">=IF(0&lt;$K$7,$K$3+0,"")</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">G31　2枚目</div>
+    <div class="formula-copy-code">=IF(1&lt;$K$7,$K$3+1,"")</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">G271　10枚目</div>
+    <div class="formula-copy-code">=IF(9&lt;$K$7,$K$3+9,"")</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+<p>1枚目では、次の4つの式がすべて <code>$G$1</code> を参照します。たとえばG1が11なら、INDEXは5行目を先頭に数えて11番目、つまり「宛先」の15行目から4項目を取り出します。</p>
+<div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">A5　住所</div>
+    <div class="formula-copy-code">=IF($G$1="","",INDEX(宛先!$C$5:$C$1004,$G$1))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">A6　宛名</div>
+    <div class="formula-copy-code">=IF($G$1="","",INDEX(宛先!$B$5:$B$1004,$G$1)&amp;"　御中")</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">A21　送付物</div>
+    <div class="formula-copy-code">=IF($G$1="","",INDEX(宛先!$D$5:$D$1004,$G$1))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">G21　数量</div>
+    <div class="formula-copy-code">=IF($G$1="","",INDEX(宛先!$E$5:$E$1004,$G$1))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+<p>2枚目にコピーしただけでは、1枚目と同じ会社が出ます。A35・A36・A51・G51の式で <code>$G$1</code> を <code>$G$31</code> に変更してください。3枚目はG61に <code>=IF(2&lt;$K$7,$K$3+2,"")</code> を入れ、4つの式で <code>$G$61</code> を参照します。以降も30行ごとに番号のセルを変え、10枚目の <code>$G$271</code> まで設定します。</p>
+
+<h3>5. Print_Areaの終点をK7に合わせる</h3>
+<p>K7に5枚と表示されても、印刷範囲が10枚分のままだと、宛名のないひな形が5枚出てしまいます。ここでK7と印刷範囲を結び付けます。</p>
+<ol>
+  <li>初めて設定するときだけ、「送り状」のA1:H30を選び、［ページ レイアウト］→［印刷範囲］→［印刷範囲の設定］で仮の範囲を作ります。</li>
+  <li>［数式］→［名前の管理］（<kbd>Ctrl</kbd>＋<kbd>F3</kbd>）で、［範囲］が<strong>送り状</strong>の <code>Print_Area</code> を選びます。</li>
+  <li>下の［参照範囲］を次の式に置き換え、左のチェックマークで確定して閉じます。</li>
+</ol>
+<div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">Print_Areaの参照範囲</div>
+    <div class="formula-copy-code">=送り状!$A$1:INDEX(送り状!$H$1:$H$300,30*MAX(1,送り状!$K$7))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+<figure class="article-screenshot">
+  <a href="../../image/articles/2026-12-13/print-area/name-manager.jpg" target="_blank" rel="noopener" aria-label="画像を拡大　名前の管理で送り状シートのPrint_Areaを選択し、参照範囲にINDEXの式を入力した状態"><img src="../../image/articles/2026-12-13/print-area/name-manager.jpg" alt="名前の管理で送り状シートのPrint_Areaを選択し、参照範囲にINDEXの式を入力した状態" width="1920" height="960" loading="lazy" decoding="async"></a>
+  <figcaption>第8回 10分07秒。数式の入力先は［名前の管理］の下にある［参照範囲］です。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption>
+</figure>
+<p>先頭の <code>送り状!$A$1</code> は印刷の始点です。開始番号が11でも21でも、1枚目のひな形はA1から始まります。コロンの右側のINDEXが、H列のどのセルで印刷を終えるかを決めます。</p>
+<ul>
+  <li>10枚なら30行 × 10枚で <strong>A1:H300</strong> まで。</li>
+  <li>5枚なら30行 × 5枚で <strong>A1:H150</strong> まで。</li>
+  <li>2枚なら30行 × 2枚で <strong>A1:H60</strong> まで。</li>
+</ul>
+<figure class="article-screenshot">
+  <a href="../../image/articles/2026-12-13/print-area/last-row.jpg" target="_blank" rel="noopener" aria-label="画像を拡大　5枚目の150行目までが選択され、151行目の6枚目のひな形は印刷範囲の外に残っている"><img src="../../image/articles/2026-12-13/print-area/last-row.jpg" alt="5枚目の150行目までが選択され、151行目の6枚目のひな形は印刷範囲の外に残っている" width="1920" height="960" loading="lazy" decoding="async"></a>
+  <figcaption>第8回 11分26秒。21〜25件目を印刷するときは、151行目以降のひな形を残したまま、5枚目で印刷が終わります。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption>
+</figure>
+<div class="xdemo-note-warn"><strong>K7が0枚なら印刷しないでください。</strong> 式の <code>MAX(1,送り状!$K$7)</code> は、0枚でも計算上は1枚分の範囲を残します。印刷操作そのものは止まりません。</div>
+<p><strong>数式の復旧方法</strong>　［印刷範囲の設定］をやり直すと、数式が消えて固定範囲に戻ります。動画では復旧に備え、式の先頭に <code>'</code> を付けて「送り状」のJ18に文字列として保存しています。復旧するときは、J18の <code>=</code> から最後までを［名前の管理］の［参照範囲］に貼り直します。上のコピーボタンからも同じ式を取得できます。</p>
 </section>
 <!-- ======================================================= -->
 <!-- 活用例①：案内文書 -->
@@ -539,7 +740,7 @@
 <h3>列数を動的に変える</h3>
 <p>最終列もデータに応じて変えたい場合は、INDEXの列番号部分にもCOUNTAを組み合わせます。</p>
 <h3>CEILINGでページ単位に切り上げ</h3>
-<p>ラベル印刷のように「ページ単位」で印刷範囲を決めたい場合は <code>CEILING(最終行, 1ページの行数)</code>（この記事の10面ラベルなら25）。案内文書のように1件＝1ページの場合は、件数 &times; 1ページの行数（50）で計算します。</p>
+<p>ラベル印刷のように「ページ単位」で印刷範囲を決めたい場合は <code>CEILING(最終行, 1ページの行数)</code>（この記事の10面ラベルなら25）。1件＝1ページなら、今回の印刷枚数に1ページ分の行数（送り状は30行、案内文書は50行）を掛けます。</p>
 <h3>複数シートへの一括適用</h3>
 <p>同じ構造のシートが複数ある場合は、各シートのPrint_Areaをそれぞれ名前の管理から設定。シート名部分だけ変えれば同じ数式が使えます。</p>
 </section>
@@ -548,7 +749,7 @@
 <!-- ======================================================= -->
 <section class="method-section">
 <h2 id="verify">確認した環境と検証結果</h2>
-<p><strong>確認した環境：</strong>Microsoft 365 版 Excel（Windows、バージョン 2610）。2026年11月2日に、この記事の数式を入れた検証用のブック（架空の宛先データ）を作り、データ件数などを変えて、Excel が計算した印刷範囲（Print_Area）の行数を確かめました。<strong>紙への印刷はしていません。</strong>他のバージョンや Mac 版では、結果が異なる場合があります。</p>
+<p><strong>確認した環境：</strong>Microsoft 365 版 Excel（Windows、バージョン 2610）。2026年11月2日に、売上一覧の3種類の数式を入れた検証用のブック（架空の宛先データ）を作り、データ件数などを変えて、Excel が計算した印刷範囲（Print_Area）の行数を確かめました。<strong>紙への印刷はしていません。</strong>他のバージョンや Mac 版では、結果が異なる場合があります。</p>
 <figure class="article-screenshot"><a href="../../image/articles/2026-11-02/excel-verify/printarea-verify-table.jpg" target="_blank" rel="noopener" aria-label="画像を拡大：売上一覧の3つの数式で、件数を変えて印刷範囲の行数を確認した表。すべてOK"><img src="../../image/articles/2026-11-02/excel-verify/printarea-verify-table.jpg" alt="売上一覧の3つの数式で、件数を変えて印刷範囲の行数を確認した表。すべてOK" width="1250" height="360" loading="lazy" decoding="async"></a><figcaption>売上一覧の ①XLOOKUP版・②INDEX+COUNTA版・③OFFSET版を、データ0・1・3・10件で Excel に計算させた結果です。どの版も、データ件数ちょうど（0件のときは空の1行）になりました。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption></figure>
 <figure class="article-screenshot"><a href="../../image/articles/2026-11-02/excel-verify/printarea-sales-a3e5.jpg" target="_blank" rel="noopener" aria-label="画像を拡大：3件のときの改ページプレビュー。印刷範囲はA3からE5まで" style="--screenshot-width:600px"><img src="../../image/articles/2026-11-02/excel-verify/printarea-sales-a3e5.jpg" alt="3件のときの改ページプレビュー。印刷範囲はA3からE5まで" width="995" height="228" loading="lazy" decoding="async"></a><figcaption>3件のときの改ページ プレビューです。印刷範囲（青枠）は A3:E5 で、タイトル行と見出し行（1〜2行目）は含まれていません。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption></figure>
 <p>この記事の活用例（案内文書・10面ラベル）の数式は、<a href="article_mail_print.html">案内文書の記事</a>と<a href="article_label_print.html">10面ラベルの記事</a>で同じ形の式を検証しています（列の範囲だけが異なります）。</p>
@@ -572,10 +773,11 @@
 <section class="goal-section">
 <h2 id="sec-10">まとめ</h2>
 <div class="xdemo-note-good" style="font-size:.95em">
-<strong>✅ Print_Area &times; 数式 の3つの活用パターン</strong><br><br>
-<strong>① 基本：</strong>データの最終行まで自動で印刷範囲を調整。空白ページの排除・データ切れの防止。<br><br>
-<strong>② 案内文書：</strong>スピンボタン＋VLOOKUP＋縦並べテンプレートで差し込み印刷をExcelだけで実現。Wordの差し込み印刷を知らない人に渡しても「スピンボタンを押して印刷するだけ」で使えるのが大きな利点。ただし、テンプレートを複数ページ並べるためファイルサイズが大きくなる点と、数式の仕込みミスがそのまま印刷ミスにつながる点には注意。<br><br>
-<strong>③ ラベル印刷：</strong>CEILINGでシール1枚（＝1ページ、10面なら25行）単位に切り上げ。データがあるシールだけ印刷し、空白シールは自動除外で用紙の無駄ゼロ。<br><br>
+<strong>✅ Print_Area と数式で印刷範囲を決める4つの例</strong><br><br>
+<strong>① 売上一覧</strong>は、日付の入った最終行までを印刷範囲にします。<br><br>
+<strong>② <a href="#sec-shipping">送り状</a></strong>は、K3で宛先を10件ずつ切り替えます。印刷範囲の最終行は30行 &times; K7の枚数です。0枚のときは印刷しません。<br><br>
+<strong>③ 案内文書</strong>は、Z1の開始番号を使ってVLOOKUPで宛名を差し替えます。1通50行のため、5通なら250行までです。<br><br>
+<strong>④ 10面ラベル</strong>は、CEILINGで最終データ行を用紙1枚分の25行単位に切り上げ、宛名がある最後の用紙までを印刷します。<br><br>
           ※ 設定した数式は離れたセルにテキストとして残しておくと、誤操作で消えた時もすぐ復旧できます。
         </div>
 </section>
@@ -610,6 +812,44 @@
   </p>
 </footer>
 <script>
+  (function () {
+    const demo = document.getElementById('shipping-demo');
+    const total = document.getElementById('shipping-total');
+    const next = document.getElementById('shipping-next');
+    const prev = document.getElementById('shipping-prev');
+    const pages = demo.querySelector('.shipping-pages');
+    const result = document.getElementById('shipping-result');
+    const range = document.getElementById('shipping-range');
+    const firstNames = {1: '青葉商事', 11: '北斗商会', 21: '森の時計社'};
+    let start = 1;
+    for (let i = 0; i < 10; i++) pages.appendChild(document.createElement('span'));
+
+    function showBatch() {
+      const remaining = Math.max(0, Number(total.value) - start + 1);
+      const count = Math.min(10, remaining);
+      document.getElementById('shipping-start').textContent = start;
+      prev.disabled = start === 1;
+      next.disabled = count === 0;
+      Array.from(pages.children).forEach(function (page, i) {
+        page.textContent = i < count ? start + i : '—';
+        page.classList.toggle('unused', i >= count);
+      });
+      result.classList.toggle('empty', count === 0);
+      result.textContent = count
+        ? start + '〜' + (start + count - 1) + '件目　1枚目は' + firstNames[start]
+        : '残り0件　印刷しないでください';
+      range.textContent = count
+        ? '残り' + remaining + '件　今回' + count + '枚　A1:H' + (30 * count)
+        : '今回は0枚です。▼で前の10件に戻れます。';
+    }
+
+    next.addEventListener('click', function () { start += 10; showBatch(); });
+    prev.addEventListener('click', function () { start -= 10; showBatch(); });
+    total.addEventListener('change', function () { start = 1; showBatch(); });
+    showBatch();
+    demo.hidden = false;
+  })();
+
   function switchSheet(tab, wrapId) {
     var wrap = document.getElementById(wrapId);
     if (!wrap) return;
