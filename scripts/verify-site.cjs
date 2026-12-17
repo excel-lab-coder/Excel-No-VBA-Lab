@@ -82,6 +82,24 @@ for (const [file, raw] of pages) {
   }
   ids.set(file, set);
 }
+// Check the public pages without sending test traffic to Analytics.
+const measurementId = 'G-596JZ3M97H';
+for (const url of fs.readFileSync(path.join(root, 'sitemap.txt'), 'utf8').trim().split(/\r?\n/)) {
+  const file = resolve('index.html', url)?.target;
+  const raw = pages.get(file);
+  if (!raw) { issues.push('Missing sitemap page: ' + url); continue; }
+  const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const loaders = tags.filter(m => attributes(m[1]).src?.includes('googletagmanager.com/gtag/js'));
+  const code = tags.map(m => m[2]).join('\n');
+  const configs = [...code.matchAll(/gtag\(\s*['"]config['"]\s*,\s*['"]([^'"]+)['"]/g)];
+  if (loaders.length !== 1 || attributes(loaders[0][1]).src !== 'https://www.googletagmanager.com/gtag/js?id=' + measurementId ||
+      configs.length !== 1 || configs[0][1] !== measurementId) issues.push(file + ': check GA4 loader and measurement ID');
+  const titleEnd = html.indexOf('</title>');
+  if (titleEnd < 0 || titleEnd > loaders[0]?.index || /['"]?page_title['"]?\s*:\s*(?!\s*document\.title\b)\S/.test(code)) {
+    issues.push(file + ': check GA4 page title');
+  }
+}
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8')).articles;
 const byUrl = new Map(catalog.map(entry => [entry.url, entry]));
 for (const entry of catalog) {

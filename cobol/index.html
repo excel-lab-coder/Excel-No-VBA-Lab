@@ -11,16 +11,15 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  var gaCobolTitle = 'COBOL Index';
   var gaCobolPath = location.pathname.replace(/\/index\.html$/, '/');
   gtag('config', 'G-596JZ3M97H', {
-    'page_title': gaCobolTitle,
+    'page_title': document.title,
     'page_path': gaCobolPath
   });
   gtag('event', 'cobol_page_view', {
     'article_group': 'cobol',
     'article_slug': 'cobol_index',
-    'page_title': gaCobolTitle,
+    'page_title': document.title,
     'page_path': gaCobolPath,
     'page_location': location.href
   });
