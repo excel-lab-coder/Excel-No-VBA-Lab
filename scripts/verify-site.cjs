@@ -102,6 +102,14 @@ for (const url of fs.readFileSync(path.join(root, 'sitemap.txt'), 'utf8').trim()
 }
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8')).articles;
 const byUrl = new Map(catalog.map(entry => [entry.url, entry]));
+const recommended = JSON.parse(fs.readFileSync(path.join(root, 'recommended.json'), 'utf8'));
+const picked = new Set();
+for (const {url, note} of recommended) {
+  if (!byUrl.has(url) || !url.endsWith('.html') || url.endsWith('/index.html') || picked.has(url))
+    issues.push('Invalid or duplicate recommendation: ' + url);
+  if (note != null && typeof note !== 'string') issues.push('Invalid recommendation note: ' + url);
+  picked.add(url);
+}
 for (const entry of catalog) {
   if (!fs.existsSync(path.join(root, entry.url.split('?')[0]))) issues.push(`Missing catalog file: ${entry.url}`);
   if (entry.url.includes('11_qr_vba_generate')) issues.push('Unpublished article in search');
