@@ -84,11 +84,23 @@ for (const [file, raw] of pages) {
 }
 // Check the public pages without sending test traffic to Analytics.
 const measurementId = 'G-596JZ3M97H';
-for (const url of fs.readFileSync(path.join(root, 'sitemap.txt'), 'utf8').trim().split(/\r?\n/)) {
+const sitemapUrls = fs.readFileSync(path.join(root, 'sitemap.txt'), 'utf8').trim().split(/\r?\n/);
+const locations = file => [...fs.readFileSync(path.join(root, file), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const indexUrls = locations('sitemap-index.xml');
+if (indexUrls.length !== 1 || indexUrls[0] !== base + 'sitemap.xml') issues.push('Check sitemap index target');
+const xmlUrls = locations('sitemap.xml');
+const xmlSet = new Set(xmlUrls);
+if (!xmlUrls.length || xmlSet.size !== xmlUrls.length || new Set(sitemapUrls).size !== sitemapUrls.length ||
+    xmlUrls.length !== sitemapUrls.length || sitemapUrls.some(url => !xmlSet.has(url) || !url.startsWith(base)))
+  issues.push('Check sitemap URL sets, duplicates and site prefix');
+for (const url of sitemapUrls) {
   const file = resolve('index.html', url)?.target;
   const raw = pages.get(file);
   if (!raw) { issues.push('Missing sitemap page: ' + url); continue; }
   const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const canonical = [...html.matchAll(/<link\b[^>]+>/gi)].map(m => attributes(m[0])).filter(a => a.rel === 'canonical');
+  if (canonical.length !== 1 || canonical[0].href !== url || /<meta\b[^>]*noindex/i.test(html))
+    issues.push(file + ': check sitemap canonical and robots');
   const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   const loaders = tags.filter(m => attributes(m[1]).src?.includes('googletagmanager.com/gtag/js'));
   const code = tags.map(m => m[2]).join('\n');
