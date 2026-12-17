@@ -1,9 +1,6 @@
 (() => {
   const meter = document.querySelector('.visitor-meter');
-  const snapshot = {
-    at: '2026-12-17T22:12:00+09:00', total: 9448, month: 1379, today: 106,
-    days: [93,90,83,77,16,37,29,235,91,102,84,32,31,80,84,91,87,99,34,25,106,96,90,93,107,38,26,106,115,118]
-  };
+  const snapshot = {"at":"2026-12-17T21:32:41.908Z","total":9455,"month":1386,"today":1,"days":[90,83,77,16,37,29,235,91,102,84,32,31,80,84,91,87,99,34,25,106,96,90,93,107,38,26,106,115,118,112]};
   const jst = ms => new Date(ms + 32400000).toISOString();
   const fmt = n => n.toLocaleString('ja-JP');
   function render({at,total,month,today,days}) {
@@ -54,6 +51,30 @@
     };
     svg.onblur();
     meter.hidden = false;
+    return true;
+  }
+  const endpoint = 'https://script.google.com/macros/s/AKfycbxswchiI1QufkW3VcDxINtWr5YNWUujXGjMbO3UchjZxQ3ph9uKSlPnmo-Jg8ilq7_C/exec';
+  const key = 'excel-lab-ga4-v1';
+  let latest = Date.parse(snapshot.at);
+  function update(data) {
+    if (!data || !(Date.parse(data.at) >= latest)) return;
+    if (render(data)) {
+      latest = Date.parse(data.at);
+      try { localStorage.setItem(key,JSON.stringify(data)); } catch {}
+    }
+  }
+  async function refresh() {
+    if (document.hidden) return;
+    try {
+      const response = await fetch(endpoint, {credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'});
+      if (response.ok) update(await response.json());
+    } catch { /* Keep the dated counts on network failure. */ }
   }
   render(snapshot);
+  try { update(JSON.parse(localStorage.getItem(key))); } catch {}
+  refresh();
+  setInterval(refresh,3600000);
+  document.addEventListener('visibilitychange', () => {
+    if (Date.now()-latest >= 3600000) refresh();
+  });
 })();
