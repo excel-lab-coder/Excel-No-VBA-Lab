@@ -46,7 +46,7 @@
     "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}
   },
   "datePublished": "2026-05-23",
-  "dateModified": "2026-05-24"
+  "dateModified": "2026-11-29"
 }
 </script>
 <script type="application/ld+json">
@@ -83,7 +83,7 @@
     <span class="badge badge-classic">VBA中級</span>
     <span class="badge badge-all">設計</span>
     <span class="article-reading-time">📖 約9分</span>
-    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-05-24</span>
+    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-29</span>
   </div>
   <h1 class="article-title">段階3：VBA中級・上級で、Excel内の業務ツールを設計する時期</h1>
 </div>
@@ -131,9 +131,9 @@ Sheets(&quot;出力&quot;).Select
 Range(&quot;A1&quot;).Select
 ActiveSheet.Paste
 
-' 中級以降の考え方
-Worksheets(&quot;元データ&quot;).Range(&quot;A1:C100&quot;).Copy _
-    Destination:=Worksheets(&quot;出力&quot;).Range(&quot;A1&quot;)</span>
+' 中級以降の考え方（このブックの標準モジュールに置く場合）
+ThisWorkbook.Worksheets(&quot;元データ&quot;).Range(&quot;A1:C100&quot;).Copy _
+    Destination:=ThisWorkbook.Worksheets(&quot;出力&quot;).Range(&quot;A1&quot;)</span>
   </div>
   <p>この変化は小さく見えますが、かなり重要です。画面を選択しないので速くなりますし、ユーザーが別のシートを開いていても処理が安定します。</p>
   <p>ここで初めて、Excelの見た目ではなく、Excelのオブジェクト構造を触っている感覚が出てきます。ブック、シート、範囲、セル、行、列。それぞれを明示的に扱うようになります。</p>
@@ -143,19 +143,23 @@ Worksheets(&quot;元データ&quot;).Range(&quot;A1:C100&quot;).Copy _
   <h3>配列とDictionaryで処理速度が変わる</h3>
   <p>VBA初級では、セルを1つずつ読み書きしがちです。100行なら問題ありませんが、1万行、5万行になると急に重くなります。ここで配列やDictionaryを使うかどうかで、実務レベルがかなり変わります。</p>
   <p>配列を使うと、シート上の値を一度メモリに取り込み、処理してからまとめて戻せます。Dictionaryを使うと、重複チェック、集計、マスタ照合、存在確認が速くなります。</p>
+  <p>例では「明細」のB列で対象を判定し、結果は値だけを保存するD列に書きます。対象外の行はD列の元の値を引き継ぎます。</p>
   <div class="code-block" data-lang="vba">
-<span class="code-line">Dim data As Variant
+<span class="code-line">Dim detail As Worksheet
+Dim flags As Variant, results As Variant
 Dim i As Long
 
-data = Worksheets(&quot;明細&quot;).Range(&quot;A2:D50000&quot;).Value
+Set detail = ThisWorkbook.Worksheets(&quot;明細&quot;)
+flags = detail.Range(&quot;B2:B50000&quot;).Value2
+results = detail.Range(&quot;D2:D50000&quot;).Value2
 
-For i = 1 To UBound(data, 1)
-    If data(i, 2) = &quot;対象&quot; Then
-        data(i, 4) = &quot;出力&quot;
+For i = 1 To UBound(flags, 1)
+    If flags(i, 1) = &quot;対象&quot; Then
+        results(i, 1) = &quot;出力&quot;
     End If
 Next i
 
-Worksheets(&quot;明細&quot;).Range(&quot;A2:D50000&quot;).Value = data</span>
+detail.Range(&quot;D2:D50000&quot;).Value2 = results</span>
   </div>
   <p>この段階で画期的なのは、Excelを「セルを触る画面」としてではなく、「データを一度まとめて扱う場所」として見られるようになることです。後のPower Queryやスピル関数にも、この感覚はつながります。</p>
 </section>

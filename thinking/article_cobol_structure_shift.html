@@ -40,7 +40,7 @@
   "headline": "コラム：COBOL帳票処理で学んだ、固定長データを構造として読む考え方",
   "image": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg",
   "datePublished": "2026-05-24",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-11-29",
   "author": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
@@ -99,7 +99,7 @@
 <div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>設計思想・コラム</strong></div>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-365">Data Structure</span><span class="badge badge-column">コラム</span><span class="article-date">公開日: 2026-05-24 ｜ 更新日: 2026-11-04</span><span class="article-reading-time">📖 約11分</span></div>
+  <div class="article-meta"><span class="badge badge-365">Data Structure</span><span class="badge badge-column">コラム</span><span class="article-date">公開日: 2026-05-24 ｜ 更新日: 2026-11-29</span><span class="article-reading-time">📖 約11分</span></div>
   <h1 class="article-title">コラム：COBOL帳票処理で学んだ、固定長データを構造として読む考え方</h1>
 </div>
 
@@ -149,7 +149,7 @@
   <ul>
     <li><code>If InStr(line, "===") > 0 Then</code>（飾り線ならスキップ）</li>
     <li><code>If InStr(line, "PAGE:") > 0 Then</code>（ヘッダーならスキップ）</li>
-    <li><code>If line = "" Then</code>（空白行ならスキップ）</li>
+    <li><code>If Trim$(line) = "" Then</code>（空行と半角スペースだけの行をスキップ）</li>
   </ul>
   <p>そして極めつけは、データの分割です。「スペースで区切られているから <code>Split(line, " ")</code> で配列にしよう」とした瞬間、破綻します。「品名」の中にスペースが含まれていたり、桁数がずれてスペースの数が変わったりするため、配列のインデックスがめちゃくちゃになるのです。</p>
   <p>結局、例外処理だらけの何百行にも及ぶスパゲッティコードが完成し、少しでもフォーマットが変わると動かなくなる「呪いのマクロ」が誕生します。</p>
@@ -158,19 +158,19 @@
 <section class="method-section" id="fixed-length">
   <h3>固定長データの真実：空白には「意味」がある</h3>
   <p>この苦しみから抜け出す鍵は、「空白を区切り文字として見る」ことをやめ、「空白をデータ構造の一部として見る」ことです。これがCOBOLなどのレガシーシステムが持つ<strong>固定長データ（Fixed-Length Data）</strong>の概念です。</p>
-  <p>彼らは「スペースで間を空けている」のではありません。「伝票番号は1列目から8列目」「商品コードは12列目から6文字」「品名は20列目から20文字」という<strong>絶対的な座標（バイト位置）</strong>を持っているのです。</p>
-  <p>この事実に気づいたとき、テキストファイルは単なる文字の羅列から、厳格なルールを持った「グリッド（方眼紙）」に見えてきます。品名の中にスペースがあろうが、数字が右揃えになっていようが関係ありません。「何文字目から何文字目を取り出すか」というルールだけで、データは完全にコントロールできます。</p>
+  <p>項目の開始位置と幅は帳票仕様で決まります。仕様がバイト単位なら、文字コードも確認します。たとえばCP932では「特」は1文字で2バイトです。品名の後ろにある数量を切り出すとき、文字数で数えると開始位置がずれます。</p>
+  <p>この事実に気づいたとき、テキストファイルは単なる文字の羅列から、厳格なルールを持った「グリッド（方眼紙）」に見えてきます。品名の中にスペースがあろうが、数字が右揃えになっていようが関係ありません。帳票仕様で指定された単位と位置を使えば、品名内のスペースを残して各項目を取り出せます。</p>
 </section>
 
 <section class="method-section" id="paradigm">
   <h3>構造化へのパラダイムシフト：Power Queryによる二次元化</h3>
-  <p>この「固定長データ」の概念と、Power Queryの思想が組み合わさったとき、圧倒的な威力を発揮します。Power Queryでこのテキストを読み込む際、「区切り文字」ではなく「固定長」を指定します。</p>
+  <p>文字数で区切る帳票は、1行をテキストとして読み込み、Power Queryの「列の分割」で位置を指定します。先頭は0です。バイト数で区切る帳票は、元の文字コードのバイト列を項目ごとに切り出してから、同じ文字コードでテキストに戻します。</p>
   <ol>
-    <li><strong>分割：</strong> 文字の位置（1, 10, 20, 42, 50...）を指定して一撃で列を分割する。</li>
+    <li><strong>分割：</strong>上の明細例をCP932で扱う場合は、各行を先頭から12、13、19、6、9バイトの順に切り出すと、伝票番号・商品コード・品名・数量・金額に分かれます。</li>
     <li><strong>クレンジング：</strong> 列の先頭や末尾にある不要な空白（Trim）を取り除く。</li>
-    <li><strong>フィルタリング：</strong> 「伝票番号列が数値に変換できない行（つまりヘッダーや飾り線、小計行）」を丸ごとフィルターで除外する。</li>
+    <li><strong>フィルタリング：</strong>この例では、空白を取り除いた伝票番号が半角数字6桁の行だけを残します。伝票番号はテキストのまま扱うと、先頭の0も保持できます。</li>
   </ol>
-  <p>VBAで何百行も書いた「ヘッダーを飛ばす条件分岐」は、Power Queryの「エラー行の削除」や「テキストフィルター」というたった1ステップに昇華されます。</p>
+  <p>この例の小計行は伝票番号欄が空です。エラー行だけを削除すると空欄が残る場合があるため、伝票番号の条件で明細を選びます。</p>
   <p>人間を騙すための「見た目の飾り」を取り除き、背後に隠された「固定長のデータ構造」だけを抽出する。このプロセスを経ることで、カオスだった印刷データは、美しいリレーショナルデータベースのテーブル（二次元表）へと生まれ変わります。</p>
 </section>
 

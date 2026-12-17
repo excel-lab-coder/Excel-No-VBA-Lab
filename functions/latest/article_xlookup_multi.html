@@ -35,7 +35,7 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2023-10-01",
-    "dateModified": "2026-11-04"
+    "dateModified": "2026-11-29"
   }
   </script>
 <script type="application/ld+json">
@@ -80,7 +80,7 @@
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-11-29</span>
 </div>
 <h1 class="article-title">XLOOKUP ネスト（多条件検索）：配列計算で複数列の条件をスパッと射抜く</h1>
 </div>
@@ -580,7 +580,7 @@
             <strong>2つ目の INDEX関数</strong>を挟むことで、CSE なしで配列を処理させます。
           </p>
 <div class="code-block" data-lang="excel">
-<span class="code-line">=IFERROR(INDEX(F:F, MATCH(1, INDEX((D:D=A2)*(E:E=B2), 0, 1), 0)), "該当なし")</span>
+<span class="code-line">=IFERROR(INDEX(F2:F7, MATCH(1, INDEX((D2:D7=A2)*(E2:E7=B2), 0, 1), 0)), "該当なし")</span>
 </div>
 <p class="code-comment">
             普通の <code>Enter</code> だけで確定OK。CSE 不要。全バージョンで動作。
@@ -591,7 +591,7 @@
 <div class="flow-diagram">
 <div class="flow-box">
                 ① ブール演算<br>
-<span style="font-size:0.8em;font-weight:normal;">(D:D=A2)*(E:E=B2)<br>&rarr;
+<span style="font-size:0.8em;font-weight:normal;">(D2:D7=A2)*(E2:E7=B2)<br>&rarr;
                   {0,0,<strong>1</strong>,0,0,0}</span>
 </div>
 <div class="flow-arrow">&rarr;</div>
@@ -603,11 +603,11 @@
 <div class="flow-arrow">&rarr;</div>
 <div class="flow-box-hit">
                 ③ MATCH(1, &hellip;, 0)<br>
-<span style="font-size:0.8em;font-weight:normal;">&rarr; 位置「3」を返す</span>
+<span style="font-size:0.8em;font-weight:normal;">&rarr; D2:D7の3番目（シートの4行目）を返す</span>
 </div>
 <div class="flow-arrow">&rarr;</div>
 <div class="flow-box-result">
-                ④ INDEX(F:F, 3)<br>
+                ④ INDEX(F2:F7, 3)<br>
 <span style="font-size:0.8em;font-weight:normal;">&rarr; <strong>450,000</strong></span>
 </div>
 </div>

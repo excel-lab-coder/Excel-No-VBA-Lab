@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-11-29",
   "headline": "XLOOKUP応用編",
   "author": {
     "@type": "Person",
@@ -95,7 +95,7 @@
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-11-29</span>
 </div>
 <h1 class="article-title">XLOOKUP 応用編：複数列一括返却・高速化・後ろから検索</h1>
 </div>
@@ -385,14 +385,14 @@
 </div>
 <div class="xdemo-note-speed">
 <strong>⚡ 完全一致 &times; バイナリ検索（二分探索）の組み合わせ</strong><br>
-          VLOOKUPの完全一致（第4引数 <code>FALSE</code>）は「線形検索」のみ。高速なバイナリ検索（<code>TRUE</code>）は
-          <strong>「近似一致」になってしまい、見つからなかった場合に勝手に最近傍の値を返す</strong>という致命的な仕様があります。<br><br>
+          VLOOKUPの第4引数 <code>TRUE</code> は、検索列が昇順であることを前提にした近似一致です。
+          完全一致がなければ検索値以下で最大のキーの行を返し、検索値が最小のキーより小さければ <code>#N/A</code> になります。<br><br>
           一方、<strong>XLOOKUPは「完全一致」と「バイナリ検索」を同時に両立</strong>できます。<br>
           数万件のソート済みマスタに対して：
           <div class="code-block mt-8" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, D:D, E:E, "未登録", 0, 2)</span>
+<span class="code-line">=XLOOKUP(A2, D2:D100, E2:E100, "未登録", 0, 2)</span>
 </div>
-<p class="code-comment" style="margin:4px 0 0;">第5引数 <code>0</code>（完全一致）、第6引数 <code>2</code>（バイナリ検索・昇順）。D列が昇順ソート済みであることが前提。</p>
+<p class="code-comment" style="margin:4px 0 0;">第5引数 <code>0</code>（完全一致）、第6引数 <code>2</code>（バイナリ検索・昇順）。この例ではD2:D100がすべて商品キーで埋まり、昇順に並んでいることが前提です。</p>
 <span style="font-size:0.9em;color:#555;">⚠️ データが正しくソートされていない場合は誤った結果になるので注意。<br>
             &rarr; 詳細な速度計測は <a href="../../others/">速度カテゴリ</a> で解説。
           </span>
@@ -430,7 +430,7 @@
 <ul style="margin:8px 0 0; padding-left:1.4em; line-height:1.9; font-size:0.95em;">
 <li>元データを直接並べ替えず、SORT/SORTBYで作ったソート済み配列を検索対象にできる</li>
 <li>並び順を保証できる場合は、バイナリ検索で<strong>検索負荷を抑えられる可能性がある</strong></li>
-<li>データ追加・更新が発生しても<strong>数式が自動で対応</strong>する</li>
+<li>例の固定範囲は1000行目まで。1001行目以降の追記にも対応するには、元データをExcelテーブルにしてテーブル名で参照する</li>
 <li><code>LET</code> と組み合わせることでソート計算の重複を防げる</li>
 </ul>
 <span style="font-size:0.88em; color:#555;">
@@ -438,22 +438,22 @@
             SORT/SORTBY を数式内に直接ネストすると、ブックが再計算されるたびに配列全体を並べ直します。
             ソート自体の計算も必要になるため、データ量や検索回数によっては標準検索より重くなることがあります。実際のブックで比較してください。<br><br>
 <strong>✅ 実践的な解決策：作業シートにSORT済みデータを「1回だけ」出力しておく</strong><br>
-            別シート（例：<code>作業</code>シート）の空きセル（例：<code>A1</code>）に、一度だけSORTBYの結果を出力しておきます。
+            マスタの3列をExcelテーブルにし、テーブル名を「商品マスタ」、先頭の列名を「商品ID」とします。別シート（例：<code>作業</code>シート）の空きセル（例：<code>A1</code>）に、一度だけSORTBYの結果を出力しておきます。
           </span>
 <p class="code-comment-label">/* 作業シートのA1セルに入力（1回だけ）*/</p>
 <div class="code-block" data-lang="excel" style="margin-top:0; border-radius: 0 6px 6px 6px;">
-<span class="code-line">=SORTBY(マスタ!A2:C500000, マスタ!A2:A500000, 1)</span>
+<span class="code-line">=SORTBY(商品マスタ, 商品マスタ[商品ID], 1)</span>
 </div>
 <span style="font-size:0.88em; color:#555;">
             これで <code>作業!A1#</code>（スピル範囲）にソート済みのデータが展開されます。<br>
-            あとは各シートのXLOOKUPからそのスピル範囲を参照するだけです：
+            検索シートでは、スピル範囲の1列目でA2の商品IDを探し、同じ行の2列目と3列目を返します。
           </span>
 <div class="code-block mt-8" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, 作業!A1#, CHOOSECOLS(作業!A1#, 2, 3), "未登録", 0, 2)</span>
+<span class="code-line">=XLOOKUP(A2, INDEX(作業!$A$1#, 0, 1), INDEX(作業!$A$1#, 0, 2):INDEX(作業!$A$1#, 0, 3), "未登録", 0, 2)</span>
 </div>
 <span style="font-size:0.88em; color:#555;">
-            こうすることでSORTBYの計算は<strong>作業シートが更新されたときの1回だけ</strong>に限定されます。<br>
-            XLOOKUPのバイナリ検索は、すでに整列済みのスピル範囲を読むだけなので<strong>高速かつ正確</strong>。<br>
+            並べ替えの式を作業シートの1セルに置き、各検索式はその結果を共有します。<br>
+            XLOOKUPのバイナリ検索は、整列済みの商品ID列を参照します。<br>
             元データに追記・変更があれば作業シートが自動更新されるため、手動でソートし直す手間もありません。<br><br>
             &rarr; <a href="article_sort.html">SORT / SORTBY の詳細はこちら</a>
 </span>

@@ -133,7 +133,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-04-23",
-  "dateModified": "2026-04-23",
+  "dateModified": "2026-11-29",
   "headline": "XLOOKUP基本編",
   "author": {
     "@type": "Person",
@@ -196,7 +196,7 @@
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-04-23</span>
+<span class="article-date">更新日: 2026-11-29</span>
 </div>
 <h1 class="article-title">XLOOKUP 基本編：構文と動作を理解する</h1>
 </div>
@@ -409,17 +409,19 @@
 <h3><span class="icon">📝</span> #N/A エラーを第4引数で回避する</h3>
 <p>XLOOKUPの最大の便利ポイントの1つが、<strong>エラー回避を引数の中だけで完結</strong>できることです。</p>
 <div class="code-block" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, D:D, E:E)　　　&larr; 見つからないと #N/A エラー</span>
+<span class="code-line">=XLOOKUP(A2, D:D, E:E)</span>
 </div>
+<p class="code-comment">見つからないと #N/A エラー</p>
 <div class="code-block" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, D:D, E:E, "未登録")　&larr; 見つからないと "未登録"</span>
+<span class="code-line">=XLOOKUP(A2, D:D, E:E, "未登録")</span>
 </div>
+<p class="code-comment">見つからないと "未登録"</p>
 <div class="code-block" data-lang="excel">
-<span class="code-line">=XLOOKUP(A2, D:D, E:E, "")　　&larr; 見つからないと 空白</span>
+<span class="code-line">=XLOOKUP(A2, D:D, E:E, "")</span>
 </div>
+<p class="code-comment">見つからないと 空白</p>
 <div class="xdemo-note-good">
-          ✅ VLOOKUPでは <code>=IFERROR(VLOOKUP(&hellip;), "未登録")</code> のように<strong>外側にIFERRORをネスト</strong>する必要がありましたが、
-          XLOOKUPでは<strong>第4引数に直接書くだけ</strong>で済みます。数式がシンプルになり、修正も楽です。
+          XLOOKUPの第4引数は、検索値が見つからないときの表示を指定します。一致した行の戻り値自体がエラーなら、そのエラーが返ります。
         </div>
 </section>
 <!-- =========================================================
@@ -437,8 +439,7 @@
         </p>
 <div class="xdemo-note-warn">
           ⚠️ VLOOKUPで左側を取得するには <code>=INDEX(D:D, MATCH("鈴木 花子", E:E, 0))</code> のような複雑な書き方が必要でした。XLOOKUPではこれをかなりシンプルに書けます。
-        </div>
-</section>
+        </div></section>
 <!-- シリーズナビ（下部） -->
 <div class="series-nav" style="margin-top:40px;">
 <h4>📚 XLOOKUPシリーズ &horbar; 次のステップへ</h4>

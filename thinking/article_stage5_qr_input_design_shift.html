@@ -40,7 +40,7 @@
   "headline": "段階6：QR入力自動化で、RPAに頼らないインターフェースを設計する時期",
   "image": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg",
   "datePublished": "2026-05-23",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-11-29",
   "author": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
@@ -99,7 +99,7 @@
 <div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>段階6</strong></div>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-365">QR Automation</span><span class="badge badge-all">No VBA</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-04</span><span class="article-reading-time">📖 約8分</span></div>
+  <div class="article-meta"><span class="badge badge-365">QR Automation</span><span class="badge badge-all">No VBA</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-29</span><span class="article-reading-time">📖 約8分</span></div>
   <h1 class="article-title">段階6：QR入力自動化で、RPAに頼らないインターフェースを設計する時期</h1>
 </div>
 
@@ -142,16 +142,16 @@
 <section class="method-section" id="design">
   <h3>画面操作から、入力列の生成へ</h3>
   <p>RPAは「画面を読んで操作する」発想です。一方、QR入力自動化は「人が入力する順序に合わせて、Excel側で入力用文字列（入力列）を作る」という発想です。</p>
-  <p>たとえば、社員番号を入れてTabを押し、処理区分を入れてTabを押し、対象年月を入れてEnterを押す。この定型操作がある場合、Excel側で以下のような文字列を生成します。</p>
+  <p>たとえば、社員番号を入れてTabを押し、処理区分を入れてTabを押し、対象年月を入れてEnterを押す。この定型操作がある場合、読み取り先に送る順序は次のとおりです。</p>
   <div class="code-block" data-lang="text">
 <span class="code-line">社員番号 + Tab + 処理区分 + Tab + 対象年月 + Enter</span>
   </div>
-  <p>これをQRコード化し、QRリーダーで読み取れば、手入力の負担は激減します。Excel（Power Queryと関数）で対象データを抽出し、入力列を組み立て、QR化する。この設計が組めると、RPAに頼らなくても業務のボトルネックを解消できます。</p>
+  <p>上のTabとEnterはキー操作を表します。QRに英字で「Tab」と入れると、通常はその3文字が入力されます。Excelで項目の間に入れる制御文字や予約記号は、リーダーの設定に合わせます。テスト用の入力画面で、2回の欄移動と最後の確定が意図どおりか確認します。<a href="../qr/02_qr_tab_enter.html">Tab・Enterの組み立て例と設定</a></p>
 </section>
 
 <section class="method-section" id="no-branch">
   <h3>条件分岐を捨てて、人間に任せる</h3>
-  <p>ただし、QRリーダーは画面を見て判断しません。「エラーが出たら戻る」「Aなら処理1」といった条件分岐はできません。</p>
+  <p>ただし、QRリーダーは画面を見て判断しません。たとえば、入力先にエラー画面が出たことを読み取って、前の欄へ戻る判断はできません。</p>
   <p>ここが重要な設計の分水嶺です。QRリーダーに条件分岐をさせようとするのではなく、分岐判断はExcelのデータ生成時か、人間の確認作業に残します。すべてを自動化する完全無人処理を目指すのではなく、「人間が確認しながら、入力だけを圧縮する」という現実的な着地点を見極めます。</p>
   <div class="comparison-section">
     <h4>RPAとQR入力の設計思想の違い</h4>

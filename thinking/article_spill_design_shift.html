@@ -48,7 +48,7 @@
     "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}
   },
   "datePublished": "2026-05-23",
-  "dateModified": "2026-11-04"
+  "dateModified": "2026-11-29"
 }
 </script>
 <script type="application/ld+json">
@@ -87,7 +87,7 @@
     <span class="badge badge-2021">2021～</span>
     <span class="badge badge-365">365</span>
     <span class="badge badge-all">段階7</span>
-    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-04</span>
+    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-29</span>
     <span class="article-reading-time">📖 約9分</span>
   </div>
   <h1 class="article-title">段階7：スピル関数で、Excelの設計思想が変わる時期</h1>
@@ -270,7 +270,7 @@
   <p>たとえば、A列に必ず値が入るデータで、1行目が見出し、2行目から明細だとします。この場合は、作業セルで最終行を持たせるとイメージがかなり分かりやすくなります。</p>
 
   <h4>まずは作業セルで最終行を出す</h4>
-  <p>たとえば <code>H1</code> に、A列の件数を数える式を入れます。A1に見出しがあり、A列に途中空白がない前提なら、これで最終行番号として使えます。</p>
+  <p>たとえば <code>H1</code> に、A列の件数を数える式を入れます。A1から最後の明細までA列が連続して埋まり、その下が空なら、件数と最終行番号が一致します。明細の下に合計行や空文字（<code>""</code>）を返す数式があると、それらも件数に入ります。</p>
   <div class="code-block" data-lang="excel">
 <span class="code-line">=COUNTA(A:A)</span>
   </div>
@@ -286,9 +286,9 @@
   <h4>その範囲をFILTERに渡す</h4>
   <p>条件列も同じ考え方です。B列の2行目から、B列の最終行までを条件範囲にします。</p>
   <div class="code-block" data-lang="excel">
-<span class="code-line">=FILTER(A2:INDEX(C:C,$H$1),B2:INDEX(B:B,$H$1)=&quot;X&quot;,&quot;&quot;)</span>
+<span class="code-line">=IF($H$1&lt;2,&quot;&quot;,FILTER(A2:INDEX(C:C,$H$1),B2:INDEX(B:B,$H$1)=&quot;X&quot;,&quot;&quot;))</span>
   </div>
-  <p>これだけで、処理対象は「A2からC列の最終行まで」に絞られます。数式を10万行分コピーするのではなく、最終行を1回決め、その範囲だけをFILTERに渡す形です。</p>
+  <p>見出しだけの月はH1が1になるので、IFで空文字を返します。明細がある月は、処理対象は「A2からC列の最終行まで」に絞られます。数式を10万行分コピーするのではなく、最終行を1回決め、その範囲だけをFILTERに渡す形です。</p>
 
   <div class="xdemo-note-info">
     <strong>ここが設計の変化</strong>
@@ -302,10 +302,10 @@
   last, COUNTA(A:A),
   data, A2:INDEX(C:C,last),
   key, B2:INDEX(B:B,last),
-  FILTER(data,key=&quot;X&quot;,&quot;&quot;)
+  IF(last&lt;2,&quot;&quot;,FILTER(data,key=&quot;X&quot;,&quot;&quot;))
 )</span>
   </div>
-  <p><code>last</code>が最終行、<code>data</code>が抽出対象の範囲、<code>key</code>が条件を見る範囲です。最後に <code>FILTER(data,key=&quot;X&quot;,&quot;&quot;)</code> と書くので、数式の意味も読みやすくなります。</p>
+  <p><code>last</code>が最終行、<code>data</code>が抽出対象の範囲、<code>key</code>が条件を見る範囲です。明細があるときはB列が「X」の行を抽出し、見出しだけのときは空文字を返します。</p>
 
   <h4>並べ替えまで含める場合</h4>
   <p>FILTERした結果をさらにSORTしたい場合も、考え方は同じです。FILTER結果を <code>result</code> に一度入れて、それをSORTします。</p>
@@ -315,7 +315,7 @@
   data, A2:INDEX(C:C,last),
   key, B2:INDEX(B:B,last),
   result, FILTER(data,key=&quot;X&quot;,&quot;&quot;),
-  SORT(result,1,1)
+  IF(last&lt;2,&quot;&quot;,SORT(result,1,1))
 )</span>
   </div>
   <p>この形にすると、最終行取得は1回、処理対象は実データ範囲だけ、数式本体は1セル、出力はスピルになります。VBAでいう「最終行を取って、必要な範囲だけ処理する」感覚にかなり近いです。</p>

@@ -46,7 +46,7 @@
     "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}
   },
   "datePublished": "2026-05-23",
-  "dateModified": "2026-11-04"
+  "dateModified": "2026-11-29"
 }
 </script>
 <script type="application/ld+json">
@@ -79,7 +79,7 @@
 <div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>段階1</strong></div>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-all">基礎</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-04</span><span class="article-reading-time">📖 約6分</span></div>
+  <div class="article-meta"><span class="badge badge-all">基礎</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-29</span><span class="article-reading-time">📖 約6分</span></div>
   <h1 class="article-title">段階1：VLOOKUP、印刷、データ整形でExcelの便利さに気づく時期</h1>
 </div>
 
@@ -141,9 +141,9 @@
   <p>ここでLEFT、MID、RIGHT、FIND、SUBSTITUTE、TRIMなどに触れます。最初は「文字を切り出す関数」として覚えますが、実務で使っているうちに、データは最初からきれいではないと気づきます。</p>
   <p>IFERRORもこの時期に効きます。VLOOKUPで見つからないとエラーになる。文字列の位置が見つからないとエラーになる。割り算で0除算になる。こうしたエラーをどう見せるか、どう止めるかを考え始めると、Excelは少しだけ設計に近づきます。</p>
   <div class="code-block" data-lang="excel">
-<span class="code-line">=IFERROR(VLOOKUP(A2, 商品マスタ!A:D, 3, FALSE), &quot;未登録&quot;)</span>
+<span class="code-line">=IFERROR(VLOOKUP(A2, 商品マスタ!A:D, 3, FALSE), &quot;要確認&quot;)</span>
   </div>
-  <p>エラーを消すこと自体が目的ではありません。未登録なのか、入力ミスなのか、マスタ不足なのか。原因が分かる形で見せることが大事になります。このあたりから、関数は単なる便利技ではなく、運用を支える部品になっていきます。</p>
+  <p>この式では、商品コードが見つからない場合も、商品マスタの戻り値がエラーの場合も「要確認」と表示します。「要確認」の行は、元のVLOOKUPの結果とマスタを照合します。未登録なのか、入力ミスなのか、マスタ不足なのか。原因が分かる形で見せることが大事になります。このあたりから、関数は単なる便利技ではなく、運用を支える部品になっていきます。</p>
 </section>
 
 <section class="method-section" id="index-match">

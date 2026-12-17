@@ -47,7 +47,7 @@
     "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}
   },
   "datePublished": "2026-05-23",
-  "dateModified": "2026-05-23"
+  "dateModified": "2026-11-29"
 }
 </script>
 <script type="application/ld+json">
@@ -85,7 +85,7 @@
   <div class="article-meta">
     <span class="badge badge-classic">VBA</span>
     <span class="article-reading-time">📖 約7分</span>
-    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-05-23</span>
+    <span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-29</span>
   </div>
   <h1 class="article-title">段階2：マクロの記録とVBA初級で、作業が消える時期</h1>
 </div>
@@ -135,7 +135,7 @@
   <p>マクロの記録が面白いのは、完璧ではないところです。記録されたコードは長く、無駄が多く、環境に依存します。でもその無駄が、学習材料になります。どの行が選択で、どの行がコピーで、どの行が印刷なのか。実際の操作とコードがつながるからです。</p>
   <div class="code-block" data-lang="vba">
 <span class="code-line">Sub PrintSheet()
-    Sheets(&quot;帳票&quot;).PrintOut
+    ThisWorkbook.Worksheets(&quot;帳票&quot;).PrintOut
 End Sub</span>
   </div>
   <p>最初はこの程度でも十分です。ボタンを押すと印刷される。それだけで、毎回のメニュー操作が消えます。小さな成功体験を積むほど、次はここを変えたい、ここを繰り返したい、という欲が出てきます。</p>
@@ -149,15 +149,22 @@ End Sub</span>
   <h3>最終行、ループ、条件分岐を覚えると一気に伸びる</h3>
   <p>VBA初級で伸びる分岐点は、最終行、ループ、条件分岐です。この3つを覚えると、単なる記録マクロから、実務で使えるマクロに変わります。</p>
   <p>最終行を取得できると、毎月行数が変わるデータに対応できます。ループを回せると、1行ずつ処理できます。Ifで条件分岐できると、対象だけ印刷する、空白行を飛ばす、エラー行を別扱いにする、といったことができます。</p>
+  <p>この例では、同じブックに「一覧」と「帳票」の2枚を用意します。「一覧」の1行目は見出し、A列は帳票に渡すID、B列は印刷対象の印です。コードはそのブックの標準モジュールに置きます。</p>
   <div class="code-block" data-lang="vba">
-<span class="code-line">lastRow = Cells(Rows.Count, &quot;A&quot;).End(xlUp).Row
+<span class="code-line">Sub PrintSelectedRows()
+    Dim source As Worksheet, report As Worksheet
+    Dim lastRow As Long, i As Long
+    Set source = ThisWorkbook.Worksheets(&quot;一覧&quot;)
+    Set report = ThisWorkbook.Worksheets(&quot;帳票&quot;)
+    lastRow = source.Cells(source.Rows.Count, &quot;A&quot;).End(xlUp).Row
 
-For i = 2 To lastRow
-    If Cells(i, &quot;B&quot;).Value = &quot;印刷&quot; Then
-        Sheets(&quot;帳票&quot;).Range(&quot;B2&quot;).Value = Cells(i, &quot;A&quot;).Value
-        Sheets(&quot;帳票&quot;).PrintOut
-    End If
-Next i</span>
+    For i = 2 To lastRow
+        If source.Cells(i, &quot;B&quot;).Value = &quot;印刷&quot; Then
+            report.Range(&quot;B2&quot;).Value = source.Cells(i, &quot;A&quot;).Value
+            report.PrintOut
+        End If
+    Next i
+End Sub</span>
   </div>
   <p>このあたりから、VBAは「操作を記録したもの」ではなく、「処理を組み立てるもの」になります。行数が変わっても動く。対象者が増減しても動く。月次データが変わっても動く。ここで実務の安定感が出てきます。</p>
   <p>そして、この最終行思想は後のスピル設計にもつながります。必要な範囲だけを処理する。データ量に合わせて動かす。無駄な行を処理しない。この感覚は、VBAでかなり早く身につきます。</p>
