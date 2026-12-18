@@ -124,6 +124,9 @@ for (const {url, note} of recommended) {
 }
 for (const entry of catalog) {
   if (!fs.existsSync(path.join(root, entry.url.split('?')[0]))) issues.push(`Missing catalog file: ${entry.url}`);
+  for (const section of entry.search_sections || []) {
+    if (!ids.get(entry.url)?.has(section.id)) issues.push('Missing search target: ' + entry.url + '#' + section.id);
+  }
   if (entry.url.includes('11_qr_vba_generate')) issues.push('Unpublished article in search');
 }
 for (const [file, raw] of pages) {

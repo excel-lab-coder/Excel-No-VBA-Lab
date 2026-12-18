@@ -13,7 +13,7 @@
   var catalogPromise;
   function loadCatalog() {
     if (!catalogPromise) {
-      catalogPromise = fetch(SITE_ROOT + 'articles.json').then(function (response) {
+      catalogPromise = fetch(SITE_ROOT + 'articles.json', {cache:'no-cache'}).then(function (response) {
         if (!response.ok) throw new Error('記事一覧を取得できません');
         return response.json();
       }).catch(function (error) { catalogPromise = null; throw error; });
@@ -952,46 +952,26 @@
     var debounce;
     var PAGE_SIZE = 20;
     function plainText(html) { var box = document.createElement('div'); box.innerHTML = html || ''; return box.textContent || ''; }
-    function getIndex(data) {
+    const search = window.ExcelArticleSearch;
+    let headingRequest;
+    async function getIndex() {
       if (!indexed) {
-        indexed = data.articles.filter(function (article) { return !article.is_prep; }).map(function (article) {
-          var title = plainText(article.title);
-          var summary = plainText(article.summary);
-          return {
-            article: article, title: title, summary: summary,
-            titleKey: normalizeSearchText(title), summaryKey: normalizeSearchText(summary),
-            extraKey: normalizeSearchText([SEARCH_CATEGORIES[article.category], article.category, SEARCH_SUBCATEGORIES[article.subcategory], article.version].concat(article.tags || []).join(' '))
-          };
+        if (!headingRequest) {
+          headingRequest = fetch(SITE_ROOT + 'search-headings.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+        }
+        const [data,headings] = await Promise.all([loadCatalog(),headingRequest]);
+        indexed = data.articles.filter(a => !a.is_prep).map(article => {
+          const extra = [SEARCH_CATEGORIES[article.category], article.category, SEARCH_SUBCATEGORIES[article.subcategory], article.version].concat(article.tags || []).join(' ');
+          return search.index(article,plainText(article.title),plainText(article.summary),extra,headings[article.url] || []);
         });
       }
       return indexed;
     }
-    function findMatches(entries, query, category, version) {
-      return entries.map(function (entry, order) {
-        if (category && entry.article.category !== category) return null;
-        if (version && !(entry.article.min_excel && entry.article.min_excel <= version)) return null;
-        var hay = entry.titleKey + ' ' + entry.summaryKey + ' ' + entry.extraKey;
-        if (query.version && !(entry.article.min_excel && entry.article.min_excel <= query.version) && hay.indexOf(String(query.version)) < 0) return null;
-        var score = 0;
-        for (var i = 0; i < query.terms.length; i++) {
-          var term = query.terms[i];
-          if (hay.indexOf(term) < 0) return null;
-          if (entry.titleKey.indexOf(term) === 0) score += 6;
-          if (entry.titleKey.indexOf(term) >= 0) score += 10;
-          if (entry.summaryKey.indexOf(term) >= 0) score += 2;
-          if (entry.article.category === term) score += 4;
-        }
-        if (entry.article.is_highlight) score += 1;
-        if (entry.article.kind === 'hub' && query.terms.length) score += 8;
-        if (entry.article.category === 'thinking') score -= 2;
-        if (entry.article.category === 'unlocked') score -= 1;
-        return { entry: entry, score: score, order: order };
-      }).filter(Boolean).sort(function (a, b) { return (b.score - a.score) || (a.order - b.order); });
-    }
-    function renderItem(entry) {
+    function renderItem({entry,hint,anchor}) {
       var article = entry.article;
       var item = document.createElement('li'); item.className = 'article-item search-result';
-      var link = document.createElement('a'); link.className = 'article-link'; link.href = article.url; link.textContent = entry.title;
+      var link = document.createElement('a'); link.className = 'article-link'; link.href = article.url + (anchor ? '#' + anchor.id : '');
+      link.textContent = anchor ? anchor.title : entry.title;
       var summary = document.createElement('p'); summary.className = 'article-summary'; summary.textContent = entry.summary;
       var meta = document.createElement('p'); meta.className = 'search-result-meta';
       function addTag(text, className) {
@@ -1002,15 +982,21 @@
       }
       addTag(SEARCH_CATEGORIES[article.category]);
       addTag(article.version);
-      if (article.level) addTag('Lv.' + article.level);
+      if (article.level) addTag(({7:'仕組みを解説',8:'数式例・解説あり'})[article.level] || 'Lv.' + article.level);
       if (article.subcategory === 'vba') addTag('VBA利用環境向け', 'search-tag-env');
       if (article.subcategory === 'ai') addTag('AI利用環境向け', 'search-tag-env');
       item.append(link, meta, summary);
+      if (!anchor && hint && !hint.includes(entry.title)) {
+        const section = document.createElement('p');
+        section.className = 'search-match';
+        section.textContent = '関連する見出し・悩み　' + hint;
+        item.appendChild(section);
+      }
       return item;
     }
     function renderResults(matches, shown) {
       list.replaceChildren();
-      matches.slice(0, shown).forEach(function (match) { list.appendChild(renderItem(match.entry)); });
+      matches.slice(0, shown).forEach(function (match) { list.appendChild(renderItem(match)); });
       if (matches.length > shown) {
         var row = document.createElement('li'); row.className = 'search-more';
         var more = document.createElement('button'); more.type = 'button';
@@ -1027,7 +1013,7 @@
     function describeFilter(query, category, version) {
       var parts = [];
       if (category && SEARCH_CATEGORIES[category]) parts.push(SEARCH_CATEGORIES[category]);
-      var excel = version || query.version;
+      var excel = version && query.version ? Math.min(version,query.version) : version || query.version;
       if (excel) parts.push('Excel ' + excel + 'で使える記事（各記事の対応表示による）');
       return parts.length ? '［' + parts.join('・') + '］' : '';
     }
@@ -1037,7 +1023,7 @@
       clear.textContent = '対応Excelの指定を外して表示（' + count + '件）';
       clear.addEventListener('click', function () {
         if (versionSelect) versionSelect.value = '';
-        input.value = input.value.replace(/(excel\s*)?(2016|2019|2021|2024)/ig, ' ').replace(/\s+/g, ' ').trim();
+        input.value = input.value.normalize('NFKC').replace(/((?:excel|エクセル)\s*)?(2016|2019|2021|2024)/ig, ' ').replace(/\s+/g, ' ').trim();
         run(true);
       });
       row.appendChild(clear); list.appendChild(row);
@@ -1048,13 +1034,13 @@
       if (query) params.set('q', query);
       if (category) params.set('cat', category);
       if (version) params.set('ver', version);
-      var search = params.toString();
-      history.replaceState(null, '', window.location.pathname + (search ? '?' + search : '') + window.location.hash);
+      var encoded = params.toString();
+      history.replaceState(null, '', window.location.pathname + (encoded ? '?' + encoded : '') + window.location.hash);
     }
     async function run(updateUrl) {
       var currentRequest = ++requestId;
       var raw = input.value.trim();
-      var query = parseSearchQuery(raw);
+      var query = search.parse(raw);
       var category = categorySelect ? categorySelect.value : '';
       var version = versionSelect ? +versionSelect.value || 0 : 0;
       if (updateUrl) syncUrl(raw, category, version);
@@ -1065,16 +1051,33 @@
       }
       status.textContent = '記事を検索しています…';
       try {
-        var data = await loadCatalog();
+        var entries = await getIndex();
         if (currentRequest !== requestId) return;
-        var entries = getIndex(data);
-        var matches = findMatches(entries, query, category, version);
+
+        var matches = search.find(entries, query, category, version);
         renderResults(matches, PAGE_SIZE);
         status.textContent = matches.length
           ? matches.length + '件の記事が見つかりました。' + describeFilter(query, category, version)
           : '一致する記事がありません。短い言葉に変えるか、目的別の入口から探してください。' + describeFilter(query, category, version);
+        if (!matches.length) {
+          const near = search.find(entries,query,category,version,true).slice(0,3);
+          if (near.length) {
+            status.textContent = 'すべての語に一致する記事はありません。一部の語に一致する候補を表示します。' + describeFilter(query,category,version);
+            renderResults(near,3);
+          }
+          if (category && search.find(entries,query,'',version).length) {
+            const row = document.createElement('li');
+            row.className = 'search-more';
+            const clear = document.createElement('button');
+            clear.type = 'button';
+            clear.textContent = 'カテゴリの指定を外して検索';
+            clear.addEventListener('click', () => { categorySelect.value=''; run(true); });
+            row.appendChild(clear);
+            list.appendChild(row);
+          }
+        }
         if (!matches.length && (version || query.version)) {
-          var relaxed = findMatches(entries, { terms: query.terms, version: 0 }, category, 0);
+          var relaxed = search.find(entries, { ...query, version: 0 }, category, 0);
           if (relaxed.length) offerWithoutVersion(relaxed.length);
         }
       } catch (error) { if (currentRequest === requestId) status.textContent = '記事一覧を読み込めませんでした。再検索するか、目的別の入口から探してください。'; }
@@ -1087,7 +1090,13 @@
     input.addEventListener('input', function (event) {
       if (event.isComposing) return;
       window.clearTimeout(debounce);
-      if (input.value.trim().length < 2) return;
+      if (!input.value.trim()) { run(true); return; }
+      if (input.value.trim().length < 2) {
+        requestId++;
+        list.replaceChildren();
+        status.textContent = '1文字の検索は検索ボタンを押してください。';
+        return;
+      }
       debounce = window.setTimeout(function () { run(true); }, 300);
     });
     input.addEventListener('compositionend', function () {
@@ -1125,28 +1134,6 @@
   var SEARCH_CATEGORIES = { functions: '関数', powerquery: 'Power Query', cobol: 'COBOL帳票', qr: 'QR入力', others: '現場実務', thinking: '技術の流れ', unlocked: 'VBA・AI', resources: '資料' };
   var SEARCH_SUBCATEGORIES = { word: 'Word', print: '印刷', speed: '速度 高速化', pdf: 'PDF', ai: 'AI', vba: 'VBA', data: 'データ整理', office: '録画 手順共有', ui: '操作', migration: '移行 マクロ' };
   var SEARCH_HUBS = { functions: 'functions/', powerquery: 'powerquery/', cobol: 'cobol/', qr: 'qr/', others: 'others/', thinking: 'thinking/', unlocked: 'unlocked/' };
-  function normalizeSearchText(value) {
-    return String(value || '').normalize('NFKC').toLocaleLowerCase()
-      .replace(/power\s*query|パワークエリ|パワクエ/g, 'powerquery')
-      .replace(/コボル/g, 'cobol')
-      .replace(/ワード/g, 'word')
-      .replace(/キューアール/g, 'qr')
-      .replace(/差し込み|差込み|差込/g, '差込');
-  }
-  function parseSearchQuery(raw) {
-    var result = { terms: [], version: 0 };
-    normalizeSearchText(raw).split(/[\s+×,、・\/]+/).filter(Boolean).forEach(function (token) {
-      var match = token.match(/^(?:excel)?(2016|2019|2021|2024)$/);
-      if (match) {
-        if (result.terms[result.terms.length - 1] === 'excel') result.terms.pop();
-        result.version = +match[1];
-        return;
-      }
-      result.terms.push(token === 'pq' ? 'powerquery' : token);
-    });
-    return result;
-  }
-
   // 公開済みの長い記事は _dev/add_static_toc.py で静的な目次を持つ。これは未処理の新規記事向けの補完。
   function initAutoToc() {
     var body = document.querySelector('.article-body');

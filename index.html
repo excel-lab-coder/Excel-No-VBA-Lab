@@ -50,7 +50,7 @@
 <link href="common.css?v=20261103" rel="stylesheet">
     <link rel="stylesheet" href="visitors.css">
     <script defer src="visitors.js?v=20261218"></script>
-    <link href="index.css?v=20261129" rel="stylesheet">
+    <link href="index.css?v=20261218" rel="stylesheet">
 <link href="unlocked/ai-theme.css" rel="stylesheet">
 <link href="functions/old/article-video.css" rel="stylesheet">
 
@@ -432,6 +432,7 @@
     </div>
   </div>
 
+  <div class="home-access">
   <section class="visitor-meter" hidden aria-label="サイトの訪問者数">
 <div class="visitor-mainstat">
 <div class="visitor-mlabel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#62edcb" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 4q6 3 0 6M18 14q4 1 4 6"/></svg>累計訪問者数 <small>2026年1月〜</small></div>
@@ -448,14 +449,16 @@
 </div><div class="visitor-time"></div></section>
   <section class="article-finder" id="article-finder" aria-labelledby="article-finder-title">
 <h2 id="article-finder-title">やりたいこと・困りごとから記事を探す</h2>
-<p class="article-finder-lead">公開記事とサンプル資料の題名・概要・対応バージョンから探せます。</p>
-<form id="article-search-form" role="search"><label for="article-search-input">キーワード</label><input id="article-search-input" type="search" placeholder="例：INDEX MATCH、QR 文字欠け" autocomplete="off"><button type="submit">検索</button>
+<p class="article-finder-lead">記事の題名・見出しや「ラベル 全部同じ」などの困りごとで探せます。</p>
+<form id="article-search-form" role="search"><label for="article-search-input">キーワード</label><input id="article-search-input" type="search" placeholder="例：FILTER関数 使えない" autocomplete="off"><button type="submit">検索</button>
 <div class="article-finder-filters"><label>カテゴリ<select id="article-search-category"><option value="">すべて</option><option value="functions">関数</option><option value="powerquery">Power Query</option><option value="cobol">COBOL帳票</option><option value="qr">QR入力</option><option value="others">現場実務</option><option value="thinking">技術の流れ</option><option value="unlocked">VBA・AI（利用可能な環境向け）</option></select></label><label>対応Excel<select id="article-search-version"><option value="">指定なし</option><option value="2016">Excel 2016で使える</option><option value="2019">Excel 2019で使える</option><option value="2021">Excel 2021で使える</option><option value="2024">Excel 2024で使える</option></select></label></div></form>
+<nav class="home-jumps" aria-label="トップページの見どころ"><a href="#popular-articles">人気記事 TOP 5 <span aria-hidden="true">↓</span></a><a href="#latest-articles">新着記事 <span aria-hidden="true">↓</span></a></nav>
 <p class="article-finder-examples">例：<button type="button" data-search-example="INDEX MATCH">INDEX MATCH</button><button type="button" data-search-example="Excel 2016">Excel 2016</button><button type="button" data-search-example="COBOL 固定長">COBOL 固定長</button><button type="button" data-search-example="QR 文字欠け">QR 文字欠け</button><button type="button" data-search-example="差し込み印刷">差し込み印刷</button></p>
 <p class="article-finder-status" id="article-search-status" role="status" aria-live="polite">キーワードを入力して検索してください。</p>
 <ul class="article-list" id="article-search-results"></ul>
 <noscript><p>検索にはJavaScriptが必要です。下の「目的から選ぶ」や上部のタブからも記事を探せます。</p></noscript>
 </section>
+  </div>
   <section class="quick-route" aria-labelledby="quick-route-title">
     <h2 id="quick-route-title">🚀 目的から選ぶ</h2>
     <p class="quick-route-lead">
@@ -672,7 +675,7 @@
   </section>
 
   <div class="reader-picks">
-    <section id="popular-articles" hidden>
+    <section id="popular-articles" tabindex="-1" hidden>
       <h2>よく読まれている記事 <small>TOP 5</small></h2>
       <p></p><ol></ol>
     </section>
@@ -685,7 +688,7 @@
   <!-- 新着記事 ＋ ランキング -->
   <div class="home-sub-grid">
     <div class="home-card">
-      <h2>📰 新着記事 NEW</h2>
+      <h2 id="latest-articles" tabindex="-1">📰 新着記事 NEW</h2>
 
       <ul class="news-list">
         <li class="is-new">
@@ -4214,7 +4217,7 @@
   <p>このサイトがお役に立ちましたら「シェア」「Bookmark」をお願いいたします。</p>
 
   <p class="font-size-082 mt-10 opacity-085">
-    <a class="color-light-purple" href="sitemap.xml">🗺️ サイトマップ</a>
+    <a class="color-light-purple" href="sitemap.html">🗺️ サイトマップ・全記事一覧</a>
   </p>
   <p class="site-footer-legal-links">
     <a href="about.html">運営者情報</a>
@@ -4226,7 +4229,8 @@
 </footer>
 
 
-<script src="script.js?v=20261103" defer></script>
+<script src="article-search.js?v=20261218" defer></script>
+<script src="script.js?v=20261218" defer></script>
 
 </body>
 </html>

@@ -2145,9 +2145,7 @@ body > section.main-content .hero-contact .hero-copy-kicker {
    =================================================== */
 @supports (content-visibility: auto) {
   @media (max-width: 768px) {
-    .quick-route,
-    .starter-guide,
-    .pickup-section,
+    /* 人気・新着より上は実寸で配置し、アンカー移動後のずれを防ぐ */
     .home-card.ranking-card,
     .faq-section,
     .tab-panel.active .level-legend,
@@ -2161,10 +2159,6 @@ body > section.main-content .hero-contact .hero-copy-kicker {
       contain-intrinsic-size: 1px 900px;
     }
 
-    .quick-route,
-    .starter-guide {
-      contain-intrinsic-size: 1px 620px;
-    }
   }
 }
 
@@ -2401,4 +2395,30 @@ body > section.main-content .hero-contact .hero-copy-kicker {
   .quick-route-icon { font-size: 1.4em; margin-bottom: 4px; }
   .quick-route-text { display: none; }
   .starter-guide, .site-description { padding: 18px 16px; }
+}
+
+/* 検索と更新情報への入口 */
+.home-jumps { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.home-jumps a { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px; padding:5px 15px; background:#e5f6f1; color:#0f604f; border-radius:8px; font-weight:700; font-size:.9rem; }
+.home-jumps a + a { background:#eaf2fc; color:#19517e; }
+body:has(#popular-articles[hidden]) .home-jumps a[href="#popular-articles"] { display:none; }
+.home-jumps a:hover, .home-jumps a:focus-visible { text-decoration:underline; }
+.home-jumps span { font-size:1.1em; }
+#popular-articles, #latest-articles { scroll-margin-top:calc(var(--header-height) + var(--tab-nav-height) + 16px); }
+.search-match { color:#176051; margin:6px 0 0; font-size:.84rem; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .home-access { display:grid; grid-template-columns:minmax(0,1fr); }
+  .home-access .visitor-meter { width:100%; margin:0 0 20px; }
+  .home-access .article-finder { grid-row:1; padding:15px; margin:12px 0 16px; }
+  .home-access .article-finder h2 { font-size:1.02rem; }
+  .home-access .article-finder-lead { font-size:.83rem; margin-top:5px; }
+  .article-finder form { gap:8px; }
+  .article-finder form > label { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .article-finder input[type=search] { flex:1 1 120px; width:0; font-size:16px; }
+  .article-finder button[type=submit] { padding-inline:14px; }
+  .article-finder-filters { gap:6px; }
+  .article-finder-filters label { max-width:100%; }
+  .article-finder-filters select { min-width:0; }
+  .home-jumps { gap:7px; }
+  .home-jumps a { flex:1 1 auto; padding:4px 7px; font-size:.84rem; }
 }
