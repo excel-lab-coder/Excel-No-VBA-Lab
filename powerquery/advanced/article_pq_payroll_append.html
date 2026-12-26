@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryの「クエリの追加」で列が違う月別の給与表をまとめる｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="同じブックの3つのテーブルを接続専用にして、36行の一覧を作ります。E列の内容が毎月違っても、住宅手当と資格手当が別々の列に入ります。">
+<meta name="difficulty" content="3">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_append.html">
+<meta property="og:title" content="Power Queryの「クエリの追加」で列が違う月別の給与表をまとめる">
+<meta property="og:description" content="同じブックの3つのテーブルを接続専用にして、36行の一覧を作ります。E列の内容が毎月違っても、住宅手当と資格手当が別々の列に入ります。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_append.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/r26.png">
+<meta property="og:image:alt" content="追加するテーブルに給与の3か月分を指定した画面">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryの「クエリの追加」で列が違う月別の給与表をまとめる",
+  "description": "同じブックの3つのテーブルを接続専用にして、36行の一覧を作ります。E列の内容が毎月違っても、住宅手当と資格手当が別々の列に入ります。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/r26.png"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_append.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "月別のExcelテーブルを見出しでそろえる",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_append.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>月別のExcelテーブルを見出しでそろえる</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header"><div class="article-meta"><span class="pq-kicker">月別データの実習　5 / 8</span><span class="article-date">更新日: 2026-12-26</span></div>
+<h1 class="article-title">Power Queryの「クエリの追加」で列が違う月別の給与表をまとめる</h1>
+<p class="article-summary" data-seo-lead="true">1月のE列は残業手当、2月は住宅手当、3月は資格手当。<strong>列の位置が同じでも、金額の意味が違います。</strong> 3つの表を下につなぎ、手当名ごとに金額を分けましょう。</p>
+</header>
+<div class="table-wrapper"><table class="pq-example "><caption>同じ社員のE列を月別に見る</caption><thead><tr><th scope="col">月</th><th scope="col">E列の見出し</th><th scope="col">E0001の金額</th></tr></thead>
+<tbody><tr><th scope="row">1月</th><td>残業手当</td><td>16,200円</td></tr>
+<tr><th scope="row">2月</th><td>住宅手当</td><td>20,000円</td></tr>
+<tr><th scope="row">3月</th><td>資格手当</td><td>5,000円</td></tr></tbody></table></div><section class="pq-practice-kit" aria-label="練習用ファイルと照合の目安">
+<div><span>できあがりの目安</span><strong>3か月・36行、基本給の合計10,245,000円</strong></div>
+<a class="pq-download" href="../../samples/powerquery/payroll-tables.xlsx" download>月別の給与表 3シート <small>XLSX ↓</small></a>
+<p><span class="badge badge-all">Windows版 Excel 2016以降</span> 1月・2月・3月の3シートに、各12人分の架空のデータがあります。テーブルは設定済みです。作業用のコピーを保存して始めてください。</p></section>
+<details class="auto-toc" open>
+<summary>目次（5項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#tables">「追加」と「マージ」を使い分ける</a></li>
+  <li><a href="#connection">月別の3表は「接続の作成のみ」にする</a></li>
+  <li><a href="#append">「3つ以上のテーブル」に1月から順番に入れる</a></li>
+  <li><a href="#check">36行から青木さんの3行だけを確認する</a></li>
+  <li><a href="#refresh">元表の訂正と、新しい月の追加を区別する</a></li>
+</ol></nav>
+</details>
+<section class="method-section">
+<h2 id="tables">「追加」と「マージ」を使い分ける</h2>
+<p>今回の完成形は1人につき月ごとに1行です。1月の12人の下へ2月の12人を並べるので、<strong>［追加］</strong>を使います。社員コードで所属表を照合して右側に部署を付ける作業なら<a href="article_pq_merge_append.html">［マージ］</a>の出番です。</p>
+<p>練習ブックの「1月」シートで表の中を選び、［テーブル デザイン］の左端を確認します。シート名は「1月」、テーブル名は <strong>給与_1月</strong> です。2月と3月も同じ規則です。普通の範囲から始める場合は、見出しを含めてCtrl＋Tでテーブルにし、各行に対象月を入れておきます。</p>
+</section>
+<section class="method-section">
+<h2 id="connection">月別の3表は「接続の作成のみ」にする</h2>
+<ol class="pq-steps">
+  <li>1月の表のセルを1つ選び、［データ］→［テーブルまたは範囲から］でエディターを開きます。</li>
+  <li>1月は6列・12行です。対象月の文字列「2026年1月」が日付に変わったら、［適用したステップ］の［変更された型］を外し、［対象月］と［社員コード］をテキストにします。</li>
+  <li>［ホーム］→［閉じて読み込む］の<strong>下側の▼</strong>から［閉じて次に読み込む…］を選び、［接続の作成のみ］で確定します。元表があるので、月別のコピーは不要です。</li>
+  <li>2月、3月も同じ手順で登録します。［データ］→［クエリと接続］で、給与_1月、給与_2月、給与_3月が接続専用で並ぶことを確認します。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/r14a.png" width="380" height="148" alt="3つの元表は［接続の作成のみ］にします。"><figcaption>3つの元表は［接続の作成のみ］にします。</figcaption></figure></div>
+</section>
+<section class="method-section">
+<h2 id="append">「3つ以上のテーブル」に1月から順番に入れる</h2>
+<ol class="pq-steps">
+  <li>Excelの［データ］→［データの取得］→［クエリの結合］→<strong>［追加］</strong>を選びます。エディターから操作する場合は［クエリの追加］の▼から新しいクエリとして追加します。</li>
+  <li>［3つ以上のテーブル］を選択し、左から給与_1月、給与_2月、給与_3月を1つずつ選んで［追加］します。</li>
+  <li>右に各月が1回ずつあることを確認し、［OK］。36行・8列になります。右端まで見て、住宅手当と資格手当が別々の列にあるか確認します。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/r22b.png" width="390" height="186" alt="今回は［追加］を使います。"><figcaption>今回は［追加］を使います。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/r23.png" width="381" height="145" alt="［3つ以上のテーブル］を選びます。"><figcaption>［3つ以上のテーブル］を選びます。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/r26.png" width="380" height="198" alt="右側に3か月分が1つずつ並びます。"><figcaption>右側に3か月分が1つずつ並びます。</figcaption></figure></div>
+</section>
+<section class="method-section">
+<h2 id="check">36行から青木さんの3行だけを確認する</h2>
+<p>対象月・社員コード・氏名はテキスト、金額は整数にします。今度は［ホーム］→［閉じて読み込む］の<strong>上側</strong>を押し、結合結果をシートへ出力します。B列のE0001を右クリックし、［フィルター］→［選択したセルの値でフィルター］を押します。</p>
+<div class="table-wrapper"><table class="pq-example "><caption>E0001の手当。金額は円単位です。</caption><thead><tr><th scope="col">月</th><th scope="col">残業手当</th><th scope="col">住宅手当</th><th scope="col">資格手当</th></tr></thead>
+<tbody><tr><th scope="row">1月</th><td>16,200</td><td>―</td><td>―</td></tr>
+<tr><th scope="row">2月</th><td>22,500</td><td>20,000</td><td>―</td></tr>
+<tr><th scope="row">3月</th><td>28,800</td><td>―</td><td>5,000</td></tr></tbody></table></div>
+<p>「―」は元の表にその列がないため、エディターでは null、シートでは空欄です。次にE0003の2月を確認すると、住宅手当は<strong>0円</strong>です。項目がある月の0円はそのまま残します。</p>
+</section>
+<section class="method-section">
+<h2 id="refresh">元表の訂正と、新しい月の追加を区別する</h2>
+<p>絞り込みを解除し、練習用のコピーで「2月」のE2を20,000から21,000に変えます。結合結果を右クリックして［更新］すると、36行のまま2月の住宅手当だけが1,000円増えます。確認後は元の金額に戻して再更新します。</p>
+<aside class="pq-check"><strong>4月のシートを増やすとき</strong><p>この方法は登録した3つのクエリが対象です。4月のテーブルも接続専用にして、追加のステップで4つ目を指定します。毎月CSVを受け取る業務なら、<a href="article_pq_payroll_columns.html">フォルダーに置いて更新する方法</a>へ進みます。</p></aside>
+</section>
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><a href="article_pq_csv_basic.html">見出しから始まる売上CSVを結合する</a></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を明細に残す</a></li>
+    <li><a href="article_pq_csv_transpose.html">横長の給与表を転置して総支給額を求める</a></li>
+    <li><span aria-current="page">月別のExcelテーブルを見出しでそろえる</span></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><a href="article_pq_payroll_staff.html">横並びの給与CSVで社員も手当も増える</a></li>
+    <li><a href="article_pq_csv_check.html">更新後に件数や金額が合わないときの確認表</a></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>確認した範囲</strong>　練習ブックの3表と実演の結合結果を照合しました。対象月と社員コードの組み合わせは36通り、基本給の合計は10,245,000円です。</p>
+<p class="pq-sources">参考　Microsoft Learn の <a href="https://learn.microsoft.com/ja-jp/power-query/append-queries">クエリの追加</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

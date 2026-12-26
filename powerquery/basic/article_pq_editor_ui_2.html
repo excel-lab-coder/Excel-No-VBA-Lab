@@ -25,14 +25,14 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <style>
     .pq-area-table { width:100%; border-collapse:collapse; margin:1.2em 0; }
     .pq-area-table th, .pq-area-table td { border:1px solid #ccc; padding:10px 12px; vertical-align:top; }
     .pq-area-table th { background:#f0eef8; white-space:nowrap; }
     .step-box { background:#f9f9f9; border-left:4px solid #7b68ae; padding:16px 20px; margin:1.2em 0; border-radius:4px; }
-    .step-box h4 { margin:0 0 8px 0; color:#7b68ae; }
+    .step-box :is(h3,h4) { margin:0 0 8px 0; color:#7b68ae; }
     .warning-box { background:#fff8e1; border-left:4px solid #f9a825; padding:14px 18px; margin:1.2em 0; border-radius:4px; }
     .tip-box { background:#e8f5e9; border-left:4px solid #43a047; padding:14px 18px; margin:1.2em 0; border-radius:4px; }
     .before-after { display:flex; gap:20px; margin:1em 0; flex-wrap:wrap; }
@@ -46,8 +46,9 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-04-23", "headline":"Power Queryエディターの画面構成と「適用したステップ」","description":"Power Queryエディターの画面構成を5つのエリアに分けて解説。「適用したステップ」の読み方・戻し方・削除・途中挿入まで、初心者がつまずくポイントを丁寧にカバーします。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pq_editor_ui_2.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"Power Queryエディターの画面構成と「適用したステップ」","description":"Power Queryエディターの画面構成を5つのエリアに分けて解説。「適用したステップ」の読み方・戻し方・削除・途中挿入まで、初心者がつまずくポイントを丁寧にカバーします。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pq_editor_ui_2.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -65,10 +66,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../powerquery/">パワークエリ</a><span>&gt;</span><strong>エディターの画面構成</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span><strong>エディターの画面構成</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-04-23</span></div>
+<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">Power Queryエディターの画面構成と「適用したステップ」</h1>
 </div>
 <details class="auto-toc" open><summary>目次（8項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">このページのゴール</a></li><li><a href="#sec-2">エディターを開く方法</a></li><li><a href="#sec-3">エディター画面の5つのエリア</a></li><li><a href="#sec-4">3つの主要タブ &horbar;「ホーム」「変換」「列の追加」の違い</a></li><li><a href="#sec-5">「適用したステップ」を使いこなす</a></li><li><a href="#sec-6">データ型アイコン一覧</a></li><li><a href="#sec-7">「閉じて読み込む」と「閉じて次に読み込む」の違い</a></li><li><a href="#sec-8">まとめ</a></li></ol></nav></details>
@@ -82,11 +83,11 @@
 <h2 id="sec-2">エディターを開く方法</h2>
 <p>エディターを開く方法は複数ありますが、最もよく使うのは次の2つです。</p>
 <div class="step-box">
-<h4 aria-level="3">方法① 新規にデータを取り込むとき</h4>
+<h3>方法① 新規にデータを取り込むとき</h3>
 <p><strong>データ タブ &rarr; データの取得 &rarr; 取り込みたいソースを選択</strong>し、ナビゲーターで対象を選んだあと「データの変換」ボタンをクリックすると、エディターが開きます。「読み込み」を押すと変換なしで直接シートに出力されるので、まずは「データの変換」を選ぶ癖をつけましょう。</p>
 </div>
 <div class="step-box">
-<h4>方法② 既存のクエリを編集するとき</h4>
+<h3>方法② 既存のクエリを編集するとき</h3>
 <p><strong>データ タブ &rarr; クエリと接続</strong> で右サイドに一覧が表示されます。編集したいクエリをダブルクリック、または右クリック &rarr;「編集」でエディターが開きます。</p>
 </div>
 </section>
@@ -95,9 +96,9 @@
 <h2 id="sec-3">エディター画面の5つのエリア</h2>
 <p>エディターを開くと、大きく5つのエリアが見えます。初めて見ると情報量が多く感じますが、それぞれの役割を知れば怖くありません。</p>
 <p class="img-placeholder">【スクリーンショット挿入位置：エディター全体のキャプチャに①〜⑤の番号を振った画像】</p>
-<table class="pq-area-table">
+<table class="pq-area-table"><caption class="sr-only">エディター画面の5つのエリア（#・エリア名・場所・役割 ほか）</caption>
 <thead>
-<tr><th>#</th><th>エリア名</th><th>場所</th><th>役割</th><th>最初のうちの使い方</th></tr>
+<tr><th scope="col">#</th><th scope="col">エリア名</th><th scope="col">場所</th><th scope="col">役割</th><th scope="col">最初のうちの使い方</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -146,9 +147,9 @@
 <section id="ribbon-tabs">
 <h2 id="sec-4">3つの主要タブ &horbar;「ホーム」「変換」「列の追加」の違い</h2>
 <p>リボンには「ファイル」「ホーム」「変換」「列の追加」「表示」の5タブがありますが、実際にデータ変換で使うのは中央の3つです。</p>
-<table class="pq-area-table">
+<table class="pq-area-table"><caption class="sr-only">3つの主要タブ ―「ホーム」「変換」「列の追加」の違い</caption>
 <thead>
-<tr><th>タブ</th><th>何をするタブか</th><th>ボタンの例</th><th>結果</th></tr>
+<tr><th scope="col">タブ</th><th scope="col">何をするタブか</th><th scope="col">ボタンの例</th><th scope="col">結果</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -215,9 +216,9 @@
 <section id="datatype-icons">
 <h2 id="sec-6">データ型アイコン一覧</h2>
 <p>データプレビューの列ヘッダー左端に小さなアイコンが表示されています。これはその列のデータ型を示しています。型が正しくないと、後続の操作（フィルターや計算）で予期しない結果になるため、取り込み直後に確認する習慣をつけましょう。</p>
-<table class="pq-area-table">
+<table class="pq-area-table"><caption class="sr-only">データ型アイコン一覧</caption>
 <thead>
-<tr><th>アイコン</th><th>データ型</th><th>具体例</th><th>よくある問題</th></tr>
+<tr><th scope="col">アイコン</th><th scope="col">データ型</th><th scope="col">具体例</th><th scope="col">よくある問題</th></tr>
 </thead>
 <tbody>
 <tr><td>ABC</td><td>テキスト</td><td>田中太郎、A-001</td><td>数値なのにテキストになっている &rarr; 計算できない</td></tr>
@@ -233,9 +234,9 @@
 <section id="close-load">
 <h2 id="sec-7">「閉じて読み込む」と「閉じて次に読み込む」の違い</h2>
 <p>エディターでの変換が終わったら、データをExcelシートに出力します。このとき、左上の「閉じて読み込む」ボタンに2つの選択肢があります。</p>
-<table class="pq-area-table">
+<table class="pq-area-table"><caption class="sr-only">「閉じて読み込む」と「閉じて次に読み込む」の違い（操作・動作・使いどころ）</caption>
 <thead>
-<tr><th>操作</th><th>動作</th><th>使いどころ</th></tr>
+<tr><th scope="col">操作</th><th scope="col">動作</th><th scope="col">使いどころ</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -284,18 +285,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

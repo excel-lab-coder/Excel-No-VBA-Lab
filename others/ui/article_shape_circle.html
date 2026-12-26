@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -57,7 +57,7 @@
     /* 処理票イメージ */
     .form-preview{margin:20px 0;border:2px solid #333;border-radius:2px;overflow:visible;background:#fff;max-width:540px}
     .form-tbl{width:100%;border-collapse:collapse}
-    .form-tbl td{border:1px solid #333;padding:0;height:48px;vertical-align:middle;}
+    .form-tbl :is(th,td){border:1px solid #333;padding:0;height:48px;vertical-align:middle;}
     .form-tbl .fl{background:#f5f5f5;font-weight:700;text-align:center;width:90px;font-size:.9em;vertical-align:middle;}
     .form-tbl .fv{text-align:center;padding:6px 12px;vertical-align:middle}
     .cell-word{display:inline-block;position:relative;width:40px;height:40px;line-height:40px;text-align:center;font-weight:700;font-size:1.05em;vertical-align:middle}
@@ -69,7 +69,7 @@
     /* 3段階図解 */
     .layer-demo{margin:20px 0;max-width:480px}
     .layer-step{margin:0 0 20px;padding:14px;border:1px solid #ddd;border-radius:8px;background:#fafafa}
-    .layer-step h5{margin:0 0 10px;font-size:.92em;color:#1565c0}
+    .layer-step :is(h3,h5){margin:0 0 10px;font-size:.92em;color:#1565c0}
     .layer-cells{display:flex;align-items:center;gap:4px;margin:8px 0;flex-wrap:wrap}
     .layer-cell{width:52px;height:44px;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1em;background:#fff;position:relative;flex-shrink:0}
     .layer-cell-label{width:72px;height:44px;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8em;background:#f0f0f0;color:#555;flex-shrink:0}
@@ -82,7 +82,7 @@
 
     /* 設定パネル風 */
     .setting-panel{border:1px solid #bbb;border-radius:6px;background:#f9f9f9;padding:14px 16px;margin:12px 0;max-width:420px}
-    .setting-panel h5{margin:0 0 10px;font-size:.88em;color:#333;border-bottom:1px solid #ddd;padding-bottom:6px}
+    .setting-panel :is(h3,h5){margin:0 0 10px;font-size:.88em;color:#333;border-bottom:1px solid #ddd;padding-bottom:6px}
     .setting-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.85em}
     .setting-label{width:80px;font-weight:700;color:#555;flex-shrink:0}
     .setting-value{flex:1}
@@ -98,13 +98,15 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-11-04", "headline":"セルの文字を○で囲む表示/非表示 ── 名前の管理＋図形（VBA不要）","description":"Excelの図形（楕円・テキストボックス）と名前の管理を組み合わせて、セルの文字を○で囲む表示／非表示をVBA不要で実現。条件に応じて○が自動移動する出来を解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-24", "headline":"セルの文字を○で囲む表示/非表示 ── 名前の管理＋図形（VBA不要）","description":"Excelの図形（楕円・テキストボックス）と名前の管理を組み合わせて、セルの文字を○で囲む表示／非表示をVBA不要で実現。条件に応じて○が自動移動する出来を解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="入力・操作を助けるExcelの機能">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html" property="og:url">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"小技","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"図形&cir; ON/OFF切替","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"入力・操作・表示","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-input"},{"@type":"ListItem","position":4,"name":"図形○ ON/OFF切替","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_shape_circle.html"}]}</script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -116,26 +118,43 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../others/">現場実務ラボ</a><span>&gt;</span><a href="../../others/">小技</a><span>&gt;</span><strong>図形&cir; ON/OFF切替</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span><a href="../../others/#shelf-input">入力・操作・表示</a><span aria-hidden="true">&gt;</span><strong>図形&cir; ON/OFF切替</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-classic">Excel 2016以降対応</span><span class="article-date">更新日: 2026-11-04</span></div>
+<div class="article-meta"><span class="badge badge-classic">Excel 2016以降対応</span><span class="article-date">更新日: 2026-12-24</span></div>
 <div class="sc-row" style="margin-top: 10px; margin-bottom: 10px;"><span class="sc sc-d">⚡<b>6</b></span><span class="sc sc-i">&starf;<b>7</b></span></div>
 <h1 class="article-title">セルの文字を&cir;で囲む表示/非表示 &boxh;&boxh; 名前の管理＋図形（VBA不要）</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（12項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">先に完成形を見る</a></li>
+<li><a href="#sec-3">「セルの上に図形が乗る」仕組み ── 3段階で理解</a></li>
+<li><a href="#sec-4">「入力」シートの中身</a></li>
+<li><a href="#sec-5">名前の管理に登録するIF式</a></li>
+<li><a href="#sec-6">登録する名前の一覧</a></li>
+<li><a href="#sec-7">作成手順</a></li>
+<li><a href="#sec-8">動作確認</a></li>
+<li><a href="#sec-9">パフォーマンスの注意</a></li>
+<li><a href="#sec-10">よくあるトラブル</a></li>
+<li><a href="#sec-11">他の方法との比較</a></li>
+<li><a href="#sec-12">バージョン互換性</a></li>
+</ol>
+</details>
 <!-- ===== やりたいこと ===== -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>処理票のセルに最初から入っている「男」「女」「昭和」「平成」「令和」の文字を、入力値に応じて<strong>図形の&cir;で囲んだように見せたい</strong>。VBA不要で。</p>
 </section>
 <!-- ===== 完成イメージ ===== -->
 <section class="method-section">
-<h3>先に完成形を見る</h3>
+<h2 id="sec-2">先に完成形を見る</h2>
 <p>入力シートで「男」「平成」を選ぶと、処理票がこうなります。</p>
 <div class="form-preview" style="margin-bottom:40px">
-<table class="form-tbl">
+<table class="form-tbl"><caption class="sr-only">先に完成形を見る</caption>
 <tr>
-<td class="fl">性別</td>
+<th scope="row" class="fl">性別</th>
 <td class="fv">
 <span class="cell-word"><span class="overlay-circle"></span>男</span>
 <span class="cell-dot">・</span>
@@ -143,7 +162,7 @@
 </td>
 </tr>
 <tr>
-<td class="fl">生年月日</td>
+<th scope="row" class="fl">生年月日</th>
 <td class="fv">
 <span class="cell-word cell-word-w">昭和</span>
 <span class="cell-dot">・</span>
@@ -157,9 +176,9 @@
 </div>
 <p>入力を「女」「令和」に変えると&hellip;</p>
 <div class="form-preview" style="margin-bottom:40px">
-<table class="form-tbl">
+<table class="form-tbl"><caption class="sr-only">先に完成形を見る（表2）</caption>
 <tr>
-<td class="fl">性別</td>
+<th scope="row" class="fl">性別</th>
 <td class="fv">
 <span class="cell-word">男</span>
 <span class="cell-dot">・</span>
@@ -167,7 +186,7 @@
 </td>
 </tr>
 <tr>
-<td class="fl">生年月日</td>
+<th scope="row" class="fl">生年月日</th>
 <td class="fv">
 <span class="cell-word cell-word-w">昭和</span>
 <span class="cell-dot">・</span>
@@ -192,10 +211,10 @@
 <!--  3段階図解                                                        -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>「セルの上に図形が乗る」仕組み &boxh;&boxh; 3段階で理解</h3>
+<h2 id="sec-3">「セルの上に図形が乗る」仕組み &boxh;&boxh; 3段階で理解</h2>
 <div class="layer-demo">
 <div class="layer-step">
-<h5 aria-level="4">① セルだけの状態</h5>
+<h3>① セルだけの状態</h3>
 <p style="font-size:.82em;color:#555;margin:0 0 8px">処理票のセルに「男」「女」が固定で入っている。まだ図形は何もない。</p>
 <div class="layer-cells">
 <span class="layer-cell-label">性別：</span>
@@ -207,7 +226,7 @@
 </div>
 <div class="layer-arrow-down">▼</div>
 <div class="layer-step">
-<h5>② 図形をセルの文字の上に重ねて置く</h5>
+<h3>② 図形をセルの文字の上に重ねて置く</h3>
 <p style="font-size:.82em;color:#555;margin:0 0 8px">各文字の上に楕円（またはテキストボックス）を配置。この時点では透明。青い点線が図形の位置。</p>
 <div class="layer-cells">
 <span class="layer-cell-label">性別：</span>
@@ -219,7 +238,7 @@
 </div>
 <div class="layer-arrow-down">▼</div>
 <div class="layer-step">
-<h5>③ 入力シートで「男」を選ぶと&hellip;</h5>
+<h3>③ 入力シートで「男」を選ぶと&hellip;</h3>
 <div class="layer-cells">
 <span class="layer-cell-label">性別：</span>
 <span class="layer-cell">男<span class="layer-shape"></span></span>
@@ -232,7 +251,7 @@
 <p>生年月日欄もまったく同じ仕組みです。</p>
 <div class="layer-demo">
 <div class="layer-step">
-<h5>① セルだけ</h5>
+<h3>① セルだけ</h3>
 <div class="layer-cells">
 <span class="layer-cell-label" style="font-size:.7em">生年月日：</span>
 <span class="layer-cell">昭和</span><span class="layer-dot">・</span>
@@ -242,7 +261,7 @@
 </div>
 <div class="layer-arrow-down">▼</div>
 <div class="layer-step">
-<h5>② 図形を重ねる</h5>
+<h3>② 図形を重ねる</h3>
 <div class="layer-cells">
 <span class="layer-cell-label" style="font-size:.7em">生年月日：</span>
 <span class="layer-cell">昭和<span class="layer-shape-ghost"></span></span><span class="layer-dot">・</span>
@@ -252,7 +271,7 @@
 </div>
 <div class="layer-arrow-down">▼</div>
 <div class="layer-step">
-<h5>③ 「平成」を選ぶと&hellip;</h5>
+<h3>③ 「平成」を選ぶと&hellip;</h3>
 <div class="layer-cells">
 <span class="layer-cell-label" style="font-size:.7em">生年月日：</span>
 <span class="layer-cell">昭和<span class="layer-shape-ghost" style="border-color:#eee"></span></span><span class="layer-dot">・</span>
@@ -267,23 +286,23 @@
 <!--  入力シート                                                       -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>「入力」シートの中身</h3>
+<h2 id="sec-4">「入力」シートの中身</h2>
 <div class="excel-sheet">
 <div class="excel-sheet-tabs">
 <span class="excel-sheet-tab excel-sheet-tab-active">入力</span>
 <span class="excel-sheet-tab excel-sheet-tab-inactive">処理票</span>
 </div>
-<table class="excel-grid">
+<table class="excel-grid"><caption class="sr-only">「入力」シートの中身</caption>
 <thead>
-<tr><th></th><th style="min-width:60px">A</th><th style="min-width:80px">B</th><th style="min-width:20px;color:#ccc">&hellip;</th><th style="min-width:55px;background:#e8f5e9">H</th><th style="min-width:55px;background:#fff8e1">I</th></tr>
+<tr><th></th><th scope="col" style="min-width:60px">A</th><th scope="col" style="min-width:80px">B</th><th scope="col" style="min-width:20px;color:#ccc">&hellip;</th><th scope="col" style="min-width:55px;background:#e8f5e9">H</th><th scope="col" style="min-width:55px;background:#fff8e1">I</th></tr>
 </thead>
 <tbody>
-<tr><td class="row-header">1</td><td class="cell-text">氏名</td><td class="cell-text">山田太郎</td><td class="cell-empty" style="border-color:#eee"></td><td style="background:#e8f5e9;font-size:.62em;color:#555">ONスイッチ</td><td style="background:#fff8e1;font-size:.62em;color:#555">OFFスイッチ</td></tr>
-<tr><td class="row-header">2</td><td class="cell-text font-bold-700">性別</td><td class="cell-input-val">男</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-on">&cir;</td><td class="cell-off">（空白）</td></tr>
-<tr><td class="row-header">3</td><td class="cell-text font-bold-700">元号</td><td class="cell-input-val">平成</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
-<tr><td class="row-header">4</td><td class="cell-text">年</td><td class="cell-input-val">5</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
-<tr><td class="row-header">5</td><td class="cell-text">月</td><td class="cell-input-val">3</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
-<tr><td class="row-header">6</td><td class="cell-text">日</td><td class="cell-input-val">15</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
+<tr><th scope="row" class="row-header">1</th><td class="cell-text">氏名</td><td class="cell-text">山田太郎</td><td class="cell-empty" style="border-color:#eee"></td><td style="background:#e8f5e9;font-size:.62em;color:#555">ONスイッチ</td><td style="background:#fff8e1;font-size:.62em;color:#555">OFFスイッチ</td></tr>
+<tr><th scope="row" class="row-header">2</th><td class="cell-text font-bold-700">性別</td><td class="cell-input-val">男</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-on">&cir;</td><td class="cell-off">（空白）</td></tr>
+<tr><th scope="row" class="row-header">3</th><td class="cell-text font-bold-700">元号</td><td class="cell-input-val">平成</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
+<tr><th scope="row" class="row-header">4</th><td class="cell-text">年</td><td class="cell-input-val">5</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
+<tr><th scope="row" class="row-header">5</th><td class="cell-text">月</td><td class="cell-input-val">3</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
+<tr><th scope="row" class="row-header">6</th><td class="cell-text">日</td><td class="cell-input-val">15</td><td class="cell-empty" style="border-color:#eee"></td><td class="cell-empty"></td><td class="cell-empty"></td></tr>
 </tbody>
 </table>
 </div>
@@ -296,7 +315,7 @@
 <!--  IF式                                                             -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>名前の管理に登録するIF式</h3>
+<h2 id="sec-5">名前の管理に登録するIF式</h2>
 <div class="code-block" data-lang="例：「丸男」の参照範囲">
 <span class="code-line">=IF('入力'!$B$2="男", '入力'!$H$2, '入力'!$I$2)</span>
 </div>
@@ -305,14 +324,14 @@
 <div class="fb-line"><span class="fb-code">'入力'!$H$2</span><span class="fb-arrow">&rarr;</span><span class="fb-desc">YESなら <span class="fb-highlight">H2</span>（= &cir;）&rarr; 図形に&cir;が出る</span></div>
 <div class="fb-line"><span class="fb-code">'入力'!$I$2</span><span class="fb-arrow">&rarr;</span><span class="fb-desc">NOなら <span class="fb-highlight">I2</span>（= 空白）&rarr; 図形が透明のまま</span></div>
 </div>
-<h4>式がシートのどこを見ているか</h4>
+<h3>式がシートのどこを見ているか</h3>
 <div class="excel-sheet">
 <div class="excel-sheet-tabs"><span class="excel-sheet-tab excel-sheet-tab-active">入力</span></div>
-<table class="excel-grid">
-<thead><tr><th></th><th>A</th><th>B</th><th style="color:#ccc">&hellip;</th><th>H</th><th>I</th></tr></thead>
+<table class="excel-grid"><caption class="sr-only">式がシートのどこを見ているか</caption>
+<thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col" style="color:#ccc">&hellip;</th><th scope="col">H</th><th scope="col">I</th></tr></thead>
 <tbody>
 <tr>
-<td class="row-header">2</td>
+<th scope="row" class="row-header">2</th>
 <td class="cell-text">性別</td>
 <td style="background:#ffcdd2;font-weight:700;text-align:center;border:3px solid #c62828">男<br><span style="font-size:.58em;color:#c62828;font-weight:700">$B$2 条件</span></td>
 <td class="cell-empty" style="border-color:#eee"></td>
@@ -327,18 +346,18 @@
 <!--  名前一覧                                                         -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>登録する名前の一覧</h3>
-<h4>▼ 性別欄</h4>
-<table class="compare-table">
-<thead><tr><th>名前</th><th>参照範囲</th><th>処理票で&cir;がつく場所</th></tr></thead>
+<h2 id="sec-6">登録する名前の一覧</h2>
+<h3>性別欄で使う名前</h3>
+<table class="compare-table"><caption class="sr-only">性別欄で使う名前</caption>
+<thead><tr><th scope="col">名前</th><th scope="col">参照範囲</th><th scope="col">処理票で&cir;がつく場所</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">丸男</td><td style="font-family:monospace;font-size:.78em">=IF('入力'!$B$2="男",'入力'!$H$2,'入力'!$I$2)</td><td>B5セル「男」の上の図形</td></tr>
 <tr><td class="highlight-cell">丸女</td><td style="font-family:monospace;font-size:.78em">=IF('入力'!$B$2="女",'入力'!$H$2,'入力'!$I$2)</td><td>D5セル「女」の上の図形</td></tr>
 </tbody>
 </table>
-<h4>▼ 生年月日欄</h4>
-<table class="compare-table">
-<thead><tr><th>名前</th><th>参照範囲</th><th>処理票で&cir;がつく場所</th></tr></thead>
+<h3>生年月日欄で使う名前</h3>
+<table class="compare-table"><caption class="sr-only">生年月日欄で使う名前</caption>
+<thead><tr><th scope="col">名前</th><th scope="col">参照範囲</th><th scope="col">処理票で&cir;がつく場所</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">丸昭和</td><td style="font-family:monospace;font-size:.78em">=IF('入力'!$B$3="昭和",'入力'!$H$2,'入力'!$I$2)</td><td>B7セル「昭和」の上の図形</td></tr>
 <tr><td class="highlight-cell">丸平成</td><td style="font-family:monospace;font-size:.78em">=IF('入力'!$B$3="平成",'入力'!$H$2,'入力'!$I$2)</td><td>D7セル「平成」の上の図形</td></tr>
@@ -350,7 +369,7 @@
 <!--  作成手順                                                         -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>作成手順</h3>
+<h2 id="sec-7">作成手順</h2>
 <div class="step-grid">
 <div class="step-num">STEP 1</div>
 <div class="step-body"><strong>「入力」シートの H2 に「&cir;」、I2 は空白にする</strong></div>
@@ -391,7 +410,7 @@
 
           <!-- 塗りつぶし設定 -->
 <div class="setting-panel">
-<h5 aria-level="4">❶ 塗りつぶし</h5>
+<h3>❶ 塗りつぶし</h3>
 <div class="setting-row">
 <span class="setting-label">変更前：</span>
 <span class="setting-value">
@@ -409,7 +428,7 @@
 </div>
 <!-- 線の設定 -->
 <div class="setting-panel">
-<h5>❷ 線</h5>
+<h3>❷ 線</h3>
 <div class="setting-row">
 <span class="setting-label">変更前：</span>
 <span class="setting-value">
@@ -455,7 +474,7 @@
           図形を配置した付近のセルを選択して以下を設定します。
 
           <div class="setting-panel">
-<h5>セルの書式設定</h5>
+<h3>セルの書式設定</h3>
 <div class="setting-row">
 <span class="setting-label">塗りつぶし</span>
 <span class="setting-value"><span class="setting-color-box" style="background:#fff"></span> <strong>白</strong></span>
@@ -484,7 +503,7 @@
 <strong>図形を1回クリック &rarr; 数式バーに名前を入力 &rarr; Enter</strong>
 <p style="font-size:.85em;margin:10px 0 6px;font-weight:700">操作手順：</p>
 <div class="setting-panel">
-<h5>数式バーへの入力</h5>
+<h3>数式バーへの入力</h3>
 <div class="setting-row">
 <span class="setting-label">①</span>
 <span class="setting-value">図形を <strong>1回クリック</strong>（周囲に&cir;ハンドルが出る状態）</span>
@@ -498,8 +517,8 @@
 <span class="setting-value">名前を入力して <strong>Enter</strong>（例：<code>=丸男</code>）</span>
 </div>
 </div>
-<table class="compare-table" style="margin:12px 0">
-<thead><tr><th>セルの文字の上に置いた図形</th><th>数式バーに入力</th></tr></thead>
+<table class="compare-table" style="margin:12px 0"><caption class="sr-only">数式バーへの入力</caption>
+<thead><tr><th scope="col">セルの文字の上に置いた図形</th><th scope="col">数式バーに入力</th></tr></thead>
 <tbody>
 <tr><td>B5「男」の上の図形</td><td class="highlight-cell" style="font-family:monospace">=丸男</td></tr>
 <tr><td>D5「女」の上の図形</td><td class="highlight-cell" style="font-family:monospace">=丸女</td></tr>
@@ -524,7 +543,7 @@
           テキストボックスは中に「&cir;」という文字が表示されるので、セルの文字を囲むくらいの大きさにフォントを拡大します。
 
           <div class="setting-panel">
-<h5>フォントサイズの目安</h5>
+<h3>フォントサイズの目安</h3>
 <div class="setting-row">
 <span class="setting-label">セルの文字</span>
 <span class="setting-value">11pt（標準）</span>
@@ -542,18 +561,18 @@
 <!--  動作確認                                                         -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>動作確認</h3>
-<h4>▼ 性別欄</h4>
-<table class="compare-table">
-<thead><tr><th>入力シート B2</th><th>B5「男」の上の図形</th><th>D5「女」の上の図形</th></tr></thead>
+<h2 id="sec-8">動作確認</h2>
+<h3>性別欄の表示を確認する</h3>
+<table class="compare-table"><caption class="sr-only">性別欄の表示を確認する</caption>
+<thead><tr><th scope="col">入力シート B2</th><th scope="col">B5「男」の上の図形</th><th scope="col">D5「女」の上の図形</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">男</td><td style="background:#e8f5e9;font-weight:700;color:#2e7d32;text-align:center">&cir;が出て「男」を囲む</td><td style="color:#ccc;text-align:center">透明（見えない）</td></tr>
 <tr><td class="highlight-cell">女</td><td style="color:#ccc;text-align:center">透明（見えない）</td><td style="background:#e8f5e9;font-weight:700;color:#2e7d32;text-align:center">&cir;が出て「女」を囲む</td></tr>
 </tbody>
 </table>
-<h4>▼ 生年月日欄</h4>
-<table class="compare-table">
-<thead><tr><th>入力シート B3</th><th>B7「昭和」の上</th><th>D7「平成」の上</th><th>F7「令和」の上</th></tr></thead>
+<h3>生年月日欄の表示を確認する</h3>
+<table class="compare-table"><caption class="sr-only">生年月日欄の表示を確認する</caption>
+<thead><tr><th scope="col">入力シート B3</th><th scope="col">B7「昭和」の上</th><th scope="col">D7「平成」の上</th><th scope="col">F7「令和」の上</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">昭和</td><td style="background:#e8f5e9;font-weight:700;color:#2e7d32;text-align:center">&cir;</td><td style="color:#ccc;text-align:center">-</td><td style="color:#ccc;text-align:center">-</td></tr>
 <tr><td class="highlight-cell">平成</td><td style="color:#ccc;text-align:center">-</td><td style="background:#e8f5e9;font-weight:700;color:#2e7d32;text-align:center">&cir;</td><td style="color:#ccc;text-align:center">-</td></tr>
@@ -565,16 +584,16 @@
 <!--  パフォーマンス・トラブル・比較                                    -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h3>パフォーマンスの注意</h3>
+<h2 id="sec-9">パフォーマンスの注意</h2>
 <div class="xdemo-note-warn" style="background:#fff3e0;border-left-color:#ff9800;">
 <strong>🔶 大量に使うとカクつく場合がある</strong><br>
         IF式自体は軽いですが、Excelはセル編集のたびに全図形を再描画します。1シート10～30個なら問題なし。それ以上はシート分割を。
       </div>
 </section>
 <section class="method-section">
-<h3>よくあるトラブル</h3>
-<table class="compare-table">
-<thead><tr><th>症状</th><th>対処</th></tr></thead>
+<h2 id="sec-10">よくあるトラブル</h2>
+<table class="compare-table"><caption class="sr-only">よくあるトラブル</caption>
+<thead><tr><th scope="col">症状</th><th scope="col">対処</th></tr></thead>
 <tbody>
 <tr><td>&cir;ではなく「0」が出る</td><td>I2 を Delete で消すか <code>=""</code></td></tr>
 <tr><td>枠線・罫線が見える</td><td>図形「線なし」＋ 周辺セル白塗り・罫線なし（STEP 5・6）</td></tr>
@@ -587,9 +606,9 @@
 </table>
 </section>
 <section class="method-section">
-<h3>他の方法との比較</h3>
-<table class="compare-table">
-<thead><tr><th>方法</th><th>VBA不要</th><th>文字を&cir;で囲む</th><th>引き継ぎやすさ</th></tr></thead>
+<h2 id="sec-11">他の方法との比較</h2>
+<table class="compare-table"><caption class="sr-only">他の方法との比較</caption>
+<thead><tr><th scope="col">方法</th><th scope="col">VBA不要</th><th scope="col">文字を&cir;で囲む</th><th scope="col">引き継ぎやすさ</th></tr></thead>
 <tbody>
 <tr><td>セル内にIFで「&cir;」表示</td><td>&cir;</td><td>&times; サイズ・位置の自由が利かない</td><td>&cir;</td></tr>
 <tr><td>チェックボックス</td><td>&cir;</td><td>&times; 四角いデザイン</td><td>&cir;</td></tr>
@@ -599,7 +618,7 @@
 </table>
 </section>
 <section class="legacy-section">
-<h3>バージョン互換性</h3>
+<h2 id="sec-12">バージョン互換性</h2>
 <p>この記事は Excel 2016 以降（Windows版）を対象にしています。使用する関数は IF のみですが、Excel 2013 以前・Mac版・Excel for the web での動作は確認していません。</p>
 </section>
 
@@ -613,7 +632,7 @@
 </section>
 </article>
 </main>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 <footer class="site-footer">
   <div class="site-footer-trust" aria-label="運営情報と検証方針">
     <p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p>
@@ -621,17 +640,9 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 </body>
 </html>

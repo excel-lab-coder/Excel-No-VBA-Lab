@@ -14,7 +14,7 @@ const base = 'https://excel-lab-coder.github.io/Excel-No-VBA-Lab/';
 const issues = [];
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap(item =>
-    ['.git', '_dev', 'tmp', 'node_modules', '記事候補_2026-07-15'].includes(item.name) ? [] :
+    ['.git', '_dev', 'tmp', 'NOTE', 'node_modules', '記事候補_2026-07-15'].includes(item.name) ? [] :
     item.isDirectory() ? walk(path.join(dir, item.name)) : [path.relative(root, path.join(dir, item.name)).replaceAll('\\', '/')]);
 }
 function attributes(tag) {
@@ -93,11 +93,62 @@ const xmlSet = new Set(xmlUrls);
 if (!xmlUrls.length || xmlSet.size !== xmlUrls.length || new Set(sitemapUrls).size !== sitemapUrls.length ||
     xmlUrls.length !== sitemapUrls.length || sitemapUrls.some(url => !xmlSet.has(url) || !url.startsWith(base)))
   issues.push('Check sitemap URL sets, duplicates and site prefix');
+
+// Public pages share a metadata contract. Inspect HTML independently of the
+// tracking code and JSON-LD, which may themselves contain example markup.
+const uniqueMeta = new Map();
+const checkedScripts = new Set();
+function verifyPublicPage(file, url, html) {
+  const source = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  const metas = [...source.matchAll(/<meta\b[^>]*>/gi)].map(m => attributes(m[0]));
+  const required = ['description', 'og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt', 'og:site_name', 'og:locale'];
+  const fields = {title: [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(m => m[1])};
+  for (const key of required) fields[key] = metas.filter(m => (m.property || m.name) === key).map(m => m.content);
+  for (const [key, values] of Object.entries(fields)) {
+    const value = values[0]?.trim();
+    if (values.length !== 1 || !value) {
+      issues.push(file + ': expected one nonempty ' + key);
+      continue;
+    }
+    if (key === 'og:url' && value !== url) issues.push(file + ': og:url differs from canonical');
+    if (!['title', 'description', 'og:title', 'og:description'].includes(key)) continue;
+    const id = key + '\n' + value.replace(/\s+/g, ' ');
+    if (uniqueMeta.has(id)) issues.push(file + ': duplicate ' + key + ' with ' + uniqueMeta.get(id));
+    uniqueMeta.set(id, file);
+  }
+  const headings = [...source.matchAll(/<h([1-6])\b[^>]*>/gi)].map(m => +m[1]);
+  if (headings.filter(h => h === 1).length !== 1 || headings.some((h, i) => h > (headings[i - 1] || 0) + 1))
+    issues.push(file + ': check heading hierarchy and h1 count');
+  for (const m of source.matchAll(/<img\b[^>]*>/gi)) {
+    const image = attributes(m[0]);
+    if (image.alt == null || !(+image.width > 0) || !(+image.height > 0))
+      issues.push(file + ': image needs alt, width and height ' + image.src);
+  }
+  for (const m of source.matchAll(/<(?:img|video|source|track)\b[^>]*>/gi)) {
+    const item = attributes(m[0]);
+    for (const href of [item['data-src'], item['data-poster'], item.src].filter(Boolean)) {
+      const dest = resolve(file, href);
+      if (dest && !fs.existsSync(path.join(root, dest.target))) issues.push(file + ': missing media ' + href);
+    }
+  }
+  for (const m of html.matchAll(/<script\b[^>]*>/gi)) {
+    const {src, type} = attributes(m[0]);
+    const script = src && resolve(file, src);
+    if (!script || checkedScripts.has(script.target)) continue;
+    checkedScripts.add(script.target);
+    if (!fs.existsSync(path.join(root, script.target))) issues.push(file + ': missing script ' + src);
+    else if (type !== 'module') {
+      try { new vm.Script(fs.readFileSync(path.join(root, script.target), 'utf8'), {filename:script.target}); }
+      catch (error) { issues.push(script.target + ': ' + error.message); }
+    }
+  }
+}
 for (const url of sitemapUrls) {
   const file = resolve('index.html', url)?.target;
   const raw = pages.get(file);
   if (!raw) { issues.push('Missing sitemap page: ' + url); continue; }
   const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  verifyPublicPage(file, url, html);
   const canonical = [...html.matchAll(/<link\b[^>]+>/gi)].map(m => attributes(m[0])).filter(a => a.rel === 'canonical');
   if (canonical.length !== 1 || canonical[0].href !== url || /<meta\b[^>]*noindex/i.test(html))
     issues.push(file + ': check sitemap canonical and robots');
@@ -114,6 +165,8 @@ for (const url of sitemapUrls) {
 }
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8')).articles;
 const byUrl = new Map(catalog.map(entry => [entry.url, entry]));
+if (byUrl.size !== catalog.length) issues.push('Duplicate catalog URL');
+const publicFiles = new Set(sitemapUrls.map(url => resolve('index.html', url)?.target));
 const recommended = JSON.parse(fs.readFileSync(path.join(root, 'recommended.json'), 'utf8'));
 const picked = new Set();
 for (const {url, note} of recommended) {
@@ -123,6 +176,7 @@ for (const {url, note} of recommended) {
   picked.add(url);
 }
 for (const entry of catalog) {
+  if (!entry.is_prep && !publicFiles.has(entry.url)) issues.push('Search result missing from sitemap: ' + entry.url);
   if (!fs.existsSync(path.join(root, entry.url.split('?')[0]))) issues.push(`Missing catalog file: ${entry.url}`);
   for (const section of entry.search_sections || []) {
     if (!ids.get(entry.url)?.has(section.id)) issues.push('Missing search target: ' + entry.url + '#' + section.id);
@@ -176,8 +230,7 @@ for (const kind of ['combined', 'rare', 'impact']) {
 }
 if (/TAKE\(/.test(pages.get('functions/latest/article_let_iferror.html'))) issues.push('TAKE in the Excel 2021 LET article');
 const shared = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
-new vm.Script(shared);
-new vm.Script(fs.readFileSync(path.join(root, 'others/word/word-images.js'), 'utf8'));
+new vm.Script(fs.readFileSync(path.join(root, 'search-local.js'), 'utf8'), {filename:'search-local.js'});
 if (/form\.submit\(\)|article_comment_submit|commentAlreadySent/.test(shared)) issues.push('Unverified hidden comment submission');
 
 // ---- warnings: exitCode には影響しない ----
@@ -261,5 +314,5 @@ for (const [file, raw] of pages) {
     }
   }
 }
-console.log(JSON.stringify({pages: pages.size,entries: catalog.length,searchable: catalog.filter(a => !a.is_prep).length,issues,warnings}, null, 2));
+console.log(JSON.stringify({pages: pages.size,publicPages: publicFiles.size,entries: catalog.length,searchable: catalog.filter(a => !a.is_prep).length,issues,warnings}, null, 2));
 process.exitCode = issues.length ? 1 : 0;

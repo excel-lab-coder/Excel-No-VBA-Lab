@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/01_article_cobol_basic.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -47,21 +47,14 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2026-03-19",
-    "dateModified": "2026-12-18"
+    "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/01_article_cobol_basic.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-      {"@type": "ListItem", "position": 3, "name": "MIDB＋TRIM 基本編"}
-    ]
-  }
-  </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"MIDB＋TRIM 基本編","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/01_article_cobol_basic.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -83,17 +76,17 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
 <strong>MIDB＋TRIM 基本編</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">既存環境向け</span>
 <span class="badge badge-maniac">COBOL/固定長</span>
-<span class="article-date">更新日: 2026-12-18</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">COBOL固定長データの切り出しと整形（MIDB＋TRIM 基本編）</h1>
 <p class="article-summary" data-seo-lead="true">固定長テキストの1行から、MIDBで項目を切り出し、TRIMで余白を取り、VALUE・DATE・DATEVALUEで数値と日付（和暦・西暦）に変換する基本の式を、サンプルデータで1項目ずつ確認します。</p>
@@ -106,7 +99,7 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 </div>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-goal">【1】やりたいこと</a></li>
 <li><a href="#sec-layout">【2】レイアウト定義（サンプル）</a></li>
@@ -141,12 +134,12 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <section class="method-section" id="sec-layout">
 <h2>【2】レイアウト定義（サンプル）</h2>
 <p>この記事では以下の固定長レイアウト（1行＝57バイト）を使います。和暦・西暦の両方の日付フィールドが含まれています。</p>
-<table class="format-table">
+<table class="format-table"><caption class="sr-only">【2】レイアウト定義（サンプル）（項目・開始バイト・バイト数・内容）</caption>
 <tr>
-<th>項目</th>
-<th>開始バイト</th>
-<th>バイト数</th>
-<th>内容</th>
+<th scope="col">項目</th>
+<th scope="col">開始バイト</th>
+<th scope="col">バイト数</th>
+<th scope="col">内容</th>
 </tr>
 <tr><td>顧客番号</td><td class="text-center">1</td><td class="text-center">7</td><td>半角数字</td></tr>
 <tr><td>会社名</td><td class="text-center">8</td><td class="text-center">20</td><td>全角文字＋半角スペース埋め</td></tr>
@@ -198,8 +191,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
           VALUE を付けると "0000150000" &rarr; 数値 150000 に変換されます。顧客番号のように先頭ゼロを残したい項目には VALUE を付けないでください。
         </div>
 <h3>結果イメージ</h3>
-<table class="format-table">
-<tr><th>B（顧客番号）</th><th>C（会社名）</th><th>D（売上金額）</th></tr>
+<table class="format-table"><caption class="sr-only">結果イメージ</caption>
+<tr><th scope="col">B（顧客番号）</th><th scope="col">C（会社名）</th><th scope="col">D（売上金額）</th></tr>
 <tr><td>1234567</td><td>株式会社エクセル商事</td><td class="text-right">150000</td></tr>
 <tr><td>9876543</td><td>山田商店</td><td class="text-right">85000</td></tr>
 <tr><td>0012345</td><td>鈴木電機工業</td><td class="text-right">3200000</td></tr>
@@ -212,8 +205,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <h2>【5】STEP 2：和暦日付の変換（元号コード＋YYMMDD）</h2>
 <p>「3-531215」のように元号コード（1桁）＋ハイフン＋年月日（6桁）＝8バイトの日付を変換します。元号コードから元号名を組み立て、DATEVALUE で日付に変換します。</p>
 <h3>元号コード対応表</h3>
-<table class="format-table">
-<tr><th>コード</th><th>元号</th><th>データ例</th><th>意味</th><th>西暦</th></tr>
+<table class="format-table"><caption class="sr-only">元号コード対応表</caption>
+<tr><th scope="col">コード</th><th scope="col">元号</th><th scope="col">データ例</th><th scope="col">意味</th><th scope="col">西暦</th></tr>
 <tr><td class="text-center">1</td><td>明治</td><td>1-450101</td><td>明治45年1月1日</td><td>1912/01/01</td></tr>
 <tr><td class="text-center">2</td><td>大正</td><td>2-010730</td><td>大正1年7月30日</td><td>1912/07/30</td></tr>
 <tr><td class="text-center">3</td><td>昭和</td><td>3-531215</td><td>昭和53年12月15日</td><td>1978/12/15</td></tr>
@@ -224,10 +217,10 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <strong>元号コードはシステム依存</strong><br>
           元号コードの割り当てはシステムによって異なります。実際のデータに合わせて SWITCH や IF の中身を変更してください。
         </div>
-<h3>バイト位置の確認</h3>
+<h3>和暦日付のバイト位置を確認</h3>
 <p>和暦日付フィールドは40バイト目から8バイトです。すべて MIDB で直接切り出します。</p>
-<table class="format-table">
-<tr><th>部品</th><th>数式</th><th>例（1行目）</th></tr>
+<table class="format-table"><caption class="sr-only">和暦日付のバイト位置を確認（部品・数式・例（1行目））</caption>
+<tr><th scope="col">部品</th><th scope="col">数式</th><th scope="col">例（1行目）</th></tr>
 <tr><td>元号コード（1バイト）</td><td><code>MIDB(A1,40,1)</code></td><td>3</td></tr>
 <tr><td>ハイフン（1バイト）</td><td>&mdash;（スキップ）</td><td>-</td></tr>
 <tr><td>年（2バイト）</td><td><code>MIDB(A1,42,2)</code></td><td>53</td></tr>
@@ -250,8 +243,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <span class="code-line">=DATEVALUE(IF(MIDB(A1,40,1)="1","明治",IF(MIDB(A1,40,1)="2","大正",IF(MIDB(A1,40,1)="3","昭和",IF(MIDB(A1,40,1)="4","平成",IF(MIDB(A1,40,1)="5","令和","")))))&MIDB(A1,42,2)&"年"&MIDB(A1,44,2)&"月"&MIDB(A1,46,2)&"日")</span>
 </div>
 <h3>数式の動きを順番に見てみる（1行目の場合）</h3>
-<table class="format-table">
-<tr><th>順番</th><th>処理</th><th>結果</th></tr>
+<table class="format-table"><caption class="sr-only">数式の動きを順番に見てみる（1行目の場合）</caption>
+<tr><th scope="col">順番</th><th scope="col">処理</th><th scope="col">結果</th></tr>
 <tr>
 <td class="text-center">①</td>
 <td>MIDB(A1,40,1) &rarr; 元号コードを取得</td>
@@ -279,8 +272,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 </tr>
 </table>
 <h3>結果イメージ（E列）</h3>
-<table class="format-table">
-<tr><th>和暦データ</th><th>E（変換後）</th></tr>
+<table class="format-table"><caption class="sr-only">結果イメージ（E列）</caption>
+<tr><th scope="col">和暦データ</th><th scope="col">E（変換後）</th></tr>
 <tr><td>3-531215（昭和53年12月15日）</td><td>1978/12/15</td></tr>
 <tr><td>4-100115（平成10年1月15日）</td><td>1998/01/15</td></tr>
 <tr><td>5-070401（令和7年4月1日）</td><td>2025/04/01</td></tr>
@@ -296,9 +289,9 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <section class="method-section" id="sec-step3">
 <h2>【6】STEP 3：西暦日付の変換（YYYYMMDD）</h2>
 <p>西暦8桁（例: 20260318）の変換はシンプルです。MIDB で年・月・日を直接取り出して DATE 関数に渡します。</p>
-<h3>バイト位置の確認</h3>
-<table class="format-table">
-<tr><th>部品</th><th>数式</th><th>例（1行目）</th></tr>
+<h3>西暦日付のバイト位置を確認</h3>
+<table class="format-table"><caption class="sr-only">西暦日付のバイト位置を確認</caption>
+<tr><th scope="col">部品</th><th scope="col">数式</th><th scope="col">例（1行目）</th></tr>
 <tr><td>年（4バイト）</td><td><code>MIDB(A1,50,4)</code></td><td>2026</td></tr>
 <tr><td>月（2バイト）</td><td><code>MIDB(A1,54,2)</code></td><td>03</td></tr>
 <tr><td>日（2バイト）</td><td><code>MIDB(A1,56,2)</code></td><td>18</td></tr>
@@ -309,8 +302,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <span class="code-line">=DATE(MIDB(A1,50,4),MIDB(A1,54,2),MIDB(A1,56,2))</span>
 </div>
 <h3>結果イメージ（F列）</h3>
-<table class="format-table">
-<tr><th>西暦データ</th><th>F（変換後）</th></tr>
+<table class="format-table"><caption class="sr-only">結果イメージ（F列）</caption>
+<tr><th scope="col">西暦データ</th><th scope="col">F（変換後）</th></tr>
 <tr><td>20260318</td><td>2026/03/18</td></tr>
 <tr><td>19980115</td><td>1998/01/15</td></tr>
 <tr><td>20251201</td><td>2025/12/01</td></tr>
@@ -326,13 +319,13 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <section class="method-section" id="sec-result">
 <h2>【7】全体の結果イメージ</h2>
 <p>B1〜F1 に数式を入れて下方向へコピーすると、以下のようになります。</p>
-<table class="format-table">
+<table class="format-table"><caption class="sr-only">【7】全体の結果イメージ（B（顧客番号）・C（会社名）・D（売上金額）・E（和暦→日付） ほか）</caption>
 <tr>
-<th>B（顧客番号）</th>
-<th>C（会社名）</th>
-<th>D（売上金額）</th>
-<th>E（和暦&rarr;日付）</th>
-<th>F（西暦&rarr;日付）</th>
+<th scope="col">B（顧客番号）</th>
+<th scope="col">C（会社名）</th>
+<th scope="col">D（売上金額）</th>
+<th scope="col">E（和暦&rarr;日付）</th>
+<th scope="col">F（西暦&rarr;日付）</th>
 </tr>
 <tr>
 <td>1234567</td>
@@ -362,8 +355,8 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
       ========================================================== -->
 <section class="goal-section" id="sec-summary" style="margin-top:40px;background:linear-gradient(135deg,#f5f8ff 0%,#e8eaf6 100%);border-radius:10px;padding:24px;">
 <h2>【8】まとめ：数式の使い分け</h2>
-<table class="format-table">
-<tr><th>項目の種類</th><th>数式</th></tr>
+<table class="format-table"><caption class="sr-only">【8】まとめ：数式の使い分け</caption>
+<tr><th scope="col">項目の種類</th><th scope="col">数式</th></tr>
 <tr>
 <td><strong>文字列</strong>（会社名・コード等）</td>
 <td><code>=TRIM(MIDB(A1, 開始, バイト数))</code></td>
@@ -416,19 +409,11 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

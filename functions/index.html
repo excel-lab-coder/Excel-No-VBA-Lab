@@ -22,11 +22,12 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/">
 <meta property="og:site_name" content="Excel × No VBA Lab">
-<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_expert-1024.webp">
+<meta property="og:image:alt" content="Excel関数を組み合わせた処理">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="関数テクニック総合ガイド｜検索・抽出・整形をExcel関数だけで自動化｜Excel × No VBA Lab">
 <meta name="twitter:description" content="検索式が複雑で保守できない、抽出が手作業になる、旧版と365で互換が崩れる。そんな悩みを解決する関数テクニック総合ページです。難易度・即戦力タグ付きで学習順に整理しています。">
-<meta name="twitter:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta name="twitter:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_expert-1024.webp">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -35,33 +36,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../common.css?v=20261103">
-<link rel="stylesheet" href="../index.css?v=20261103">
-<link rel="stylesheet" href="../article.css?v=20261103">
-<script>
-  window.ExcelLab = window.ExcelLab || {};
-  window.ExcelLab.rareTech = {
-    "cobol_irregular": { rarity: 1000 },
-    "cobol_expert": { rarity: 1000 },
-    "qr_hardware": { rarity: 1000 },
-    "qr_series": { rarity: 1000 },
-    "cobol_pq_midb": { rarity: 300 },
-    "print_area": { rarity: 300 },
-    "zip_reverse": { rarity: 300 },
-    "shape_circle": { rarity: 200 },
-    "filter_alt": { rarity: 200 },
-    "m_language": { rarity: 200 },
-    "cobol_advanced": { rarity: 200 },
-    "speed_formula": { rarity: 200 },
-    "speed_lookup": { rarity: 200 },
-    "pq_parameter": { rarity: 200 },
-    "volatile": { rarity: 100 },
-    "label_scrap": { rarity: 100 },
-    "qr_generate": { rarity: 100 },
-    "choosecols": { rarity: 50 }
-  };
-  window.RARETECH_CONFIG = window.ExcelLab.rareTech;
-</script>
+<link rel="stylesheet" href="../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../index.css?v=8dc434b5e7">
+<link rel="stylesheet" href="../article.css?v=da1d160320">
 <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -177,8 +154,8 @@
                    ]
 }
 </script>
-<link rel="stylesheet" href="../popular.css">
-<script defer src="../popular.js"></script>
+<link rel="stylesheet" href="../popular.css?v=4a0dcc7d65">
+<script defer src="../popular.js?v=adf59c597a"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
@@ -190,13 +167,13 @@
     </div>
   </div>
 </header>
-<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/" aria-current="true">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/" aria-current="page">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
   <nav aria-label="パンくずリスト">
-    <div class="breadcrumb">
-      <a href="../">ホーム</a><span>&gt;</span><strong>関数テクニック</strong>
-    </div>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../">ホーム</a><span aria-hidden="true">&gt;</span><strong>関数テクニック</strong>
+    </nav>
   </nav>
 
   <section class="method-section">
@@ -231,7 +208,7 @@
       <source type="image/avif" srcset="../image/hero_functions_latest_365-768.avif 768w, ../image/hero_functions_latest_365-1024.avif 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
       <source media="(max-width: 600px)" type="image/webp" srcset="../image/hero_functions_latest_365-480.webp 480w, ../image/hero_functions_latest_365-768.webp 768w" sizes="100vw">
       <source type="image/webp" srcset="../image/hero_functions_latest_365-768.webp 768w, ../image/hero_functions_latest_365-1024.webp 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
-      <img alt="モダンExcel関数・動的配列テクニック特集" decoding="async" height="576" loading="lazy" src="../image/hero_functions_latest_365.png" width="1024">
+      <img alt="モダンExcel関数・動的配列テクニック特集" decoding="async" height="572" loading="lazy" src="../image/hero_functions_latest_365-1024.webp" width="1024">
     </picture>
     <div class="hero-copy">
       <div class="hero-copy-kicker">Modern Functions</div>
@@ -269,7 +246,7 @@
     </div>
   </div>
 
-  <h3 class="subcategory-heading">1. モダンExcel関数（Excel 2021・2024・Microsoft 365中心／関数ごとに差あり）</h3>
+  <h3 class="subcategory-heading" id="shelf-modern">1. モダンExcel関数（Excel 2021・2024・Microsoft 365中心／関数ごとに差あり）</h3>
 
   <h4>🔍 検索・抽出・配列系</h4>
 
@@ -277,7 +254,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xlookup_basic.html">XLOOKUP 基本編</a>
@@ -287,7 +264,7 @@
     <li class="article-item">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xlookup_advanced.html">XLOOKUP 応用編</a>
       <p class="article-summary">第3引数（戻り配列）に複数列の範囲を指定するだけで、ヒットした行の複数列を横並びに一気に展開できます。</p>
@@ -296,7 +273,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xlookup_multi.html">XLOOKUP ネスト（多条件検索）</a>
       <p class="article-summary">「店舗」と「商品名」など、複数条件の組み合わせが完全一致する行を探し出します。</p>
@@ -305,7 +282,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xlookup_joined_key.html">検索列2列を1つの検索値で探す方法</a>
@@ -315,7 +292,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xlookup_vs.html">XLOOKUP比較編：VLOOKUP・INDEX+MATCHとの使い分け</a>
       <p class="article-summary">VLOOKUPの弱点、INDEX+MATCHの強み、XLOOKUPの便利さを比較して使い分けます。</p>
@@ -324,7 +301,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_xmatch.html">XMATCH関数</a>
       <p class="article-summary">リストの中から特定の値を探し、それが上から何番目にあるかを安全・確実に取得します。</p>
@@ -333,17 +310,26 @@
     <li class="article-item">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="choosecols"></span><span class="tag-impact">🔥 即戦力</span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_choosecols.html">CHOOSECOLS関数 — 離れた列を自在に抽出</a>
       <p class="article-summary">指定した配列から、必要な列番号だけを選んでスピル展開する関数です。</p>
+    </li>
+    <li class="article-item">
+      <div class="level-bar lv-2">
+        <span class="level-label">Lv.2 やさしい</span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-new">Excel 2024以降</span></span>
+      </div>
+      <a class="article-link" href="../functions/latest/article_tocol_torow.html">TOCOL・TOROW関数完全ガイド — 複数行・複数列を1列／1行に一括整列</a>
+      <p class="article-summary">複数行・複数列の表を縦1列（TOCOL）または横1行（TOROW）に変換。空白スキップやUNIQUE/SORT連携など実務の使い方を解説。</p>
     </li>
 
     <li class="article-item highlight">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 データ整形</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_torow_wraprows_choosecols.html">TOROW・WRAPROWS・CHOOSECOLSで複数行データを1行に整形</a>
@@ -353,7 +339,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_filter.html">FILTER関数</a>
@@ -364,7 +350,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_unique.html">UNIQUE関数</a>
@@ -374,7 +360,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_unique_filter.html">UNIQUE×FILTERで条件付きリストを作る</a>
@@ -384,7 +370,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_unique_filter_sort.html">UNIQUE×FILTER×SORTで条件付きリストを並び替える</a>
@@ -394,7 +380,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_sort.html">SORT / SORTBY関数</a>
       <p class="article-summary">抽出結果や一覧を、条件に応じて自動で並べ替えます。</p>
@@ -407,7 +393,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 強力な自動集計</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_groupby_month_employee.html">GROUPBY関数で月別集計｜社員番号別の集計も解説</a>
@@ -421,17 +407,26 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_let.html">LET関数で可読性を上げる</a>
       <p class="article-summary">長大で読めない数式を変数名で整理し、同じ計算の繰り返しを減らして速度改善にもつなげます。</p>
     </li>
+    <li class="article-item">
+      <div class="level-bar lv-3">
+        <span class="level-label">Lv.3 ふつう</span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-new">Excel 2024以降</span></span>
+      </div>
+      <a class="article-link" href="../functions/latest/article_lambda_basic.html">LAMBDA（ラムダ）関数は「何のために使うのか？」 — 長い式の乱立を防ぎ、会社ルールを自作関数化する実務ガイド</a>
+      <p class="article-summary">「DATEDIFを忘れるから」程度では使わない！セルに直書きすると破綻する長い数式をLETと組み合わせて自作関数化し、会社ルールの修正を一撃で完結させる実務ガイド。</p>
+    </li>
 
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_ifs.html">IFS関数</a>
@@ -441,7 +436,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_let_if.html">LET + IF の複雑ロジック</a>
       <p class="article-summary">複雑なIF条件や結果値をLET関数の変数で整理し、見やすく・保守しやすくします。</p>
@@ -450,7 +445,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_let_iferror.html">LET深掘り②：SORT・SORTBYの重複計算を減らす</a>
       <p class="article-summary">ソート結果を変数化して再利用し、INDEX・SEQUENCEで上位件数を抽出します。Excel 2021対応、該当0件の分岐付き。</p>
@@ -459,7 +454,7 @@
     <li class="article-item">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_switch.html">SWITCH関数</a>
       <p class="article-summary">特定の値に対して決まった結果を返す処理を、IFよりすっきり書けます。</p>
@@ -472,7 +467,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_textsplit.html">TEXTSPLIT</a>
@@ -482,7 +477,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/latest/article_textjoin.html">TEXTJOIN</a>
@@ -492,7 +487,7 @@
     <li class="article-item">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_concat.html">CONCAT vs CONCATENATE vs「&」徹底比較</a>
       <p class="article-summary">Excelで文字列を結合する方法を比較し、実務でどれを使うべきか整理します。</p>
@@ -501,7 +496,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_textbefore.html">TEXTBEFORE / TEXTAFTER関数</a>
       <p class="article-summary">文字列から、特定の区切り文字の前後だけを抜き出します。</p>
@@ -514,7 +509,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/latest/article_sequence.html">SEQUENCE で日付リスト自動生成</a>
       <p class="article-summary">連番、日付、月初、時間割を1セルからスピル生成する方法を図解します。</p>
@@ -529,7 +524,7 @@
       <source type="image/avif" srcset="../image/hero_functions_standard_clean-768.avif 768w, ../image/hero_functions_standard_clean-1024.avif 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
       <source media="(max-width: 600px)" type="image/webp" srcset="../image/hero_functions_standard_clean-480.webp 480w, ../image/hero_functions_standard_clean-768.webp 768w" sizes="100vw">
       <source type="image/webp" srcset="../image/hero_functions_standard_clean-768.webp 768w, ../image/hero_functions_standard_clean-1024.webp 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
-      <img alt="定番・王道関数活用特集 Excel 2016対応" decoding="async" height="576" loading="lazy" src="../image/hero_functions_standard_clean.png" width="1024">
+      <img alt="定番・王道関数活用特集 Excel 2016対応" decoding="async" height="572" loading="lazy" src="../image/hero_functions_standard_clean-1024.webp" width="1024">
     </picture>
     <div class="hero-copy">
       <div class="hero-copy-kicker">Classic Functions</div>
@@ -538,7 +533,7 @@
     </div>
   </div>
 
-  <h3 class="subcategory-heading">2. 旧式の関数（Excel 2016以前から使える王道手法）</h3>
+  <h3 class="subcategory-heading" id="shelf-standard">2. 旧式の関数（Excel 2016以前から使える王道手法）</h3>
 
   <h4>📊 集計・集計表系</h4>
 
@@ -552,7 +547,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 GROUPBY代替</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_sumifs_month_employee.html">SUMIFS関数で月別集計｜社員番号別の集計も解説</a>
@@ -562,7 +557,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 日付条件を深掘り</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_edate_eomonth_sumifs_monthly.html">EDATE・EOMONTH・SUMIFSで月別集計</a>
@@ -576,7 +571,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_index_match.html">INDEX + MATCH（Excel 2016以降対応）</a>
@@ -586,7 +581,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_vlookup.html">VLOOKUP完全ガイド — 基本から限界まで</a>
       <p class="article-summary">VLOOKUPの基本構文、よくあるエラー、列番号の落とし穴、使ってはいけない場面まで整理します。</p>
@@ -595,7 +590,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_index_match_multi.html">INDEX + MATCH + 結合キー列</a>
       <p class="article-summary">複数条件の組み合わせで検索したいとき、旧Excelでも安定して実装できます。</p>
@@ -604,7 +599,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_index_amp_match.html">A列とB列を結合して検索する方法：作業列なしのINDEX+MATCH</a>
@@ -614,7 +609,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_last_column_match.html">行の一番右にある最終列を求める方法：途中に空白があっても使える数式</a>
@@ -624,7 +619,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_first_found_right_cell.html">行の中で最初に見つけたセルの右隣を取り出す方法：空白・入力・特定の文字</a>
@@ -634,7 +629,7 @@
     <li class="article-item">
       <div class="level-bar lv-5">
         <span class="level-label">Lv.5 難しい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_index_reference_range.html">INDEX:INDEXで可変範囲を作る：SUMとMATCHで使う参照の仕組み</a>
@@ -644,7 +639,7 @@
     <li class="article-item">
       <div class="level-bar lv-6">
         <span class="level-label">Lv.6 かなり難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_index_compound_lookup.html">INDEX&amp;INDEXと複合検索：作業列なしの検索と45万行の実測</a>
@@ -654,7 +649,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_countifs_serial_number.html">複数条件に合う行だけ連番を振る方法</a>
@@ -671,7 +666,7 @@
       <source type="image/avif" srcset="../image/hero_functions_expert-768.avif 768w, ../image/hero_functions_expert-1024.avif 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
       <source media="(max-width: 600px)" type="image/webp" srcset="../image/hero_functions_expert-480.webp 480w, ../image/hero_functions_expert-768.webp 768w" sizes="100vw">
       <source type="image/webp" srcset="../image/hero_functions_expert-768.webp 768w, ../image/hero_functions_expert-1024.webp 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
-      <img alt="複合関数・マニアックテクニック" decoding="async" height="576" loading="lazy" src="../image/hero_functions_expert.png" width="1024">
+      <img alt="複合関数・マニアックテクニック" decoding="async" height="572" loading="lazy" src="../image/hero_functions_expert-1024.webp" width="1024">
     </picture>
     <div class="hero-copy">
       <div class="hero-copy-kicker">Formula Mastery</div>
@@ -684,7 +679,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 基本を図解</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_small_row_index_extract.html">① 旧ExcelでFILTER関数を代用｜ROW・SMALL・INDEX</a>
@@ -695,8 +690,8 @@
     <li class="article-item highlight">
       <div class="level-bar lv-7">
         <span class="level-label">仕組みを解説</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span><span class="tag-rare" data-rare-id="filter_alt"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_countif_extract.html">② 【FILTER代替】4つの複数抽出方式を比較</a>
       <p class="article-summary">基本を理解した次はこちら。COUNTIF、ROW、AGGREGATE、上行参照方式のメリットと速度を比較します。</p>
@@ -705,8 +700,8 @@
     <li class="article-item highlight">
       <div class="level-bar lv-7">
         <span class="level-label">仕組みを解説</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span><span class="tag-rare" data-rare-id="zip_reverse"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_zip_reverse.html">Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要</a>
       <p class="article-summary">郵便番号簿からINDEX+MATCH+MAX+LEFT+LENで最長一致検索を行う高度な関数テクニック。</p>
@@ -719,7 +714,7 @@
     <li class="article-item">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_iferror.html">IFERROR vs IFNA の使い分け</a>
@@ -729,7 +724,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-rare">💎 応用例</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_errortype.html">ERROR.TYPE による分岐</a>
@@ -739,7 +734,7 @@
     <li class="article-item">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_substitute.html">SUBSTITUTE 多段ネスト</a>
       <p class="article-summary">複数の文字置換を一気に済ませたいときの定番テクニックです。</p>
@@ -747,7 +742,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-new">🆕 新着</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_phonetic_furigana.html">PHONETIC関数でフリガナを取り出す：カタカナ・ひらがな・半角への変換</a>
@@ -757,7 +752,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_midb.html">MID / MIDB関数 — 文字数やバイト数で文字列を抽出する</a>
       <p class="article-summary">文字列の途中から指定した分だけテキストを抜き出す関数です。</p>
@@ -766,7 +761,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 COBOL連携</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_wareki_datevalue_serial.html">和暦を西暦日付へ変換｜DATEVALUE関数</a>
@@ -776,7 +771,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 日付整形</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_yyyymmdd_date_serial.html">西暦8桁YYYYMMDDを日付へ変換｜DATE関数</a>
@@ -786,7 +781,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_text_date.html">TEXT関数による和暦変換</a>
       <p class="article-summary">日付を令和表記や省略形式に変換する表示テクニックです。</p>
@@ -795,7 +790,7 @@
     <li class="article-item">
       <div class="level-bar lv-2">
         <span class="level-label">Lv.2 やさしい</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../functions/old/article_datedif.html">DATEDIFの注意点</a>
       <p class="article-summary">年齢や勤続年数の計算で便利ですが、仕様に注意が必要な関数です。</p>
@@ -804,8 +799,8 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span><span class="tag-rare" data-rare-id="volatile"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../functions/old/article_volatile.html">【要注意】揮発性関数とは？Excelが重くなるのを防ぐ</a>
       <p class="article-summary">INDIRECT・OFFSETなどの揮発性関数による再計算負荷を理解し、重いブックを防ぎます。</p>
@@ -853,19 +848,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel &times; No VBA Lab &horbar; コンテンツは随時追加中です</p>
   <p><a href="../">🏠 ホームへ戻る</a></p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

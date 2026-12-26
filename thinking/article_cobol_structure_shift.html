@@ -21,11 +21,12 @@
 <meta content="index, follow" name="robots">
 <meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_cobol_structure_shift.html">
 <meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta property="og:image:alt" content="Excel × No VBA Lab">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_cobol_structure_shift.html" rel="canonical">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261103" rel="stylesheet">
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
@@ -40,7 +41,7 @@
   "headline": "コラム：COBOL帳票処理で学んだ、固定長データを構造として読む考え方",
   "image": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg",
   "datePublished": "2026-05-24",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
@@ -52,34 +53,11 @@
       "@type": "ImageObject",
       "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"
     }
-  }
+  },
+  "description":"レガシー基幹システムが出力する「見た目重視の帳票テキスト」から、純粋な固定長データ構造を読み解く思考プロセスを掘り下げたコラムです。"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "技術の流れ",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "コラム：COBOL帳票処理とデータ構造"
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"技術の流れ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"},{"@type":"ListItem","position":3,"name":"設計思想・コラム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_cobol_structure_shift.html"}]}</script>
 <meta content="summary_large_image" name="twitter:card">
 </head>
 <body class="article-layout">
@@ -96,10 +74,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/" aria-current="true">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>設計思想・コラム</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">ホーム</a><span aria-hidden="true">&gt;</span><a href="./">技術の流れ</a><span aria-hidden="true">&gt;</span><strong>設計思想・コラム</strong></nav>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-365">Data Structure</span><span class="badge badge-column">コラム</span><span class="article-date">公開日: 2026-05-24 ｜ 更新日: 2026-11-29</span><span class="article-reading-time">📖 約11分</span></div>
+  <div class="article-meta"><span class="badge badge-365">Data Structure</span><span class="badge badge-column">コラム</span><span class="article-date">公開日: 2026-05-24 ｜ 更新日: 2026-12-24</span><span class="article-reading-time">📖 約11分</span></div>
   <h1 class="article-title">コラム：COBOL帳票処理で学んだ、固定長データを構造として読む考え方</h1>
 </div>
 
@@ -108,7 +86,7 @@
 <p>人間が読むための「見た目」と、システムが処理するための「データ構造」は、全く別の言語です。この記事では、COBOLなどのレガシーシステムが吐き出すカオスな帳票テキストの海から、純粋なデータ構造を読み解き、Excelの二次元表へと錬成するパラダイムシフトについて掘り下げます。</p>
 
 <div class="toc-box">
-  <h3 aria-level="2">この記事で扱う流れ</h3>
+  <h2>この記事で扱う流れ</h2>
   <ol>
     <li><a href="#despair">「CSVが欲しいのに、なぜか印刷プレビューのテキストが渡される」絶望</a></li>
     <li><a href="#vba-trap">「見た目」に騙されるVBAプログラマーの罠</a></li>
@@ -143,7 +121,7 @@
 </section>
 
 <section class="method-section" id="vba-trap">
-  <h3>「見た目」に騙されるVBAプログラマーの罠</h3>
+  <h2>「見た目」に騙されるVBAプログラマーの罠</h2>
   <p>VBAを知っている人なら、手作業はしません。「マクロでテキストを1行ずつ読み込んで、不要な行を消そう」と考えます。</p>
   <p>しかし、ここでも「人間の見た目」に引きずられた泥沼のコーディングが始まります。</p>
   <ul>
@@ -156,14 +134,14 @@
 </section>
 
 <section class="method-section" id="fixed-length">
-  <h3>固定長データの真実：空白には「意味」がある</h3>
+  <h2>固定長データの真実：空白には「意味」がある</h2>
   <p>この苦しみから抜け出す鍵は、「空白を区切り文字として見る」ことをやめ、「空白をデータ構造の一部として見る」ことです。これがCOBOLなどのレガシーシステムが持つ<strong>固定長データ（Fixed-Length Data）</strong>の概念です。</p>
   <p>項目の開始位置と幅は帳票仕様で決まります。仕様がバイト単位なら、文字コードも確認します。たとえばCP932では「特」は1文字で2バイトです。品名の後ろにある数量を切り出すとき、文字数で数えると開始位置がずれます。</p>
   <p>この事実に気づいたとき、テキストファイルは単なる文字の羅列から、厳格なルールを持った「グリッド（方眼紙）」に見えてきます。品名の中にスペースがあろうが、数字が右揃えになっていようが関係ありません。帳票仕様で指定された単位と位置を使えば、品名内のスペースを残して各項目を取り出せます。</p>
 </section>
 
 <section class="method-section" id="paradigm">
-  <h3>構造化へのパラダイムシフト：Power Queryによる二次元化</h3>
+  <h2>構造化へのパラダイムシフト：Power Queryによる二次元化</h2>
   <p>文字数で区切る帳票は、1行をテキストとして読み込み、Power Queryの「列の分割」で位置を指定します。先頭は0です。バイト数で区切る帳票は、元の文字コードのバイト列を項目ごとに切り出してから、同じ文字コードでテキストに戻します。</p>
   <ol>
     <li><strong>分割：</strong>上の明細例をCP932で扱う場合は、各行を先頭から12、13、19、6、9バイトの順に切り出すと、伝票番号・商品コード・品名・数量・金額に分かれます。</li>
@@ -175,12 +153,12 @@
 </section>
 
 <section class="method-section" id="rarity">
-  <h3>どれぐらいの人が気づけるか（現場での人数感）</h3>
+  <h2>どれぐらいの人が気づけるか（現場での人数感）</h2>
   <p>「見た目のレイアウト」に騙されず、テキストから純粋な「データ構造」を分離できる人はどれくらいいるのでしょうか。</p>
   <p>ここで勘違いしやすいのは、VBA経験者なら自然にこの発想へ進むわけではない、という点です。多くのVBAユーザーは、Excel内の転記、印刷、集計、CSV取込、ファイル処理までは覚えても、Power Queryや固定長データの分解までは学ばないことが多いです。</p>
   <p>VBAは「手順を動かす」発想に強い一方、固定長データの分解は「見た目を捨てて、文字位置やバイト位置で構造を読む」発想です。ここは同じExcel周辺スキルでも、かなり別系統の能力です。</p>
   <div class="table-wrapper">
-    <table>
+    <table><caption class="sr-only">どれぐらいの人が気づけるか（現場での人数感）（状態・できること・現場での人数感）</caption>
       <thead>
         <tr>
           <th scope="col">状態</th>
@@ -217,7 +195,7 @@
 </section>
 
 <section class="method-section">
-  <h3>結論：一番汚いデータが、最も美しいデータ構造を教えてくれた</h3>
+  <h2>結論：一番汚いデータが、最も美しいデータ構造を教えてくれた</h2>
   <p>「今どきCSVも吐き出せない古いシステムなんて」と文句を言うのは簡単です。しかし、その「一番汚い、人間向けの印刷データ」と格闘した経験こそが、データ構造に対する深い理解を育ててくれます。</p>
   <p>空白には意味がある。飾り線はただのノイズである。行には種類（ヘッダー、明細、フッター）がある。これらを見極め、Power Queryというメスで切り分ける技術を身につけたとき、あなたはどんなシステムからどんな形のデータを出力されても、恐れることなく美しい二次元表へと錬成できるようになります。</p>
 </section>
@@ -251,13 +229,10 @@
     <div class="footer-info">
       <p class="footer-copyright">&copy; Excel &times; No VBA Lab</p>
     </div>
-    <ul class="footer-links">
-      <li><a href="../about.html">運営者情報</a></li>
-      <li><a href="../disclaimer.html">免責事項</a></li>
-      <li><a href="../privacy.html">プライバシーポリシー</a></li>
-    </ul>
   </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

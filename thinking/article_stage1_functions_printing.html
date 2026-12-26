@@ -16,6 +16,7 @@
 <meta content="段階1：VLOOKUP、印刷、データ整形でExcelの便利さに気づく時期｜Excel &times; No VBA Lab" property="og:title">
 <meta content="Excelが単なる入力表から、検索・整形・印刷を効率化する道具に変わる最初の段階を整理します。" property="og:description">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta property="og:image:alt" content="Excel × No VBA Lab">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage1_functions_printing.html" property="og:url">
 <meta content="article" property="og:type">
 <meta content="Excel × No VBA Lab" property="og:site_name">
@@ -24,8 +25,8 @@
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage1_functions_printing.html" rel="canonical">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261103" rel="stylesheet">
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
@@ -46,20 +47,11 @@
     "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}
   },
   "datePublished": "2026-05-23",
-  "dateModified": "2026-12-18"
+  "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type": "ListItem", "position": 2, "name": "技術の流れ", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"},
-    {"@type": "ListItem", "position": 3, "name": "段階1：VLOOKUP、印刷、データ整形でExcelの便利さに気づく時期"}
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"技術の流れ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"},{"@type":"ListItem","position":3,"name":"段階1","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage1_functions_printing.html"}]}</script>
 <meta content="summary_large_image" name="twitter:card">
 </head>
 <body class="article-layout">
@@ -76,10 +68,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/" aria-current="true">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>段階1</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">ホーム</a><span aria-hidden="true">&gt;</span><a href="./">技術の流れ</a><span aria-hidden="true">&gt;</span><strong>段階1</strong></nav>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-all">基礎</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-12-18</span><span class="article-reading-time">📖 約6分</span></div>
+  <div class="article-meta"><span class="badge badge-all">基礎</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-12-24</span><span class="article-reading-time">📖 約6分</span></div>
   <h1 class="article-title">段階1：VLOOKUP、印刷、データ整形でExcelの便利さに気づく時期</h1>
 </div>
 
@@ -88,7 +80,7 @@
 <p>この段階は地味です。まだ自動化という言葉は出てきません。けれど、実務ではかなり大きい。なぜなら、ここで初めて「人が探す」「人が直す」「人が整える」という作業を、関数や印刷設定に少しずつ任せられるようになるからです。</p>
 
 <div class="toc-box">
-  <h3 aria-level="2">この記事で扱う流れ</h3>
+  <h2>この記事で扱う流れ</h2>
   <ol>
     <li><a href="#shift">入力する人から、整える人へ変わる</a></li>
     <li><a href="#lookup">VLOOKUPで表同士がつながる</a></li>
@@ -113,7 +105,7 @@
 </section>
 
 <section class="method-section" id="lookup">
-  <h3>最初に効くのはVLOOKUP</h3>
+  <h2>最初に効くのはVLOOKUP</h2>
   <p>多くの人にとって、最初の衝撃はVLOOKUPです。コードを入力すると商品名が返る。社員番号を入力すると氏名や部署が返る。手で探していたものが、自動で引けるようになる。</p>
   <p>この段階で、Excelが「表を作る道具」ではなく「表同士をつなぐ道具」だと分かります。これはかなり大きい発見です。入力表、商品マスタ、社員マスタ、単価表、部署一覧。それぞれ別々だった表が、キーを通してつながります。</p>
   <p>最初は、VLOOKUPの列番号を数えるだけでも大変です。検索値が左端にないと動かない、完全一致にしないと危ない、列を挿入すると結果がズレる。こういうつまずきも含めて、表の構造を意識し始めます。</p>
@@ -128,7 +120,7 @@
 </section>
 
 <section class="method-section" id="print">
-  <h3>印刷と差し込み印刷で、実務感が一気に出る</h3>
+  <h2>印刷と差し込み印刷で、実務感が一気に出る</h2>
   <p>関数と同じくらい大きいのが、印刷設定です。印刷範囲、改ページ、ヘッダー、余白、拡大縮小。これを理解すると、Excelは画面上の表ではなく、帳票や配布物を作る道具になります。</p>
   <p>現場では「画面上で正しい」だけでは足りません。きれいに1ページに収まる。部署ごとにページが分かれる。提出先が見やすい。印刷したときに罫線や見出しが崩れない。ここまでできて、初めて実務で使えるExcelになります。</p>
   <p>さらにWordの差し込み印刷まで使えるようになると、宛名ラベル、案内文、封筒、一覧表の作成が一気に楽になります。Excelをデータベースとして使い、Wordを出力先として使う。ここで、Excelが他のOfficeアプリとつながる感覚も少し出てきます。</p>
@@ -136,7 +128,7 @@
 </section>
 
 <section class="method-section" id="text">
-  <h3>MIDやIFERRORに触れると、データの汚れが見えてくる</h3>
+  <h2>MIDやIFERRORに触れると、データの汚れが見えてくる</h2>
   <p>次に出てくるのが、文字列の整形です。商品コードの先頭だけ取りたい。固定長の文字列から日付だけ抜きたい。住所から都道府県だけ分けたい。CSVから取り込んだ値の前後に空白が混じっている。</p>
   <p>ここでLEFT、MID、RIGHT、FIND、SUBSTITUTE、TRIMなどに触れます。最初は「文字を切り出す関数」として覚えますが、実務で使っているうちに、データは最初からきれいではないと気づきます。</p>
   <p>IFERRORもこの時期に効きます。VLOOKUPで見つからないとエラーになる。文字列の位置が見つからないとエラーになる。割り算で0除算になる。こうしたエラーをどう見せるか、どう止めるかを考え始めると、Excelは少しだけ設計に近づきます。</p>
@@ -147,7 +139,7 @@
 </section>
 
 <section class="method-section" id="index-match">
-  <h3>INDEX + MATCHに触れると、少し上の世界が見える</h3>
+  <h2>INDEX + MATCHに触れると、少し上の世界が見える</h2>
   <p>VLOOKUPの「左側を検索できない」「列番号がズレると壊れる」という弱点に気づくと、INDEX + MATCHに進みます。ここに来ると、かなりExcelができる人の雰囲気が出てきます。</p>
   <p>INDEXは範囲の中から指定位置の値を返す。MATCHは値が何番目にあるかを返す。2つを組み合わせると、列番号を固定で数えなくても、検索結果を取り出せます。</p>
   <div class="code-block" data-lang="excel">
@@ -158,12 +150,12 @@
 </section>
 
 <section class="method-section" id="what-can-do">
-  <h3>この段階でできるようになること</h3>
+  <h2>この段階でできるようになること</h2>
   <p>段階1は、まだ自動化の段階ではありません。それでも、実務でははっきり景色が変わります。入力された値をそのまま並べる人から、データを探し、整え、帳票として出せる人へ変わるからです。</p>
   <p>この時期にできるようになることは、次の段階の土台になります。VBAに進む人も、Power Queryに進む人も、まずここで「表は構造を持っている」「キーがあれば表はつながる」「データは汚れている」「画面で正しいだけでは実務にならない」という感覚を身につけます。</p>
   <p>ただし、ここに到達しても、最初から関数を組み合わせて最適化できるわけではありません。VLOOKUPやINDEX + MATCHの研修を受けても、自力で実務の式を完成できないことは普通にあります。それでも無駄ではありません。大きいのは、「これは検索関数で対処できそうだ」「マスタやキーを見れば何か分かりそうだ」と気づけることです。</p>
   <div class="table-wrapper">
-    <table>
+    <table><caption class="sr-only">この段階でできるようになること</caption>
       <thead>
         <tr>
           <th scope="col">できるようになること</th>
@@ -203,12 +195,12 @@
 </section>
 
 <section class="method-section" id="rarity">
-  <h3>どれぐらいの人ができるか</h3>
+  <h2>どれぐらいの人ができるか</h2>
   <p>この段階の難しさは、資格や肩書きでは測りにくいです。VLOOKUPを知っている人はいても、業務に合わせて安全に組める人は一気に減ります。INDEX + MATCH、MID、IFERROR、印刷設定、差し込み印刷まで一通り使える人となると、一般事務の中ではかなり少数派です。</p>
   <p>もちろん職場によって差はあります。Excelが強い部署なら珍しくないかもしれません。一方で、紙中心、基幹システム中心、入力作業中心の部署では、部署内に1人いるだけでかなり頼られることもあります。</p>
   <p>体感としては、SUMや罫線までなら多くの人ができます。VLOOKUPを実務で安定して使える人になると一段減り、INDEX + MATCH、文字列整形、差し込み印刷まで自然に組み合わせられる人はさらに少なくなります。</p>
   <div class="table-wrapper">
-    <table>
+    <table><caption class="sr-only">どれぐらいの人ができるか（状態・できること・現場での見え方）</caption>
       <thead>
         <tr>
           <th scope="col">状態</th>
@@ -298,18 +290,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式・参考:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999" rel="noopener" target="_blank">LET公式説明</a><a href="https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759" rel="noopener" target="_blank">FILTER公式説明</a><a href="https://support.microsoft.com/en-us/office/dynamic-array-formulas-and-spilled-array-behavior-205c6b06-03ba-4151-89a1-87a7eb36e531" rel="noopener" target="_blank">動的配列とスピル動作</a><a href="https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-tips-for-optimizing-performance-obstructions" rel="noopener" target="_blank">Excelパフォーマンス最適化</a><a href="https://www.excelcampus.com/functions/whole-column-references/" rel="noopener" target="_blank">Excel Campus全列参照実験</a><a href="https://fastexcel.wordpress.com/2015/12/12/excel-full-column-references-and-used-range-good-idea-or-bad-idea/" rel="noopener" target="_blank">FastExcel全列参照実験</a><a href="../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">お問い合わせ (Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab &horbar; コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

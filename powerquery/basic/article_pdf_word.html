@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_word.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -35,12 +35,12 @@
     .xdemo-note-warn{font-size:.85em;color:#444;margin-top:10px;padding:10px 15px;background:#fff8e1;border-left:4px solid #ffc107;line-height:1.75}
     .xdemo-note-fire{font-size:.85em;color:#444;margin-top:10px;padding:10px 15px;background:#fce4ec;border-left:4px solid #e53935;line-height:1.75}
     .toc-box{background:#f5f8ff;border:1px solid #c5cae9;border-radius:8px;padding:18px 24px;margin:24px 0}
-    .toc-box h3{margin:0 0 10px;font-size:1em;color:#1565c0}
+    .toc-box :is(h2,h3){margin:0 0 10px;font-size:1em;color:#1565c0}
     .toc-box ol{margin:0;padding-left:1.4em;line-height:2}
     .toc-box a{text-decoration:none;color:#1565c0}
     .toc-box a:hover{text-decoration:underline}
     .scenario-box{background:#f9fbe7;border:1px solid #c5e1a5;border-radius:8px;padding:18px 22px;margin:20px 0}
-    .scenario-box h4{margin:0 0 8px;color:#558b2f}
+    .scenario-box :is(h3,h4){margin:0 0 8px;color:#558b2f}
     .diff-table{border-collapse:collapse;font-size:.88em;margin:20px 0;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.1)}
     .diff-table th,.diff-table td{border:1px solid #ddd;padding:11px 14px;text-align:center}
     .diff-table th{background-color:#455a64;color:#fff;font-weight:700}
@@ -56,7 +56,7 @@
     .flow-arrow{font-size:1.2rem;color:#888}
 
     .before-after{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}
-    .ba-card{flex:1;min-width:280px;border:2px solid #d0d0d0;border-radius:8px;overflow:hidden}
+    .ba-card{flex:1;min-width:min(100%,280px);border:2px solid #d0d0d0;border-radius:8px;overflow:hidden}
     .ba-header{padding:10px 16px;font-weight:700;font-size:.82rem;color:#fff}
     .ba-header.before{background:#c62828}
     .ba-header.after{background:#2e7d32}
@@ -74,8 +74,10 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-11-04", "headline":"旧式：WordでPDFを開いてExcelに取り込む方法― PDF Reflow機能を使った手順・整形テクニック・限界まで ―","description":"WordでPDFを開き、表を確認・修正してExcelへ貼り付ける方法を、手順・コツ・限界まで解説。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_word.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-24", "headline":"旧式：WordでPDFを開いてExcelに取り込む方法― PDF Reflow機能を使った手順・整形テクニック・限界まで ―","description":"WordでPDFを開き、表を確認・修正してExcelへ貼り付ける方法を、手順・コツ・限界まで解説。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_word.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -97,23 +99,23 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../powerquery/">パワークエリ</a><span>&gt;</span>
-<a href="article_pdf_overview.html">PDF取得テクニック</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span>
+<a href="article_pdf_overview.html">PDF取得テクニック</a><span aria-hidden="true">&gt;</span>
 <strong>Word変換（旧式）</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Word 2013〜</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">旧式：WordでPDFを開いてExcelに取り込む方法<br><span style="font-size:.55em;font-weight:400;color:#666;">&horbar; PDF Reflow機能を使った手順・整形テクニック・限界まで &horbar;</span></h1>
 </div>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-overview">この方法の概要と前提条件</a></li>
 <li><a href="#sec-flow">全体フロー</a></li>
@@ -227,10 +229,10 @@
       ========================================================== -->
 <section class="method-section" id="sec-trouble">
 <h2>【7】よくある問題と対処法</h2>
-<table class="diff-table">
+<table class="diff-table"><caption class="sr-only">【7】よくある問題と対処法</caption>
 <tr>
-<th class="w-30">問題</th>
-<th style="width:70%">原因と対処法</th>
+<th scope="col" class="w-30">問題</th>
+<th scope="col" style="width:70%">原因と対処法</th>
 </tr>
 <tr>
 <td class="col-item">1つのセルに複数列のデータが入ってしまう</td>
@@ -256,14 +258,14 @@
 <section class="method-section" id="sec-example">
 <h2>【8】実践例：請求書PDFからデータを取得する</h2>
 <div class="scenario-box">
-<h4 aria-level="3">シナリオ：取引先から届いた請求書PDF（3ページ、明細行50行）をExcelに取り込む</h4>
+<h3>シナリオ：取引先から届いた請求書PDF（3ページ、明細行50行）をExcelに取り込む</h3>
 </div>
 <div class="before-after">
 <div class="ba-card">
 <div class="ba-header before">Before：PDFの状態</div>
 <div class="ba-body">
-<table class="sample-grid">
-<tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th></tr>
+<table class="sample-grid"><caption class="sr-only">シナリオ：取引先から届いた請求書PDF（3ページ、明細行50行）をExcelに取り込む</caption>
+<tr><th scope="col">品名</th><th scope="col">数量</th><th scope="col">単価</th><th scope="col">金額</th></tr>
 <tr><td>A4コピー用紙</td><td>10</td><td>&yen;350</td><td>&yen;3,500</td></tr>
 <tr><td>ボールペン黒</td><td>50</td><td>&yen;80</td><td>&yen;4,000</td></tr>
 <tr><td colspan="4" style="color:#aaa;text-align:center">&hellip;（計50行、3ページにまたがる）</td></tr>
@@ -273,8 +275,8 @@
 <div class="ba-card">
 <div class="ba-header after">After：Excelに取り込んだ状態</div>
 <div class="ba-body">
-<table class="sample-grid">
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<table class="sample-grid"><caption class="sr-only">シナリオ：取引先から届いた請求書PDF（3ページ、明細行50行）をExcelに取り込む（表2）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr>
 <tr><td class="row-num">1</td><td>品名</td><td>数量</td><td>単価</td><td>金額</td></tr>
 <tr><td class="row-num">2</td><td>A4コピー用紙</td><td>10</td><td>350</td><td>3500</td></tr>
 <tr><td class="row-num">3</td><td>ボールペン黒</td><td>50</td><td>80</td><td>4000</td></tr>
@@ -298,8 +300,8 @@
 <section class="method-section" id="sec-limit">
 <h2>【9】この方法の限界</h2>
 <p>Word変換はPDFデータ取得の最初の手段として長く使われてきましたが、以下の明確な限界があります。</p>
-<table class="diff-table">
-<tr><th class="w-25">限界</th><th style="width:75%">詳細</th></tr>
+<table class="diff-table"><caption class="sr-only">【9】この方法の限界</caption>
+<tr><th scope="col" class="w-25">限界</th><th scope="col" style="width:75%">詳細</th></tr>
 <tr><td class="col-item">再現性が低い</td><td class="text-left">同じPDFでもWord変換のたびに微妙に異なる結果になることがある。再現性のある処理パイプラインを構築できない。</td></tr>
 <tr><td class="col-item">自動化できない</td><td class="text-left">毎回手作業（Word&rarr;コピー&rarr;Excel&rarr;整形）が必要。VBAで自動化することは技術的に可能だが複雑。</td></tr>
 <tr><td class="col-item">複数テーブルの扱いが困難</td><td class="text-left">1つのPDFに複数の異なる表がある場合、どの表がどのデータかを目視で判断して個別にコピーする必要がある。</td></tr>
@@ -330,19 +332,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

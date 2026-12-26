@@ -20,15 +20,16 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_excel_diet_emergency.html" property="og:url">
 <meta content="Excel &times; No VBA Lab" property="og:site_name">
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excelの処理速度を改善する">
 <meta content="summary_large_image" name="twitter:card">
 <meta content="「Excelが重い・落ちる・開かない」ときの緊急ダイエットマニュアル" name="twitter:title">
 <meta content="データは数百行なのにファイルが数十MBに肥大化して固まる……そんなExcelファイルをVBAなしで手動軽量化する3大テクニックを徹底解説。" name="twitter:description">
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" name="twitter:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp" name="twitter:image">
 <meta content="index, follow" name="robots">
 
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
@@ -40,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-10-07",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "「Excelが重い・落ちる・開かない」ときの緊急ダイエットマニュアル：UsedRangeリセット・ゴースト図形削除・条件付き書式整理",
   "description": "数十MBまで肥大化して開くだけで固まる・スクロールバーが米粒大になったExcelファイルを、VBAを使わずに手動で軽量化する3つの緊急処置マニュアル。使用済みセル範囲のリセット、ゴースト図形一括削除、重複・分裂した条件付き書式の整理手順を具体例付きで解説します。",
   "mainEntityOfPage": {
@@ -54,10 +55,11 @@
   "publisher": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
-  }
+  },
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp"
 }
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度・最適化","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"緊急ダイエットマニュアル","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_excel_diet_emergency.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-speed"},{"@type":"ListItem","position":4,"name":"緊急ダイエットマニュアル","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_excel_diet_emergency.html"}]}</script>
 </head>
 
 <body class="article-layout">
@@ -76,23 +78,34 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-  <div class="breadcrumb">
-    <a href="../../">ホーム</a><span>&gt;</span>
-    <a href="../../others/">現場実務ラボ</a><span>&gt;</span>
-    <a href="../../others/">計算速度・最適化</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+    <a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
+    <a href="../../others/#shelf-speed">計算速度</a><span aria-hidden="true">&gt;</span>
     <strong>緊急ダイエットマニュアル</strong>
-  </div>
+  </nav>
 
   <article class="article-body">
     <div class="article-header">
       <div class="article-meta">
         <span class="badge badge-all">Excel 2016以降対応 (2016〜365)</span>
         <span class="badge badge-level">Lv.2 実務必須</span>
-        <span class="article-date">公開日: 2026-09-15 ｜ 更新日: 2026-11-04</span>
+        <span class="article-date">公開日: 2026-10-07 ｜ 更新日: 2026-12-24</span>
       </div>
       <h1 class="article-title">「Excelが重い・落ちる・開かない」ときの緊急ダイエットマニュアル</h1>
       <p class="article-summary">データは数百行しかないのにファイルサイズが30MB超、開くだけで固まる、スクロールバーのつまみが極小化して操作できない……そんな「ゾンビ化したExcelファイル」を、VBAを使わずに手動の標準機能だけで数十MB &rarr; 数百KBまで小さくできる場合もある、3つの軽量化の方法を解説します。</p>
     </div>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<ol>
+<li><a href="#sec-1">まずは原因診断：あなたのファイルはどの症状？</a></li>
+<li><a href="#step1">【処方箋1】使用済みセル範囲（UsedRange）の初期化</a></li>
+<li><a href="#step2">【処方箋2】非表示の「ゴースト図形・透明オブジェクト」を一括駆除</a></li>
+<li><a href="#step3">【処方箋3】重複・分裂した「条件付き書式」の断片化を修復する</a></li>
+<li><a href="#sec-5">【最後の切り札】それでも軽くならないときの奥の手と「.xlsb化」の賢い付き合い方</a></li>
+<li><a href="#sec-6">まとめ：重いファイルを軽くする処置チェックシート</a></li>
+</ol>
+</details>
 
     <!-- 記事の位置づけ -->
     <aside class="article-context-box" aria-labelledby="diet-context-title">
@@ -111,16 +124,16 @@
 
     <!-- 診断チェックリスト -->
     <section class="method-section">
-      <h2>🔍 まずは原因診断：あなたのファイルはどの症状？</h2>
+      <h2 id="sec-1">🔍 まずは原因診断：あなたのファイルはどの症状？</h2>
       <p>実務でファイルが重くなる原因の95%以上は、数式の多さではなく<strong>「見えないゴミデータの蓄積」</strong>です。以下の3大症状のうち、当てはまるものをチェックしてください。</p>
 
       <div class="table-responsive">
-        <table class="roadmap-table">
+        <table class="roadmap-table"><caption class="sr-only">まずは原因診断：あなたのファイルはどの症状？</caption>
           <thead>
             <tr>
-              <th>症状</th>
-              <th>ファイル内で起きていること</th>
-              <th>処方箋</th>
+              <th scope="col">症状</th>
+              <th scope="col">ファイル内で起きていること</th>
+              <th scope="col">処方箋</th>
             </tr>
           </thead>
           <tbody>
@@ -322,24 +335,24 @@
 
     <!-- 【番外編】最後の切り札 -->
     <section class="method-section">
-      <h2>【最後の切り札】それでも軽くならないときの奥の手と「.xlsb化」の賢い付き合い方</h2>
+      <h2 id="sec-5">【最後の切り札】それでも軽くならないときの奥の手と「.xlsb化」の賢い付き合い方</h2>
       <p>上記3つの処方箋を行ってもまだ重い場合、ファイルの奥底にあるスタイル情報や壊れたXMLキャッシュが残っている可能性があります。その場合の対処法と、<strong>巷で知られる「.xlsb（バイナリ保存）」の強力なメリットおよび慎重に扱うべき理由</strong>を解説します。</p>
 
       <div class="method-card" style="border-left:4px solid #2980b9;">
         <div class="method-card-title method-card-title-blue">💡 なぜ高速化でき、サイズが小さいのか？ 技術的メカニズム（実はどちらも「ZIP形式」！）</div>
         <p>「なぜ .xlsb はファイルサイズが小さく、起動が速いのか？」「ZIP圧縮の仕組みが関係しているのでは？」という疑問は、<strong>まさにExcelのファイル構造の核心（大正解）を突いています。</strong></p>
 
-        <h4>1. 実は .xlsx も .xlsb も「中身はZIPアーカイブ」で同じ！</h4>
+        <h3>1. 実は .xlsx も .xlsb も「中身はZIPアーカイブ」で同じ！</h3>
         <p>試しに、手元の <code>.xlsx</code> や <code>.xlsb</code> の拡張子を <code>.zip</code> に書き換えて右クリックで解凍（展開）してみてください。どちらも普通にフォルダとして展開され、中に複数のファイルが格納されていることが分かります。</p>
         <p>どちらも「複数の内部ファイルをZIPアルゴリズム（Deflate）で1つに圧縮したアーカイブ」であるという点では全く同じです。では、決定的な違いは何かというと、<strong>「ZIPの中に詰め込まれている中身のデータ形式」</strong> にあります。</p>
 
         <div class="table-responsive">
-          <table class="roadmap-table">
+          <table class="roadmap-table"><caption class="sr-only">1. 実は .xlsx も .xlsb も「中身はZIPアーカイブ」で同じ！</caption>
             <thead>
               <tr>
-                <th>比較項目</th>
-                <th>通常の .xlsx</th>
-                <th>バイナリ形式 .xlsb</th>
+                <th scope="col">比較項目</th>
+                <th scope="col">通常の .xlsx</th>
+                <th scope="col">バイナリ形式 .xlsb</th>
               </tr>
             </thead>
             <tbody>
@@ -372,21 +385,21 @@
           </table>
         </div>
 
-        <h4>2. 初回起動と保存が速くなる理由：XMLパース処理が「ゼロ」になる</h4>
+        <h3>2. 初回起動と保存が速くなる理由：XMLパース処理が「ゼロ」になる</h3>
         <p>巨大な <code>.xlsx</code> を開くときに時間がかかる最大の原因は、ZIP解凍ではなく<strong>「膨大なXMLテキストの構文解析（パース）とデータ型変換」</strong>です。Excelは開くたびに、何千万文字ものタグを1文字ずつ読み、「これは文字列か数値か」「どのセル番地か」「共有文字列の何番目を参照しているか」をCPUをフル回転させて解析し直しています。</p>
         <p>一方、<code>.xlsb</code> はこの<strong>「XMLテキスト解析」の工程が不要</strong>になります。解凍したバイナリをそのままメモリ（RAM）へダイレクトに流し込むだけで開くため、最初のExcel立ち上げや保存時間が短くなることがあります。</p>
 
-        <h4>3. なぜ「大幅に小さくなる時」と「ほぼ減らない時」があるのか？（30,000KBの実例比較）</h4>
+        <h3>3. なぜ「大幅に小さくなる時」と「ほぼ減らない時」があるのか？（30,000KBの実例比較）</h3>
         <p>ZIP形式で保存されている以上、ファイルサイズがどれくらい縮むかは<strong>「ファイルの中に何が詰まっているか（データの性質）」</strong>によって天と地ほどの差が出ます。ZIP圧縮には「同じパターンの繰り返しは極限まで縮むが、すでに圧縮されたデータは1バイトも縮まない」という性質があるためです。</p>
         <p>たとえば、<strong>30,000KB（約30MB）まで肥大化したExcelファイル</strong>に対処した場合、原因によって以下のように結果が激変します：</p>
 
         <div class="table-responsive">
-          <table class="roadmap-table">
+          <table class="roadmap-table"><caption class="sr-only">3. なぜ「大幅に小さくなる時」と「ほぼ減らない時」があるのか？（30,000KBの実例比較）</caption>
             <thead>
               <tr>
-                <th>肥大化の主な原因</th>
-                <th>30,000KBのファイルはどう変わるか？</th>
-                <th>変化の理由とZIP圧縮の特性</th>
+                <th scope="col">肥大化の主な原因</th>
+                <th scope="col">30,000KBのファイルはどう変わるか？</th>
+                <th scope="col">変化の理由とZIP圧縮の特性</th>
               </tr>
             </thead>
             <tbody>
@@ -427,11 +440,11 @@
           </table>
         </div>
 
-        <h4>4. 「数式の繰り返し」や「同じ文字列」はZIPでどうなる？ xlsbで縮むファイル・縮まないファイル</h4>
+        <h3>4. 「数式の繰り返し」や「同じ文字列」はZIPでどうなる？ xlsbで縮むファイル・縮まないファイル</h3>
         <p>「同じ数式を何万行もコピーしている場合や、同じ単語が並んでいる表はZIP圧縮に強いのか？」という点も、非常に重要なExcelの内部仕様が関係しています。</p>
 
         <div class="method-card" style="background:#f8fafc;border:1px solid #cbd5e1;">
-          <h5 style="margin-top:0;color:#1e3a8a;">① 繰り返される数式や同じ文字列は、.xlsx の時点で猛烈に圧縮されている</h5>
+          <h4 style="margin-top:0;color:#1e3a8a;">① 繰り返される数式や同じ文字列は、.xlsx の時点で猛烈に圧縮されている</h4>
           <ul>
             <li><strong>同じ数式の下方向コピー（共有数式）：</strong><br>
               <code>=VLOOKUP(A2, マスタ!$A$1:$Z$1000, 5, FALSE)</code> を10万行下にコピーした場合、Excel内部では「この数式を下の範囲も共有する（共有数式）」というコンパクトなXMLタグで記録されるか、同一の式が並びます。ZIPアルゴリズム（Deflate/LZ77）は「同じ文字列パターンの繰り返し」を極限まで小さく圧縮するため、<strong>数式が10万行あっても数式自体のファイル容量は驚くほど小さくなります（90%以上圧縮）。</strong>
@@ -441,14 +454,14 @@
             </li>
           </ul>
 
-          <h5 style="color:#1e3a8a;margin-top:16px;">② そのうえで「.xlsb化でさらに激変するファイル」と「あまり縮まないファイル」の決定的な差</h5>
+          <h4 style="color:#1e3a8a;margin-top:16px;">② そのうえで「.xlsb化でさらに激変するファイル」と「あまり縮まないファイル」の決定的な差</h4>
           <div class="table-responsive">
-            <table class="roadmap-table">
+            <table class="roadmap-table"><caption class="sr-only">② そのうえで「.xlsb化でさらに激変するファイル」と「あまり縮まないファイル」の決定的な差</caption>
               <thead>
                 <tr>
-                  <th>ファイル内のデータ傾向</th>
-                  <th>.xlsb にしたときの効果</th>
-                  <th>理由（なぜ差が出るのか？）</th>
+                  <th scope="col">ファイル内のデータ傾向</th>
+                  <th scope="col">.xlsb にしたときの効果</th>
+                  <th scope="col">理由（なぜ差が出るのか？）</th>
                 </tr>
               </thead>
               <tbody>
@@ -517,7 +530,7 @@
 
     <!-- まとめチェックシート -->
     <section class="method-section">
-      <h2>📋 まとめ：重いファイルを軽くする処置チェックシート</h2>
+      <h2 id="sec-6">📋 まとめ：重いファイルを軽くする処置チェックシート</h2>
       <div class="xdemo-note-good">
         <ul style="margin:0;padding-left:1.2rem;line-height:2;">
           <li>✅ <strong>まずコピー：</strong>元ファイルではなく必ずバックアップコピーで作業する</li>
@@ -534,7 +547,7 @@
     <section class="related-articles-section" style="margin-top:40px;border-top:2px dashed #ccc;padding-top:20px;">
       <h2><span class="icon">🔗</span> 関連する実務・速度改善記事</h2>
       <div style="background:#f5f8ff;padding:15px;border-radius:8px;margin-top:15px;">
-        <h4 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;" aria-level="3">現場実務・パフォーマンス改善</h4>
+        <h3 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">現場実務・パフォーマンス改善</h3>
         <ul style="line-height:1.8;">
           <li><a href="article_01_lookup_speed.html">検索関数の速度と参照範囲：VLOOKUP・INDEX+MATCH・XLOOKUPを比較</a></li>
           <li><a href="article_02_formula_techniques.html">数式テクニックで計算負荷を落とす実践手法</a></li>
@@ -554,18 +567,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

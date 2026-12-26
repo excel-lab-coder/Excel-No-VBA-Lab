@@ -2,7 +2,9 @@
 (() => {
   function openTarget() {
     if (!location.hash) return;
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
     if (!target) return;
     let wasClosed = false;
     for (let node = target; node; node = node.parentElement) {
@@ -16,17 +18,17 @@
 
 // Keep the image link usable when JavaScript or <dialog> is unavailable.
 (() => {
-  const links = document.querySelectorAll('.word-guide .article-screenshot a');
+  const links = document.querySelectorAll('.article-screenshot a');
   if (!links.length || !window.HTMLDialogElement) return;
 
   const viewer = document.createElement('dialog');
-  viewer.className = 'word-image-viewer';
+  viewer.className = 'article-image-viewer';
   viewer.setAttribute('aria-label', '操作画像の拡大表示');
-  viewer.innerHTML = '<div class="word-image-toolbar"><button type="button" data-fit>画面に合わせる</button><button type="button" data-original aria-pressed="false">原寸で読む</button><a target="_blank" rel="noopener">画像を別タブで開く</a><button type="button" data-close autofocus>閉じる</button></div><p class="word-image-description"></p><div class="word-image-scroll" tabindex="0" aria-label="操作画像。原寸表示では縦横にスクロールできます"><img alt=""></div>';
+  viewer.innerHTML = '<div class="article-image-toolbar"><button type="button" data-fit>画面に合わせる</button><button type="button" data-original aria-pressed="false">原寸で読む</button><a target="_blank" rel="noopener">画像を別タブで開く</a><button type="button" data-close autofocus>閉じる</button></div><p class="article-image-description"></p><div class="article-image-scroll" tabindex="0" aria-label="操作画像。原寸表示では縦横にスクロールできます"><img alt=""></div>';
   document.body.append(viewer);
   const photo = viewer.querySelector('img');
-  const scroll = viewer.querySelector('.word-image-scroll');
-  const caption = viewer.querySelector('.word-image-description');
+  const scroll = viewer.querySelector('.article-image-scroll');
+  const caption = viewer.querySelector('.article-image-description');
   const original = viewer.querySelector('[data-original]');
   const fit = viewer.querySelector('[data-fit]');
   let opener;

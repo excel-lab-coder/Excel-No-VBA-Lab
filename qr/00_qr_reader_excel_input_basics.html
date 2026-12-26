@@ -24,11 +24,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="robots" content="index, follow">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../common.css?v=20261103">
-    <link rel="stylesheet" href="../article.css?v=20261201">
+    <link rel="stylesheet" href="../common.css?v=2d2f9c0d44">
+    <link rel="stylesheet" href="../article.css?v=da1d160320">
 
     <script type="application/ld+json">
     {
@@ -45,43 +42,22 @@
             "name": "Excel × No VBA Lab"
         },
         "datePublished": "2026-05-14",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-24",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/00_qr_reader_excel_input_basics.html"
-        }
+        },
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp"
     }
     </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Excel × No VBA Lab",
-                "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "QR Automation Lab",
-                "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "QRリーダーでExcel入力を自動化する仕組み"
-            }
-        ]
-    }
-    </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"QR Automation Lab","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"},{"@type":"ListItem","position":3,"name":"⓪ 仕組みの入門","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/00_qr_reader_excel_input_basics.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp" property="og:image">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:alt" content="ExcelとQRリーダーを連携する">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
-<body class="article-layout">
+<body>
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">本文へ移動</a>
 
@@ -90,7 +66,6 @@
             <a class="site-logo" href="../">Excel × No VBA Lab</a>
             <nav class="site-nav" aria-label="サイト内ナビゲーション">
                 <a href="../#home">ホーム</a>
-                <a href="../qr/">QR Automation</a>
                 <a href="./">QR総合ガイド</a>
             </nav>
         </div>
@@ -124,7 +99,7 @@
 </details>
 
                     <p class="article-summary" data-seo-lead>QRリーダーは、QRコードの内容を「キーボードで打った文字」としてPCへ送れます。Excelで作ったQR用データと、QRリーダー本体のキー送信設定を組み合わせることで、VBA・マクロ・RPA・PowerShellを使わずに入力作業を自動化できます。</p>
-                    <div class="article-updated">最終更新日：2026年12月17日</div>
+                    <div class="article-updated">最終更新日：2026年12月24日</div>
                 </header>
 <details class="auto-toc" open><summary>目次（10項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">✅ この記事の結論</a></li><li><a href="#sec-2">🎯 この記事が対象にする人</a></li><li><a href="#sec-3">↵ Enter / Tab の共通整理</a></li><li><a href="#sec-4">⌨️ VBAなしで動く理由</a></li><li><a href="#sec-5">🧩 Excel側で作るQR用データ</a></li><li><a href="#sec-6">📱 スマホ読み取りと業務用QRリーダーの違い</a></li><li><a href="#sec-7">🔍 最初に確認する順番</a></li><li><a href="#sec-8">⚠️ よくある勘違い</a></li><li><a href="#sec-9">🧭 次に読む記事</a></li><li><a href="#sec-10">🛡️ 運用前の注意</a></li></ol></nav></details>
 
@@ -142,11 +117,11 @@
                 <section class="method-section">
                     <h2 id="sec-2"><span class="icon">🎯</span> この記事が対象にする人</h2>
                     <p>このページは、QRリーダーによる入力自動化を初めて検討する人向けの入口です。すでにQRリーダーを持っている人も、これから購入する人も、まず「なぜExcelだけで入力が動くように見えるのか」を確認しておくと、後の記事が読みやすくなります。</p>
-                    <table class="format-table">
+                    <table class="format-table"><caption class="sr-only">この記事が対象にする人（状況・このページで確認すること）</caption>
                         <thead>
                             <tr>
-                                <th>状況</th>
-                                <th>このページで確認すること</th>
+                                <th scope="col">状況</th>
+                                <th scope="col">このページで確認すること</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -173,12 +148,12 @@
                 <section class="method-section qr-control-guide">
                     <h2 id="sec-3"><span class="icon">↵</span> Enter / Tab の共通整理</h2>
                     <p>QR入力では、読み取り先によって最初に試す制御を分けます。Num Enter は Excel の CHAR 関数では生成できないため、必要な場合はQRリーダー側のキー変換で確認します。</p>
-                    <table class="format-table">
+                    <table class="format-table"><caption class="sr-only">Enter / Tab の共通整理（用途・まず試すもの・備考）</caption>
                         <thead>
                             <tr>
-                                <th>用途</th>
-                                <th>まず試すもの</th>
-                                <th>備考</th>
+                                <th scope="col">用途</th>
+                                <th scope="col">まず試すもの</th>
+                                <th scope="col">備考</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -229,12 +204,12 @@
                         <code>=A2 &amp; CHAR(9) &amp; B2 &amp; CHAR(9) &amp; C2 &amp; CHAR(13)</code>
                     </div>
                     <p>上の例では、A2、B2、C2 の値をTabで区切り、最後にEnterを付けています。5項目以上で数式が長くなる場合は <code>TEXTJOIN</code> も便利ですが、Excel 2016では使えない場合があります。使えない場合は <code>&amp; CHAR(9) &amp;</code> で連結してください。</p>
-                    <table class="format-table">
+                    <table class="format-table"><caption class="sr-only">Excel側で作るQR用データ（入れたい動き・Excelで使う例・用途）</caption>
                         <thead>
                             <tr>
-                                <th>入れたい動き</th>
-                                <th>Excelで使う例</th>
-                                <th>用途</th>
+                                <th scope="col">入れたい動き</th>
+                                <th scope="col">Excelで使う例</th>
+                                <th scope="col">用途</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -265,12 +240,12 @@
                 <section class="method-section">
                     <h2 id="sec-6"><span class="icon">📱</span> スマホ読み取りと業務用QRリーダーの違い</h2>
                     <p>スマホのQR読み取りは、主にURLを開いたり文字を表示したりする用途に向いています。一方、入力自動化で使うQRリーダーは、読み取った内容をPCへキーボード入力として送れることが重要です。</p>
-                    <table class="format-table">
+                    <table class="format-table"><caption class="sr-only">スマホ読み取りと業務用QRリーダーの違い</caption>
                         <thead>
                             <tr>
-                                <th>比較</th>
-                                <th>スマホ読み取り</th>
-                                <th>業務用QRリーダー</th>
+                                <th scope="col">比較</th>
+                                <th scope="col">スマホ読み取り</th>
+                                <th scope="col">業務用QRリーダー</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -304,7 +279,7 @@
                         </div>
                         <div class="product-card-ad">
                           <p class="product-card-store">リンク先はAmazon.co.jp</p>
-                          <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB08PF8YNWS" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/4136V4+9jsL._SL160_.jpg" alt="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Zebra ゼブラ 二次元コード対応 バーコードリーダー DS2208SR-USBR（USB接続） (トワイライトブラック（スキャナー本体のみ）)</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+                          <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB08PF8YNWS" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/4136V4+9jsL._SL160_.jpg" alt="" loading="lazy" decoding="async" width="160" height="160" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Zebra ゼブラ 二次元コード対応 バーコードリーダー DS2208SR-USBR（USB接続） (トワイライトブラック（スキャナー本体のみ）)</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
                         </div>
                     </aside>
                     <aside class="product-card">
@@ -315,7 +290,7 @@
                       </div>
                       <div class="product-card-ad">
                         <p class="product-card-store">リンク先はAmazon.co.jp</p>
-                        <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB01NASDB8T" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/31bKpVafAhL._SL75_.jpg" alt="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>オプトエレクトロニクス 抗菌仕様 2次元コードスキャナ パスポートOCR・DPM読取り標準対応 L-46X-V-WHT-USB</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+                        <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB01NASDB8T" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/31bKpVafAhL._SL75_.jpg" alt="" loading="lazy" decoding="async" width="75" height="75" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>オプトエレクトロニクス 抗菌仕様 2次元コードスキャナ パスポートOCR・DPM読取り標準対応 L-46X-V-WHT-USB</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
                       </div>
                     </aside>
                 </section>
@@ -337,11 +312,11 @@
                         <h3>QRコードを作れば、どのリーダーでも同じように動くわけではありません</h3>
                         <p>同じQRコードでも、リーダーの機種、USB-HID設定、Suffix設定、制御コード対応、送信速度、接続先アプリの仕様によって結果が変わります。</p>
                     </div>
-                    <table class="format-table">
+                    <table class="format-table"><caption class="sr-only">QRコードを作れば、どのリーダーでも同じように動くわけではありません（勘違い・実際の考え方）</caption>
                         <thead>
                             <tr>
-                                <th>勘違い</th>
-                                <th>実際の考え方</th>
+                                <th scope="col">勘違い</th>
+                                <th scope="col">実際の考え方</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -382,7 +357,7 @@
                 </section>
 
                 <nav class="series-nav">
-                    <h3>📱 QR Automation Lab ― 全17記事一覧</h3>
+                    <h2>📱 QR Automation Lab ― 全17記事一覧</h2>
                     <p class="text-sm-gray">
                         <span class="text-blue-primary">🔵 基本</span>（⓪〜③）＝ まずここから ／
                         <span class="color-orange">🟠 応用</span>（④〜⑲）＝ さらに自動化を極める
@@ -427,19 +402,11 @@
                 <a href="../samples/">サンプルデータ</a>
             </p>
         </div>
-        <div class="footer-contact-wrap">
-            <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-        </div>
+        <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
         <p>&copy; Excel × No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-      <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+      <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-    <script src="../script.js?v=20261103"></script>
+    <script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

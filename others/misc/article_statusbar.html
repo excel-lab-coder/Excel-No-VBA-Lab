@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -36,13 +36,15 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-11-04", "headline":"🧮 関数不要の電卓代わり！「ステータスバー（オートカルク）」の活用術","description":"Excelのステータスバー（オートカルク機能）を活用して数式なしで瞬時に合計・平均・件数を確認する活用術を解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"🧮 関数不要の電卓代わり！「ステータスバー（オートカルク）」の活用術","description":"Excelのステータスバー（オートカルク機能）を活用して数式なしで瞬時に合計・平均・件数を確認する活用術を解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="現場実務ラボの操作と活用例">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html" property="og:url">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"小技","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"ステータスバー（オートカルク）活用術","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"入力・操作・表示","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-input"},{"@type":"ListItem","position":4,"name":"ステータスバー（オートカルク）活用術","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_statusbar.html"}]}</script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -59,25 +61,34 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../others/">現場実務ラボ</a><span>&gt;</span>
-<a href="../../others/">小技</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/#shelf-input">入力・操作・表示</a><span aria-hidden="true">&gt;</span>
 <strong>ステータスバー（オートカルク）活用術</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">🧮 関数不要の電卓代わり！「ステータスバー（オートカルク）」の活用術</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（4項目）</summary>
+<ol>
+<li><a href="#sec-1">態々（わざわざ）計算式を作るほどでもない時に</a></li>
+<li><a href="#sec-2">【設定編】右クリックで表示項目をフルカスタマイズ</a></li>
+<li><a href="#sec-3">【実践編】実務で活きる3つのテクニック</a></li>
+<li><a href="#sec-4">👑【最新機能】数値を「クリック」するだけでコピーされる！</a></li>
+</ol>
+</details>
 <!-- =========================================================
          【1】オートカルクとは何か？
       ========================================================= -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> 態々（わざわざ）計算式を作るほどでもない時に</h2>
+<h2 id="sec-1"><span class="icon">💡</span> 態々（わざわざ）計算式を作るほどでもない時に</h2>
 <p>「この3つのセルの合計だけ、さっと知りたいな&hellip;」<br>
         「この列にデータが何件入っているか、ちょっと数えたい」</p>
 <p>こんな時、わざわざ空いているセルを見つけて <code>=SUM(A1:A3)</code> などと関数を打ち込んだり、手元の電卓を叩いたりしていませんか？<br>
@@ -96,10 +107,10 @@
          【2】まずは設定：右クリックで全部オンにする！
       ========================================================= -->
 <section class="method-section">
-<h3>【設定編】右クリックで表示項目をフルカスタマイズ</h3>
+<h2 id="sec-2">【設定編】右クリックで表示項目をフルカスタマイズ</h2>
 <p>デフォルト（初期設定）の状態では「平均」「データの個数」「合計」くらいしか表示されません。これを実務で使いやすくするために、まずは設定を変えましょう。</p>
 <div class="step-box" style="background:#fffbe6; border-left:4px solid #fbc02d; padding:15px;">
-<h4 style="margin-top:0; color:#f57f17;"><span class="icon">⚙️</span> オートカルクの設定方法</h4>
+<h3 style="margin-top:0; color:#f57f17;"><span class="icon">⚙️</span> オートカルクの設定方法</h3>
 <ol>
 <li>Excel画面の右下にある緑色の帯（ステータスバー）の上で<strong>右クリック</strong>します。</li>
 <li>メニューがズラッと出てくるので、中間あたりにある計算項目にチェックを入れていきます。</li>
@@ -112,19 +123,19 @@
          【3】実務での具体的な活用法
       ========================================================= -->
 <section class="tips-section">
-<h3>【実践編】実務で活きる3つのテクニック</h3>
-<h4>① 離れたセルの合計を瞬時に出す（Ctrl ＋ クリック）</h4>
+<h2 id="sec-3">【実践編】実務で活きる3つのテクニック</h2>
+<h3>① 離れたセルの合計を瞬時に出す（Ctrl ＋ クリック）</h3>
 <p>連続した範囲（ドラッグ）だけでなく、離れたセルでも有効です。<br>
         キーボードの <code>Ctrl</code> キーを押しながら「A社の売上セル」「C社の売上セル」「F社の売上セル」をポチ、ポチ、ポチと3箇所クリックしてみてください。<br>
         瞬時に右下に「合計: 〇〇円」と表示されます。<strong>他人に口頭でザックリとした数字を伝えるとき</strong>や、自分の計算チェックなどに電卓代わりとして大活躍します。</p>
-<h4>② 「データの個数」と「数値の個数」の使い分け</h4>
+<h3>② 「データの個数」と「数値の個数」の使い分け</h3>
 <p>設定で両方をオンにしたことで強力なチェックツールになります。</p>
 <ul>
 <li><strong>データの個数（COUNTA関数相当）：</strong> 空白以外の「文字」も「数字」も全て数えます。</li>
 <li><strong>数値の個数（COUNT関数相当）：</strong> 「数字」が入っているセルだけを数えます。</li>
 </ul>
 <p>例えば100行のデータをドラッグした際、右下に「データの個数: 100」「数値の個数: 98」と出た場合、<strong>「2箇所、数字じゃなくて文字（ハイフンなどの記号や文字列）が混入しているぞ！」</strong>と一発で異常に気づくことができます。</p>
-<h4>③ 最小値と最大値で異常値をあぶり出す</h4>
+<h3>③ 最小値と最大値で異常値をあぶり出す</h3>
 <p>テストの点数や売上の列を選択した際、「最小値: -500」「最大値: 9999999」などと出た場合、「マイナスの売上？打ち間違いか？」とすぐに不整合に気づけます。<br>
         並び替え（ソート）やMAX関数・MIN関数を使わずとも、ドラッグ一発で全体像を把握できるのが強みです。</p>
 </section>
@@ -132,7 +143,7 @@
          【4】最新Excelの神機能：クリックでコピー
       ========================================================= -->
 <section class="method-section" style="background: #fcfcfc; border: 1px solid #eee; padding: 20px;">
-<h3>👑【最新機能】数値を「クリック」するだけでコピーされる！</h3>
+<h2 id="sec-4">👑【最新機能】数値を「クリック」するだけでコピーされる！</h2>
 <p>比較的新しいExcel（Microsoft 365など）から、便利な機能が追加されました。<br>
         それは、<strong>ステータスバーに出た合計数などを「左クリック」するだけで、クリップボードにコピーされる</strong>という機能です。</p>
 <p>例えば、上司へのチャットやメールで「AプロジェクトとCプロジェクトの合算費用は〇〇円です」と報告したい時。</p>
@@ -165,19 +176,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

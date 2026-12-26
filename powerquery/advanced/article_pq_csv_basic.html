@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryで月別の売上CSVをフォルダーから一括結合する｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="1行目が見出しの売上CSVを3つまとめ、4月分を追加して右クリックで更新。件数と売上金額の両方で取り込みを確かめます。">
+<meta name="difficulty" content="3">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_basic.html">
+<meta property="og:title" content="Power Queryで月別の売上CSVをフォルダーから一括結合する">
+<meta property="og:description" content="1行目が見出しの売上CSVを3つまとめ、4月分を追加して右クリックで更新。件数と売上金額の両方で取り込みを確かめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_basic.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/s11.png">
+<meta property="og:image:alt" content="売上CSVの見出しと区切り記号を確認する画面">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryで月別の売上CSVをフォルダーから一括結合する",
+  "description": "1行目が見出しの売上CSVを3つまとめ、4月分を追加して右クリックで更新。件数と売上金額の両方で取り込みを確かめます。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/s11.png"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_basic.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "見出しから始まる売上CSVを結合する",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_basic.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>見出しから始まる売上CSVを結合する</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header"><div class="article-meta"><span class="pq-kicker">月別データの実習　1 / 8</span><span class="article-date">更新日: 2026-12-26</span></div>
+<h1 class="article-title">Power Queryで月別の売上CSVをフォルダーから一括結合する</h1>
+<p class="article-summary" data-seo-lead="true">3か月分の明細をつないでから、<strong>4月のファイルを1つ追加</strong>します。更新後の売上が2,280円増えたら成功です。</p>
+</header>
+<div class="table-wrapper"><table class="pq-example "><caption>4月のファイルを入れる前と後</caption><thead><tr><th scope="col">状態</th><th scope="col">取込元</th><th scope="col">明細</th><th scope="col">売上金額</th></tr></thead>
+<tbody><tr><th scope="row">最初</th><td>1〜3月</td><td>12件</td><td>10,530円</td></tr>
+<tr><th scope="row">追加分</th><td>4月</td><td>3件</td><td>2,280円</td></tr>
+<tr><th scope="row">更新後</th><td>1〜4月</td><td>15件</td><td>12,810円</td></tr></tbody></table></div><section class="pq-practice-kit" aria-label="練習用ファイルと照合の目安">
+<div><span>できあがりの目安</span><strong>1〜3月の12件に4月の3件を追加</strong></div>
+<a class="pq-download" href="../../samples/powerquery/sales-plain.zip" download>見出しから始まる売上CSV <small>ZIP ↓</small></a>
+<p><span class="badge badge-all">Windows版 Excel 2016以降</span> ZIPを展開すると「売上CSV」の中に1〜3月分、外に「売上_04月.csv」があります。4月分は更新の練習まで外に置きます。</p></section>
+<details class="auto-toc" open>
+<summary>目次（4項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#first">1行目が「売上日」で始まるか確認する</a></li>
+  <li><a href="#folder">1〜3月のフォルダーを指定する</a></li>
+  <li><a href="#files">ファイル名を残して、12件の内訳を見る</a></li>
+  <li><a href="#april">4月分をコピーして更新する</a></li>
+</ol></nav>
+</details>
+<section class="method-section">
+<h2 id="first">1行目が「売上日」で始まるか確認する</h2>
+<p>この練習では、各月のCSVの1行目に「売上日・店舗・商品・数量・売上金額」が並びます。まず1月と2月を見比べてください。商品や行数が違っても、見出しと並びは共通です。</p>
+<div class="table-wrapper"><table class="pq-example "><caption>売上_01月.csv の冒頭</caption><thead><tr><th scope="col">売上日</th><th scope="col">店舗</th><th scope="col">商品</th><th scope="col">数量</th><th scope="col">売上金額</th></tr></thead>
+<tbody><tr><th scope="row">2026/01/03</th><td>名古屋店</td><td>ノート</td><td>2</td><td>360</td></tr>
+<tr><th scope="row">2026/01/08</th><td>名古屋店</td><td>ボールペン</td><td>5</td><td>600</td></tr></tbody></table></div>
+<aside class="pq-check"><strong>1行目に「月次売上一覧」と書いてある場合</strong><p>見出しが2行目にあるファイルは、各月で1行ずつ削ります。<a href="article_pq_csv_skip_header.html">帳票名が入るファイルの練習</a>では、同じ明細を別のレイアウトで扱います。</p></aside>
+</section>
+<section class="method-section">
+<h2 id="folder">1〜3月のフォルダーを指定する</h2>
+<ol class="pq-steps">
+  <li>空のブックを開き、<strong>［データ］→［データの取得］→［ファイルから］→［フォルダーから］</strong>を選びます。結果を保存するブックは取り込み元の外に置きます。</li>
+  <li>「売上CSV」を指定し、［Name］のファイル名を確認して<strong>［データの変換］</strong>を押します。余分なファイルがあれば［Extension］と［Folder Path］を絞っておきます。</li>
+  <li>［Content］の右にある二重の下向き矢印で［ファイルの結合］を開きます。見本に「売上_01月.csv」を指定し、先頭行に5つの見出しがあることを確認して［OK］を押します。 文字コードはUTF-8（65001）、区切り記号はコンマです。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/s6.png" width="410" height="186" alt="［ファイルから］の中の［フォルダーから］を選びます。"><figcaption>［ファイルから］の中の［フォルダーから］を選びます。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/s10.png" width="267" height="132" alt="［Content］の右にある二重矢印を押します。"><figcaption>［Content］の右にある二重矢印を押します。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/s11.png" width="502" height="132" alt="売上日から売上金額までが5列に分かれていることを確認します。"><figcaption>売上日から売上金額までが5列に分かれていることを確認します。</figcaption></figure></div>
+<p>初めから4ファイル見えた場合は、展開先の親フォルダーを選んでいないか確認します。［フォルダーから］では下位フォルダーも対象に入るためです。</p>
+</section>
+<section class="method-section">
+<h2 id="files">ファイル名を残して、12件の内訳を見る</h2>
+<p>左で結合結果の「売上CSV」を選びます。先頭の <strong>Source.Name</strong> は元のファイル名です。明細の途中に別の月の見出しが混じっていないか、売上日が日付、数量と売上金額が整数になったかを確認します。</p>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/s13.png" width="390" height="186" alt="Source.Name があれば、後から元の月を絞り込めます。"><figcaption>Source.Name があれば、後から元の月を絞り込めます。</figcaption></figure></div>
+<ol class="pq-steps">
+  <li>［ホーム］→［閉じて読み込む］の上側を押します。ワークシートに出た表の中を選び、［テーブル デザイン］→［集計行］をオンにします。</li>
+  <li>集計行の［売上金額］を［合計］、［商品］を［データの個数］にします。［Source.Name］で月を1つずつ絞ると、表示中の明細だけを確かめられます。</li>
+</ol>
+<div class="table-wrapper"><table class="pq-example "><caption>月別の照合値。見出しと集計行は件数に含めません。</caption><thead><tr><th scope="col">元ファイル</th><th scope="col">件数</th><th scope="col">売上金額</th></tr></thead>
+<tbody><tr><th scope="row">売上_01月.csv</th><td>4件</td><td>3,960円</td></tr>
+<tr><th scope="row">売上_02月.csv</th><td>3件</td><td>2,460円</td></tr>
+<tr><th scope="row">売上_03月.csv</th><td>5件</td><td>4,110円</td></tr></tbody></table></div>
+<p>［データ］→［クリア］で絞り込みを解除し、12件・10,530円に戻します。</p>
+</section>
+<section class="method-section">
+<h2 id="april">4月分をコピーして更新する</h2>
+<ol class="pq-steps">
+  <li>「売上CSV」の外に置いた <strong>売上_04月.csv</strong> をコピーし、「売上CSV」の中に貼り付けます。4ファイルになったことを確認します。</li>
+  <li>Excelの結果表のセルを右クリックして<strong>［更新］</strong>を選び、読み込みが終わるまで待ちます。</li>
+  <li>全体で15件・12,810円、4月分だけに絞ると3件・2,280円です。確認後は絞り込みを解除します。</li>
+</ol>
+<aside class="pq-check"><strong>15件にならないとき</strong><p>12件のままなら［ソース］の参照先と、名前で1〜3月だけに絞っていないかを確認します。18件になったら4月のファイルが別名でもう1つ入っていないか調べます。正しい明細まで消さないよう、重複の削除を押す前に元ファイルを見比べましょう。</p></aside>
+</section>
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><span aria-current="page">見出しから始まる売上CSVを結合する</span></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を明細に残す</a></li>
+    <li><a href="article_pq_csv_transpose.html">横長の給与表を転置して総支給額を求める</a></li>
+    <li><a href="article_pq_payroll_append.html">月別のExcelテーブルを見出しでそろえる</a></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><a href="article_pq_payroll_staff.html">横並びの給与CSVで社員も手当も増える</a></li>
+    <li><a href="article_pq_csv_check.html">更新後に件数や金額が合わないときの確認表</a></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>確認した範囲</strong>　実演の売上CSV4ファイルを再集計し、各月の行数と売上金額を照合しました。</p>
+<p class="pq-sources">参考　Microsoft Learn の <a href="https://learn.microsoft.com/ja-jp/power-query/combine-files-overview">ファイルの結合</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

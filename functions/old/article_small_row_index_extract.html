@@ -21,8 +21,8 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_small_row_index_extract.html" property="og:url">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_small_row_index_extract.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -31,43 +31,23 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-27",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-25",
   "headline": "旧ExcelでFILTER関数を代用する方法｜ROW・SMALL・INDEXで複数行抽出",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "旧Excelで条件に合う複数行を抽出するROW・SMALL・INDEXの仕組みを徹底図解。作業列、数式の計算順、コピー時の変化、範囲指定、よくある失敗までセル単位で解説します。"
+  "description": "旧Excelで条件に合う複数行を抽出するROW・SMALL・INDEXの仕組みを徹底図解。作業列、数式の計算順、コピー時の変化、範囲指定、よくある失敗までセル単位で解説します。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_small_row_index_extract.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "旧ExcelでFILTER関数を代用する方法",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_small_row_index_extract.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"旧ExcelでFILTER関数を代用","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_small_row_index_extract.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="article-video.css">
+<link rel="stylesheet" href="article-video.css?v=1c4a806e72">
 </head>
 
 <body class="article-layout">
@@ -85,9 +65,9 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-  <a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>旧ExcelでFILTER関数を代用</strong>
-</div>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>旧ExcelでFILTER関数を代用</strong>
+</nav>
 
 <article class="article-body">
 <div class="article-header extract-header">
@@ -96,7 +76,7 @@
       <span class="badge badge-all">Excel 2016以降対応</span>
       <span style="display:inline-block;background:#e53935;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">CSE不要</span>
       <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
-      <span class="article-date">更新日: 2026-12-18</span>
+      <span class="article-date">更新日: 2026-12-25</span>
     </div>
     <h1 class="article-title">旧ExcelでFILTER関数を代用する方法<br>&horbar; ROW・SMALL・INDEXで複数行抽出する仕組み</h1>
 <p class="article-lead">同じ担当者の明細が2行目と5行目にある表を例に考えます。先に「何行目が該当するか」を小さい順に取り出し、その行の値をINDEXで返します。Excel 2016・2019で、結果を1行ずつ下に並べたいときに使える方法です。</p>
@@ -107,16 +87,33 @@
       <img src="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg"
            srcset="https://i.ytimg.com/vi/Ovmx8tNG8ns/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ovmx8tNG8ns/maxresdefault.jpg 1280w"
            sizes="(max-width: 410px) calc(100vw - 40px), (max-width: 760px) 360px, 320px"
-           width="320" height="180" alt="" referrerpolicy="no-referrer">
+           width="320" height="180" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       <span class="extract-video-play">▶</span>
     </span>
     <span class="extract-video-caption">参考動画をYouTubeで見る</span>
     <span class="sr-only">（別タブで開きます）</span>
   </a>
 </div>
+<details class="auto-toc" open>
+<summary>目次（12項目）</summary>
+<ol>
+<li><a href="#sec-1">この記事で理解すること</a></li>
+<li><a href="#sec-2">最初に完成図を見る</a></li>
+<li><a href="#sec-3">STEP 1 ROWで「対象データの住所」を作る</a></li>
+<li><a href="#sec-4">STEP 2 SMALLで1件目、2件目を決める</a></li>
+<li><a href="#sec-5">STEP 3 INDEXで選ばれた行の値を表示する</a></li>
+<li><a href="#sec-6">長い数式は、いちばん内側から読む</a></li>
+<li><a href="#sec-7">なぜIFERRORが必要なのか</a></li>
+<li><a href="#sec-8">$記号は「作業列を固定する」ためにある</a></li>
+<li><a href="#sec-9">条件を変えても3段階の仕組みは同じ</a></li>
+<li><a href="#sec-10">実務では範囲を絞ると軽くなる</a></li>
+<li><a href="#sec-11">よくある失敗を先に確認</a></li>
+<li><a href="#sec-12">なぜ最初の基本としておすすめなのか</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> この記事で理解すること</h2>
+<h2 id="sec-1"><span class="icon">💡</span> この記事で理解すること</h2>
 <p>Excel 2019以前にはFILTER関数がありません。それでも、条件に合う行を1件目、2件目、3件目……と上から順に取り出すことはできます。</p>
 <p>使う中心の関数は <strong>ROW・SMALL・INDEX</strong> の3つです。長い数式を暗記するのではなく、3人の担当者が順番に仕事をすると考えると理解しやすくなります。</p>
 
@@ -137,8 +134,9 @@
 </section>
 
 <section class="method-section">
-<h3>最初に完成図を見る</h3>
+<h2 id="sec-2">最初に完成図を見る</h2>
 <p>元データの左側に作業列Aを追加します。名前はB列、部署はC列、売上はD列です。「営業部」の行だけを右側へ抽出します。</p>
+<p><a href="../../samples/filter-extraction.csv" download>図1の元データをダウンロード（CSV・8人分）</a>。CSVを開き、A列の作業欄を空けたままExcelブック形式で保存します。G1～I1には「名前」「部署」「売上」と入れてください。</p>
 
 <figure class="extract-figure">
 <figcaption>図1：元データから「営業部」だけを抜き出す全体像</figcaption>
@@ -146,8 +144,8 @@
   <div class="xdemo-block">
     <div class="xdemo-block-title">元データ＋作業列</div>
     <div class="table-wrapper">
-    <table class="xdemo-table">
-      <thead><tr><th>A：行番号</th><th>B：名前</th><th>C：部署</th><th>D：売上</th></tr></thead>
+    <table class="xdemo-table"><caption class="sr-only">図1：元データから「営業部」だけを抜き出す全体像</caption>
+      <thead><tr><th scope="col">A：行番号</th><th scope="col">B：名前</th><th scope="col">C：部署</th><th scope="col">D：売上</th></tr></thead>
       <tbody>
         <tr><td class="xd-hit">2</td><td>田中</td><td class="xd-hit">営業部</td><td>120</td></tr>
         <tr><td></td><td>佐藤</td><td>企画部</td><td>80</td></tr>
@@ -165,8 +163,8 @@
   <div class="xdemo-block">
     <div class="xdemo-block-title">抽出結果</div>
     <div class="table-wrapper">
-    <table class="xdemo-table">
-      <thead><tr><th>名前</th><th>部署</th><th>売上</th></tr></thead>
+    <table class="xdemo-table"><caption class="sr-only">図1：元データから「営業部」だけを抜き出す全体像（表2）</caption>
+      <thead><tr><th scope="col">名前</th><th scope="col">部署</th><th scope="col">売上</th></tr></thead>
       <tbody>
         <tr><td class="xd-result">田中</td><td>営業部</td><td>120</td></tr>
         <tr><td class="xd-result">鈴木</td><td>営業部</td><td>200</td></tr>
@@ -183,7 +181,7 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 1</span> ROWで「対象データの住所」を作る</h3>
+<h2 id="sec-3"><span class="step-badge">STEP 1</span> ROWで「対象データの住所」を作る</h2>
 <p>A2へ次の式を入力し、元データの最終行までコピーします。</p>
 
 <div class="formula-copy-list">
@@ -194,12 +192,12 @@
 </div>
 </div>
 
-<h4>ROW()だけなら「今いる行」を返す</h4>
+<h3>ROW()だけなら「今いる行」を返す</h3>
 <p>A2に <code>=ROW()</code> と入力すると2、A4なら4、A9なら9が返ります。ROWはセルの値ではなく、セルがある位置を数字にします。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>数式がある行</th><th>ROW()の結果</th><th>意味</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">ROW()だけなら「今いる行」を返す（数式がある行・ROW()の結果・意味）</caption>
+<thead><tr><th scope="col">数式がある行</th><th scope="col">ROW()の結果</th><th scope="col">意味</th></tr></thead>
 <tbody>
 <tr><td>2行目</td><td><span class="trace-number">2</span></td><td>このデータはシートの2行目</td></tr>
 <tr><td>4行目</td><td><span class="trace-number">4</span></td><td>このデータはシートの4行目</td></tr>
@@ -208,14 +206,14 @@
 </table>
 </div>
 
-<h4>IFが「営業部のときだけ」に絞る</h4>
+<h3>IFが「営業部のときだけ」に絞る</h3>
 <p><code>IF(C2="営業部",ROW(),"")</code> は、C2が営業部ならROW()を実行し、違えば空白文字 <code>""</code> を返します。</p>
 
 <figure class="extract-figure">
 <figcaption>図2：作業列を1行ずつ判定する流れ</figcaption>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>行</th><th>C列の部署</th><th>条件判定</th><th>A列の結果</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">図2：作業列を1行ずつ判定する流れ</caption>
+<thead><tr><th scope="col">行</th><th scope="col">C列の部署</th><th scope="col">条件判定</th><th scope="col">A列の結果</th></tr></thead>
 <tbody>
 <tr><td>2</td><td class="xd-hit">営業部</td><td>営業部 = 営業部 → TRUE</td><td class="xd-result">ROW() → 2</td></tr>
 <tr><td>3</td><td>企画部</td><td>企画部 = 営業部 → FALSE</td><td>空白</td></tr>
@@ -234,7 +232,7 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 2</span> SMALLで1件目、2件目を決める</h3>
+<h2 id="sec-4"><span class="step-badge">STEP 2</span> SMALLで1件目、2件目を決める</h2>
 <p>作業列Aには <code>2、4、6、9</code> が残りました。SMALL関数は、この中から<strong>k番目に小さい数</strong>を返します。</p>
 
 <div class="formula-copy-list">
@@ -248,8 +246,8 @@
 <figure class="extract-figure">
 <figcaption>図3：SMALLが行番号を上から順に取り出す</figcaption>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>欲しい件数</th><th>SMALLの式</th><th>選ばれる行番号</th><th>元データ上の人</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">図3：SMALLが行番号を上から順に取り出す</caption>
+<thead><tr><th scope="col">欲しい件数</th><th scope="col">SMALLの式</th><th scope="col">選ばれる行番号</th><th scope="col">元データ上の人</th></tr></thead>
 <tbody>
 <tr><td>1件目</td><td><code>=SMALL($A:$A,1)</code></td><td><span class="trace-number">2</span></td><td>2行目の田中</td></tr>
 <tr><td>2件目</td><td><code>=SMALL($A:$A,2)</code></td><td><span class="trace-number">4</span></td><td>4行目の鈴木</td></tr>
@@ -260,12 +258,12 @@
 </div>
 </figure>
 
-<h4>ROW(A1)が「何件目」を自動で作る</h4>
+<h3>ROW(A1)が「何件目」を自動で作る</h3>
 <p>数式を下へコピーするたびに1、2、3……と増やすため、SMALLの第2引数へ <code>ROW(A1)</code> を入れます。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>抽出先</th><th>コピー後の式</th><th>ROWの結果</th><th>SMALLの意味</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">ROW(A1)が「何件目」を自動で作る（抽出先・コピー後の式・ROWの結果・SMALLの意味）</caption>
+<thead><tr><th scope="col">抽出先</th><th scope="col">コピー後の式</th><th scope="col">ROWの結果</th><th scope="col">SMALLの意味</th></tr></thead>
 <tbody>
 <tr><td>G2</td><td><code>ROW(A1)</code></td><td>1</td><td>1番目に小さい行番号</td></tr>
 <tr><td>G3</td><td><code>ROW(A2)</code></td><td>2</td><td>2番目に小さい行番号</td></tr>
@@ -283,7 +281,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 3</span> INDEXで選ばれた行の値を表示する</h3>
+<h2 id="sec-5"><span class="step-badge">STEP 3</span> INDEXで選ばれた行の値を表示する</h2>
 <p>SMALLが返すのは行番号だけです。そこでINDEXへ行番号を渡し、B列の名前を取り出します。</p>
 
 <div class="formula-copy-list">
@@ -307,25 +305,27 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 
 <div class="formula-copy-list">
 <div class="formula-copy-row">
-<div class="formula-copy-label">名前</div>
+<div class="formula-copy-label">G2　名前</div>
 <div class="formula-copy-code">=IFERROR(INDEX(B:B,SMALL($A:$A,ROW(A1))),"")</div>
 <button class="formula-copy-btn" type="button">コピー</button>
 </div>
 <div class="formula-copy-row">
-<div class="formula-copy-label">部署</div>
+<div class="formula-copy-label">H2　部署</div>
 <div class="formula-copy-code">=IFERROR(INDEX(C:C,SMALL($A:$A,ROW(A1))),"")</div>
 <button class="formula-copy-btn" type="button">コピー</button>
 </div>
 <div class="formula-copy-row">
-<div class="formula-copy-label">売上</div>
+<div class="formula-copy-label">I2　売上</div>
 <div class="formula-copy-code">=IFERROR(INDEX(D:D,SMALL($A:$A,ROW(A1))),"")</div>
 <button class="formula-copy-btn" type="button">コピー</button>
 </div>
 </div>
+<p>G2～I2を9行目までコピーします。G2～G5が田中、鈴木、伊藤、中村の順で、売上の合計が650なら図1と一致します。A2の条件を「開発部」に変えてA9までコピーすると、該当は0件です。G2～I9がすべて空欄になることを確かめたら、条件を元に戻します。</p>
+<p>営業部の4人だけを印刷するなら、G1～I5を選択して印刷プレビューを確認します。抽出する人数が毎回変わる場合は、<a data-ga-next href="../../others/print/article_print_area.html#filter-print">印刷範囲の最終行を数式で切り替える手順</a>へ進み、空文字を含む列を数えるときの注意も確認してください。</p>
 </section>
 
 <section class="method-section">
-<h3>長い数式は、いちばん内側から読む</h3>
+<h2 id="sec-6">長い数式は、いちばん内側から読む</h2>
 <p>完成式を左から読むと複雑に見えます。Excelは内側から計算するので、<code>ROW → SMALL → INDEX → IFERROR</code> の順に追います。</p>
 
 <div class="formula-copy-list">
@@ -355,10 +355,10 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
   </div>
 </div>
 
-<h4>G2の1件目を実際に計算する</h4>
+<h3>G2の1件目を実際に計算する</h3>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>順番</th><th>計算</th><th>結果</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">G2の1件目を実際に計算する</caption>
+<thead><tr><th scope="col">順番</th><th scope="col">計算</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td><span class="trace-number">1</span></td><td><code>ROW(A1)</code></td><td>1</td></tr>
 <tr><td><span class="trace-number">2</span></td><td><code>SMALL($A:$A,1)</code></td><td>2</td></tr>
@@ -368,10 +368,10 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </table>
 </div>
 
-<h4>下へコピーしたときの全体追跡</h4>
+<h3>下へコピーしたときの全体追跡</h3>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>抽出先</th><th>ROWで件数</th><th>SMALLで行番号</th><th>INDEXで名前</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">下へコピーしたときの全体追跡</caption>
+<thead><tr><th scope="col">抽出先</th><th scope="col">ROWで件数</th><th scope="col">SMALLで行番号</th><th scope="col">INDEXで名前</th></tr></thead>
 <tbody>
 <tr><td>G2</td><td>1件目</td><td>2</td><td class="xd-result">田中</td></tr>
 <tr><td>G3</td><td>2件目</td><td>4</td><td class="xd-result">鈴木</td></tr>
@@ -384,7 +384,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3>なぜIFERRORが必要なのか</h3>
+<h2 id="sec-7">なぜIFERRORが必要なのか</h2>
 <p>営業部が4件しかないのに5件目を求めると、SMALLには5番目の数がないため <code>#NUM!</code> になります。IFERRORで完成式全体を包み、抽出が終わった後を空白にします。</p>
 
 <div class="xdemo-note-warn">
@@ -393,8 +393,8 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </div>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>段階</th><th>おすすめの式</th><th>目的</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">なぜIFERRORが必要なのか（段階・おすすめの式・目的）</caption>
+<thead><tr><th scope="col">段階</th><th scope="col">おすすめの式</th><th scope="col">目的</th></tr></thead>
 <tbody>
 <tr><td>動作確認中</td><td><code>=INDEX(B:B,SMALL($A:$A,ROW(A1)))</code></td><td>エラーが出た場所を確認する</td></tr>
 <tr><td>完成時</td><td><code>=IFERROR(INDEX(B:B,SMALL($A:$A,ROW(A1))),"")</code></td><td>対象終了後だけ空白にする</td></tr>
@@ -404,7 +404,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3>$記号は「作業列を固定する」ためにある</h3>
+<h2 id="sec-8">$記号は「作業列を固定する」ためにある</h2>
 <p><code>$A:$A</code> の$は、数式を横や下へコピーしても作業列Aを動かさないという意味です。</p>
 
 <div class="extract-checklist">
@@ -420,7 +420,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3>条件を変えても3段階の仕組みは同じ</h3>
+<h2 id="sec-9">条件を変えても3段階の仕組みは同じ</h2>
 <p>変えるのはSTEP 1の条件判定だけです。ROWで行番号を出した後は、SMALLとINDEXをそのまま使えます。</p>
 
 <div class="formula-copy-list">
@@ -445,7 +445,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3>実務では範囲を絞ると軽くなる</h3>
+<h2 id="sec-10">実務では範囲を絞ると軽くなる</h2>
 <p>説明では分かりやすさを優先して列全体を使いました。ただし <code>SMALL($A:$A,...)</code> を多数コピーすると、毎回100万行以上（上限は1,048,576行）を確認します。行数が分かるなら範囲を絞ります。</p>
 
 <div class="formula-copy-list">
@@ -478,10 +478,10 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="method-section">
-<h3>よくある失敗を先に確認</h3>
+<h2 id="sec-11">よくある失敗を先に確認</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>症状</th><th>主な原因</th><th>確認する場所</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">よくある失敗を先に確認</caption>
+<thead><tr><th scope="col">症状</th><th scope="col">主な原因</th><th scope="col">確認する場所</th></tr></thead>
 <tbody>
 <tr><td>同じ人ばかり出る</td><td><code>ROW(A1)</code> が固定されている</td><td><code>ROW($A$1)</code> にしていないか</td></tr>
 <tr><td>2件目からずれる</td><td>INDEXの範囲と行番号の種類が不一致</td><td>実行番号か相対番号か</td></tr>
@@ -493,7 +493,7 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </table>
 </div>
 
-<h4>確認は3段階に分ける</h4>
+<h3>確認は3段階に分ける</h3>
 <div class="extract-checklist">
   <div class="extract-check"><strong>① 作業列</strong>条件に合う行だけ、正しい行番号が出ているか。</div>
   <div class="extract-check"><strong>② SMALLだけ</strong><code>=SMALL($A:$A,1)</code> が最初の対象行を返すか。</div>
@@ -503,12 +503,12 @@ SMALL内の <code>ROW(A1)</code> は「何件目を取り出すか」を1、2、
 </section>
 
 <section class="legacy-section">
-<h3>なぜ最初の基本としておすすめなのか</h3>
+<h2 id="sec-12">なぜ最初の基本としておすすめなのか</h2>
 <p>ROW + SMALL + INDEX方式は最短の式ではありません。しかし、処理が3段階に分かれ、作業列を見れば途中結果を確認できます。旧Excelの複数抽出を初めて理解する方法として非常に優れています。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>特徴</th><th>この方式の利点</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">なぜ最初の基本としておすすめなのか（特徴・この方式の利点）</caption>
+<thead><tr><th scope="col">特徴</th><th scope="col">この方式の利点</th></tr></thead>
 <tbody>
 <tr><td>役割が分離される</td><td>条件判定、順位付け、値の取得を個別に確認できる</td></tr>
 <tr><td>CSE不要</td><td>各行で通常の数式としてEnterだけで確定できる</td></tr>
@@ -554,19 +554,11 @@ IFERROR = 抽出終了後を空白に整える
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

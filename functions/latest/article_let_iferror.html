@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_let_iferror.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-10-07",
+  "dateModified": "2026-12-24",
   "headline": "LET関数 深掘り②：SORT/SORTBY の重い処理を変数化（2021～）",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "LETでSORT・SORTBYの結果を変数化して再利用する方法。2021対応の上位抽出と、FILTERの該当0件の分岐を解説します。"
+  "description": "LETでSORT・SORTBYの結果を変数化して再利用する方法。2021対応の上位抽出と、FILTERの該当0件の分岐を解説します。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_let_iferror.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "LET関数 深掘り②：SORT/SORTBY の重い処理を変数化（2021～）",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_let_iferror.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"LET 深掘り② SORT/SORTBY","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_let_iferror.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,20 +64,33 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>LET 深掘り② SORT/SORTBY</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>LET 深掘り② SORT/SORTBY</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="article-date">更新日: 2026-10-07</span></div>
+<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">LET関数 深掘り②：SORT / SORTBY の重い処理を変数化して高速化</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（8項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">"よくあるダメな例"：同じソートを複数回</a></li>
+<li><a href="#sec-3">LET で1回のソート結果を使い回す</a></li>
+<li><a href="#sec-4">応用：FILTER → SORT を LET で1回にまとめる</a></li>
+<li><a href="#sec-5">それでも「作業シートに出すべき」ケース</a></li>
+<li><a href="#sec-6">判断基準：LET？作業シート？Power Query？</a></li>
+<li><a href="#sec-7">発展：セルの値で並べ替え条件を切り替える</a></li>
+<li><a href="#sec-8">旧バージョンでの代替法</a></li>
+</ol>
+</details>
 <!-- ===== やりたいこと ===== -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>SORT / SORTBY / FILTER などのスピル関数は、大量データに対して実行するとそれなりに重い処理です。同じソート結果を複数の場所で使いたい場合、数式内で何度も SORTBY(...) を書くと計算が倍々に膨れ上がります。LETで1回だけソートし、変数として使い回すテクニック &boxh;&boxh; そしてそれでも限界がある場合に「作業シートに出すべき」という判断基準を解説します。</p>
 </section>
 <!-- ===== 悪い例 ===== -->
 <section class="method-section">
-<h3>"よくあるダメな例"：同じソートを複数回</h3>
+<h2 id="sec-2">"よくあるダメな例"：同じソートを複数回</h2>
 <p>売上データを金額降順にソートし、上位3件の「商品名」と「金額」を横並びで表示したいケース。</p>
 <span class="code-label">❌ 6セルで同じSORTBYが6回実行される</span>
 <div class="code-readonly">
@@ -119,7 +112,7 @@
 </section>
 <!-- ===== LETで改善 ===== -->
 <section class="method-section">
-<h3>LET で1回のソート結果を使い回す</h3>
+<h2 id="sec-3">LET で1回のソート結果を使い回す</h2>
 <p>1つのセルに LET + SORTBY を書き、結果をスピルさせる方法です。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
@@ -136,7 +129,7 @@
 </section>
 <!-- ===== FILTER + SORT の合わせ技 ===== -->
 <section class="method-section">
-<h3>応用：FILTER &rarr; SORT を LET で1回にまとめる</h3>
+<h2 id="sec-4">応用：FILTER &rarr; SORT を LET で1回にまとめる</h2>
 <p>「特定カテゴリだけを抽出してからソートする」というパイプライン処理も、LETで変数をつなげると綺麗に書けます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
@@ -160,10 +153,10 @@
 </section>
 <!-- ===== 作業シートとの使い分け ===== -->
 <section class="method-section">
-<h3>それでも「作業シートに出すべき」ケース</h3>
+<h2 id="sec-5">それでも「作業シートに出すべき」ケース</h2>
 <p>LETは万能ではありません。以下のような場合は、素直に作業シートに SORTBY / FILTER の結果をスピルさせ、他のシートからそれを参照するほうが圧倒的に有利です。</p>
 <div class="scenario-box">
-<h4>ケース①：ソート結果を複数のセル・シートから参照する</h4>
+<h3>ケース①：ソート結果を複数のセル・シートから参照する</h3>
 <p>LETの変数はそのセルの中でしか使えません。ダッシュボードのグラフ、ピボット的な集計表、帳票シートなど複数の場所から同じソート結果を使うなら、作業シートに1回だけスピルさせてそこを参照する構成がベストです。</p>
 <div class="flow-diagram">
 <span class="flow-step">元データ</span>
@@ -174,7 +167,7 @@
 </div>
 </div>
 <div class="scenario-box">
-<h4>ケース②：再計算の待ち時間が長い大規模処理</h4>
+<h3>ケース②：再計算の待ち時間が長い大規模処理</h3>
 <p>一律の行数で関数の限界は決まりません。実測した待ち時間が業務に支障を出す場合や、更新時だけ整形すればよい場合は、Power Queryで事前にソート・フィルターを済ませる構成も比較します。</p>
 <div class="flow-diagram">
 <span class="flow-step">元データ</span>
@@ -187,14 +180,14 @@
 </div>
 </div>
 <div class="scenario-box">
-<h4>ケース③：同じ数式が行ごとに入る場合</h4>
+<h3>ケース③：同じ数式が行ごとに入る場合</h3>
 <p>A列の各行に =LET(データ, SORTBY(...), ...) と入れると、行数ぶんだけ SORTBY が実行されます。LET は「1セル内の重複」を防ぐだけで、「他のセルとの重複」は防げません。この場合は作業シートに SORTBY を1回だけ書き、各行からはその結果を INDEX / MATCH で引くべきです。</p>
 </div>
 </section>
 <!-- ===== 判断フローチャート ===== -->
 <section class="method-section">
-<h3>判断基準：LET？作業シート？Power Query？</h3>
-<div class="table-wrapper"><table class="comparison-table"><caption class="sr-only">データテーブル</caption>
+<h2 id="sec-6">判断基準：LET？作業シート？Power Query？</h2>
+<div class="table-wrapper"><table class="comparison-table"><caption class="sr-only">判断基準：LET？作業シート？Power Query？</caption>
 <thead>
 <tr><th scope="col">状況</th><th scope="col">最適な方法</th><th scope="col">理由</th></tr>
 </thead>
@@ -209,7 +202,7 @@
 </section>
 <!-- ===== LAMBDA との連携予告 ===== -->
 <section class="method-section">
-<h3>発展：セルの値で並べ替え条件を切り替える</h3>
+<h2 id="sec-7">発展：セルの値で並べ替え条件を切り替える</h2>
 <p>G1で並べ替え列、G2でカテゴリを選ぶ例です。Excel 2021対応の関数だけで構成しています。G2が空欄のときは条件の入力を求め、該当0件なら並べ替えを実行しません。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
@@ -231,11 +224,11 @@
 </section>
 <!-- ===== 旧バージョン ===== -->
 <section class="legacy-section">
-<h3>旧バージョンでの代替法</h3>
+<h2 id="sec-8">旧バージョンでの代替法</h2>
 <p>LET・SORTBY・FILTERが使えない買い切り版Excel 2019以前では、作業シートにLARGE / SMALL + INDEX / MATCHでランキングを構築するか、Power Queryでソート済みテーブルを出力します。Windows版Excel 2016以降にはPower Queryが標準搭載されていますが、Mac版や古い版では機能差があります。</p>
 </section>
 <div class="series-nav" style="margin-top:40px; padding: 20px; background: #f0f4f8; border-radius: 8px;">
-<h4>LET関数 深掘りシリーズ</h4>
+<h2>LET関数 深掘りシリーズ</h2>
 <ul>
 <li><a href="article_let.html">① LET関数の基本とメリット</a></li>
 <li><a href="article_let_if.html">② 深掘り①：VLOOKUPの重複評価を排除</a></li>
@@ -253,19 +246,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

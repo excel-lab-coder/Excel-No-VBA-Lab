@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/02_article_cobol_advanced.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -47,21 +47,14 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2026-03-18",
-    "dateModified":"2026-12-17"
+    "dateModified":"2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/02_article_cobol_advanced.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-      {"@type": "ListItem", "position": 3, "name": "不規則なCOBOL帳票の整理"}
-    ]
-  }
-  </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"関数応用編：不規則な帳票の整理","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/02_article_cobol_advanced.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -83,25 +76,25 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
 <strong>関数応用編：不規則な帳票の整理</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-maniac" style="background-color:#d32f2f;">難易度：&starf;&starf;&starf;&star;&star;</span>
 <span class="badge badge-all">Excel 2016以降対応あり</span>
 <span class="badge badge-maniac">COBOL/マニアック</span>
-<span class="article-date">更新日: 2026-12-17</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">【関数応用編】不規則なCOBOL帳票の整理（不要行の除外・縦持ちデータの横展開）</h1>
 <p class="article-summary" data-seo-lead="true">見出し行・区切り線などの不要行を関数で除外し、縦に並んだ明細を横1行に展開する応用の式を扱います。Power Queryを使わず、ワークシート関数だけで組み立てます。</p>
 </div>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-intro">関数だけで「悪路」を走破する（基礎ロジック編）</a></li>
 <li><a href="#sec-pipeline">実務でおすすめの「3層シート構成」と自動処理フロー</a></li>
@@ -127,17 +120,17 @@
 <p>実は、不規則なCOBOL帳票を関数で相手にする際、<strong>同じシート内で抽出から切り出し（MIDB）まで全てを書こうとすると、数式が複雑になり、すぐに破綻</strong>します。実務では数式を組む前に、必ず以下の「3層構造（パイプライン）」になるようにExcelファイル（シート構成）を設計します。</p>
 <div class="pipeline-grid">
 <div class="pipeline-card paste">
-<h4 aria-level="3">1. 「貼付」シート</h4>
+<h3>1. 「貼付」シート</h3>
 <p>システムから落としたテキストデータを<strong>右側のB列にただ貼るだけ</strong>の生データシート。</p>
 <p>左側のA列（作業列）にはあらかじめ <code>=IF(条件, ROW(), "")</code> などの<strong>判定フラグ（ROW関数）</strong>を1万行下まで仕込んでおき、右にデータが貼られた瞬間に裏で自動計算させます。</p>
 </div>
 <div class="pipeline-card extract">
-<h4>2. 「抽出」シート</h4>
+<h3>2. 「抽出」シート</h3>
 <p>別シートから <code>FILTER</code> 関数や <code>INDEX + SMALL</code> などを使い、貼付シートのA列・B列を参照して<strong>「必要な明細行だけ」をワープ（抽出）</strong>させてきます。</p>
 <p>さらに横の列で <code>MIDB</code> を使ってデータをスライスします。</p>
 </div>
 <div class="pipeline-card output">
-<h4>3. 「出力」シート</h4>
+<h3>3. 「出力」シート</h3>
 <p>抽出シートで作った「綺麗なデータベース」だけを参照した、最終的な提出・閲覧用シート（またはピボットテーブル）です。</p>
 <p>余計な作業列は一切見せません。</p>
 </div>
@@ -171,11 +164,11 @@
 <span class="code-line">=IF(MIDB(B2, 5, 1)="-", ROW(), "")</span>
 </div>
 <p style="margin-top:15px;"><strong>貼付シート側のイメージ</strong>（常にA列が作業列で、B列にコピペする運用）</p>
-<table class="diff-table" style="max-width:650px">
+<table class="diff-table" style="max-width:650px"><caption class="sr-only">【攻略手順】全自動で明細行だけを抽出する2ステップ</caption>
 <tr>
-<th style="width:40px">行</th>
-<th style="width:130px;color:#c62828">A列（作業列）</th>
-<th>B列（貼り付けたデータ）</th>
+<th scope="col" style="width:40px">行</th>
+<th scope="col" style="width:130px;color:#c62828">A列（作業列）</th>
+<th scope="col">B列（貼り付けたデータ）</th>
 </tr>
 <tr>
 <td>1</td>
@@ -253,8 +246,8 @@
     <caption>貼付シート側：A列に1行目フラグ、B列に縦持ちデータ</caption>
     <tr class="excel-header-row">
       <th class="excel-row-num"></th>
-      <th class="excel-col-letter">A（1行目フラグ）</th>
-      <th class="excel-col-letter">B（貼り付けたデータ）</th>
+      <th scope="col" class="excel-col-letter">A（1行目フラグ）</th>
+      <th scope="col" class="excel-col-letter">B（貼り付けたデータ）</th>
     </tr>
     <tr>
       <td class="excel-row-num">1</td>
@@ -305,9 +298,9 @@
     <caption>抽出シート側：A列に連番（順位）を作り、SMALL で横並びに取得</caption>
     <tr class="excel-header-row">
       <th class="excel-row-num"></th>
-      <th class="excel-col-letter">A（連番）</th>
-      <th class="excel-col-letter">B（1行目データ）</th>
-      <th class="excel-col-letter">C（2行目データ）</th>
+      <th scope="col" class="excel-col-letter">A（連番）</th>
+      <th scope="col" class="excel-col-letter">B（1行目データ）</th>
+      <th scope="col" class="excel-col-letter">C（2行目データ）</th>
     </tr>
     <tr>
       <td class="excel-row-num">1</td>
@@ -385,14 +378,14 @@
 <h2 style="color:#e65100;">【参考コラム】なぜ作業列で COUNTIF や MAX を使うとExcelが極端に重くなるのか？</h2>
 <p>作業列で連番を作る際、ネットの解説記事ではよく以下のような数式が「便利だから」「素直だから」という理由で紹介されます。しかし、これらの数式を数十万行のCOBOLデータに使ってしまうと、<strong>再計算が長引き、Excelが極端に重くなったり応答しなくなったり</strong>することがあります。</p>
 <p class="color-red">危険な累積範囲の数式例（大容量データの場合）</p>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">❌【COUNTIF型】 =IF(条件, COUNTIF($A$1:A1, A1), "")</span>
 <span class="code-line">❌【MAX型】   =IF(条件, MAX($B$1:B1)+1, "")</span>
 </div>
 <h3 style="margin-top:20px;color:#e65100;">なぜ重くなるのか？（Nの2乗の罠）</h3>
 <p>原因は <code>$A$1:A1</code> という「起点を固定して下に伸びていく範囲指定（累積計算）」にあります。</p>
-<table class="diff-table" style="max-width:500px;margin:16px 0">
-<tr><th class="w-35">行位置</th><th style="width:65%">毎回振り返るセル数</th></tr>
+<table class="diff-table" style="max-width:500px;margin:16px 0"><caption class="sr-only">なぜ重くなるのか？（Nの2乗の罠）（行位置・毎回振り返るセル数）</caption>
+<tr><th scope="col" class="w-35">行位置</th><th scope="col" style="width:65%">毎回振り返るセル数</th></tr>
 <tr><td class="col-item">1行目</td><td>1個のセルを振り返る</td></tr>
 <tr><td class="col-item">1万行目</td><td><span class="diff-ng">1万個のセルを毎回振り返る</span></td></tr>
 <tr><td class="col-item">10万行目</td><td><span class="diff-ng">10万個のセルを毎回振り返る</span></td></tr>
@@ -422,19 +415,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ(Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

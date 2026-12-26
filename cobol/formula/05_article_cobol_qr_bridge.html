@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/05_article_cobol_qr_bridge.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -48,21 +48,13 @@
   "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
   "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
   "datePublished": "2026-05-14",
-  "dateModified": "2026-12-18"
+  "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-    {"@type": "ListItem", "position": 3, "name": "半角QR連携 実践編"}
-  ]
-}
-</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"半角QR連携 実践編","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/05_article_cobol_qr_bridge.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -83,11 +75,11 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-    <a href="../../">ホーム</a><span>&gt;</span>
-    <a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+    <a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
     <strong>半角QR連携 実践編</strong>
-  </div>
+  </nav>
 
 <article class="article-body">
 
@@ -96,7 +88,7 @@
     <span class="badge badge-all">補助解説</span>
     <span class="badge badge-maniac">COBOL × QR</span>
     <span class="badge badge-all">半角データ前提</span>
-    <span class="article-date">更新日: 2026-12-18</span>
+    <span class="article-date">更新日: 2026-12-24</span>
   </div>
   <h1 class="article-title">COBOL帳票から対象者だけを抽出し、半角QRで別システムへ入力する実践編</h1>
 <details class="method-section qr-convention">
@@ -111,7 +103,7 @@
 </div>
 
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-overview">COBOL帳票整形と半角QR入力をつなぐ補助解説</a></li>
 <li><a href="#sec-01">この記事で扱う前提</a></li>
@@ -255,12 +247,12 @@
     実務では、QRに入れる項目と入れない項目を明確に分けておくことが重要です。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">QRに入れる項目と入れない項目（区分・項目例・扱い）</caption>
     <thead>
       <tr>
-        <th>区分</th>
-        <th>項目例</th>
-        <th>扱い</th>
+        <th scope="col">区分</th>
+        <th scope="col">項目例</th>
+        <th scope="col">扱い</th>
       </tr>
     </thead>
     <tbody>
@@ -334,11 +326,11 @@
     まずは、元データをそのままA列に貼り付けます。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ1：元データをExcelに貼り付ける（列・内容）</caption>
     <thead>
       <tr>
-        <th>列</th>
-        <th>内容</th>
+        <th scope="col">列</th>
+        <th scope="col">内容</th>
       </tr>
     </thead>
     <tbody>
@@ -364,12 +356,12 @@
     まずは、それぞれの行が何の行なのかを判定します。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ2：行の種類を判定する</caption>
     <thead>
       <tr>
-        <th>行の種類</th>
-        <th>例</th>
-        <th>処理</th>
+        <th scope="col">行の種類</th>
+        <th scope="col">例</th>
+        <th scope="col">処理</th>
       </tr>
     </thead>
     <tbody>
@@ -446,14 +438,14 @@
     ここでは、所属名は確認用、所属コードはQR投入用として扱います。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ3：所属コードを明細行へ引き継ぐ</caption>
     <thead>
       <tr>
-        <th>確認用所属名</th>
-        <th>所属コード</th>
-        <th>職員番号</th>
-        <th>確認用氏名</th>
-        <th>金額</th>
+        <th scope="col">確認用所属名</th>
+        <th scope="col">所属コード</th>
+        <th scope="col">職員番号</th>
+        <th scope="col">確認用氏名</th>
+        <th scope="col">金額</th>
       </tr>
     </thead>
     <tbody>
@@ -521,13 +513,13 @@
     何バイト目から何バイト分が職員番号、氏名、金額なのかを確認します。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ4：MIDB関数で固定長データを切り出す（項目・開始位置・バイト数・用途）</caption>
     <thead>
       <tr>
-        <th>項目</th>
-        <th>開始位置</th>
-        <th>バイト数</th>
-        <th>用途</th>
+        <th scope="col">項目</th>
+        <th scope="col">開始位置</th>
+        <th scope="col">バイト数</th>
+        <th scope="col">用途</th>
       </tr>
     </thead>
     <tbody>
@@ -557,10 +549,17 @@
     MID関数ではなくMIDB関数を使うことで、バイト単位の切り出しができます。
   </p>
 
-  <div class="code-readonly code-scroll" data-lang="例">
-<code>=TRIM(MIDB(A2,1,6))
-=TRIM(MIDB(A2,11,16))
-=VALUE(TRIM(MIDB(A2,27,9)))</code>
+<p><strong>職員番号（1バイト目から6バイト）</strong></p>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=TRIM(MIDB(A2,1,6))</span>
+</div>
+<p><strong>氏名（11バイト目から16バイト）</strong></p>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=TRIM(MIDB(A2,11,16))</span>
+</div>
+<p><strong>金額（27バイト目から9バイト）</strong></p>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=VALUE(TRIM(MIDB(A2,27,9)))</span>
 </div>
 
   <p>
@@ -594,16 +593,16 @@
     ここでは、金額が0円より大きい人だけを対象にします。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ5：対象者だけを抽出する（確認用氏名・確認用所属名・職員番号・対象年月 ほか）</caption>
     <thead>
       <tr>
-        <th>確認用氏名</th>
-        <th>確認用所属名</th>
-        <th>職員番号</th>
-        <th>対象年月</th>
-        <th>所属コード</th>
-        <th>金額</th>
-        <th>処理区分</th>
+        <th scope="col">確認用氏名</th>
+        <th scope="col">確認用所属名</th>
+        <th scope="col">職員番号</th>
+        <th scope="col">対象年月</th>
+        <th scope="col">所属コード</th>
+        <th scope="col">金額</th>
+        <th scope="col">処理区分</th>
       </tr>
     </thead>
     <tbody>
@@ -694,12 +693,12 @@
     対象者表の列が次のようになっているとします。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ7：ExcelでQR用文字列を作る</caption>
     <thead>
       <tr>
-        <th>列</th>
-        <th>項目</th>
-        <th>用途</th>
+        <th scope="col">列</th>
+        <th scope="col">項目</th>
+        <th scope="col">用途</th>
       </tr>
     </thead>
     <tbody>
@@ -867,12 +866,12 @@
     Sleepとキャラクター間ディレイは役割が違います。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ10：画面遷移がある場合はSleepを検討する（項目・目的・使う場面）</caption>
     <thead>
       <tr>
-        <th>項目</th>
-        <th>目的</th>
-        <th>使う場面</th>
+        <th scope="col">項目</th>
+        <th scope="col">目的</th>
+        <th scope="col">使う場面</th>
       </tr>
     </thead>
     <tbody>
@@ -954,12 +953,12 @@
     実務では、1人1QR方式と複数人まとめQR方式を使い分けます。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ12：1人1QR方式と複数人まとめQR方式の使い分け</caption>
     <thead>
       <tr>
-        <th>方式</th>
-        <th>特徴</th>
-        <th>向いている場面</th>
+        <th scope="col">方式</th>
+        <th scope="col">特徴</th>
+        <th scope="col">向いている場面</th>
       </tr>
     </thead>
     <tbody>
@@ -994,18 +993,18 @@
     たとえば、QRを読む前に次のような確認表を表示します。
   </p>
 
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">ステップ13：入力前の確認表を作る（入力順・確認用氏名・確認用所属名・職員番号 ほか）</caption>
     <thead>
       <tr>
-        <th>入力順</th>
-        <th>確認用氏名</th>
-        <th>確認用所属名</th>
-        <th>職員番号</th>
-        <th>対象年月</th>
-        <th>所属コード</th>
-        <th>金額</th>
-        <th>処理区分</th>
-        <th>QR作成</th>
+        <th scope="col">入力順</th>
+        <th scope="col">確認用氏名</th>
+        <th scope="col">確認用所属名</th>
+        <th scope="col">職員番号</th>
+        <th scope="col">対象年月</th>
+        <th scope="col">所属コード</th>
+        <th scope="col">金額</th>
+        <th scope="col">処理区分</th>
+        <th scope="col">QR作成</th>
       </tr>
     </thead>
     <tbody>
@@ -1258,19 +1257,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ(Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

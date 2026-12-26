@@ -25,11 +25,12 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261103" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished":"2026-11-04","dateModified":"2026-11-04","headline":"VBAでふりがなをまとめて付ける｜CSVや貼り付けた名簿をSetPhoneticで処理","description":"CSVや貼り付けた名簿に、VBAのSetPhoneticで推定のふりがなをまとめて生成する方法を、実機検証の結果とともに解説。生成される読みは推定であること、PHONETIC・GetPhoneticとの違い、イミディエイトウィンドウの利点とリスク、使うべきでない場面まで整理します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/vba/article_vba_set_phonetic.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished":"2026-11-04","dateModified":"2026-11-04","headline":"VBAでふりがなをまとめて付ける｜CSVや貼り付けた名簿をSetPhoneticで処理","description":"CSVや貼り付けた名簿に、VBAのSetPhoneticで推定のふりがなをまとめて生成する方法を、実機検証の結果とともに解説。生成される読みは推定であること、PHONETIC・GetPhoneticとの違い、イミディエイトウィンドウの利点とリスク、使うべきでない場面まで整理します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/vba/article_vba_set_phonetic.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_unlocked-1024.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"制限解除ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/unlocked/"},{"@type":"ListItem","position":3,"name":"ふりがなをまとめて付ける","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/vba/article_vba_set_phonetic.html"}]}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_unlocked-1024.webp" property="og:image">
+<meta property="og:image:alt" content="VBA・AIを活用する制限解除ラボ">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -43,7 +44,7 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/" aria-current="true">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../">ホーム</a><span>&rsaquo;</span><a href="../unlocked/">制限解除ラボ</a><span>&rsaquo;</span><strong>ふりがなをまとめて付ける</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">ホーム</a><span>&rsaquo;</span><a href="../unlocked/">制限解除ラボ</a><span>&rsaquo;</span><strong>ふりがなをまとめて付ける</strong></nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta"><span class="badge badge-all">VBA OK</span><span class="article-date">更新日: 2026-11-04</span></div>
@@ -306,19 +307,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

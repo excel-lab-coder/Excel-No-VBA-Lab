@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_concat.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "CONCAT vs CONCATENATE vs 「&」 徹底比較",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのCONCAT・CONCATENATE・& 演算子を徹底比較。現在推奨されるCONCAT/TEXTJOINの使い方と旧関数との違いをわかりやすく解説。"
+  "description": "ExcelのCONCAT・CONCATENATE・& 演算子を徹底比較。現在推奨されるCONCAT/TEXTJOINの使い方と旧関数との違いをわかりやすく解説。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_concat.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "CONCAT vs CONCATENATE vs 「&」 徹底比較",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_concat.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"CONCAT vs CONCATENATE","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_concat.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,27 +64,40 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>CONCAT vs CONCATENATE</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
 <span class="badge badge-2019">2019～最適</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">CONCAT vs CONCATENATE vs 「&」 &horbar; 結合の歴史と正しい使い分け</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（8項目）</summary>
+<ol>
+<li><a href="#sec-1">結論：実務での使い分け方</a></li>
+<li><a href="#sec-2">【1】基本はコレ！「&amp;」演算子で結合する</a></li>
+<li><a href="#sec-3">【2】CONCATENATE は本当に「価値なし」なのか？</a></li>
+<li><a href="#sec-4">【3】「範囲を一気に結合」できる CONCAT 関数</a></li>
+<li><a href="#sec-5">【4】最も高機能な結合関数：TEXTJOIN</a></li>
+<li><a href="#sec-6">【5】実務パターン集：場面ごとの最適解</a></li>
+<li><a href="#sec-7">【6】総合比較表</a></li>
+<li><a href="#sec-8">どの結合方法を使う？ 判断フロー</a></li>
+</ol>
+</details>
 <!-- =========================================================
          結論・比較表
       ========================================================= -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> 結論：実務での使い分け方</h2>
+<h2 id="sec-1"><span class="icon">💡</span> 結論：実務での使い分け方</h2>
 <p>Excelで文字列をくっつける（結合する）方法は主に3つあります。かつては <code>CONCATENATE</code> が主流でしたが、現在では <strong><code>&</code>（アンパサンド）</strong> または <strong><code>CONCAT</code></strong>（あるいはさらに高度な <code>TEXTJOIN</code>）を使うのが基本です。</p>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">結論：実務での使い分け方（手法・構文・書き方・特徴・評価・「範囲」の一括指定）</caption>
 <tr>
 <th scope="col">手法</th>
 <th scope="col">構文・書き方</th>
@@ -141,7 +134,7 @@
          【1】一番楽なのは「&」（アンパサンド）
       ========================================================= -->
 <section class="method-section">
-<h3>【1】基本はコレ！「&」演算子で結合する</h3>
+<h2 id="sec-2">【1】基本はコレ！「&」演算子で結合する</h2>
 <p>「姓」と「名」をつなぐなど、2〜3個のセルや固定文字をつなぐだけなら、関数を使う必要は全くありません。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=A2 & B2</span>
@@ -164,18 +157,17 @@
          【2】CONCATENATE の正しい評価
       ========================================================= -->
 <section class="method-section">
-<h3>【2】CONCATENATE は本当に「価値なし」なのか？</h3>
+<h2 id="sec-3">【2】CONCATENATE は本当に「価値なし」なのか？</h2>
 <p>ネット上には「CONCATENATEは完全に不要」という極端な記述もありますが、公平に評価すると以下のようになります。</p>
-<h4>CONCATENATEの弱点</h4>
+<h3>CONCATENATEの弱点</h3>
 <span class="code-label">❌ 範囲を一括指定できない</span>
-<div class="code-readonly">
-<span class="code-line">=CONCATENATE(A1:A5)   &larr; 期待どおりに動かない（動的配列対応環境ではスピルする）</span>
-<span class="code-line"></span>
-<span class="code-line">=CONCATENATE(A1, A2, A3, A4, A5)   &larr; こう書く必要がある</span>
+<p><code>=CONCATENATE(A1:A5)</code> と範囲を渡しても、A1からA5の値を1つの文字列に連結する指定にはなりません。1セルずつ引数にします。</p>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=CONCATENATE(A1, A2, A3, A4, A5)</span>
 </div>
 <p class="code-comment">「A1からA5まで一括で結合」ができないのが最大の弱点。セルが増えるほど記述が冗長になります。</p>
-<h4>CONCATENATEに残された存在意義</h4>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<h3>CONCATENATEに残された存在意義</h3>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">CONCATENATEに残された存在意義</caption>
 <tr>
 <th scope="col">場面</th>
 <th scope="col">CONCATENATEの評価</th>
@@ -210,17 +202,17 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
          【3】現代の救世主「CONCAT」
       ========================================================= -->
 <section class="tips-section">
-<h3>【3】「範囲を一気に結合」できる CONCAT 関数</h3>
+<h2 id="sec-4">【3】「範囲を一気に結合」できる CONCAT 関数</h2>
 <p>Excel 2019 以降で使える <strong><code>CONCAT</code></strong> 関数は、CONCATENATE の弱点を完全に克服した後継関数です。</p>
 <p>最大のメリットは <strong>セル範囲（A1:A10など）をドラッグして一括指定できる</strong> ことです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em; margin-bottom: 5px;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-data">東京</td><td class="xd-data">品川</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">都</td><td class="xd-data">県</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-data">港</td><td class="xd-data">市</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-data">区</td><td class="xd-data">町</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-data">芝</td><td class="xd-data">村</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em; margin-bottom: 5px;"><caption class="sr-only">【3】「範囲を一気に結合」できる CONCAT 関数</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-data">東京</td><td class="xd-data">品川</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">都</td><td class="xd-data">県</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-data">港</td><td class="xd-data">市</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-data">区</td><td class="xd-data">町</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-data">芝</td><td class="xd-data">村</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -232,7 +224,7 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
 </div>
 <p class="code-comment">結果： <code>東京品川都県港市</code> &horbar; 2次元の範囲は「左から右、上から下」の順で結合されます。</p>
 <p>これまで <code>=A1&A2&A3&A4&A5</code> と書いていたものが、<code>=CONCAT(A1:A5)</code> だけで済むようになりました。</p>
-<h4>CONCAT の注意点</h4>
+<h3>CONCAT の注意点</h3>
 <div class="xdemo-note-warn">
           ⚠️ <strong>区切り文字を入れられない</strong><br>
           CONCAT は「ただベタッとくっつける」だけです。セル間にカンマやスラッシュを挟みたい場合は、次のセクションの <code>TEXTJOIN</code> を使うか、<code>&</code> で手動で挟む必要があります。
@@ -246,32 +238,32 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
          【4】さらに上の「TEXTJOIN」
       ========================================================= -->
 <section class="tips-section">
-<h3>【4】最も高機能な結合関数：TEXTJOIN</h3>
+<h2 id="sec-5">【4】最も高機能な結合関数：TEXTJOIN</h2>
 <p>CONCAT は「ただベタッとくっつける」だけですが、実務では<strong>「カンマ区切りで結合したい」「空白のセルは無視して結合したい」</strong>という要望がよく出ます。これを完璧に叶えるのが <strong><code>TEXTJOIN</code></strong> 関数です。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TEXTJOIN(",", TRUE, A1:A5)</span>
 </div>
 <p class="code-comment">第1引数：区切り文字（カンマ、スラッシュ、スペース等）<br>第2引数：空白セルを無視するか（TRUE＝無視 / FALSE＝含める）<br>第3引数：結合する範囲</p>
-<h4>CONCAT との違いを具体例で比較</h4>
+<h3>CONCAT との違いを具体例で比較</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em; margin-bottom:5px;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-data">りんご</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">みかん</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-data">（空白）</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-data">バナナ</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em; margin-bottom:5px;"><caption class="sr-only">CONCAT との違いを具体例で比較</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-data">りんご</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">みかん</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-data">（空白）</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-data">バナナ</td></tr>
 </table></div>
 </div>
-<span class="code-label-neutral">CONCAT の場合（区切りなし・空白も含む）</span>
-<div class="code-readonly">
-<span class="code-line">=CONCAT(A1:A4)        &rarr; "りんごみかんバナナ"</span>
-<span class="code-line">                         空白セルは無視されるが区切り文字もない</span>
+<span class="code-label-neutral">CONCAT の場合（区切りなし）</span>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=CONCAT(A1:A4)</span>
 </div>
+<p class="formula-note">結果は「りんごみかんバナナ」です。A3は空白なので、前後の文字がそのままつながります。</p>
 <span class="code-label-good">✅ TEXTJOIN の場合（カンマ区切り・空白除外）</span>
-<div class="code-readonly">
-<span class="code-line">=TEXTJOIN(",", TRUE, A1:A4)   &rarr; "りんご,みかん,バナナ"</span>
-<span class="code-line">                                 空白セル（A3）がきれいに除外される</span>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=TEXTJOIN(",", TRUE, A1:A4)</span>
 </div>
+<p class="formula-note">結果は「りんご,みかん,バナナ」です。第2引数を TRUE にすると、空白のA3を除いてカンマで区切れます。</p>
 <div class="xdemo-note-good">
           ✅ <strong>TEXTJOINの詳しい使い方は別記事へ！</strong><br>
 <a href="article_textjoin.html">TEXTJOIN関数の詳細ページ</a> では、IF や FILTER との組み合わせで条件に合うものだけを結合するなど、より高度なテキスト生成テクニックを解説しています。
@@ -281,44 +273,44 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
          【5】実務パターン集
       ========================================================= -->
 <section class="method-section">
-<h3>【5】実務パターン集：場面ごとの最適解</h3>
+<h2 id="sec-6">【5】実務パターン集：場面ごとの最適解</h2>
 <div class="scenario-box">
-<h4>パターン① 姓＋名の結合 &rarr; <code>&</code> が最適</h4>
+<h3>パターン① 姓＋名の結合 &rarr; <code>&</code> が最適</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=A2 & " " & B2</span>
 </div>
 <p>2セルの結合に関数を持ち出す必要はありません。最もシンプルな <code>&</code> が正解です。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン② 住所の結合（都道府県＋市区町村＋番地） &rarr; <code>&</code> が最適</h4>
+<h3>パターン② 住所の結合（都道府県＋市区町村＋番地） &rarr; <code>&</code> が最適</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=A2 & B2 & C2</span>
 </div>
 <p>3つ程度なら <code>&</code> で十分です。区切り文字も不要な場面が多いでしょう。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン③ 日付＋時刻のフォーマット結合 &rarr; <code>&</code> + <code>TEXT</code></h4>
+<h3>パターン③ 日付＋時刻のフォーマット結合 &rarr; <code>&</code> + <code>TEXT</code></h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TEXT(A2,"yyyy年m月d日") & " " & TEXT(B2,"h:mm")</span>
 </div>
 <p>日付や時刻は <code>TEXT</code> で表示形式を指定してから結合します。これは CONCAT でも CONCATENATE でも同じです。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン④ 縦に並んだ20個のセルを一気に結合 &rarr; <code>CONCAT</code> が最適</h4>
+<h3>パターン④ 縦に並んだ20個のセルを一気に結合 &rarr; <code>CONCAT</code> が最適</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CONCAT(A1:A20)</span>
 </div>
 <p><code>&</code> で20個つなぐのは現実的ではありません。範囲指定ができる CONCAT の出番です。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑤ タグやカテゴリをカンマ区切りで結合 &rarr; <code>TEXTJOIN</code> が最適</h4>
+<h3>パターン⑤ タグやカテゴリをカンマ区切りで結合 &rarr; <code>TEXTJOIN</code> が最適</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TEXTJOIN(", ", TRUE, A1:A10)</span>
 </div>
 <p>区切り文字が必要で、空白セルを除外したい場面では TEXTJOIN 一択です。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑥ 条件に合うデータだけを結合 &rarr; <code>TEXTJOIN</code> + <code>IF</code></h4>
+<h3>パターン⑥ 条件に合うデータだけを結合 &rarr; <code>TEXTJOIN</code> + <code>IF</code></h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TEXTJOIN(", ", TRUE, IF(B1:B10="合格", A1:A10, ""))</span>
 </div>
@@ -329,8 +321,8 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
          【6】4つの手法 総合比較表
       ========================================================= -->
 <section class="method-section">
-<h3>【6】総合比較表</h3>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<h2 id="sec-7">【6】総合比較表</h2>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">【6】総合比較表</caption>
 <tr>
 <th scope="col">比較項目</th>
 <th scope="col"><code>&</code> 演算子</th>
@@ -397,8 +389,8 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
          【7】判断フローチャート
       ========================================================= -->
 <section class="goal-section">
-<h2><span class="icon">📋</span> どの結合方法を使う？ 判断フロー</h2>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<h2 id="sec-8"><span class="icon">📋</span> どの結合方法を使う？ 判断フロー</h2>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">どの結合方法を使う？ 判断フロー</caption>
 <tr><th scope="col">質問</th><th scope="col">答え</th><th scope="col">最適な手法</th></tr>
 <tr><td>結合するセルは何個？</td><td><strong>2〜3個</strong></td><td class="good"><code>&</code> 演算子</td></tr>
 <tr><td>結合するセルは何個？</td><td><strong>4個以上（範囲で指定したい）</strong></td><td>&rarr; 次の質問へ</td></tr>
@@ -427,19 +419,11 @@ Microsoft 365 や Excel 2021/2024 などの動的配列対応環境では <code>
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

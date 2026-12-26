@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_joined_key.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -35,21 +35,14 @@
   "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
   "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
   "datePublished": "2026-06-22",
-  "dateModified": "2026-11-04"
+  "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_joined_key.html"}
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type": "ListItem", "position": 2, "name": "関数", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},
-    {"@type": "ListItem", "position": 3, "name": "検索列2列を1つの検索値で探す方法", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_joined_key.html"}
-  ]
-}
-</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"検索列2列を1つの検索値で探す","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_joined_key.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -70,24 +63,40 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>検索列2列を1つの検索値で探す</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
 <span class="badge badge-all">旧式代替あり</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">検索列が2列に分かれている表を、1つの検索値で探す方法</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（11項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">まずは完成形：XLOOKUPで書く</a></li>
+<li><a href="#sec-3">図解：検索列2列をつないで、C2の検索値と一致させる</a></li>
+<li><a href="#sec-4">よくあるケース別の書き方</a></li>
+<li><a href="#sec-5">区切り文字を入れると、キーの取り違えを防げる</a></li>
+<li><a href="#sec-6">基本は「作業列あり」。慣れてきたら「作業列なし」も使う</a></li>
+<li><a href="#sec-7">INDEX + MATCHで書く場合</a></li>
+<li><a href="#sec-8">VLOOKUPで書く場合（実務では補足扱い）</a></li>
+<li><a href="#sec-9">複数列をまとめて持ってきたい場合</a></li>
+<li><a href="#sec-10">実務では全列指定より範囲指定がおすすめ</a></li>
+<li><a href="#sec-11">おすすめ順</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>Aシートには <code>東京001</code> のように検索値が1セルで入っている。一方、マスタ表の検索列は <code>東京</code> と <code>001</code> の2列に分かれている。そんな時に、<strong>検索列側の2列をつないで、1つの検索値と一致させる</strong> 方法です。</p>
 <div class="xdemo-note-info">
 <strong>ポイントは「検索列2列を、検索値と同じ形にそろえる」ことです。</strong><br>
@@ -96,12 +105,11 @@
 </section>
 
 <section class="method-section">
-<h3>まずは完成形：XLOOKUPで書く</h3>
+<h2 id="sec-2">まずは完成形：XLOOKUPで書く</h2>
 <p>AシートのD2など、結果を表示したいセルに次の数式を入れます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(C2,B!A:A&amp;B!B:B,B!C:C,"")</span>
 </div>
-<div class="table-responsive">
 <div class="table-wrapper"><table class="comparison-table"><caption>XLOOKUPの引数</caption>
 <thead>
 <tr>
@@ -128,7 +136,6 @@
 </tr>
 </tbody>
 </table></div>
-</div>
 <div class="xdemo-note-good">
 <strong>この方法の大きなメリットは、表を増やさずにそのまま使えることです。</strong><br>
 マスタ表に作業列を追加したり、列構成を変えたりせず、検索列Aと検索列Bを数式の中だけで一時的につなぎます。CSVから受け取った表、他部署が管理している表、列追加しにくい共有ブックでも使いやすいのが強みです。
@@ -136,9 +143,8 @@
 </section>
 
 <section class="method-section">
-<h3>図解：検索列2列をつないで、C2の検索値と一致させる</h3>
+<h2 id="sec-3">図解：検索列2列をつないで、C2の検索値と一致させる</h2>
 <p>このケースでは、Aシートの <code>C2</code> にある <code>東京001</code> をそのまま探します。ただしBシート側の検索列は2列に分かれているため、<code>B!A2&amp;B!B2</code> で一時的に <code>東京001</code> を作り、C2と一致させます。一致した行の <code>B!C2</code>、つまり <strong>山田</strong> をAシートへ返します。</p>
-<div class="table-responsive">
 <div class="table-wrapper"><table class="comparison-table"><caption>照合の流れ</caption>
 <thead>
 <tr>
@@ -155,23 +161,22 @@
 </tr>
 </tbody>
 </table></div>
-</div>
 <p>実際のシートは次のような形です。</p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">Aシート</div>
 <div class="table-wrapper"><table class="xdemo-table"><caption>Aシート</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">C</td>
-<td class="xd-col">D</td>
+<th scope="col" class="xd-col">C</th>
+<th scope="col" class="xd-col">D</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">検索キー</td>
-<td class="xd-head">結果</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">検索キー</th>
+<th scope="col" class="xd-head">結果</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-key">東京001</td>
 <td class="xd-result">山田</td>
 </tr>
@@ -182,24 +187,24 @@
 <div class="table-wrapper"><table class="xdemo-table"><caption>Bシート</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
-<td class="xd-col">C</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
+<th scope="col" class="xd-col">C</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">地域</td>
-<td class="xd-head">コード</td>
-<td class="xd-head">担当者</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">地域</th>
+<th scope="col" class="xd-head">コード</th>
+<th scope="col" class="xd-head">担当者</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-master">東京</td>
 <td class="xd-master">001</td>
 <td class="xd-hit"><strong>山田</strong></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">大阪</td>
 <td class="xd-master">001</td>
 <td class="xd-master">佐藤</td>
@@ -209,9 +214,8 @@
 </section>
 
 <section class="method-section">
-<h3>よくあるケース別の書き方</h3>
+<h2 id="sec-4">よくあるケース別の書き方</h2>
 <p>基本の考え方は同じです。<strong>検索値の形</strong> と <strong>検索列をつないだ形</strong> が一致するように数式を作ります。</p>
-<div class="table-responsive">
 <div class="table-wrapper"><table class="comparison-table"><caption>ケース別の考え方</caption>
 <thead>
 <tr>
@@ -260,7 +264,6 @@
 </tr>
 </tbody>
 </table></div>
-</div>
 <div class="xdemo-note-info">
 <strong>最初に見る場所：</strong><br>
 「自分の検索値がどんな形か」を先に見ます。次に、検索列側の2列または3列をつないだ時に同じ形になるかを考えると、式を組み立てやすくなります。
@@ -268,7 +271,7 @@
 </section>
 
 <section class="tips-section">
-<h3>区切り文字を入れると、キーの取り違えを防げる</h3>
+<h2 id="sec-5">区切り文字を入れると、キーの取り違えを防げる</h2>
 <p><code>東京</code> と <code>001</code> を単純に結合すると <code>東京001</code> になります。ただしデータによっては、単純結合では紛らわしいケースがあります。</p>
 <div class="xdemo-note-warn">
 <strong>例：</strong><code>AB</code> + <code>C</code> も、<code>A</code> + <code>BC</code> も、単純結合すると <code>ABC</code> になります。
@@ -281,7 +284,7 @@
 </section>
 
 <section class="comparison-section">
-<h3>基本は「作業列あり」。慣れてきたら「作業列なし」も使う</h3>
+<h2 id="sec-6">基本は「作業列あり」。慣れてきたら「作業列なし」も使う</h2>
 <p>結合キー検索を最初に覚えるなら、まずはBシート側に作業列を作る方法が一番わかりやすいです。たとえばBシートのD列に検索用キーを作ります。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=A2&amp;B2</span>
@@ -298,7 +301,6 @@ BシートのD列に <code>東京001</code> が実際に見えるので、「何
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(C2,B!A:A&amp;B!B:B,B!C:C,"")</span>
 </div>
-<div class="table-responsive">
 <div class="table-wrapper"><table class="comparison-table"><caption>作業列あり・なしの比較</caption>
 <thead>
 <tr>
@@ -323,7 +325,6 @@ BシートのD列に <code>東京001</code> が実際に見えるので、「何
 </tr>
 </tbody>
 </table></div>
-</div>
 <div class="xdemo-note-info">
 <strong>実務の目安：</strong><br>
 数百行～数千行で、数式の本数も少ないなら作業列なしはかなり便利です。数万行以上、または同じ検索式を大量に並べる場合は、作業列あり・Excelテーブル・Power Queryでの結合を検討すると安定します。
@@ -331,7 +332,7 @@ BシートのD列に <code>東京001</code> が実際に見えるので、「何
 </section>
 
 <section class="method-section">
-<h3>INDEX + MATCHで書く場合</h3>
+<h2 id="sec-7">INDEX + MATCHで書く場合</h2>
 <p>作業列なしで旧Excel寄りにも考えるなら、次に候補になるのはINDEX + MATCHです。MATCHで一致する行番号を探し、INDEXでその行のC列を返します。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=INDEX(B!C:C,MATCH(C2,B!A:A&amp;B!B:B,0))</span>
@@ -347,7 +348,7 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 </section>
 
 <section class="method-section">
-<h3>VLOOKUPで書く場合（実務では補足扱い）</h3>
+<h2 id="sec-8">VLOOKUPで書く場合（実務では補足扱い）</h2>
 <p>VLOOKUPでも一応できます。ただし、このケースであえてVLOOKUPを選ぶことは多くありません。作業列なしでやるには <code>CHOOSE</code> や <code>HSTACK</code> で仮想表を作る必要があり、数式が読みにくくなるためです。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=VLOOKUP(C2,CHOOSE({1,2},B!A:A&amp;B!B:B,B!C:C),2,FALSE)</span>
@@ -360,7 +361,7 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 <strong>CHOOSE({1,2}, ... ) のイメージ</strong><br>
 1列目に <code>B!A:A&amp;B!B:B</code>、2列目に <code>B!C:C</code> を並べた仮想表を作り、その1列目で検索して2列目を返します。
 </div>
-<h4>HSTACKが使える環境（Excel 2024 / Microsoft 365）なら、こうも書ける</h4>
+<h3>HSTACKが使える環境（Excel 2024 / Microsoft 365）なら、こうも書ける</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=VLOOKUP(C2,HSTACK(B!A:A&amp;B!B:B,B!C:C),2,FALSE)</span>
 </div>
@@ -368,18 +369,18 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 </section>
 
 <section class="method-section">
-<h3>複数列をまとめて持ってきたい場合</h3>
+<h2 id="sec-9">複数列をまとめて持ってきたい場合</h2>
 <p>BシートのC列からE列まで返したいなら、XLOOKUPは戻り範囲を <code>B!C:E</code> にするだけです。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(C2,B!A:A&amp;B!B:B,B!C:E,"")</span>
 </div>
 <p>一致した行のC～E列が、Aシート側に横方向へ展開されます。</p>
-<h4>INDEX + MATCHで複数列を返す</h4>
+<h3>INDEX + MATCHで複数列を返す</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=INDEX(B!C:E,MATCH(C2,B!A:A&amp;B!B:B,0),0)</span>
 </div>
 <p class="code-comment"><code>0</code> は「該当行の列全体を返す」という指定です。複数列の横展開は、動的配列に対応したExcelで特に扱いやすくなります。</p>
-<h4>VLOOKUPで複数列を返す場合（補足）</h4>
+<h3>VLOOKUPで複数列を返す場合（補足）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=VLOOKUP(C2,CHOOSE({1,2,3,4},B!A:A&amp;B!B:B,B!C:C,B!D:D,B!E:E),{2,3,4},FALSE)</span>
 </div>
@@ -387,7 +388,7 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 </section>
 
 <section class="tips-section">
-<h3>実務では全列指定より範囲指定がおすすめ</h3>
+<h2 id="sec-10">実務では全列指定より範囲指定がおすすめ</h2>
 <p><code>A:A</code> のような全列指定でも書けますが、データ量が多いブックでは重くなることがあります。行数の上限が読めるなら、範囲を絞ると安定します。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(C2,B!A$2:A$10000&amp;B!B$2:B$10000,B!C$2:C$10000,"")</span>
@@ -396,11 +397,11 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 <strong>速度を気にするなら、全列指定 + 作業列なしは避けるのが無難です。</strong><br>
 <code>B!A:A&amp;B!B:B</code> は、Excel内部で1,048,576行分の結合配列を作る可能性があります。実データが1万行までなら、上のように <code>2:10000</code> などへ絞るだけでもかなり軽くなります。
 </div>
-<h4>余分なスペースが混ざる場合</h4>
+<h3>余分なスペースが混ざる場合</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(TRIM(C2),TRIM(B!A$2:A$10000)&amp;TRIM(B!B$2:B$10000),B!C$2:C$10000,"")</span>
 </div>
-<h4><code>001</code> のようなコードが数値化される場合</h4>
+<h3><code>001</code> のようなコードが数値化される場合</h3>
 <p>B列の <code>001</code> がExcel上で数値の <code>1</code> になっていると、結合結果は <code>東京1</code> になり、<code>東京001</code> と一致しません。その場合は文字列として保持するか、<code>TEXT</code> で桁をそろえます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(C2,B!A$2:A$10000&amp;TEXT(B!B$2:B$10000,"000"),B!C$2:C$10000,"")</span>
@@ -408,8 +409,7 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 </section>
 
 <section class="comparison-section">
-<h3>おすすめ順</h3>
-<div class="table-responsive">
+<h2 id="sec-11">おすすめ順</h2>
 <div class="table-wrapper"><table class="formula-count-table"><caption>使い分け</caption>
 <thead>
 <tr>
@@ -440,7 +440,6 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
 </tr>
 </tbody>
 </table></div>
-</div>
 <div class="xdemo-note-good">
 <strong>迷ったらXLOOKUPでOKです。</strong><br>
 結合キー検索そのものはVLOOKUPでもINDEX+MATCHでも可能ですが、実務で後から読み返しやすいのは <code>XLOOKUP</code> です。ただし、大量データで速度を優先するなら作業列ありも有力です。旧Excel対応が必要なら <code>INDEX+MATCH</code> を候補にします。
@@ -467,19 +466,11 @@ Excel 2019以前では、このような配列を使う数式は <code>Ctrl+Shif
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

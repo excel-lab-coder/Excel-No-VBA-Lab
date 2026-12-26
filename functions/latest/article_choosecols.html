@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_choosecols.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"></noscript>
@@ -31,39 +31,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-04-23",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "CHOOSECOLS関数（対応環境向け）― 離れた列を自在に抽出",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのCHOOSECOLS関数（Excel 2024 / Microsoft 365などの対応環境）で離れた列を自在に抽出・スピル展開する方法をVBA不要で解説。実務での列選択パターンを紹介。"
+  "description": "ExcelのCHOOSECOLS関数（Excel 2024 / Microsoft 365などの対応環境）で離れた列を自在に抽出・スピル展開する方法をVBA不要で解説。実務での列選択パターンを紹介。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_choosecols.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "CHOOSECOLS関数（対応環境向け）― 離れた列を自在に抽出",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_choosecols.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"CHOOSECOLS","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_choosecols.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -83,24 +63,35 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>CHOOSECOLS</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-365">2024/365</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">CHOOSECOLS &horbar; 離れた列を自在に抽出・並び替え・絞り込み</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<ol>
+<li><a href="#sec-1">基本構文</a></li>
+<li><a href="#sec-2">【1】基本：離れた列を指定して抽出</a></li>
+<li><a href="#sec-3">【2】旧バージョンでの代替法（〜2019）</a></li>
+<li><a href="#sec-4">【3】実務で使う応用パターン集</a></li>
+<li><a href="#sec-5">【4】注意点：HSTACK と混同しない</a></li>
+<li><a href="#sec-6">【5】組み合わせパターン早見表</a></li>
+</ol>
+</details>
 <!-- =========================================================
          基本構文
       ========================================================= -->
 <section class="goal-section">
-<h2><span class="icon">📌</span> 基本構文</h2>
+<h2 id="sec-1"><span class="icon">📌</span> 基本構文</h2>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(配列, 列番号1, [列番号2], ...)</span>
 </div>
@@ -116,7 +107,7 @@
          【1】基本：特定列だけ抽出
       ========================================================= -->
 <section class="method-section">
-<h3>【1】基本：離れた列を指定して抽出</h3>
+<h2 id="sec-2">【1】基本：離れた列を指定して抽出</h2>
 <p>10列あるテーブルから「ID（1列目）」「商品名（3列目）」「価格（5列目）」だけを別の場所に展開する例です。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(A2:E100, 1, 3, 5)</span>
@@ -126,46 +117,46 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">① 元テーブル（A〜E列）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">① 元テーブル（A〜E列）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A (1)</td>
-<td class="xd-col">B (2)</td>
-<td class="xd-col">C (3)</td>
-<td class="xd-col">D (4)</td>
-<td class="xd-col">E (5)</td>
+<th scope="col" class="xd-col">A (1)</th>
+<th scope="col" class="xd-col">B (2)</th>
+<th scope="col" class="xd-col">C (3)</th>
+<th scope="col" class="xd-col">D (4)</th>
+<th scope="col" class="xd-col">E (5)</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">ID</td>
-<td class="xd-head">担当者</td>
-<td class="xd-head">商品名</td>
-<td class="xd-head">カテゴリ</td>
-<td class="xd-head">価格</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">ID</th>
+<th scope="col" class="xd-head">担当者</th>
+<th scope="col" class="xd-head">商品名</th>
+<th scope="col" class="xd-head">カテゴリ</th>
+<th scope="col" class="xd-head">価格</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
-<td class="font-bold">1001</td>
+<th scope="row" class="xd-row">2</th>
+<td class="xd-source-col">1001</td>
 <td class="xd-master">田中</td>
-<td class="font-bold">PC</td>
+<td class="xd-source-col">PC</td>
 <td class="xd-master">家電</td>
-<td class="font-bold">150,000</td>
+<td class="xd-source-col">150,000</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
-<td class="font-bold">1002</td>
+<th scope="row" class="xd-row">3</th>
+<td class="xd-source-col">1002</td>
 <td class="xd-master">鈴木</td>
-<td class="font-bold">マウス</td>
+<td class="xd-source-col">マウス</td>
 <td class="xd-master">周辺機器</td>
-<td class="font-bold">3,000</td>
+<td class="xd-source-col">3,000</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
-<td class="font-bold">1003</td>
+<th scope="row" class="xd-row">4</th>
+<td class="xd-source-col">1003</td>
 <td class="xd-master">佐藤</td>
-<td class="font-bold">デスク</td>
+<td class="xd-source-col">デスク</td>
 <td class="xd-master">家具</td>
-<td class="font-bold">25,000</td>
+<td class="xd-source-col">25,000</td>
 </tr>
 </table></div>
 <div class="text-center">橙色の列（1・3・5列目）だけ抽出</div>
@@ -173,27 +164,27 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">② G2 に 1本だけ入力 &rarr; スピル</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">② G2 に 1本だけ入力 → スピル</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">G</td>
-<td class="xd-col">H</td>
-<td class="xd-col">I</td>
+<th scope="col" class="xd-col">G</th>
+<th scope="col" class="xd-col">H</th>
+<th scope="col" class="xd-col">I</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-spill-origin">1001</td>
 <td class="xd-spill">PC</td>
 <td class="xd-spill">150,000</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-spill">1002</td>
 <td class="xd-spill">マウス</td>
 <td class="xd-spill">3,000</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-spill">1003</td>
 <td class="xd-spill">デスク</td>
 <td class="xd-spill">25,000</td>
@@ -203,20 +194,17 @@
 </div>
 </div>
 </div>
-<h4>マイナス指定：右から&cir;番目の列を取得</h4>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=CHOOSECOLS(A2:Z100, 1, -1)　&larr; 1列目と最右列（最新月）</span>
-</div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=CHOOSECOLS(A2:Z100, 1, -3, -2, -1)　&larr; 1列目＋右端3列（直近3ヶ月）</span>
-</div>
+<h3>マイナス指定：右から&cir;番目の列を取得</h3>
+<div class="code-block" data-lang="excel"><span class="code-line">=CHOOSECOLS(A2:Z100, 1, -1)</span></div>
+<p class="formula-note">1列目と最右列（最新月）</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=CHOOSECOLS(A2:Z100, 1, -3, -2, -1)</span></div>
+<p class="formula-note">1列目＋右端3列（直近3ヶ月）</p>
 <div class="xdemo-note">
           💡 月次売上が右方向に追加されていく表で、<strong>列数が増えても数式の修正不要</strong>。常に最新月を自動取得できます。
         </div>
-<h4>列の順番を入れ替える</h4>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=CHOOSECOLS(A2:D100, 3, 1, 4, 2)　&larr; C&rarr;A&rarr;D&rarr;Bの順に組み替え</span>
-</div>
+<h3>列の順番を入れ替える</h3>
+<div class="code-block" data-lang="excel"><span class="code-line">=CHOOSECOLS(A2:D100, 3, 1, 4, 2)</span></div>
+<p class="formula-note">C→A→D→Bの順に組み替え</p>
 <div class="xdemo-note">
           💡 外部システムへの貼り付けや CSV 出力時に、先方のフォーマットに合った列順に変換できます。
           元データを変更する必要がありません。
@@ -226,14 +214,14 @@
          【2】旧バージョン代替
       ========================================================= -->
 <section class="legacy-section">
-<h3>【2】旧バージョンでの代替法（〜2019）</h3>
+<h2 id="sec-3">【2】旧バージョンでの代替法（〜2019）</h2>
 <p>CHOOSECOLSが使えない環境では、INDEX関数で各列を個別に取り出します。</p>
-<div class="code-block" data-lang="excel">
-<span class="code-line">G2: =INDEX($A$2:$E$100, ROW(A1), 1)　&larr; 1列目</span>
-</div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">H2: =INDEX($A$2:$E$100, ROW(A1), 3)　&larr; 3列目</span>
-</div>
+<p class="formula-note">G2</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=INDEX($A$2:$E$100, ROW(A1), 1)</span></div>
+<p class="formula-note">1列目</p>
+<p class="formula-note">H2</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=INDEX($A$2:$E$100, ROW(A1), 3)</span></div>
+<p class="formula-note">3列目</p>
 <div class="xdemo-note-warn">
           ⚠️ CHOOKECOLSと違い、列ごとに数式を1本ずつ書く必要があり、行方向にもコピーが必要です。
           メンテナンス性・速度ともに劣ります。
@@ -243,9 +231,9 @@
          【3】実務応用パターン
       ========================================================= -->
 <section class="tips-section">
-<h3>【3】実務で使う応用パターン集</h3>
+<h2 id="sec-4">【3】実務で使う応用パターン集</h2>
 <!-- パターン1 -->
-<h4>🔥 パターン1：FILTER &times; CHOOSECOLS &horbar; 条件抽出＋列絞り</h4>
+<h3>🔥 パターン1：FILTER &times; CHOOSECOLS &horbar; 条件抽出＋列絞り</h3>
 <p>FILTERで条件に合う行を抽出した後、CHOOSECOLSで必要な列だけを表示します。
           「26列ある表から営業部だけ抽出して4列だけ見たい」といった実務でよくある状況を1本の数式で解決できます。</p>
 <div class="code-block" data-lang="excel">
@@ -257,15 +245,15 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">① FILTER後（26列まだある）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.75em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.75em;"><caption class="sr-only">① FILTER後（26列まだある）</caption>
 <tr>
-<td class="xd-col">1</td>
-<td class="xd-col">2</td>
-<td class="xd-col">3</td>
-<td class="xd-col">4</td>
-<td class="xd-col">5</td>
-<td class="xd-col">&hellip;</td>
-<td class="xd-col">26</td>
+<th scope="col" class="xd-col">1</th>
+<th scope="col" class="xd-col">2</th>
+<th scope="col" class="xd-col">3</th>
+<th scope="col" class="xd-col">4</th>
+<th scope="col" class="xd-col">5</th>
+<th scope="col" class="xd-col">&hellip;</th>
+<th scope="col" class="xd-col">26</th>
 </tr>
 <tr>
 <td class="xd-target">ID</td>
@@ -299,12 +287,12 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">② CHOOSECOLSで列絞り</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.75em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.75em;"><caption class="sr-only">② CHOOSECOLSで列絞り</caption>
 <tr>
-<td class="xd-col">ID</td>
-<td class="xd-col">部署</td>
-<td class="xd-col">商品</td>
-<td class="xd-col">売上</td>
+<th scope="col" class="xd-col">ID</th>
+<th scope="col" class="xd-col">部署</th>
+<th scope="col" class="xd-col">商品</th>
+<th scope="col" class="xd-col">売上</th>
 </tr>
 <tr>
 <td class="xd-spill-origin">1001</td>
@@ -324,7 +312,7 @@
 </div>
 </div>
 <!-- パターン2 -->
-<h4>🔥 パターン2：XLOOKUP &times; CHOOSECOLS &horbar; 検索結果から必要列だけ</h4>
+<h3>🔥 パターン2：XLOOKUP &times; CHOOSECOLS &horbar; 検索結果から必要列だけ</h3>
 <p>XLOOKUPの戻り範囲を広く取り、CHOOSECOLSで必要な列だけ絞ります。
           VLOOKUPを何本も書いていた処理が1本に集約されます。</p>
 <div class="code-block" data-lang="excel">
@@ -336,22 +324,22 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">① 社員マスタ（A〜F列）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.78em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.78em;"><caption class="sr-only">① 社員マスタ（A〜F列）</caption>
 <tr>
-<td class="xd-col">A</td>
-<td class="xd-col">B(1)</td>
-<td class="xd-col">C(2)</td>
-<td class="xd-col">D(3)</td>
-<td class="xd-col">E(4)</td>
-<td class="xd-col">F(5)</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B(1)</th>
+<th scope="col" class="xd-col">C(2)</th>
+<th scope="col" class="xd-col">D(3)</th>
+<th scope="col" class="xd-col">E(4)</th>
+<th scope="col" class="xd-col">F(5)</th>
 </tr>
 <tr>
-<td class="xd-head">社員ID</td>
-<td class="xd-head">氏名</td>
-<td class="xd-head">部署</td>
-<td class="xd-head">役職</td>
-<td class="xd-head">メール</td>
-<td class="xd-head">電話</td>
+<th scope="col" class="xd-head">社員ID</th>
+<th scope="col" class="xd-head">氏名</th>
+<th scope="col" class="xd-head">部署</th>
+<th scope="col" class="xd-head">役職</th>
+<th scope="col" class="xd-head">メール</th>
+<th scope="col" class="xd-head">電話</th>
 </tr>
 <tr>
 <td class="xd-master">1001</td>
@@ -366,11 +354,11 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">② 結果（1本）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.78em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.78em;"><caption class="sr-only">② 結果（1本）</caption>
 <tr>
-<td class="xd-col">氏名</td>
-<td class="xd-col">部署</td>
-<td class="xd-col">メール</td>
+<th scope="col" class="xd-col">氏名</th>
+<th scope="col" class="xd-col">部署</th>
+<th scope="col" class="xd-col">メール</th>
 </tr>
 <tr>
 <td class="xd-spill-origin">田中太郎</td>
@@ -387,19 +375,19 @@
           元シートのA〜Z列番号ではありません。
         </div>
 <!-- パターン3 -->
-<h4>パターン3：SORT &times; CHOOSECOLS &horbar; ソート結果から列を絞る</h4>
+<h3>パターン3：SORT &times; CHOOSECOLS &horbar; ソート結果から列を絞る</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(SORT(A2:E100, 5, -1), 1, 3, 5)</span>
 </div>
 <p class="code-comment">5列目（価格）降順でソート &rarr; 1・3・5列目だけ表示</p>
 <!-- パターン4 -->
-<h4>パターン4：UNIQUE &times; CHOOSECOLS &horbar; 重複除去後に必要列だけ</h4>
+<h3>パターン4：UNIQUE &times; CHOOSECOLS &horbar; 重複除去後に必要列だけ</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(UNIQUE(A2:E100), 2, 4)</span>
 </div>
 <p class="code-comment">重複除去済みデータの2・4列目だけ残す。マスタ一覧の作成に便利。</p>
 <!-- パターン5 -->
-<h4>🔥 パターン5：VSTACK &times; CHOOSECOLS &horbar; 複数シート縦結合＋列絞り</h4>
+<h3>🔥 パターン5：VSTACK &times; CHOOSECOLS &horbar; 複数シート縦結合＋列絞り</h3>
 <p>月別・拠点別シートを縦結合して、必要な列だけを統合レポートとして出力します。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(VSTACK(Sheet1!A2:F100, Sheet2!A2:F100, Sheet3!A2:F100), 1, 3, 6)</span>
@@ -409,7 +397,7 @@
           ⚠️ VSTACKで結合する各シートは<strong>列の構成・順番が同じ</strong>である必要があります。
         </div>
 <!-- パターン6 -->
-<h4>🔥 パターン6：LET + VSTACK + FILTER + CHOOSECOLS &horbar; 全工程を1数式に</h4>
+<h3>🔥 パターン6：LET + VSTACK + FILTER + CHOOSECOLS &horbar; 全工程を1数式に</h3>
 <p>「複数シート統合 &rarr; 条件絞り &rarr; 列選択」を LET で段階的に処理し、可読性を上げます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(
@@ -425,29 +413,25 @@
           ✅ FILTERの条件に <code>CHOOSECOLS(統合, 4)</code> を使えば、VSTACKした配列の特定列をそのまま条件列として参照できます。
         </div>
 <!-- パターン7 -->
-<h4>🔥 パターン7：FILTER &times; SORT &times; CHOOSECOLS &horbar; 三段ネストで帳票を1本生成</h4>
+<h3>🔥 パターン7：FILTER &times; SORT &times; CHOOSECOLS &horbar; 三段ネストで帳票を1本生成</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(SORT(FILTER(A2:H1000, C2:C1000="営業部"), 8, -1), 1, 2, 5, 8)</span>
 </div>
 <p class="code-comment">① 営業部だけ絞る &rarr; ② 売上降順でソート &rarr; ③ 4列だけ表示</p>
 <!-- パターン8 -->
-<h4>パターン8：列順の組み替え &horbar; 外部システム向けフォーマット変換</h4>
+<h3>パターン8：列順の組み替え &horbar; 外部システム向けフォーマット変換</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=CHOOSECOLS(A2:D100, 3, 2, 4, 1)</span>
 </div>
 <p class="code-comment">C&rarr;B&rarr;D&rarr;A の順に並び替えて出力。外部システムの取込フォーマットに合わせる。</p>
 <!-- パターン9 -->
-<h4>パターン9：バイナリ検索 &times; CHOOSECOLS &horbar; XLOOKUPの高速化と連携（作業シート活用）</h4>
+<h3>パターン9：バイナリ検索 &times; CHOOSECOLS &horbar; XLOOKUPの高速化と連携（作業シート活用）</h3>
 <p>作業シートに SORTBY でソート済みデータを出力しておき、XLOOKUP がバイナリ検索でそれを参照。
           さらに CHOOSECOLS で必要な列だけ絞ります。</p>
-<div class="code-block" data-lang="excel">
-<span class="code-line">/* 作業シートA1（1回だけ）*/
-            =SORTBY(マスタ!A2:C500000, マスタ!A2:A500000, 1)</span>
-</div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">/* 検索シートで使う */
-            =XLOOKUP(A2, 作業!A1#, CHOOSECOLS(作業!A1#, 2, 3), "未登録", 0, 2)</span>
-</div>
+<p class="formula-note">作業シートA1（1回だけ）</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=SORTBY(マスタ!A2:C500000, マスタ!A2:A500000, 1)</span></div>
+<p class="formula-note">検索シートで使う</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=XLOOKUP(A2, CHOOSECOLS(作業!A1#, 1), CHOOSECOLS(作業!A1#, 2, 3), "未登録", 0, 2)</span></div>
 <div class="xdemo-note-good">
           ✅ SORTBYの計算は作業シートの更新1回だけ。XLOOKUPはバイナリ検索で高速に参照。
           CHOOSECOLSでスピル範囲の2・3列目だけを返します。
@@ -458,7 +442,7 @@
          【4】注意点
       ========================================================= -->
 <section class="tips-section">
-<h3>【4】注意点：HSTACK と混同しない</h3>
+<h2 id="sec-5">【4】注意点：HSTACK と混同しない</h2>
 <p>「2つのテーブルを横に並べる HSTACK と CHOOSECOLSを組み合わせる」パターンは<strong>実務では推奨しません</strong>。<br>
           HSTACKはキー照合なしで機械的に横結合するため、行の並び順が違うと<strong>データがズレます</strong>。</p>
 <div class="xdemo-wrap">
@@ -466,10 +450,10 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">左テーブル（ID順）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">左テーブル（ID順）</caption>
 <tr>
-<td class="xd-col">ID</td>
-<td class="xd-col">氏名</td>
+<th scope="col" class="xd-col">ID</th>
+<th scope="col" class="xd-col">氏名</th>
 </tr>
 <tr>
 <td class="xd-master">1001</td>
@@ -484,10 +468,10 @@
 <div class="xdemo-block" style="padding-top:30px;font-size:1.4em;color:#bbb;">＋</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">右テーブル（別の順）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">右テーブル（別の順）</caption>
 <tr>
-<td class="xd-col">ID</td>
-<td class="xd-col">評価</td>
+<th scope="col" class="xd-col">ID</th>
+<th scope="col" class="xd-col">評価</th>
 </tr>
 <tr>
 <td class="xd-master" style="color:#c00;">1002</td>
@@ -502,11 +486,11 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">HSTACK結果（ズレている）</div>
-<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="font-size:0.8em;"><caption class="sr-only">HSTACK結果（ズレている）</caption>
 <tr>
-<td class="xd-col">ID</td>
-<td class="xd-col">氏名</td>
-<td class="xd-col">評価</td>
+<th scope="col" class="xd-col">ID</th>
+<th scope="col" class="xd-col">氏名</th>
+<th scope="col" class="xd-col">評価</th>
 </tr>
 <tr>
 <td class="xd-master">1001</td>
@@ -530,8 +514,8 @@
          【5】早見表
       ========================================================= -->
 <section class="tips-section">
-<h3>【5】組み合わせパターン早見表</h3>
-<div class="table-wrapper"><table class="pattern-table"><caption class="sr-only">データテーブル</caption>
+<h2 id="sec-6">【5】組み合わせパターン早見表</h2>
+<div class="table-wrapper"><table class="pattern-table"><caption class="sr-only">【5】組み合わせパターン早見表</caption>
 <thead>
 <tr>
 <th scope="col">組み合わせ</th>
@@ -632,19 +616,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

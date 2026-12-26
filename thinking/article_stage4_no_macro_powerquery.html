@@ -21,11 +21,12 @@
 <meta content="index, follow" name="robots">
 <meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage4_no_macro_powerquery.html">
 <meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta property="og:image:alt" content="Excel × No VBA Lab">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage4_no_macro_powerquery.html" rel="canonical">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261103" rel="stylesheet">
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
@@ -40,7 +41,7 @@
   "headline": "段階5：マクロ禁止で、Power Queryと関数に活路を見出す時期",
   "image": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg",
   "datePublished": "2026-05-23",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
@@ -52,34 +53,11 @@
       "@type": "ImageObject",
       "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"
     }
-  }
+  },
+  "description":"VBA禁止・マクロ禁止環境で、Power Query、旧世代関数、作業列、ピボット、テーブルを組み合わせて活路を見出す段階を整理します。"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "技術の流れ",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "段階5"
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"技術の流れ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/"},{"@type":"ListItem","position":3,"name":"段階5","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/thinking/article_stage4_no_macro_powerquery.html"}]}</script>
 <meta content="summary_large_image" name="twitter:card">
 </head>
 <body class="article-layout">
@@ -96,10 +74,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/" aria-current="true">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../">ホーム</a><span>&gt;</span><a href="./">技術の流れ</a><span>&gt;</span><strong>段階5</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">ホーム</a><span aria-hidden="true">&gt;</span><a href="./">技術の流れ</a><span aria-hidden="true">&gt;</span><strong>段階5</strong></nav>
 <article class="article-body">
 <div class="article-header">
-  <div class="article-meta"><span class="badge badge-365">Power Query</span><span class="badge badge-all">No VBA</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-11-04</span><span class="article-reading-time">📖 約8分</span></div>
+  <div class="article-meta"><span class="badge badge-365">Power Query</span><span class="badge badge-all">No VBA</span><span class="article-date">公開日: 2026-05-23 ｜ 更新日: 2026-12-24</span><span class="article-reading-time">📖 約8分</span></div>
   <h1 class="article-title">段階5：マクロ禁止で、Power Queryと関数に活路を見出す時期</h1>
 </div>
 
@@ -108,7 +86,7 @@
 <p>ただ、この段階は単なる後退ではありません。苦しいですが、ここでPower Queryと関数を深く使うようになると、Excelの設計思想そのものが変わり始めます。</p>
 
 <div class="toc-box">
-  <h3 aria-level="2">この記事で扱う流れ</h3>
+  <h2>この記事で扱う流れ</h2>
   <ol>
     <li><a href="#shift">処理を動かす発想から、流れを組む発想へ</a></li>
     <li><a href="#mental">最初はかなり苦しい</a></li>
@@ -134,13 +112,13 @@
 </section>
 
 <section class="method-section" id="mental">
-  <h3>最初はかなり苦しい</h3>
+  <h2>最初はかなり苦しい</h2>
   <p>マクロ禁止になると、まず頭に浮かぶのは「VBAなら一瞬なのに」です。CSV取込も、連続印刷も、整形も、ファイル処理も、今までの成功パターンが使えません。</p>
   <p>ここで多くの人は止まります。VBA解禁待ちになる人もいますし、手作業に戻る人もいます。VBAができる人ほど、理想の処理速度を知っているので、ストレスが大きくなります。</p>
   <p>この苦しさは、単にツールを失ったからではありません。頭の中に、すでに最短ルートが見えているからです。最終行を取って、ループを回して、条件分岐して、保存する。VBAなら流れが見える。なのに、それを書けない。</p>
   <p>だから、最初は関数を書いていても集中できません。「これ、VBAなら3分で終わるのに」と思いながら、作業列を増やしていく。これはかなりメンタルを削ります。</p>
   <div class="comparison-section">
-    <h4>マクロ禁止直後に起きやすいこと</h4>
+    <h3>マクロ禁止直後に起きやすいこと</h3>
     <ul class="philosophy-list">
       <li>VBAでの理想手順が頭に浮かび続ける。</li>
       <li>関数をVBAの代替として書こうとして苦しくなる。</li>
@@ -152,7 +130,7 @@
 </section>
 
 <section class="method-section" id="thinking">
-  <h3>VBA禁止時の思考に切り替える</h3>
+  <h2>VBA禁止時の思考に切り替える</h2>
   <p>VBA禁止時に最初に切り替えるべきなのは、「どうやって操作を自動化するか」ではなく、「この作業はどのデータの流れで成り立っているか」です。</p>
   <p>たとえば、VBAなら「フォルダからCSVを開き、シートへ貼り、条件に合う行だけコピーし、帳票へ出す」と考えます。No VBAでは、同じ作業を次のように分けます。</p>
   <div class="code-block" data-lang="text">
@@ -171,7 +149,7 @@
 </section>
 
 <section class="method-section" id="pq">
-  <h3>Power Queryは、VBAの劣化版ではない</h3>
+  <h2>Power Queryは、VBAの劣化版ではない</h2>
   <p>突破口になるのがPower Queryです。最初は「VBAが使えないから仕方なく使うもの」に見えるかもしれません。でも、実際は考え方が違います。</p>
   <p>Power Queryは、操作を順番に自動実行するというより、取得、変換、結合、読み込みというデータ処理の流れを定義します。ボタン1つで更新できる点はVBAに似ていますが、仕組みはかなり違います。</p>
   <p>特に強いのは、データ整形です。不要列を消す、列名を整える、型を変える、行をフィルターする、複数ファイルを結合する、マスタと結合する。こうした処理は、VBAで書くよりPower Queryのほうが見通しよく作れることがあります。</p>
@@ -183,7 +161,7 @@
 </section>
 
 <section class="method-section" id="function">
-  <h3>関数も作り直すことになる</h3>
+  <h2>関数も作り直すことになる</h2>
   <p>マクロ禁止環境では、関数の価値も上がります。VBAならすぐ終わった抽出や分類を、COUNTIFS、SUMIFS、INDEX + MATCH、IFERROR、作業列で組み直す必要が出てきます。</p>
   <p>この時期に重要なのは、VBAの発想をそのまま関数に押し込まないことです。関数は手続きではなく、結果を宣言する道具です。欲しい結果をどういう配列や条件に分解するか、という考え方に切り替える必要があります。</p>
   <p>たとえば、VBAなら「上から順番に見て、条件に合う行を別シートへコピーする」と考えます。関数では「条件に合うかどうかの判定列を作り、その判定をもとに抽出結果を組む」と考えます。やりたいことは似ていても、頭の使い方が違います。</p>
@@ -198,11 +176,11 @@
 </section>
 
 <section class="method-section" id="division">
-  <h3>Power Queryと関数の役割分担が見えてくる</h3>
+  <h2>Power Queryと関数の役割分担が見えてくる</h2>
   <p>段階5で大事なのは、Power Queryだけで全部やろうとしないことです。同じように、関数だけで全部やろうともしないことです。</p>
   <p>Power Queryは、取り込み、整形、結合、不要行削除、型変換に強いです。関数は、シート上での条件判定、マスタ参照、出力レイアウト、確認欄、例外表示に強いです。</p>
   <div class="table-wrapper">
-    <table>
+    <table><caption class="sr-only">Power Queryと関数の役割分担が見えてくる</caption>
       <thead>
         <tr>
           <th scope="col">役割</th>
@@ -233,7 +211,7 @@
 </section>
 
 <section class="method-section" id="range">
-  <h3>どこまでできるようになるか</h3>
+  <h2>どこまでできるようになるか</h2>
   <p>Power Queryと関数を組み合わせると、マクロ禁止でもかなりのことができます。CSVやExcelファイルの取込、複数ファイル結合、帳票データの整形、マスタ結合、分類、集計、抽出、出力用シートの作成。</p>
   <p>外部アプリの画面操作やファイルの移動・削除など、VBAでしか届きにくい領域は残ります。ただし、データ整形と集計については、Power Queryと関数だけで十分実務化できる場面が多いです。</p>
   <p>特に、毎月同じ形式で届くデータには強いです。フォルダにCSVを置く。Power Queryで取り込む。不要行を消す。マスタと結合する。関数で例外を表示する。ピボットや出力シートで確認する。この形にできると、かなり安定します。</p>
@@ -252,11 +230,11 @@ Power Queryで取得・整形・結合
 </section>
 
 <section class="method-section" id="rarity">
-  <h3>どれぐらいの人ができるか</h3>
+  <h2>どれぐらいの人ができるか</h2>
   <p>厳密な統計ではなく現場感ですが、Power Queryと関数を組み合わせて、マクロ禁止環境でも実務を回せる人はまだ少数派です。Power Queryを触ったことがある人、VLOOKUPやSUMIFSが使える人はいても、両方を役割分担して設計できる人は一気に減ります。</p>
   <p>特に、VBAを使えた人が発想を切り替えてPower Queryと関数へ移れるケースは貴重です。VBAの便利さを知っているほど、最初は「代替」に見えてしまうからです。ここを越えて、別の設計思想として使えるようになると強いです。</p>
   <div class="table-wrapper">
-    <table>
+    <table><caption class="sr-only">どれぐらいの人ができるか（状態・できること・現場での人数感）</caption>
       <thead>
         <tr>
           <th scope="col">状態</th>
@@ -287,7 +265,7 @@ Power Queryで取得・整形・結合
 </section>
 
 <section class="method-section" id="trained">
-  <h3>この段階で鍛えられるもの</h3>
+  <h2>この段階で鍛えられるもの</h2>
   <p>マクロ禁止で鍛えられるのは、単なる代替テクニックではありません。構造化して考える力です。</p>
   <p>入力データはどこから来るのか。どこで整形するのか。どこまでPower Queryでやり、どこから関数で受けるのか。誰が更新しても壊れない形にするにはどうするのか。</p>
   <p>ここを通ると、Excelは「自分だけが動かせる自動化ツール」から「他の人も更新できる仕組み」に近づいていきます。</p>
@@ -311,7 +289,7 @@ Power Queryで取得・整形・結合
 </div>
 
 <section class="method-section">
-  <h3>まとめ</h3>
+  <h2>まとめ</h2>
   <p>段階5は、マクロ禁止によって一度かなり苦しくなる時期です。VBAを知っている人ほど、「VBAなら一瞬なのに」という比較で集中力を削られます。</p>
   <p>ただし、ここでPower Queryと関数を代替策としてではなく、別の設計思想として見られるようになると、Excelの作り方が変わります。処理を動かすのではなく、データの流れを組む。手順を隠すのではなく、整形、判定、出力を分けて見える形にする。</p>
   <p>この段階を通ると、スピル関数の見え方も変わります。便利な新関数ではなく、可変構造を扱うための設計技術として見えてきます。</p>
@@ -353,13 +331,10 @@ Power Queryで取得・整形・結合
     <div class="footer-info">
       <p class="footer-copyright">&copy; Excel &times; No VBA Lab</p>
     </div>
-    <ul class="footer-links">
-      <li><a href="../about.html">運営者情報</a></li>
-      <li><a href="../disclaimer.html">免責事項</a></li>
-      <li><a href="../privacy.html">プライバシーポリシー</a></li>
-    </ul>
   </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

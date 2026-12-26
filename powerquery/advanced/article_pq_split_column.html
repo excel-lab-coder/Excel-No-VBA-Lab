@@ -21,16 +21,18 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_split_column.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-18", "headline":"Power Queryで列を分割する方法｜区切り文字・文字数・位置を指定","description":"Power Queryで1列に複数の情報が入ったデータを複数列に分割する方法をGUI操作中心に解説。区切り文字・文字数・位置指定に対応。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_split_column.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"Power Queryで列を分割する方法｜区切り文字・文字数・位置を指定","description":"Power Queryで1列に複数の情報が入ったデータを複数列に分割する方法をGUI操作中心に解説。区切り文字・文字数・位置指定に対応。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_split_column.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -47,30 +49,40 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../powerquery/">パワークエリ</a><span>&gt;</span><strong>Power Queryで列を分割する方法｜区切り文字・文字数・位置を指定</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span><strong>Power Queryで列を分割する方法｜区切り文字・文字数・位置を指定</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-18</span></div>
+<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">Power Queryで列を分割する方法｜区切り文字・文字数・位置を指定</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（5項目）</summary>
+<ol>
+<li><a href="#sec-1">この記事で解決すること</a></li>
+<li><a href="#sec-2">区切り文字で分割する</a></li>
+<li><a href="#sec-3">文字数で分割する</a></li>
+<li><a href="#sec-4">分割後に必ずやること</a></li>
+<li><a href="#sec-5">まとめ</a></li>
+</ol>
+</details>
 <section class="goal-section">
-<h2><span class="icon">💡</span> この記事で解決すること</h2>
+<h2 id="sec-1"><span class="icon">💡</span> この記事で解決すること</h2>
 <p>「姓名」が1列に入っている、「住所」に都道府県と市区町村が一緒に入っている、「品番-サイズ-色」がハイフン区切りで1列にまとまっている。
         こうした「1列に複数の情報が入っている」データを、複数の列に分割する方法を解説します。</p>
 </section>
 <!-- 区切り文字で分割 -->
 <section class="method-section">
-<h3>区切り文字で分割する</h3>
+<h2 id="sec-2">区切り文字で分割する</h2>
 <div class="pq-proc">
 <span class="proc-title">操作手順</span>
           分割したい列のヘッダーを選択 &rarr; ホームタブ &rarr;「列の分割」&rarr;「区切り記号による分割」。<br>
           右クリック &rarr;「列の分割」&rarr;「区切り記号による分割」でも同じです。<br>
           ダイアログで区切り文字を選択（または「カスタム」で自由入力）&rarr; 分割位置を選択 &rarr; OK。
         </div>
-<h4>区切り文字の選択肢</h4>
+<h3>区切り文字の選択肢</h3>
 <p>ダイアログのドロップダウンには「コンマ」「セミコロン」「タブ」「スペース」「等号」「ハイフン」など主要な区切り文字が用意されています。
         一覧にない文字で区切りたい場合は「カスタム」を選択して自由に入力できます。「|」「/」「_」「::」なども指定可能です。</p>
-<h4>分割位置の選択</h4>
+<h3>分割位置の選択</h3>
 <p><strong>「左端の区切り記号」</strong>：最初に見つかった区切り文字で1回だけ分割します。結果は2列。</p>
 <p><strong>「右端の区切り記号」</strong>：最後に見つかった区切り文字で1回だけ分割します。結果は2列。</p>
 <p><strong>「区切り記号の出現ごと」</strong>：すべての区切り文字で分割します。区切り文字が2つあれば3列になります。</p>
@@ -88,13 +100,13 @@
 </section>
 <!-- 文字数で分割 -->
 <section class="method-section">
-<h3>文字数で分割する</h3>
+<h2 id="sec-3">文字数で分割する</h2>
 <div class="pq-proc">
 <span class="proc-title">操作手順</span>
           列のヘッダーを選択 &rarr; ホームタブ &rarr;「列の分割」&rarr;「文字数による分割」。<br>
           文字数を入力 &rarr; 分割方法を選択 &rarr; OK。
         </div>
-<h4>分割方法の選択</h4>
+<h3>分割方法の選択</h3>
 <p><strong>「左端から1回」</strong>：先頭からN文字で1回だけ分割。結果は2列。</p>
 <p><strong>「右端から1回」</strong>：末尾からN文字で1回だけ分割。結果は2列。</p>
 <p><strong>「繰り返し」</strong>：N文字ごとに分割を繰り返します。12文字を3文字ごとに分割すると4列になります。</p>
@@ -111,7 +123,7 @@
 </section>
 <!-- 分割後の注意 -->
 <section class="method-section">
-<h3>分割後に必ずやること</h3>
+<h2 id="sec-4">分割後に必ずやること</h2>
 <p><strong>列名の変更</strong>：分割すると「元の列名.1」「元の列名.2」のような名前になります。わかりやすい名前に変更してください。</p>
 <p><strong>データ型の確認</strong>：分割後の列はすべてテキスト型になります。数値として使いたい列は整数型や10進数型に変換してください。</p>
 <div class="pq-note-warn">
@@ -120,7 +132,7 @@
         </div>
 </section>
 <section class="method-section">
-<h3>まとめ</h3>
+<h2 id="sec-5">まとめ</h2>
 <p>列の分割は「区切り文字」と「文字数」の2パターンがあります。
         区切り文字の分割では「左端」「右端」「出現ごと」の選択がポイントで、使い分けによって結果が変わります。
         文字数の分割は固定長データや郵便番号の分割で特に有効です。
@@ -145,19 +157,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

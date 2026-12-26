@@ -21,8 +21,8 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_hyperlink_jump_last_row.html" property="og:url">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_hyperlink_jump_last_row.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -31,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-27",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-24",
   "headline": "Excelで最終行・次の空き行へジャンプする方法｜HYPERLINK関数でVBA不要",
   "description": "ExcelのHYPERLINK関数で、VBAを使わずに入力済み最終行、次の空き行、指定セル、処理票番号の行へジャンプする方法を解説。",
   "mainEntityOfPage": {
@@ -45,33 +45,12 @@
   "publisher": {
     "@type": "Organization",
     "name": "Excel × No VBA Lab"
-  }
+  },
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp"
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "現場実務ラボ",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "HYPERLINK関数で最終行・次の空き行へジャンプ",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_hyperlink_jump_last_row.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"最終行・次の空き行へジャンプ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_hyperlink_jump_last_row.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp" property="og:image">
+<meta property="og:image:alt" content="入力・操作を助けるExcelの機能">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -92,11 +71,11 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-  <a href="../../">ホーム</a><span>&gt;</span>
-  <a href="../">現場実務ラボ</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+  <a href="../">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
   <strong>最終行・次の空き行へジャンプ</strong>
-</div>
+</nav>
 
 <article class="article-body">
 <div class="article-header">
@@ -104,13 +83,28 @@
     <span class="badge badge-all">Excel 2016以降対応</span>
     <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
     <span style="display:inline-block;background:#2e7d32;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">マクロ不要</span>
-    <span class="article-date">更新日: 2026-11-02</span>
+    <span class="article-date">更新日: 2026-12-24</span>
   </div>
   <h1 class="article-title">Excelで最終行・次の空き行へジャンプする方法<br>&horbar; HYPERLINK関数でVBAなしの入力ナビを作る</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（10項目）</summary>
+<ol>
+<li><a href="#sec-1">長い台帳の入力場所まで一発で移動する</a></li>
+<li><a href="#sec-2">まず知っておく：HYPERLINK関数でセル内移動できる</a></li>
+<li><a href="#sec-3">基本1 COUNTAで次の入力行へジャンプ</a></li>
+<li><a href="#sec-4">おすすめ LOOKUPで途中空白があっても次の行へジャンプ</a></li>
+<li><a href="#sec-5">リンク文字に次の件数を表示する</a></li>
+<li><a href="#sec-6">指定したセル・行番号へジャンプする</a></li>
+<li><a href="#sec-7">処理票番号を検索して該当行へジャンプする</a></li>
+<li><a href="#sec-8">現場で使いやすい配置</a></li>
+<li><a href="#sec-9">失敗しやすい点</a></li>
+<li><a href="#sec-10">まとめ：VBAなしでも入力ナビは作れる</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> 長い台帳の入力場所まで一発で移動する</h2>
+<h2 id="sec-1"><span class="icon">💡</span> 長い台帳の入力場所まで一発で移動する</h2>
 <p>処理票や受付票の内容を、Excel台帳へ1件ずつコピー・貼り付けして追加する業務があります。件数が増えると、毎回スクロールして最終行を探すだけでも手間です。</p>
 <p>VBAが使えない環境でも、<strong>HYPERLINK関数のリンク先を数式で組み立てる</strong>と、現在のデータ量に応じて移動先が変わる「ジャンプボタン」をセルに作れます。</p>
 
@@ -129,7 +123,7 @@
 </section>
 
 <section class="method-section">
-<h3>まず知っておく：HYPERLINK関数でセル内移動できる</h3>
+<h2 id="sec-2">まず知っておく：HYPERLINK関数でセル内移動できる</h2>
 <p>HYPERLINK関数はWebページを開くだけの関数ではありません。リンク先の先頭へ <code>#</code> を付けると、同じブック内のシートやセルへ移動できます。</p>
 
 <div class="formula-copy-list">
@@ -146,8 +140,8 @@
 </div>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>数式の部分</th><th>意味</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">まず知っておく：HYPERLINK関数でセル内移動できる（数式の部分・意味）</caption>
+<thead><tr><th scope="col">数式の部分</th><th scope="col">意味</th></tr></thead>
 <tbody>
 <tr><td><code>#</code></td><td>Webではなく、現在のブック内へ移動する指定</td></tr>
 <tr><td><code>'処理票'!</code></td><td>移動先シート。日本語や空白を含むためシングルクォートで囲む</td></tr>
@@ -164,7 +158,7 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">基本1</span> COUNTAで次の入力行へジャンプ</h3>
+<h2 id="sec-3"><span class="step-badge">基本1</span> COUNTAで次の入力行へジャンプ</h2>
 <p>A列の1行目が見出しで、A2から下へ処理票番号を<strong>空白なく連続して</strong>入力する台帳なら、COUNTAで簡単に作れます。</p>
 
 <div class="formula-copy-list">
@@ -178,8 +172,8 @@
 <figure class="extract-figure">
 <figcaption>COUNTA方式：見出し1件＋入力済み3件なら、次は5行目</figcaption>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>行</th><th>A列：処理票番号</th><th>COUNTAの数</th><th>移動先</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">COUNTA方式：見出し1件＋入力済み3件なら、次は5行目</caption>
+<thead><tr><th scope="col">行</th><th scope="col">A列：処理票番号</th><th scope="col">COUNTAの数</th><th scope="col">移動先</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>処理票番号（見出し）</td><td rowspan="4">4セル</td><td rowspan="4" class="xd-result">4 + 1<br>→ A5</td></tr>
 <tr><td>2</td><td>P-001</td></tr>
@@ -191,7 +185,7 @@
 </div>
 </figure>
 
-<h4>処理票を1件ずつ追加する流れ</h4>
+<h3>処理票を1件ずつ追加する流れ</h3>
 <div class="extract-checklist">
   <div class="extract-check"><strong>1．リンクをクリック</strong>「次の入力行へ」をクリックして、現在の空き行へ移動します。</div>
   <div class="extract-check"><strong>2．コピー内容を貼り付け</strong>処理票番号、日付、担当者、内容などをその行へ貼り付けます。</div>
@@ -206,7 +200,7 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">おすすめ</span> LOOKUPで途中空白があっても次の行へジャンプ</h3>
+<h2 id="sec-4"><span class="step-badge">おすすめ</span> LOOKUPで途中空白があっても次の行へジャンプ</h2>
 <p>A列の途中に空白があっても、一番下に入力されているセルの行番号を探す方法です。処理票番号など、各レコードで必ず入力する列を基準にします。</p>
 
 <div class="formula-copy-list">
@@ -225,8 +219,8 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 <figure class="extract-figure">
 <figcaption>図：途中に空白があっても、一番下の入力行を基準にする</figcaption>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>行</th><th>A列</th><th>判定</th><th>LOOKUPの結果</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">図：途中に空白があっても、一番下の入力行を基準にする</caption>
+<thead><tr><th scope="col">行</th><th scope="col">A列</th><th scope="col">判定</th><th scope="col">LOOKUPの結果</th></tr></thead>
 <tbody>
 <tr><td>2</td><td>P-001</td><td>入力あり</td><td rowspan="6" class="xd-result">最後の入力は7行目<br>次の入力先はA8</td></tr>
 <tr><td>3</td><td>P-002</td><td>入力あり</td></tr>
@@ -240,10 +234,10 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </div>
 </figure>
 
-<h4>数式を3つに分けて理解する</h4>
+<h3>数式を3つに分けて理解する</h3>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>数式</th><th>担当する処理</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">数式を3つに分けて理解する</caption>
+<thead><tr><th scope="col">数式</th><th scope="col">担当する処理</th></tr></thead>
 <tbody>
 <tr><td><code>'処理票'!$A$2:$A$10000&lt;&gt;""</code></td><td>A列に値がある行を判定する</td></tr>
 <tr><td><code>LOOKUP(2,1/(判定),ROW(範囲))</code></td><td>一番下に値がある実際の行番号を返す</td></tr>
@@ -260,7 +254,7 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3>リンク文字に次の件数を表示する</h3>
+<h2 id="sec-5">リンク文字に次の件数を表示する</h2>
 <p>何件目を入力するのかもリンクに表示すると、作業者が現在の件数を確認できます。A2:A10000に処理票番号が入る例です。</p>
 
 <div class="formula-copy-list">
@@ -275,10 +269,10 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3>指定したセル・行番号へジャンプする</h3>
+<h2 id="sec-6">指定したセル・行番号へジャンプする</h2>
 <p>移動先を別セルから指定すると、簡単なナビゲーション欄を作れます。</p>
 
-<h4>B2へ「A250」のようにセル番地を入力する場合</h4>
+<h3>B2へ「A250」のようにセル番地を入力する場合</h3>
 <div class="formula-copy-list">
 <div class="formula-copy-row">
 <div class="formula-copy-label">セル番地指定</div>
@@ -287,7 +281,7 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </div>
 </div>
 
-<h4>B2へ「250」のように行番号だけを入力する場合</h4>
+<h3>B2へ「250」のように行番号だけを入力する場合</h3>
 <div class="formula-copy-list">
 <div class="formula-copy-row">
 <div class="formula-copy-label">行番号指定</div>
@@ -305,7 +299,7 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3>処理票番号を検索して該当行へジャンプする</h3>
+<h2 id="sec-7">処理票番号を検索して該当行へジャンプする</h2>
 <p>確認したい処理票番号をH2へ入力し、A列から完全一致で探してその行へ移動します。</p>
 
 <div class="formula-copy-list">
@@ -326,12 +320,12 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3>現場で使いやすい配置</h3>
+<h2 id="sec-8">現場で使いやすい配置</h2>
 <p>リンクを作るだけでなく、どこへ置くかで使いやすさが変わります。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>配置</th><th>おすすめのリンク</th><th>使い方</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">現場で使いやすい配置</caption>
+<thead><tr><th scope="col">配置</th><th scope="col">おすすめのリンク</th><th scope="col">使い方</th></tr></thead>
 <tbody>
 <tr><td>処理票シート上部</td><td>次の入力行へ</td><td>入力や貼り付けを始める入口にする</td></tr>
 <tr><td>処理票シート上部</td><td>入力済み最終行へ</td><td>直前に追加した内容を確認する</td></tr>
@@ -348,10 +342,10 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="method-section">
-<h3>失敗しやすい点</h3>
+<h2 id="sec-9">失敗しやすい点</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>症状</th><th>原因</th><th>対処</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">失敗しやすい点</caption>
+<thead><tr><th scope="col">症状</th><th scope="col">原因</th><th scope="col">対処</th></tr></thead>
 <tbody>
 <tr><td>リンクを押しても移動しない</td><td>シート名が数式と違う</td><td><code>'処理票'!</code> を実際の名前へ変更</td></tr>
 <tr><td>途中の行へ移動する</td><td>COUNTA方式で途中空白がある</td><td>LOOKUP方式へ変更</td></tr>
@@ -370,7 +364,7 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
 </section>
 
 <section class="legacy-section">
-<h3>まとめ：VBAなしでも入力ナビは作れる</h3>
+<h2 id="sec-10">まとめ：VBAなしでも入力ナビは作れる</h2>
 <div class="xdemo-note">
 <strong>目的別の選び方</strong><br>
 データが連続している簡単な台帳 → COUNTAで次の行へ<br>
@@ -402,19 +396,11 @@ COUNTAは「入力されたセルの個数」を数える関数です。A列の�
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

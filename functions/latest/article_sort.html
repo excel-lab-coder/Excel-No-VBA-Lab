@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_sort.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-24",
   "headline": "SORT / SORTBY関数（2021～）",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのSORT/SORTBY関数（2021～）で数式だけで自動昇順・降順並べ替えを実現。複数条件ソートも対応。"
+  "description": "ExcelのSORT/SORTBY関数（2021～）で数式だけで自動昇順・降順並べ替えを実現。複数条件ソートも対応。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_sort.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "SORT / SORTBY関数（2021～）",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_sort.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"SORT / SORTBY","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_sort.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,12 +64,12 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>SORT / SORTBY</strong>
-</div>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>SORT / SORTBY</strong>
+</nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-11-29</span></div>
+<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">SORT / SORTBY：数式で動的に「並び替え」を実現する</h1>
 </div>
 <details class="auto-toc" open><summary>目次（9項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 やりたいこと</a></li><li><a href="#sec-2">🔍 SORT vs SORTBY &boxh;&boxh; どう使い分ける？</a></li><li><a href="#sec-3">📘 SORT関数 &boxh;&boxh; 引数と挙動を深掘り</a></li><li><a href="#sec-4">📗 SORTBY関数 &boxh;&boxh; SORTにはできない技</a></li><li><a href="#sec-5">🔒 知っておくべき：安定ソート（Stable Sort）</a></li><li><a href="#sec-6">🚀 他の関数との組み合わせ &boxh;&boxh; 実務で使える組み合わせ集</a></li><li><a href="#sec-7">⚡ SORTが切り拓く「バイナリ検索」&boxh;&boxh; 大規模データの速度革命</a></li><li><a href="#sec-8">⚠️ よくあるエラーと注意点</a></li><li><a href="#sec-9">📌 まとめ：SORT / SORTBY 使い分けチャート</a></li></ol></nav></details>
@@ -105,10 +85,10 @@
 <!-- SORT 基本構文 -->
 <!-- ============================= -->
 <section class="method-section">
-<h3>新関数での解決法：SORT / SORTBY</h3>
+<h2>新関数での解決法：SORT / SORTBY</h2>
 <p>SORT関数もまた、従来は手作業（またはマクロ）でしかできなかったアクションを「関数ベースで全自動化」した革命的なスピル関数の1つです。<br>
         元データが更新されれば、抽出先の一覧も自動的に「常にソートされ直した状態」を保ちます。</p>
-<h4>SORT（配列の中の列番号を基準に並び替え）</h4>
+<h3>SORT（配列の中の列番号を基準に並び替え）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SORT(配列, [並び替えの基準列番号], [順序: 1昇順/-1降順], [列方向: TRUE/FALSE])</span>
 </div>
@@ -118,7 +98,7 @@
 <p class="code-comment">
           意味：A2:E1000の範囲を、左から5番目の列（E列＝売上など）の値を基準にして「-1（降順＝大きい順）」に並び替える。
         </p>
-<h4>SORTBY（配列「外」の範囲も含めて複数条件で並び替え）</h4>
+<h3>SORTBY（配列「外」の範囲も含めて複数条件で並び替え）</h3>
 <p>SORT単体では「複数の列を基準にしたソート（第1キーは部署順、第2キーは売上順など）」がやりにくいですが、SORTBYを使えば自在です。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SORTBY(配列, 基準配列1, [順序1], 基準配列2, [順序2], ...)</span>
@@ -145,11 +125,11 @@
 <h2 id="sec-2">🔍 SORT vs SORTBY &boxh;&boxh; どう使い分ける？</h2>
 <h3>① 2つの関数の引数を並べて比較</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:680px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:680px;"><caption class="sr-only">① 2つの関数の引数を並べて比較</caption>
 <tr>
-<td class="xd-head" style="min-width:160px;">比較項目</td>
-<td class="xd-head" style="min-width:250px;">SORT</td>
-<td class="xd-head" style="min-width:250px;">SORTBY</td>
+<th scope="col" class="xd-head" style="min-width:160px;">比較項目</th>
+<th scope="col" class="xd-head" style="min-width:250px;">SORT</th>
+<th scope="col" class="xd-head" style="min-width:250px;">SORTBY</th>
 </tr>
 <tr>
 <td class="text-left-bold">基準列の指定方法</td>
@@ -201,12 +181,12 @@
 <h2 id="sec-3">📘 SORT関数 &boxh;&boxh; 引数と挙動を深掘り</h2>
 <h3>② 全4引数の詳細</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:640px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:640px;"><caption class="sr-only">② 全4引数の詳細</caption>
 <tr>
-<td class="xd-head">引数</td>
-<td class="xd-head">必須?</td>
-<td class="xd-head">説明</td>
-<td class="xd-head">既定値</td>
+<th scope="col" class="xd-head">引数</th>
+<th scope="col" class="xd-head">必須?</th>
+<th scope="col" class="xd-head">説明</th>
+<th scope="col" class="xd-head">既定値</th>
 </tr>
 <tr>
 <td><strong>配列</strong></td>
@@ -236,14 +216,14 @@
 </div>
 <h3>③ 基本例：1列ソート（名前を五十音順に）</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col"></td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">売上</td><td class="xd-row" style="background:#fff;"></td><td class="xd-head">名前</td><td class="xd-head">売上</td></tr>
-<tr><td class="xd-row">2</td><td>田中</td><td>500</td><td></td><td class="xd-spill-origin">伊藤</td><td class="xd-spill">180</td></tr>
-<tr><td class="xd-row">3</td><td>佐藤</td><td>320</td><td></td><td class="xd-spill">加藤</td><td class="xd-spill">210</td></tr>
-<tr><td class="xd-row">4</td><td>伊藤</td><td>180</td><td></td><td class="xd-spill">佐藤</td><td class="xd-spill">320</td></tr>
-<tr><td class="xd-row">5</td><td>山田</td><td>410</td><td></td><td class="xd-spill">田中</td><td class="xd-spill">500</td></tr>
-<tr><td class="xd-row">6</td><td>加藤</td><td>210</td><td></td><td class="xd-spill">山田</td><td class="xd-spill">410</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">③ 基本例：1列ソート（名前を五十音順に）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><td class="xd-col"></td><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">売上</th><td class="xd-row" style="background:#fff;"></td><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">売上</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>田中</td><td>500</td><td></td><td class="xd-spill-origin">伊藤</td><td class="xd-spill">180</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>佐藤</td><td>320</td><td></td><td class="xd-spill">加藤</td><td class="xd-spill">210</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>伊藤</td><td>180</td><td></td><td class="xd-spill">佐藤</td><td class="xd-spill">320</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>山田</td><td>410</td><td></td><td class="xd-spill">田中</td><td class="xd-spill">500</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>加藤</td><td>210</td><td></td><td class="xd-spill">山田</td><td class="xd-spill">410</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -255,27 +235,27 @@
 <span class="code-line">=SORT(A2:B6, 2, -1)</span>
 </div>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">田中</td><td class="xd-spill">500</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">山田</td><td class="xd-spill">410</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">佐藤</td><td class="xd-spill">320</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">加藤</td><td class="xd-spill">210</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-spill">伊藤</td><td class="xd-spill">180</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">④ 売上の降順でソート</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">田中</td><td class="xd-spill">500</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">山田</td><td class="xd-spill">410</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">佐藤</td><td class="xd-spill">320</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">加藤</td><td class="xd-spill">210</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-spill">伊藤</td><td class="xd-spill">180</td></tr>
 </table></div>
 </div>
 <p class="code-comment">2列目（売上）を基準に降順。ランキング表の自動生成に直結します。</p>
 <h3>⑤ 複数キーのソート（配列定数を使う方法）</h3>
 <p>SORTで複数列を基準にするには、sort_index と sort_order に <strong>配列定数 <code>{}</code></strong> を使います。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">部署</td><td class="xd-head">名前</td><td class="xd-head">売上</td></tr>
-<tr><td class="xd-row">2</td><td>営業</td><td>田中</td><td>500</td></tr>
-<tr><td class="xd-row">3</td><td>開発</td><td>佐藤</td><td>320</td></tr>
-<tr><td class="xd-row">4</td><td>営業</td><td>伊藤</td><td>180</td></tr>
-<tr><td class="xd-row">5</td><td>開発</td><td>山田</td><td>410</td></tr>
-<tr><td class="xd-row">6</td><td>営業</td><td>加藤</td><td>210</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">⑤ 複数キーのソート（配列定数を使う方法）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">売上</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>営業</td><td>田中</td><td>500</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>開発</td><td>佐藤</td><td>320</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>営業</td><td>伊藤</td><td>180</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>開発</td><td>山田</td><td>410</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>営業</td><td>加藤</td><td>210</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -283,13 +263,13 @@
 </div>
 <p class="code-comment">第1キー：1列目（部署）を昇順 &rarr; 第2キー：3列目（売上）を降順。<br>結果：営業グループの中では売上の高い順、開発グループの中でも売上の高い順に並ぶ。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">E</td><td class="xd-col">F</td><td class="xd-col">G</td><td style="border:none;background:#fff;font-size:0.75em;color:#888;text-align:left;padding-left:10px;">&larr; 結果</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">営業</td><td class="xd-spill">田中</td><td class="xd-spill">500</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">営業</td><td class="xd-spill">加藤</td><td class="xd-spill">210</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">営業</td><td class="xd-spill">伊藤</td><td class="xd-spill">180</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">開発</td><td class="xd-spill">山田</td><td class="xd-spill">410</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">6</td><td class="xd-spill">開発</td><td class="xd-spill">佐藤</td><td class="xd-spill">320</td><td class="border-none"></td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">⑤ 複数キーのソート（配列定数を使う方法）（表2）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">E</th><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><td style="border:none;background:#fff;font-size:0.75em;color:#888;text-align:left;padding-left:10px;">&larr; 結果</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">営業</td><td class="xd-spill">田中</td><td class="xd-spill">500</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">営業</td><td class="xd-spill">加藤</td><td class="xd-spill">210</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">営業</td><td class="xd-spill">伊藤</td><td class="xd-spill">180</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">開発</td><td class="xd-spill">山田</td><td class="xd-spill">410</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-spill">開発</td><td class="xd-spill">佐藤</td><td class="xd-spill">320</td><td class="border-none"></td></tr>
 </table></div>
 </div>
 <div class="xdemo-note-warn">
@@ -312,13 +292,13 @@
 <h3>⑦ 計算値でソート：文字数順</h3>
 <p>「名前の短い順に並べたい」など、データそのものにはない「計算した値」を基準にする場合、SORTBYの独壇場です。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col"></td><td class="xd-col">C</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">国名</td><td></td><td class="xd-head">結果</td></tr>
-<tr><td class="xd-row">2</td><td>Japan</td><td></td><td class="xd-spill-origin">Cuba</td></tr>
-<tr><td class="xd-row">3</td><td>Australia</td><td></td><td class="xd-spill">Japan</td></tr>
-<tr><td class="xd-row">4</td><td>Cuba</td><td></td><td class="xd-spill">France</td></tr>
-<tr><td class="xd-row">5</td><td>France</td><td></td><td class="xd-spill">Australia</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">⑦ 計算値でソート：文字数順</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><td class="xd-col"></td><th scope="col" class="xd-col">C</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">国名</th><td></td><th scope="col" class="xd-head">結果</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>Japan</td><td></td><td class="xd-spill-origin">Cuba</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>Australia</td><td></td><td class="xd-spill">Japan</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>Cuba</td><td></td><td class="xd-spill">France</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>France</td><td></td><td class="xd-spill">Australia</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -328,13 +308,13 @@
 <h3>⑧ カスタム順序ソート（高&rarr;中&rarr;低 など）</h3>
 <p>「高・中・低」のような独自の優先順位で並べたい場合、XMATCH（またはMATCH）で順位を数値化し、それを基準にSORTBYへ渡します。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col"></td><td class="xd-col">D</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">タスク</td><td class="xd-head">優先度</td><td></td><td class="xd-head">順序マスタ</td></tr>
-<tr><td class="xd-row">2</td><td>レポート作成</td><td>低</td><td></td><td>高</td></tr>
-<tr><td class="xd-row">3</td><td>顧客対応</td><td>高</td><td></td><td>中</td></tr>
-<tr><td class="xd-row">4</td><td>資料整理</td><td>中</td><td></td><td>低</td></tr>
-<tr><td class="xd-row">5</td><td>見積提出</td><td>高</td><td></td><td></td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">⑧ カスタム順序ソート（高→中→低 など）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><td class="xd-col"></td><th scope="col" class="xd-col">D</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">タスク</th><th scope="col" class="xd-head">優先度</th><td></td><th scope="col" class="xd-head">順序マスタ</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>レポート作成</td><td>低</td><td></td><td>高</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>顧客対応</td><td>高</td><td></td><td>中</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>資料整理</td><td>中</td><td></td><td>低</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>見積提出</td><td>高</td><td></td><td></td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -359,13 +339,13 @@
 <h2 id="sec-5">🔒 知っておくべき：安定ソート（Stable Sort）</h2>
 <p>SORT・SORTBYはどちらも<strong>「安定ソート」</strong>です。これは「ソート基準の値が同じ行は、元データでの並び順がそのまま維持される」ということを意味します。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col"></td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td></td><td class="xd-head">名前</td><td class="xd-head">部署</td></tr>
-<tr><td class="xd-row">2</td><td>田中</td><td>営業</td><td></td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業</td></tr>
-<tr><td class="xd-row">3</td><td>佐藤</td><td>開発</td><td></td><td class="xd-spill">伊藤</td><td class="xd-spill">営業</td></tr>
-<tr><td class="xd-row">4</td><td>伊藤</td><td>営業</td><td></td><td class="xd-spill">佐藤</td><td class="xd-spill">開発</td></tr>
-<tr><td class="xd-row">5</td><td>山田</td><td>開発</td><td></td><td class="xd-spill">山田</td><td class="xd-spill">開発</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">知っておくべき：安定ソート（Stable Sort）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><td class="xd-col"></td><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><td></td><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>田中</td><td>営業</td><td></td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>佐藤</td><td>開発</td><td></td><td class="xd-spill">伊藤</td><td class="xd-spill">営業</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>伊藤</td><td>営業</td><td></td><td class="xd-spill">佐藤</td><td class="xd-spill">開発</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>山田</td><td>開発</td><td></td><td class="xd-spill">山田</td><td class="xd-spill">開発</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -383,27 +363,27 @@
 <h3>コンボ① FILTER + SORT：条件抽出 &rarr; 並び替え</h3>
 <p>最も使用頻度が高い鉄板の組み合わせ。FILTERで絞り込んだ結果を、そのままSORT（またはSORTBY）に渡します。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">地域</td><td class="xd-head">商品</td><td class="xd-head">売上</td><td class="xd-head">月</td></tr>
-<tr><td class="xd-row">2</td><td>東京</td><td>PC</td><td>500</td><td>4月</td></tr>
-<tr><td class="xd-row">3</td><td>大阪</td><td>モニター</td><td>200</td><td>4月</td></tr>
-<tr><td class="xd-row">4</td><td>東京</td><td>キーボード</td><td>80</td><td>5月</td></tr>
-<tr><td class="xd-row">5</td><td>東京</td><td>マウス</td><td>30</td><td>4月</td></tr>
-<tr><td class="xd-row">6</td><td>大阪</td><td>PC</td><td>450</td><td>5月</td></tr>
-<tr><td class="xd-row">7</td><td>東京</td><td>モニター</td><td>350</td><td>5月</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">コンボ① FILTER + SORT：条件抽出 → 並び替え</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">地域</th><th scope="col" class="xd-head">商品</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">月</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>東京</td><td>PC</td><td>500</td><td>4月</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>大阪</td><td>モニター</td><td>200</td><td>4月</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>東京</td><td>キーボード</td><td>80</td><td>5月</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>東京</td><td>マウス</td><td>30</td><td>4月</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>大阪</td><td>PC</td><td>450</td><td>5月</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td>東京</td><td>モニター</td><td>350</td><td>5月</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SORT(FILTER(A2:D7, A2:A7="東京"), 3, -1)</span>
 </div>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">F</td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td><td style="border:none;background:#fff;font-size:0.75em;color:#888;text-align:left;padding-left:10px;">&larr; 結果</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">東京</td><td class="xd-spill">PC</td><td class="xd-spill">500</td><td class="xd-spill">4月</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">東京</td><td class="xd-spill">モニター</td><td class="xd-spill">350</td><td class="xd-spill">5月</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">東京</td><td class="xd-spill">キーボード</td><td class="xd-spill">80</td><td class="xd-spill">5月</td><td class="border-none"></td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">東京</td><td class="xd-spill">マウス</td><td class="xd-spill">30</td><td class="xd-spill">4月</td><td class="border-none"></td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">コンボ① FILTER + SORT：条件抽出 → 並び替え（表2）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th><td style="border:none;background:#fff;font-size:0.75em;color:#888;text-align:left;padding-left:10px;">&larr; 結果</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">東京</td><td class="xd-spill">PC</td><td class="xd-spill">500</td><td class="xd-spill">4月</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">東京</td><td class="xd-spill">モニター</td><td class="xd-spill">350</td><td class="xd-spill">5月</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">東京</td><td class="xd-spill">キーボード</td><td class="xd-spill">80</td><td class="xd-spill">5月</td><td class="border-none"></td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">東京</td><td class="xd-spill">マウス</td><td class="xd-spill">30</td><td class="xd-spill">4月</td><td class="border-none"></td></tr>
 </table></div>
 </div>
 <p class="code-comment">FILTERで東京だけ抽出 &rarr; SORTで3列目（売上）の降順に並び替え。<br>元データが追加されても自動で再計算されます。</p>
@@ -422,11 +402,11 @@
 </div>
 <p class="code-comment">東京のデータを売上降順に並べ、<strong>上位3件だけ</strong>を返す。<br>TAKEの第2引数が取得行数。マイナスにすると末尾から取得できます。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">F</td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">東京</td><td class="xd-spill">PC</td><td class="xd-spill">500</td><td class="xd-spill">4月</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">東京</td><td class="xd-spill">モニター</td><td class="xd-spill">350</td><td class="xd-spill">5月</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">東京</td><td class="xd-spill">キーボード</td><td class="xd-spill">80</td><td class="xd-spill">5月</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">コンボ② FILTER + SORT + TAKE：Top N 抽出（上位○件）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">東京</td><td class="xd-spill">PC</td><td class="xd-spill">500</td><td class="xd-spill">4月</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">東京</td><td class="xd-spill">モニター</td><td class="xd-spill">350</td><td class="xd-spill">5月</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">東京</td><td class="xd-spill">キーボード</td><td class="xd-spill">80</td><td class="xd-spill">5月</td></tr>
 </table></div>
 </div>
 <!-- ----- コンボ3: UNIQUE + SORT ----- -->
@@ -443,12 +423,12 @@
 <h3>コンボ④ XLOOKUP + SORT：検索結果をソートして表示</h3>
 <p>XLOOKUPが複数列を返す場合、その結果をさらにSORT / SORTBYで並べ替えるパターンです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">社員ID</td><td class="xd-head">名前</td><td class="xd-head">4月</td><td class="xd-head">5月</td><td class="xd-head">6月</td></tr>
-<tr><td class="xd-row">2</td><td>E001</td><td>田中</td><td>120</td><td>150</td><td>180</td></tr>
-<tr><td class="xd-row">3</td><td>E002</td><td>佐藤</td><td>200</td><td>180</td><td>220</td></tr>
-<tr><td class="xd-row">4</td><td>E003</td><td>伊藤</td><td>90</td><td>110</td><td>100</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">コンボ④ XLOOKUP + SORT：検索結果をソートして表示</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">社員ID</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">4月</th><th scope="col" class="xd-head">5月</th><th scope="col" class="xd-head">6月</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>E001</td><td>田中</td><td>120</td><td>150</td><td>180</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>E002</td><td>佐藤</td><td>200</td><td>180</td><td>220</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>E003</td><td>伊藤</td><td>90</td><td>110</td><td>100</td></tr>
 </table></div>
 </div>
 <p>「E002の月別売上を降順で見たい」場合：</p>
@@ -460,29 +440,29 @@
 <h3>コンボ⑤ SORTBY + XLOOKUP：別テーブルの値を基準にソート</h3>
 <p>SORTBYの基準配列にXLOOKUPを入れると、「別テーブルにある値を基準にして、手元のテーブルを並べ替える」ことができます。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">コンボ⑤ SORTBY + XLOOKUP：別テーブルの値を基準にソート</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th>
 <td class="xd-col" style="background:#fff;border:none;width:20px;"></td>
-<td class="xd-col">D</td><td class="xd-col">E</td>
+<th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">商品ID</td><td class="xd-head">在庫数</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">商品ID</th><th scope="col" class="xd-head">在庫数</th>
 <td class="border-none"></td>
-<td class="xd-head">商品ID</td><td class="xd-head">優先度</td>
+<th scope="col" class="xd-head">商品ID</th><th scope="col" class="xd-head">優先度</th>
 </tr>
 <tr>
-<td class="xd-row">2</td><td>P-101</td><td>25</td>
+<th scope="row" class="xd-row">2</th><td>P-101</td><td>25</td>
 <td class="border-none"></td>
 <td>P-101</td><td>3</td>
 </tr>
 <tr>
-<td class="xd-row">3</td><td>P-205</td><td>42</td>
+<th scope="row" class="xd-row">3</th><td>P-205</td><td>42</td>
 <td class="border-none"></td>
 <td>P-205</td><td>1</td>
 </tr>
 <tr>
-<td class="xd-row">4</td><td>P-312</td><td>150</td>
+<th scope="row" class="xd-row">4</th><td>P-312</td><td>150</td>
 <td class="border-none"></td>
 <td>P-312</td><td>2</td>
 </tr>
@@ -521,11 +501,11 @@
 <!-- ----- 線形検索 vs バイナリ検索 ----- -->
 <h3>⑪ 線形検索 vs バイナリ検索 &boxh;&boxh; 何がどう違うのか</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:640px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:640px;"><caption class="sr-only">⑪ 線形検索 vs バイナリ検索 ── 何がどう違うのか</caption>
 <tr>
-<td class="xd-head" style="min-width:130px;">比較項目</td>
-<td class="xd-head" style="min-width:230px;">線形検索（デフォルト）</td>
-<td class="xd-head" style="min-width:230px;">バイナリ検索（search_mode=2）</td>
+<th scope="col" class="xd-head" style="min-width:130px;">比較項目</th>
+<th scope="col" class="xd-head" style="min-width:230px;">線形検索（デフォルト）</th>
+<th scope="col" class="xd-head" style="min-width:230px;">バイナリ検索（search_mode=2）</th>
 </tr>
 <tr>
 <td class="text-left-bold">アルゴリズム</td>
@@ -569,11 +549,11 @@
 <h3>⑫ XLOOKUP / XMATCH でバイナリ検索を有効にする</h3>
 <p>どちらの関数も、最後の引数 <code>search_mode</code> に <code>2</code>（昇順）または <code>-2</code>（降順）を指定するだけです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:660px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:660px;"><caption class="sr-only">⑫ XLOOKUP / XMATCH でバイナリ検索を有効にする</caption>
 <tr>
-<td class="xd-head">関数</td>
-<td class="xd-head">通常（線形検索）</td>
-<td class="xd-head">バイナリ検索（昇順データ）</td>
+<th scope="col" class="xd-head">関数</th>
+<th scope="col" class="xd-head">通常（線形検索）</th>
+<th scope="col" class="xd-head">バイナリ検索（昇順データ）</th>
 </tr>
 <tr>
 <td class="font-bold">XLOOKUP</td>
@@ -619,13 +599,13 @@
 </div>
 <h4>構成図</h4>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px; font-size:0.82em;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px; font-size:0.82em;"><caption class="sr-only">構成図</caption>
 <tr>
-<td class="xd-head" style="background:#e8eaf6; min-width:200px;">シート「rawData」<br>（元データ・未ソート）</td>
+<th scope="col" class="xd-head" style="background:#e8eaf6; min-width:200px;">シート「rawData」<br>（元データ・未ソート）</th>
 <td style="border:none; background:#fff; font-size:1.3em; padding:0 16px;">&rarr;<br><span style="font-size:0.6em; color:#888;">SORT関数<br>（1回だけ）</span></td>
-<td class="xd-head" style="background:#c8e6c9; min-width:200px;">シート「_sorted」<br>（ソート済み・自動更新）</td>
+<th scope="col" class="xd-head" style="background:#c8e6c9; min-width:200px;">シート「_sorted」<br>（ソート済み・自動更新）</th>
 <td style="border:none; background:#fff; font-size:1.3em; padding:0 16px;">&rarr;<br><span style="font-size:0.6em; color:#888;">XLOOKUP<br>バイナリ検索</span></td>
-<td class="xd-head" style="background:#bbdefb; min-width:200px;">シート「検索結果」<br>（高速に値を取得）</td>
+<th scope="col" class="xd-head" style="background:#bbdefb; min-width:200px;">シート「検索結果」<br>（高速に値を取得）</th>
 </tr>
 <tr>
 <td style="font-size:0.78em; text-align:left; padding:8px;">商品ID：P-312, P-101, P-510...<br>（入力順・バラバラ）</td>
@@ -681,11 +661,11 @@
 <!-- ----- いつバイナリ検索を使うべきか ----- -->
 <h3>⑰ バイナリ検索を使うべきタイミング</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:600px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:600px;"><caption class="sr-only">⑰ バイナリ検索を使うべきタイミング</caption>
 <tr>
-<td class="xd-head">状況</td>
-<td class="xd-head">推奨</td>
-<td class="xd-head">理由</td>
+<th scope="col" class="xd-head">状況</th>
+<th scope="col" class="xd-head">推奨</th>
+<th scope="col" class="xd-head">理由</th>
 </tr>
 <tr>
 <td class="text-left">データ数千行 &times; 検索数十回</td>
@@ -727,11 +707,11 @@
 <section class="method-section" id="errors">
 <h2 id="sec-8">⚠️ よくあるエラーと注意点</h2>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:620px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:620px;"><caption class="sr-only">よくあるエラーと注意点</caption>
 <tr>
-<td class="xd-head">エラー</td>
-<td class="xd-head">原因</td>
-<td class="xd-head">対処法</td>
+<th scope="col" class="xd-head">エラー</th>
+<th scope="col" class="xd-head">原因</th>
+<th scope="col" class="xd-head">対処法</th>
 </tr>
 <tr>
 <td><strong>#SPILL!</strong></td>
@@ -770,7 +750,7 @@
 <!-- 旧バージョンでの代替法 -->
 <!-- ============================= -->
 <section class="legacy-section">
-<h3>旧バージョンでの代替法（LARGE / RANK）</h3>
+<h2>旧バージョンでの代替法（LARGE / RANK）</h2>
 <p>SORT登場以前、数式だけで「トップ10の表を自動更新させる」のは至難の業でした。</p>
 <div class="xdemo-note-warn">
 <strong>⚠️ 旧来の手法：LARGE関数で数値を取り、INDEX+MATCHで紐付け</strong><br>
@@ -831,19 +811,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

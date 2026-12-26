@@ -22,8 +22,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261201" rel="stylesheet">
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -33,22 +33,15 @@
   "author":{"@type":"Organization","name":"Excel × No VBA Lab"},
   "publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},
   "datePublished":"2026-05-11",
-  "dateModified":"2026-12-01",
-  "mainEntityOfPage":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/16_qr_opticon_universalconfig_streaming_control.html"
+  "dateModified":"2026-12-24",
+  "mainEntityOfPage":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/16_qr_opticon_universalconfig_streaming_control.html",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"BreadcrumbList",
-  "itemListElement":[
-    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type":"ListItem","position":2,"name":"QR Automation Lab","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"},
-    {"@type":"ListItem","position":3,"name":"Opticon UniversalConfig実機検証","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/16_qr_opticon_universalconfig_streaming_control.html"}
-  ]
-}
-</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"QR Automation Lab","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"},{"@type":"ListItem","position":3,"name":"⑯ Opticon UniversalConfig実機検証","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/16_qr_opticon_universalconfig_streaming_control.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="ExcelとQRリーダーを連携する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -76,8 +69,8 @@
   <article class="article-content article-body">
 <details class="auto-toc" open><summary>目次（9項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">↵ Enter / Tab の共通整理</a></li><li><a href="#sec-2">💡 この記事の結論</a></li><li><a href="#sec-3">検証済み機種と前提</a></li><li><a href="#sec-4">Opticonが強い理由：QR側を簡易スクリプトにできる</a></li><li><a href="#sec-5">最初に固めるべき設定</a></li><li><a href="#sec-6">Zebra / Honeywell と比べた位置づけ</a></li><li><a href="#sec-7">現場導入でおすすめの型</a></li><li><a href="#sec-8">現時点の暫定結論</a></li><li><a href="#qr-safety-title">QRリーダー連携の運用注意</a></li></ol></nav></details>
     <nav class="breadcrumb" aria-label="パンくずリスト">
-      <a href="../">ホーム</a><span>&gt;</span>
-      <a href="../qr/">QR Automation Lab</a><span>&gt;</span>
+      <a href="../">ホーム</a><span aria-hidden="true">&gt;</span>
+      <a href="../qr/">QR Automation Lab</a><span aria-hidden="true">&gt;</span>
       <strong>⑯ Opticon UniversalConfig実機検証</strong>
     </nav>
 
@@ -93,15 +86,15 @@
         Tabは <strong>CHAR(9)</strong> を優先し、NumEnterやPageUp・PageDown・HomeなどCHAR関数で出しにくいキーだけを記号変換へ分けると、QR文字列の意味が追いやすくなります。
         本記事では、OPI-3601、ALX-3601、L-46Xで確認した実務向けの整理をまとめます。
       </p>
-      <p style="color:#666;font-size:.88rem;">最終更新: 2026-12-01 ｜ 読了目安: 12分</p>
+      <p style="color:#666;font-size:.88rem;">最終更新: 2026-12-24 ｜ 読了目安: 12分</p>
     </header>
 
     <section class="method-section qr-control-guide">
       <h2 id="sec-1"><span class="icon">↵</span> Enter / Tab の共通整理</h2>
       <p>QR入力では、読み取り先によって最初に試す制御を分けます。Num Enter は Excel の CHAR 関数では生成できないため、必要な場合はQRリーダー側のキー変換で確認します。</p>
-      <table class="format-table">
+      <table class="format-table"><caption class="sr-only">Enter / Tab の共通整理（用途・まず試すもの・備考）</caption>
         <thead>
-          <tr><th>用途</th><th>まず試すもの</th><th>備考</th></tr>
+          <tr><th scope="col">用途</th><th scope="col">まず試すもの</th><th scope="col">備考</th></tr>
         </thead>
         <tbody>
           <tr><td>Excelで次行へ移動</td><td><span class="code-inline">CHAR(10)</span> または <span class="code-inline">CHAR(13)</span></td><td>リーダー設定とExcelのEnter移動設定で変わるため、1件の試験で採用値を決めます。</td></tr>
@@ -130,9 +123,9 @@
     <section class="method-section">
       <h2 id="sec-3">検証済み機種と前提</h2>
       <div class="table-wrapper">
-      <table class="format-table">
+      <table class="format-table"><caption class="sr-only">検証済み機種と前提</caption>
         <thead>
-          <tr><th>項目</th><th>内容</th></tr>
+          <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
         </thead>
         <tbody>
           <tr><td>確認済み機種</td><td>OPI-3601 / ALX-3601 / L-46X</td></tr>
@@ -190,9 +183,9 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
     <section class="method-section">
       <h2 id="sec-5">最初に固めるべき設定</h2>
       <div class="table-wrapper">
-      <table class="format-table">
+      <table class="format-table"><caption class="sr-only">最初に固めるべき設定</caption>
         <thead>
-          <tr><th>設定</th><th>目的</th><th>考え方</th></tr>
+          <tr><th scope="col">設定</th><th scope="col">目的</th><th scope="col">考え方</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -228,9 +221,9 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
     <section class="method-section">
       <h2 id="sec-6">Zebra / Honeywell と比べた位置づけ</h2>
       <div class="table-wrapper">
-      <table class="format-table">
+      <table class="format-table"><caption class="sr-only">Zebra / Honeywell と比べた位置づけ</caption>
         <thead>
-          <tr><th>メーカー</th><th>得意な形</th><th>実務での見方</th></tr>
+          <tr><th scope="col">メーカー</th><th scope="col">得意な形</th><th scope="col">実務での見方</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -303,8 +296,8 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
     <section class="method-section">
       <h2 id="sec-8">現時点の暫定結論</h2>
       <div class="table-wrapper">
-      <table class="format-table">
-        <tr><th>項目</th><th>結論</th></tr>
+      <table class="format-table"><caption class="sr-only">現時点の暫定結論</caption>
+        <tr><th scope="col">項目</th><th scope="col">結論</th></tr>
         <tr><td>設定難易度</td><td>高い。Sleep、キー変換、文字コード、復元手順まで含めると初期構築は難しい。</td></tr>
         <tr><td>設定後の使いやすさ</td><td>非常に高い。制御文字の役割を固定できれば、Excel側のQR文字列だけで運用を変えやすい。</td></tr>
         <tr><td>QRリーダーによるキーボード入力自動化適性</td><td>強い。画面遷移待ち、セル移動、確定キー、可変データをQR側で組み合わせやすい。</td></tr>
@@ -324,7 +317,7 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
         </div>
         <div class="product-card-ad">
           <p class="product-card-store">リンク先はAmazon.co.jp</p>
-          <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB01NASDB8T" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/31bKpVafAhL._SL75_.jpg" alt="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>オプトエレクトロニクス 抗菌仕様 2次元コードスキャナ パスポートOCR・DPM読取り標準対応 L-46X-V-WHT-USB</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+          <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB01NASDB8T" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/31bKpVafAhL._SL75_.jpg" alt="" loading="lazy" decoding="async" width="75" height="75" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>オプトエレクトロニクス 抗菌仕様 2次元コードスキャナ パスポートOCR・DPM読取り標準対応 L-46X-V-WHT-USB</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
         </div>
       </aside>
     </section>
@@ -341,7 +334,7 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
       </ul>
     </section>
     <nav class="series-nav">
-      <h3>📱 QR Automation Lab ― 全17記事一覧</h3>
+      <h2>📱 QR Automation Lab ― 全17記事一覧</h2>
       <p class="text-sm-gray">
         <span class="text-blue-primary">🔵 基本</span>（⓪〜③）＝ まずここから ／
         <span class="color-orange">🟠 応用</span>（④〜⑲）＝ さらに自動化を極める
@@ -386,18 +379,10 @@ Tabや通常EnterはCHAR(9) / CHAR(13)を優先
       <a href="../samples/">サンプルデータ</a>
     </p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

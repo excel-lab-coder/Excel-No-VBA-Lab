@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countifs_serial_number.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -180,21 +180,14 @@
   "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
   "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24"
+  "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countifs_serial_number.html"}
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type": "ListItem", "position": 2, "name": "関数", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},
-    {"@type": "ListItem", "position": 3, "name": "複数条件に合う行だけ連番を振る方法", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countifs_serial_number.html"}
-  ]
-}
-</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"条件付き連番","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countifs_serial_number.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -214,15 +207,15 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>条件付き連番</strong>
-</div>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>条件付き連番</strong>
+</nav>
 
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降対応</span>
-<span class="article-date">更新日: 2026-06-24</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">Excelで複数条件に合う行だけ連番を振る方法</h1>
 <p class="article-lead">「条件に合う行だけに番号を振りたい」。このとき、いきなりIFまで組み合わせると分かりにくくなります。まずはCOUNTIFSだけで「上から今の行までを数える」仕組みを理解し、そのあと必要に応じて空白表示を足していきます。</p>
@@ -246,7 +239,7 @@
 <div class="serial-figure">
 <p class="serial-figure-title">COUNTIFSだけを下へコピーしたときの動き</p>
 <div class="serial-sheet">
-<table>
+<table><caption class="sr-only">COUNTIFSだけを下へコピーしたときの動き</caption>
 <thead>
 <tr>
 <th scope="col">行</th>
@@ -334,7 +327,7 @@ COUNTIFSの仕事は「数えること」だけです。対象外の行を空白
 <div class="serial-figure">
 <p class="serial-figure-title">D列条件を入れないと、対象外も数えてしまう</p>
 <div class="serial-sheet">
-<table>
+<table><caption class="sr-only">D列条件を入れないと、対象外も数えてしまう</caption>
 <thead>
 <tr>
 <th scope="col">行</th>
@@ -397,7 +390,7 @@ COUNTIFSで作った連番を表示します。
 <div class="serial-figure">
 <p class="serial-figure-title">IFで空白にした完成イメージ</p>
 <div class="serial-sheet">
-<table>
+<table><caption class="sr-only">IFで空白にした完成イメージ</caption>
 <thead>
 <tr>
 <th scope="col">行</th>
@@ -452,19 +445,11 @@ COUNTIFSで作った連番を表示します。
     <p><strong>免責:</strong> 掲載手順は業務などで使う前のバックアップ、権限確認、承認、個人情報や機密情報を除外した検証を前提にしています。操作結果や可用性判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

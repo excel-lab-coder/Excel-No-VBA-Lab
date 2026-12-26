@@ -20,22 +20,23 @@
 <meta content="article" property="og:type">
 <meta content="ja_JP" property="og:locale">
 <meta content="Excel &times; No VBA Lab" property="og:site_name">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-11-02", "headline":"数式の速度UPテクニック集：テーブル・LET・セル参照コスト・FILTER・スピル検索・事前IF・最終行カウント","description":"テーブル機能、LET関数による中間結果の再利用、事前IF評価、FILTER関数や最終行カウントを用いたスピル範囲最適化など、数式の計算負荷を見直す実践テクニック集です。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_02_formula_techniques.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-24", "headline":"数式の速度UPテクニック集：テーブル・LET・セル参照コスト・FILTER・スピル検索・事前IF・最終行カウント","description":"テーブル機能、LET関数による中間結果の再利用、事前IF評価、FILTER関数や最終行カウントを用いたスピル範囲最適化など、数式の計算負荷を見直す実践テクニック集です。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_02_formula_techniques.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excelの処理速度を改善する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_02_formula_techniques.html" property="og:url">
 <meta content="テーブル機能、LET関数による中間結果の再利用、事前IF評価、FILTER関数や最終行カウントを用いたスピル範囲最適化など、数式の計算負荷を見直す実践テクニック集です。" property="og:description">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"数式の速度UPテクニック集","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_02_formula_techniques.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-speed"},{"@type":"ListItem","position":4,"name":"数式の速度UPテクニック集","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_02_formula_techniques.html"}]}</script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -52,22 +53,35 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../others/">現場実務ラボ</a><span>&gt;</span>
-<a href="../../others/">計算速度</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/#shelf-speed">計算速度</a><span aria-hidden="true">&gt;</span>
 <strong>数式の速度UPテクニック集</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-02</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">数式の速度UPテクニック集：テーブル・LET・セル参照コスト・FILTER・スピル検索・事前IF・最終行カウント</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（8項目）</summary>
+<ol>
+<li><a href="#sec-1">【1】テーブル（構造化参照）― 参照範囲を管理しやすくする土台</a></li>
+<li><a href="#sec-2">【2】LET関数 ― 同じ計算を1回だけ実行して再利用する</a></li>
+<li><a href="#sec-3">【3】セル参照コスト vs セル内再計算 ― 「作業セルに保存」が常に最速とは限らない</a></li>
+<li><a href="#sec-4">【4】FILTER関数で一括抽出 ― 同じ条件のVLOOKUPを何百行もコピーしない</a></li>
+<li><a href="#sec-5">【5】スピル検索 ― 1個の数式で15,000行分のVLOOKUPを置き換える</a></li>
+<li><a href="#sec-6">【6】事前IF空白チェック ― 式の形ごとに効果を確認する</a></li>
+<li><a href="#sec-7">【7】最終行カウント ― スピル式の参照範囲を絞る</a></li>
+<li><a href="#sec-8">【8】最終まとめ ― どのテクニックをいつ使うか</a></li>
+</ol>
+</details>
 <aside class="article-context-box" aria-labelledby="formula-speed-context-title">
 <h2 id="formula-speed-context-title">この記事の位置づけ</h2>
 <ul>
@@ -93,14 +107,14 @@
          【1】テーブル（構造化参照）で参照範囲を管理
       ========================================================= -->
 <section class="method-section">
-<h3 aria-level="2">【1】テーブル（構造化参照）&horbar; 参照範囲を管理しやすくする土台</h3>
+<h2 id="sec-1">【1】テーブル（構造化参照）&horbar; 参照範囲を管理しやすくする土台</h2>
 <p>Excelの「テーブル」機能（Ctrl+T）でデータをテーブル化し、数式で構造化参照（例：<code>テーブル1[社員ID]</code>）を使うだけで、
           実データ範囲に追従するため、<strong>不要な行まで参照する数式より負荷を抑えやすい</strong>ことがベンチマークで確認されています。固定範囲との速度差はデータ構成によって変わります。</p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label"><span class="evidence-label measured">外部サイトの掲載条件</span>Ablebits.com ベンチマーク（50万行メイン&times;500行マスタ）</div>
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">外部サイトの掲載条件Ablebits.com ベンチマーク（50万行メイン×500行マスタ）</caption>
 <thead>
-<tr><th>関数</th><th>範囲指定<br><span style="font-size:.75em;">A2:A500</span></th><th>列全体参照<br><span style="font-size:.75em;">A:A</span></th><th>テーブル参照<br><span style="font-size:.75em;">テーブル1[列名]</span></th><th>テーブル参照の<br>高速化率</th></tr>
+<tr><th scope="col">関数</th><th scope="col">範囲指定<br><span style="font-size:.75em;">A2:A500</span></th><th scope="col">列全体参照<br><span style="font-size:.75em;">A:A</span></th><th scope="col">テーブル参照<br><span style="font-size:.75em;">テーブル1[列名]</span></th><th scope="col">テーブル参照の<br>高速化率</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -155,7 +169,7 @@
          【2】LET関数で中間結果を再利用する
       ========================================================= -->
 <section class="method-section">
-<h3>【2】LET関数 &horbar; 同じ計算を1回だけ実行して再利用する</h3>
+<h2 id="sec-2">【2】LET関数 &horbar; 同じ計算を1回だけ実行して再利用する</h2>
 <p>LET関数（Excel 2021以降）は、数式内で変数を定義し、その結果を複数回参照できる関数です。
           <strong>同じ部分式が数式内に複数回登場する場合、LETで1回だけ計算して使い回すことで、計算コストを削減</strong>できます。</p>
 <div class="method-card">
@@ -216,7 +230,7 @@
          【3】セル参照コスト vs セル内再計算 ― 意外な逆転
       ========================================================= -->
 <section class="method-section">
-<h3>【3】セル参照コスト vs セル内再計算 &horbar; 「作業セルに保存」が常に最速とは限らない</h3>
+<h2 id="sec-3">【3】セル参照コスト vs セル内再計算 &horbar; 「作業セルに保存」が常に最速とは限らない</h2>
 <p>Microsoft公式ドキュメントでは「重複する計算は作業セル（ヘルパー列）に分離して再利用せよ」と推奨されています。
           しかし実際には、<strong>セル参照自体にもコストがある</strong>ため、データ規模によって最適解が変わります。</p>
 <div class="xdemo-note-danger">
@@ -249,9 +263,9 @@
 </div>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">データ規模別の速度傾向（完全一致検索）</div>
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">データ規模別の速度傾向（完全一致検索）</caption>
 <thead>
-<tr><th>データ規模</th><th>方法A<br>（作業セル＋INDEX）</th><th>方法B<br>（MATCH毎回実行）</th><th>判定</th></tr>
+<tr><th scope="col">データ規模</th><th scope="col">方法A<br>（作業セル＋INDEX）</th><th scope="col">方法B<br>（MATCH毎回実行）</th><th scope="col">判定</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -308,7 +322,7 @@
          【4】FILTER関数で一括抽出 ― 大量のVLOOKUPを置き換える
       ========================================================= -->
 <section class="method-section">
-<h3>【4】FILTER関数で一括抽出 &horbar; 同じ条件のVLOOKUPを何百行もコピーしない</h3>
+<h2 id="sec-4">【4】FILTER関数で一括抽出 &horbar; 同じ条件のVLOOKUPを何百行もコピーしない</h2>
 <p>FILTER関数（Excel 2021以降）は、条件に一致する<strong>すべての行をまとめて一括抽出</strong>する関数です。
           「特定の部署の社員一覧を取得する」「特定の月の売上データを抜き出す」といった用途では、
           VLOOKUPやXLOOKUPを何百行もコピーするよりも、<strong>FILTER関数を1つ置くだけで済む</strong>場合があります。</p>
@@ -372,7 +386,7 @@
          【5】スピル検索 ― 1数式で数万行のVLOOKUPを代替する
       ========================================================= -->
 <section class="method-section">
-<h3>【5】スピル検索 &horbar; 1個の数式で15,000行分のVLOOKUPを置き換える</h3>
+<h2 id="sec-5">【5】スピル検索 &horbar; 1個の数式で15,000行分のVLOOKUPを置き換える</h2>
 <p>Excel 2021以降では、XLOOKUPやVLOOKUPの検索値に<strong>配列（複数セルの範囲）</strong>を渡すことで、
           1個の数式から結果がスピル（自動展開）されます。
           これは速度面に加えて、<strong>保存する数式数とファイルサイズを減らせる場合がある</strong>というメリットがあります。</p>
@@ -420,9 +434,9 @@
 <p>スピル検索は1個の数式で全行を処理しますが、<strong>速度面では「常に個別数式より速い」とは限りません。</strong></p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">スピル検索 vs 個別数式 &horbar; 速度の傾向</div>
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">スピル検索 vs 個別数式 ― 速度の傾向</caption>
 <thead>
-<tr><th>観点</th><th>スピル検索（1数式）</th><th>個別数式（N行コピー）</th></tr>
+<tr><th scope="col">観点</th><th scope="col">スピル検索（1数式）</th><th scope="col">個別数式（N行コピー）</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -474,7 +488,7 @@
          【6】事前IF空白チェック ― スピル vs 個別セルで効果が真逆
       ========================================================= -->
 <section class="method-section">
-<h3>【6】事前IF空白チェック &horbar; 式の形ごとに効果を確認する</h3>
+<h2 id="sec-6">【6】事前IF空白チェック &horbar; 式の形ごとに効果を確認する</h2>
 <p>検索値が空白のときにVLOOKUP/XLOOKUPの実行をスキップする「事前IFチェック」は、
           個別セル式では不要な検索を省ける場合があります。スピル式では配列全体の依存関係も関わるため、同じ短縮幅になるとは限りません。</p>
 <div class="method-card">
@@ -527,9 +541,9 @@
 <div class="method-card">
 <div class="method-card-title method-card-title-teal">事前IF空白チェックの効果 &horbar; 比較まとめ</div>
 <div class="xdemo-wrap">
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">事前IF空白チェックの効果 ― 比較まとめ</caption>
 <thead>
-<tr><th>方式</th><th>IFの評価</th><th>空白行のVLOOKUP</th><th>速度効果</th></tr>
+<tr><th scope="col">方式</th><th scope="col">IFの評価</th><th scope="col">空白行のVLOOKUP</th><th scope="col">速度効果</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -570,7 +584,7 @@
          【7】最終行カウントでスピル範囲を絞る最適化
       ========================================================= -->
 <section class="method-section">
-<h3>【7】最終行カウント &horbar; スピル式の参照範囲を絞る</h3>
+<h2 id="sec-7">【7】最終行カウント &horbar; スピル式の参照範囲を絞る</h2>
 <p>スピル式の負荷を見直す基本は、事前IFだけに頼らず、
           <strong>入力配列のサイズ自体を最小化する</strong>ことです。
           空白行をIFでスキップするのではなく、そもそも空白行を含まない範囲だけを渡します。</p>
@@ -649,9 +663,9 @@
 <div class="method-card">
 <div class="method-card-title method-card-title-teal">スピル最適化の3手法 &horbar; 比較まとめ</div>
 <div class="xdemo-wrap">
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">スピル最適化の3手法 ― 比較まとめ</caption>
 <thead>
-<tr><th>手法</th><th>速度効果</th><th>仕組み</th><th>注意点</th></tr>
+<tr><th scope="col">手法</th><th scope="col">速度効果</th><th scope="col">仕組み</th><th scope="col">注意点</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -686,7 +700,7 @@
          【8】テクニック選択の判断フロー
       ========================================================= -->
 <section class="comparison-section">
-<h3>【8】最終まとめ &horbar; どのテクニックをいつ使うか</h3>
+<h2 id="sec-8">【8】最終まとめ &horbar; どのテクニックをいつ使うか</h2>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">テクニック選択の判断フロー</div>
 <div class="flow-diagram" style="flex-direction:column;align-items:flex-start;gap:8px;">
@@ -729,8 +743,8 @@
 </div>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">テクニック総合比較</div>
-<table class="formula-count-table" style="max-width:100%;">
-<thead><tr><th>テクニック</th><th>速度改善効果</th><th>ファイルサイズ</th><th>保守性</th><th>対応ver</th><th>手間</th></tr></thead>
+<table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">テクニック総合比較</caption>
+<thead><tr><th scope="col">テクニック</th><th scope="col">速度改善効果</th><th scope="col">ファイルサイズ</th><th scope="col">保守性</th><th scope="col">対応ver</th><th scope="col">手間</th></tr></thead>
 <tbody>
 <tr>
 <td class="text-left-bold">テーブル化</td>
@@ -815,12 +829,12 @@
 <section class="related-articles-section" style="margin-top:40px;border-top:2px dashed #ccc;padding-top:20px;">
 <h2><span class="icon">🔗</span> 関連記事</h2>
 <div style="background:#f5f8ff;padding:15px;border-radius:8px;margin-top:15px;">
-<h4 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;" aria-level="3">速度・パフォーマンス</h4>
+<h3 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">速度・パフォーマンス</h3>
 <ul style="line-height:1.8;">
 <li><a href="article_01_lookup_speed.html">検索関数の速度と参照範囲 &horbar; VLOOKUP・INDEX+MATCH・XLOOKUPを比較</a></li>
 <li><a href="../../others/">速度カテゴリ &horbar; 計算速度・パフォーマンス最適化の全記事一覧</a></li>
 </ul>
-<h4 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">関連する関数の詳細解説</h4>
+<h3 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">関連する関数の詳細解説</h3>
 <ul style="line-height:1.8;">
 <li><a href="../../functions/latest/article_let.html">LET関数 &horbar; 数式内で変数を定義する</a></li>
 <li><a href="../../functions/latest/article_filter.html">FILTER関数 &horbar; 条件に合うデータを一括抽出</a></li>
@@ -840,18 +854,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

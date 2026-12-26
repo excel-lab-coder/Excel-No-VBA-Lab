@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xmatch.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "XMATCH関数",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのXMATCH関数でリスト内の位置（何番目か）を安全・確実に取得する方法を解説。MATCH関数との違いも比較。"
+  "description": "ExcelのXMATCH関数でリスト内の位置（何番目か）を安全・確実に取得する方法を解説。MATCH関数との違いも比較。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xmatch.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "XMATCH関数",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xmatch.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"XMATCH","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xmatch.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,25 +64,34 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>XMATCH</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">XMATCH：MATCHの後継関数。完全一致がデフォルトになり「0」の書き忘れから解放</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（4項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">新関数での解決法：XMATCH</a></li>
+<li><a href="#sec-3">旧バージョンでの代替法（MATCH）</a></li>
+<li><a href="#match-vs-xmatch">MATCH vs XMATCH ── 何がどう変わったのか徹底比較</a></li>
+</ol>
+</details>
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>リストの中から特定の値を探し、それが<strong>「上から（または左から）何番目にあるか」</strong>の相対的な位置（数値）を安全・確実に取得したい。</p>
 </section>
 <section class="method-section">
-<h3>新関数での解決法：XMATCH</h3>
+<h2 id="sec-2">新関数での解決法：XMATCH</h2>
 <p>XLOOKUPの「検索機能のみ」を抜き出し、位置（行番号や列番号）を返す関数です。MATCH関数が抱えていた最大のトラップ「第3引数(0) の指定忘れ問題」を解決しました。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XMATCH(検索値, 検索配列, [一致モード], [検索モード])</span>
@@ -119,11 +108,11 @@
           旧来の <code>=MATCH("売上", A1:Z1)</code> は、第3引数である <code>[照合の種類]</code> を省略すると<strong>「1（近似値、昇順ソート必須）」</strong>という謎の挙動がデフォルトになっていました。初心者が <code>0</code>（完全一致）を指定し忘れた結果、「見つからないのになぜか隣の列の番号が返ってきて、後続のINDEX関数で全く違う数値を取得し、誤ったレポートが作成される」という事故が実務で起きていました。<br><br>
           XMATCHでは、XLOOKUP同様<strong>「省略すると完全一致」</strong>という安全な仕様に修正されたため、このトラップを踏むことが物理的になくなりました。
         </div>
-<h4>後ろからの検索とバイナリ検索</h4>
+<h3>後ろからの検索とバイナリ検索</h3>
 <p>XLOOKUPと同様に、<code>検索モード</code> で <code>-1</code> を指定すれば「末尾から先頭への検索（最後の履歴を取得する際に行番号を拾う）」、<code>2</code> を指定すれば「バイナリ検索」が使えます。</p>
 </section>
 <section class="legacy-section">
-<h3>旧バージョンでの代替法（MATCH）</h3>
+<h2 id="sec-3">旧バージョンでの代替法（MATCH）</h2>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MATCH("当月売上", A1:Z1, 0)</span>
 </div>
@@ -140,51 +129,51 @@
 <!-- ===== 1. 全体像の図解 ===== -->
 <h3>① 全体像：7つの決定的な違い</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:680px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:680px;"><caption class="sr-only">① 全体像：7つの決定的な違い</caption>
 <tr>
 <td class="xd-col" style="width:30px;"></td>
-<td class="xd-head" style="min-width:180px;">比較項目</td>
-<td class="xd-head" style="min-width:220px;">MATCH（旧）</td>
-<td class="xd-head" style="min-width:220px;">XMATCH（新）</td>
+<th scope="col" class="xd-head" style="min-width:180px;">比較項目</th>
+<th scope="col" class="xd-head" style="min-width:220px;">MATCH（旧）</th>
+<th scope="col" class="xd-head" style="min-width:220px;">XMATCH（新）</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
+<th scope="row" class="xd-row">1</th>
 <td style="text-align:left;font-weight:bold;background:#fff8e1;">デフォルトの一致モード</td>
 <td style="background:#ffebee;"><strong>1（近似値・昇順前提）</strong><br>&larr; 事故の温床 🔥</td>
 <td class="bg-e8f5e9"><strong>0（完全一致）</strong><br>&larr; 安全設計 ✅</td>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="text-left-bold">一致モードの番号体系</td>
 <td>1 = 以下, 0 = 完全, -1 = 以上</td>
 <td>-1 = 以下, 0 = 完全, 1 = 以上, <strong>2 = ワイルドカード</strong></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td style="text-align:left;font-weight:bold;background:#fff8e1;">近似値検索のソート要件</td>
 <td style="background:#ffebee;">昇順/降順に事前ソート<strong>必須</strong></td>
 <td class="bg-e8f5e9"><strong>ソート不要</strong>（未整列でもOK）</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="text-left-bold">逆方向（末尾&rarr;先頭）検索</td>
 <td>❌ 不可</td>
 <td>✅ 検索モード <code>-1</code> で対応</td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="text-left-bold">バイナリ検索</td>
 <td>❌ 不可</td>
 <td>✅ 検索モード <code>2</code> / <code>-2</code> で対応</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="text-left-bold">正規表現（Regex）</td>
 <td>❌ 不可</td>
 <td>✅ 一致モード <code>3</code>（一部の対応環境のみ。利用可否は要確認）</td>
 </tr>
 <tr>
-<td class="xd-row">7</td>
+<th scope="row" class="xd-row">7</th>
 <td class="text-left-bold">対応バージョン</td>
 <td>Excel 97 以降すべて</td>
 <td>Excel 2021 / 2024 / Microsoft 365 など</td>
@@ -200,21 +189,21 @@
 <h3>② 最大の違い：デフォルト挙動の図解</h3>
 <p>以下の図は、まったく同じデータに対して<strong>「第3引数を省略した」</strong>場合に MATCH と XMATCH がどう振る舞うかを示しています。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">② 最大の違い：デフォルト挙動の図解</caption>
 <!-- 列ヘッダ -->
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
 </tr>
 <!-- 行ヘッダ + データ -->
-<tr><td class="xd-row">1</td><td class="xd-head">社員名</td><td class="xd-head">売上</td></tr>
-<tr><td class="xd-row">2</td><td>青木</td><td>120</td></tr>
-<tr><td class="xd-row">3</td><td>伊藤</td><td>340</td></tr>
-<tr><td class="xd-row">4</td><td>加藤</td><td>210</td></tr>
-<tr><td class="xd-row">5</td><td>佐藤</td><td>500</td></tr>
-<tr><td class="xd-row">6</td><td>中村</td><td>180</td></tr>
-<tr><td class="xd-row">7</td><td>山田</td><td>410</td></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">社員名</th><th scope="col" class="xd-head">売上</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>青木</td><td>120</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>伊藤</td><td>340</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>加藤</td><td>210</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>佐藤</td><td>500</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>中村</td><td>180</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td>山田</td><td>410</td></tr>
 </table></div>
 </div>
 <p>このデータで「<strong>中村</strong>」を検索してみます。</p>
@@ -252,16 +241,16 @@
 <h3>③ 引数体系の完全対比図</h3>
 <p>MATCHとXMATCHでは引数の「番号 &rarr; 意味」の対応が逆転している部分があるので要注意です。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px;"><caption class="sr-only">③ 引数体系の完全対比図</caption>
 <tr>
-<td class="xd-head" colspan="3" style="background:#ffcdd2;">MATCH（旧）の照合の種類（第3引数）</td>
+<th scope="col" class="xd-head" colspan="3" style="background:#ffcdd2;">MATCH（旧）の照合の種類（第3引数）</th>
 <td class="xd-head" style="background:#ddd; width:10px;"></td>
-<td class="xd-head" colspan="3" style="background:#c8e6c9;">XMATCH（新）の一致モード（第3引数）</td>
+<th scope="col" class="xd-head" colspan="3" style="background:#c8e6c9;">XMATCH（新）の一致モード（第3引数）</th>
 </tr>
 <tr>
-<td class="xd-col">値</td><td class="xd-col">意味</td><td class="xd-col">ソート</td>
+<th scope="col" class="xd-col">値</th><th scope="col" class="xd-col">意味</th><th scope="col" class="xd-col">ソート</th>
 <td style="background:#ddd;"></td>
-<td class="xd-col">値</td><td class="xd-col">意味</td><td class="xd-col">ソート</td>
+<th scope="col" class="xd-col">値</th><th scope="col" class="xd-col">意味</th><th scope="col" class="xd-col">ソート</th>
 </tr>
 <tr>
 <td><strong>1</strong>（既定）</td><td>検索値以下の最大値</td><td>昇順必須</td>
@@ -302,35 +291,31 @@
 <h4>🔄 逆方向検索（最後に一致した位置を取得）</h4>
 <p>たとえば「担当：田中」が複数行ある場合に、<strong>最後の</strong>田中の位置を取りたいケースです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">日付</td><td class="xd-head">担当</td></tr>
-<tr><td class="xd-row">2</td><td>4/1</td><td>田中</td></tr>
-<tr><td class="xd-row">3</td><td>4/2</td><td>鈴木</td></tr>
-<tr><td class="xd-row">4</td><td>4/3</td><td>田中</td></tr>
-<tr><td class="xd-row">5</td><td>4/4</td><td>佐藤</td></tr>
-<tr><td class="xd-row">6</td><td>4/5</td><td style="background:#ffffcc;"><strong>田中</strong></td></tr>
-<tr><td class="xd-row">7</td><td>4/6</td><td>伊藤</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">逆方向検索（最後に一致した位置を取得）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">日付</th><th scope="col" class="xd-head">担当</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>4/1</td><td>田中</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>4/2</td><td>鈴木</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>4/3</td><td>田中</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>4/4</td><td>佐藤</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>4/5</td><td style="background:#ffffcc;"><strong>田中</strong></td></tr>
+<tr><th scope="row" class="xd-row">7</th><td>4/6</td><td>伊藤</td></tr>
 </table></div>
 </div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=XMATCH("田中", B2:B7, 0, -1)   &rarr; 結果: <strong>5</strong>（末尾から検索し、B6の田中を発見）</span>
-</div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=XMATCH("田中", B2:B7, 0, 1)    &rarr; 結果: <strong>1</strong>（先頭から検索し、B2の田中を発見）</span>
-</div>
+<div class="code-block" data-lang="excel"><span class="code-line">=XMATCH("田中", B2:B7, 0, -1)</span></div>
+<p class="formula-note">結果: 5（末尾から検索し、B6の田中を発見）</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=XMATCH("田中", B2:B7, 0, 1)</span></div>
+<p class="formula-note">結果: 1（先頭から検索し、B2の田中を発見）</p>
 <p class="code-comment">
           MATCHでは「最後の一致」を取得するために <code>LOOKUP(1,1/COUNTIF(...),...)</code> のような裏技が必要でしたが、XMATCHなら第4引数に <code>-1</code> を入れるだけで完了します。
         </p>
 <!-- バイナリ検索 -->
 <h4>⚡ バイナリ検索（大規模データの高速化）</h4>
 <p>数万行〜数十万行のデータで標準検索が重い場合、データが昇順（または降順）にソートされていれば、バイナリ検索で検索負荷を抑えられることがあります。</p>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=XMATCH(検索値, ソート済み配列, 0, 2)    &larr; 昇順の場合</span>
-</div>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=XMATCH(検索値, ソート済み配列, 0, -2)   &larr; 降順の場合</span>
-</div>
+<div class="code-block" data-lang="excel"><span class="code-line">=XMATCH(検索値, ソート済み配列, 0, 2)</span></div>
+<p class="formula-note">昇順の場合</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=XMATCH(検索値, ソート済み配列, 0, -2)</span></div>
+<p class="formula-note">降順の場合</p>
 <div class="xdemo-note-warn">
 <strong>⚠️ バイナリ検索の注意</strong><br>
           データが正しくソートされていない状態でバイナリ検索を使うと、<strong>エラーにならず間違った結果</strong>が返ります。必ずソート済みであることを確認してから使ってください。
@@ -338,9 +323,8 @@
 <!-- ワイルドカード専用モード -->
 <h4>🃏 ワイルドカード専用モード</h4>
 <p>MATCHでもワイルドカード（<code>*</code>, <code>?</code>）は使えましたが、それは「完全一致モード（<code>0</code>）にした場合のみ」で、検索値にワイルドカード文字を含めるという暗黙のルールでした。XMATCHでは一致モード <code>2</code> を明示的に指定する専用モードとして独立しています。</p>
-<div class="code-block" data-lang="excel">
-<span class="code-line">=XMATCH("東京*", A1:A100, 2)   &rarr; 「東京」で始まるセルの位置を返す</span>
-</div>
+<div class="code-block" data-lang="excel"><span class="code-line">=XMATCH("東京*", A1:A100, 2)</span></div>
+<p class="formula-note">「東京」で始まるセルの位置を返す</p>
 <div class="xdemo-note">
 <strong>💡 MATCHとの挙動差に注意</strong><br>
           MATCHでは <code>=MATCH("東京*", A1:A100, 0)</code> と書くと、完全一致モードなのにワイルドカードが動作するという「二重人格」状態でした。XMATCHでは完全一致（<code>0</code>）とワイルドカード（<code>2</code>）が明確に分離されたため、「<code>*</code> を文字として完全一致したい」場合もモード <code>0</code> で安全に処理できます。
@@ -356,12 +340,12 @@
 <h3>⑤ 第4引数「検索モード」の全体像</h3>
 <p>XMATCHにだけ存在する第4引数は、<strong>検索の方向とアルゴリズム</strong>を制御します。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:560px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:560px;"><caption class="sr-only">⑤ 第4引数「検索モード」の全体像</caption>
 <tr>
-<td class="xd-head">検索モード</td>
-<td class="xd-head">方向</td>
-<td class="xd-head">説明</td>
-<td class="xd-head">ソート要件</td>
+<th scope="col" class="xd-head">検索モード</th>
+<th scope="col" class="xd-head">方向</th>
+<th scope="col" class="xd-head">説明</th>
+<th scope="col" class="xd-head">ソート要件</th>
 </tr>
 <tr>
 <td><strong>1</strong>（既定）</td>
@@ -392,11 +376,11 @@
 <!-- ===== 6. 置き換え早見表 ===== -->
 <h3>⑥ MATCHからの置き換え早見表</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table" style="min-width:700px;"><caption class="sr-only">⑥ MATCHからの置き換え早見表</caption>
 <tr>
-<td class="xd-head">やりたいこと</td>
-<td class="xd-head" style="background:#ffcdd2;">MATCH（旧）</td>
-<td class="xd-head" style="background:#c8e6c9;">XMATCH（新）</td>
+<th scope="col" class="xd-head">やりたいこと</th>
+<th scope="col" class="xd-head" style="background:#ffcdd2;">MATCH（旧）</th>
+<th scope="col" class="xd-head" style="background:#c8e6c9;">XMATCH（新）</th>
 </tr>
 <tr>
 <td class="text-left">完全一致で位置を取得</td>
@@ -433,14 +417,14 @@
 <!-- ===== 7. INDEX+XMATCH の実践例 ===== -->
 <h3>⑦ 実践：INDEX + XMATCH（MATCH の完全代替）</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">商品ID</td><td class="xd-head">商品名</td><td class="xd-head">単価</td><td class="xd-head">在庫</td></tr>
-<tr><td class="xd-row">2</td><td>P-101</td><td>ノートPC</td><td>89,000</td><td>25</td></tr>
-<tr><td class="xd-row">3</td><td>P-205</td><td>モニター</td><td>34,000</td><td>42</td></tr>
-<tr><td class="xd-row">4</td><td>P-312</td><td>キーボード</td><td>8,500</td><td>150</td></tr>
-<tr><td class="xd-row">5</td><td>P-408</td><td>マウス</td><td>3,200</td><td>200</td></tr>
-<tr><td class="xd-row">6</td><td>P-510</td><td>USBハブ</td><td>2,400</td><td>80</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">⑦ 実践：INDEX + XMATCH（MATCH の完全代替）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">商品ID</th><th scope="col" class="xd-head">商品名</th><th scope="col" class="xd-head">単価</th><th scope="col" class="xd-head">在庫</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>P-101</td><td>ノートPC</td><td>89,000</td><td>25</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>P-205</td><td>モニター</td><td>34,000</td><td>42</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>P-312</td><td>キーボード</td><td>8,500</td><td>150</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td>P-408</td><td>マウス</td><td>3,200</td><td>200</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td>P-510</td><td>USBハブ</td><td>2,400</td><td>80</td></tr>
 </table></div>
 </div>
 <p>「P-312」の単価を取得したい場合：</p>
@@ -464,12 +448,12 @@
 <h4>📐 2次元検索：INDEX + XMATCH &times; 2（XLOOKUPにはできない技）</h4>
 <p>行と列の両方を動的に決めたい場合、INDEX の行引数・列引数の両方にXMATCHを入れることで実現できます。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head"></td><td class="xd-head">Q1</td><td class="xd-head">Q2</td><td class="xd-head">Q3</td></tr>
-<tr><td class="xd-row">2</td><td>東京</td><td>150</td><td>200</td><td>180</td></tr>
-<tr><td class="xd-row">3</td><td>大阪</td><td>120</td><td>160</td><td style="background:#ffffcc;"><strong>140</strong></td></tr>
-<tr><td class="xd-row">4</td><td>名古屋</td><td>90</td><td>110</td><td>100</td></tr>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">2次元検索：INDEX + XMATCH × 2（XLOOKUPにはできない技）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-head"></td><th scope="col" class="xd-head">Q1</th><th scope="col" class="xd-head">Q2</th><th scope="col" class="xd-head">Q3</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td>東京</td><td>150</td><td>200</td><td>180</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td>大阪</td><td>120</td><td>160</td><td style="background:#ffffcc;"><strong>140</strong></td></tr>
+<tr><th scope="row" class="xd-row">4</th><td>名古屋</td><td>90</td><td>110</td><td>100</td></tr>
 </table></div>
 </div>
 <div class="code-block" data-lang="excel">
@@ -515,19 +499,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

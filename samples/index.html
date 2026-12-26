@@ -23,6 +23,7 @@
 <meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/samples/">
 <meta property="og:site_name" content="Excel × No VBA Lab">
 <meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta property="og:image:alt" content="Excel × No VBA Lab">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
 <link rel="icon" href="../favicon.ico">
@@ -32,8 +33,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../common.css?v=20261103">
-<link rel="stylesheet" href="../article.css?v=20261103">
+<link rel="stylesheet" href="../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../article.css?v=da1d160320">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,16 +65,16 @@
 
 <main class="main-content" id="main-content">
 <nav aria-label="パンくずリスト">
-  <div class="breadcrumb">
-    <a href="../">ホーム</a><span>&gt;</span><strong>サンプルデータ集</strong>
-  </div>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="../">ホーム</a><span aria-hidden="true">&gt;</span><strong>サンプルデータ集</strong>
+  </nav>
 </nav>
 
 <article class="article-body">
 <div class="article-header">
   <div class="article-meta">
     <span class="badge badge-2016">Excel 2016以降</span>
-    <span class="article-date">更新日: 2026-05-20</span>
+    <span class="article-date">更新日: 2026-12-25</span>
   </div>
   <h1 class="article-title">サンプルデータ集</h1>
   <p class="article-summary">記事の手順を本番データに触れずに検証するための架空データです。個人情報や実在する取引情報は含めていません。</p>
@@ -84,8 +85,8 @@
   <p>CSVはExcelで直接開くか、Power Queryの「テキスト/CSVから」で取り込んでください。固定長テキストは、Power Queryの列分割やMID/MIDB系の記事の練習用として使えます。</p>
   <p>業務適用前には、必ず自社の文字コード、桁数、区切り、禁止事項に合わせてコピー環境で検証してください。</p>
   <h3>各ファイルの文字コードと改行</h3>
-  <div class="table-wrapper"><table class="ref-table">
-    <thead><tr><th>ファイル</th><th>文字コード</th><th>改行</th></tr></thead>
+  <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">各ファイルの文字コードと改行</caption>
+    <thead><tr><th scope="col">ファイル</th><th scope="col">文字コード</th><th scope="col">改行</th></tr></thead>
     <tbody>
       <tr><td>lookup_master_sample.csv</td><td>UTF-8（BOMなし）</td><td>LF</td></tr>
       <tr><td>powerquery_sales_sample.csv</td><td>UTF-8（BOMなし）</td><td>LF</td></tr>
@@ -101,7 +102,44 @@
 <section class="method-section">
   <h2>ダウンロード</h2>
   <ul class="article-list">
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/sales-plain.zip" download>見出しから始まる売上CSV（ZIP）</a>
+      <p class="article-summary">1〜3月の12件に4月の3件を追加。<a href="../powerquery/advanced/article_pq_csv_basic.html">実習1の手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/sales-monthly.zip" download>売上CSV 4か月分（ZIP）</a>
+      <p class="article-summary">1〜3月は12件、4月追加後は15件。<a href="../powerquery/advanced/article_pq_csv_skip_header.html">売上CSVの帳票名を除く手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/period-monthly.zip" download>年月付きCSV 12ファイル（ZIP）</a>
+      <p class="article-summary">12か月で98件、社員コードは「001」のまま。<a href="../powerquery/advanced/article_pq_csv_month_cell.html">先頭行の対象年月を残す手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/payroll-transpose.zip" download>横長の給与CSV 12ファイル（ZIP）</a>
+      <p class="article-summary">12人 × 12か月で144行、1月の先頭は304,700円。<a href="../powerquery/advanced/article_pq_csv_transpose.html">横長の給与表を1人1行にする手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/payroll-tables.xlsx" download>月別の給与表 3シート（XLSX）</a>
+      <p class="article-summary">3か月・36行、基本給の合計10,245,000円。<a href="../powerquery/advanced/article_pq_payroll_append.html">実習5の手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/payroll-columns.zip" download>縦並びの給与CSVと追加月（ZIP）</a>
+      <p class="article-summary">144行から156行へ。夜勤手当と休日手当が加わる。<a href="../powerquery/advanced/article_pq_payroll_columns.html">実習6の手順を見る</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./powerquery/payroll-staff.zip" download>横並びの給与CSVと追加月（ZIP）</a>
+      <p class="article-summary">144行から157行へ。13人目の夜勤手当は12,000円。<a href="../powerquery/advanced/article_pq_payroll_staff.html">実習7の手順を見る</a></p>
+    </li>
+
 <li class="article-item"><a class="article-link" href="./word/住所録_検証用.xlsx" download>住所録_検証用.xlsx</a><p class="article-summary">Word差し込み印刷の検証用です（Excel、架空のデータ8人分）。先頭ゼロの郵便番号、空欄の住所2、同じ社名で住所が違う人、同じ会社の4人、金額0、半角の建物名、長い会社名を含みます。印刷用の列には記事と同じ式が入っています。</p></li>
+    <li class="article-item">
+      <a class="article-link" href="./filter-extraction.csv" download>営業部を抽出する名簿（CSV・8人分）</a>
+      <p class="article-summary">営業部は4人、売上合計は650。<a href="../functions/old/article_small_row_index_extract.html#sec-2">ROW・SMALL・INDEXで抽出する手順</a></p>
+    </li>
+    <li class="article-item">
+      <a class="article-link" href="./shipping-list.csv" download>送り状の発送リスト（CSV・25件）</a>
+      <p class="article-summary">25件を10件ずつに分け、最後の5枚を確認。<a href="../others/print/article_print_area.html#sec-shipping">送り状を切り替える手順</a></p>
+    </li>
     <li class="article-item">
       <a class="article-link" href="./lookup_master_sample.csv" download>lookup_master_sample.csv</a>
       <p class="article-summary">XLOOKUP、VLOOKUP、INDEX+MATCH、FILTER代替の練習用マスタです。</p>
@@ -156,14 +194,9 @@
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="./">サンプルデータ</a></p>
   </div>
   <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

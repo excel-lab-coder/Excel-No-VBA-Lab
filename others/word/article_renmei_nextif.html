@@ -15,19 +15,21 @@
 <meta content="ja_JP" property="og:locale"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_renmei_nextif.html" rel="canonical"/>
-<link href="../../common.css?v=20261103" rel="stylesheet"/>
-<link href="../../article.css?v=20261103" rel="stylesheet"/>
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet"/>
+<link href="../../article.css?v=da1d160320" rel="stylesheet"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="preload"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="word-guide.css?v=20261103" rel="stylesheet"/><meta content="6" name="difficulty"/>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<link href="word-guide.css?v=00e46ce0db" rel="stylesheet"/><meta content="6" name="difficulty"/>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp" property="og:image">
+<meta property="og:image:alt" content="現場実務ラボの操作と活用例">
 <meta content="summary_large_image" name="twitter:card">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordの連名ラベルを1人1行の名簿から作る：NEXTIF・SET・IF", "description": "1人1行の名簿のまま、同じ会社の2人目・3人目を1枚のラベルに入れます。Excelの目印列とNEXTIF・SET・IFの組み合わせを、入力の順番と失敗例つきで説明します。", "datePublished": "2026-11-03", "dateModified": "2026-11-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_renmei_nextif.html"}, "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordの連名ラベルを1人1行の名簿から作る：NEXTIF・SET・IF", "description": "1人1行の名簿のまま、同じ会社の2人目・3人目を1枚のラベルに入れます。Excelの目印列とNEXTIF・SET・IFの組み合わせを、入力の順番と失敗例つきで説明します。", "datePublished": "2026-11-03", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_renmei_nextif.html"}, "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "inLanguage": "ja","image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"}, {"@type": "ListItem", "position": 2, "name": "現場実務ラボ", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"}, {"@type": "ListItem", "position": 3, "name": "Word差し込み印刷", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/"}, {"@type": "ListItem", "position": 4, "name": "連名ラベル（NEXTIF）", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_renmei_nextif.html"}]}</script>
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_renmei_nextif.html" property="og:url">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
 </head>
 <body class="article-layout word-guide">
 <div aria-hidden="true" class="reading-progress"></div>
@@ -35,8 +37,8 @@
 <header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">現場実務ラボ</span></p></div></div></header>
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/" aria-current="true">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../">現場実務ラボ</a><span>&gt;</span><a href="./">Word差し込み印刷</a><span>&gt;</span><strong>連名ラベル（NEXTIF）</strong></div>
-<article class="article-body"><div class="article-header"><div class="article-meta"><span class="badge badge-maniac">応用・難易度高</span><span class="badge badge-all">Windows版 Word</span><span class="article-date">更新日: 2026-11-04</span></div><h1 class="article-title">Wordの連名ラベルを1人1行の名簿から作る：NEXTIF・SET・IF</h1><p class="article-summary" data-seo-lead="true">1人1行の名簿のまま、同じ会社の2人目・3人目を1枚のラベルに入れます。Excelの目印列とNEXTIF・SET・IFの組み合わせを、入力の順番と失敗例つきで説明します。</p></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">現場実務ラボ</a><span aria-hidden="true">&gt;</span><a href="./">Word差し込み印刷</a><span aria-hidden="true">&gt;</span><strong>連名ラベル（NEXTIF）</strong></nav>
+<article class="article-body"><div class="article-header"><div class="article-meta"><span class="badge badge-maniac">応用・難易度高</span><span class="badge badge-all">Windows版 Word</span><span class="article-date">更新日: 2026-12-24</span></div><h1 class="article-title">Wordの連名ラベルを1人1行の名簿から作る：NEXTIF・SET・IF</h1><p class="article-summary" data-seo-lead="true">1人1行の名簿のまま、同じ会社の2人目・3人目を1枚のラベルに入れます。Excelの目印列とNEXTIF・SET・IFの組み合わせを、入力の順番と失敗例つきで説明します。</p></div>
 <div class="word-answer"><span>結論</span><p><strong>Excelに「次も同じ宛先か」の目印列を作り、Wordは○のときだけ次の人へ進みます。</strong>1社1行のシートを作れるなら、<a href="article_mailmerge_renmei_label.html">基本記事の方法</a>の方が簡単です。</p></div>
 <section aria-label="この記事の進め方" class="word-guide-intro"><p class="word-guide-level">かなり難（Lv.6）／ 通常の操作で足りる場合は基本記事を先に読んでください</p><ol class="word-guide-flow"><li>目印の列を作る</li><li>ラベルを作る</li><li>コードを入力</li><li>完成文書で確認</li></ol><details class="word-guide-toc" open><summary>目次</summary><nav aria-label="記事内の目次"><ol><li><a href="#step1">手順1：名簿を会社名順に並べて、目印の列を作る</a></li><li><a href="#step2">手順2：Wordでラベルを作り、名簿をつなぐ</a></li><li><a href="#step3">手順3：1枚目のラベルにフィールドを入れる</a></li><li><a href="#step4">手順4：全体に反映して、プレビューで確かめる</a></li><li><a href="#step5">手順5：新しい文書に差し込んで確認してから印刷する</a></li></ol></nav></details></section>
 <div class="xdemo-note-warn"><strong>この先は応用編です。</strong>上の方法が使えず、1人1行のままWordでグループ化したい場合だけ使います。掲載検証は3名・2名・1名の3社です。4名以上、多数ページ、用紙境界の条件は別途検証が必要です。コード画像は全体配置の確認用で、入力する全文は本文のコード例を参照します。</div><p>試すときは<a href="../../samples/word/住所録_検証用.xlsx">検証用の住所録（架空のデータ）</a>を使えます。</p>
@@ -52,7 +54,7 @@
 <p>ラベルの差し込みでは、2枚目以降の枠の先頭に <code>«Next Record»</code> が入り、<strong>1枠に1人ずつ</strong>次の人へ進みます（<a href="article_mailmerge_label_next_record.html">Next Recordの基本</a>）。</p>
 <p>連名ラベルでは、1枠の中に<strong>「次の人も同じ会社なら、この枠の中で次の人へ進む」</strong>という指示を入れます。これがWordの <strong>NEXTIF</strong>（Next Record If：条件に合うときだけ次のレコードへ進む）です。</p>
 <div class="table-wrapper"><table class="comparison-table"><caption>1枚のラベルの中身（この記事の例）</caption>
-<thead><tr><th>行</th><th>中身</th><th>役割</th></tr></thead>
+<thead><tr><th scope="col">行</th><th scope="col">中身</th><th scope="col">役割</th></tr></thead>
 <tbody>
 <tr><td>1行目</td><td>«会社名»</td><td>1人目の会社名</td></tr>
 <tr><td>2行目</td><td>«部署» «氏名_宛名»</td><td>1人目の名前</td></tr>
@@ -94,7 +96,7 @@
 <pre class="code-block" data-lang="word"><code>{ SET f1 "{ MERGEFIELD 次も同じ宛先 }" }{ NEXTIF { MERGEFIELD 次も同じ宛先 } = "○" }{ IF { REF f1 } = "○" "{ MERGEFIELD 部署 } { MERGEFIELD 氏名_宛名 }" "" }</code></pre>
 <p class="code-comment">上のコードは入力の見本です。コピーして貼り付けても、波かっこがフィールドにならないため動きません。下の「入力のしかた」の順に入力してください。</p>
 <div class="table-wrapper"><table class="comparison-table"><caption>3行目のコードの意味</caption>
-<thead><tr><th>部分</th><th>意味</th></tr></thead>
+<thead><tr><th scope="col">部分</th><th scope="col">意味</th></tr></thead>
 <tbody>
 <tr><td><code>SET f1 "…次も同じ宛先…"</code></td><td>今の人（1人目）の「次も同じ宛先」の値を、f1 という名前で覚えておく</td></tr>
 <tr><td><code>NEXTIF 次も同じ宛先 = "○"</code></td><td>今の人の目印が○なら、このラベルの中で次の人（2人目）へ進む。○でなければ進まない</td></tr>
@@ -149,7 +151,7 @@
 </section><section class="method-section">
 <h2>よくあるつまずき</h2>
 <div class="table-wrapper"><table class="comparison-table"><caption>症状と確認すること</caption>
-<thead><tr><th>症状</th><th>確認すること</th></tr></thead>
+<thead><tr><th scope="col">症状</th><th scope="col">確認すること</th></tr></thead>
 <tbody>
 <tr><td>2人目の行に1人目の名前がもう一度出る</td><td>3行目のIFが入っていないか、SETで覚える名前（f1）とIFで見る名前（REF f1）が違っています。</td></tr>
 <tr><td>別の会社の人が同じラベルに入る</td><td>Excelで「会社名→郵便番号→住所1」の順に並べ替えてから目印の式を入れたか。Word側で並べ替え・フィルター・チェック外しをしていないか。</td></tr>
@@ -165,8 +167,8 @@
 <section class="related-articles-section" style="margin-top:30px; border-top:2px dashed #ccc; padding-top:20px;"><h2><span class="icon">🔗</span> 関連記事</h2><ul class="line-height-2"><li><a href="article_mailmerge_renmei_label.html">連名ラベル（基本）</a></li><li><a href="article_field_code_basics.html">フィールドコード入門</a></li><li><a href="article_mailmerge_label_next_record.html">全ラベルが同じ宛名になる原因</a></li></ul></section>
 </article>
 </main>
-<footer class="site-footer"><div aria-label="運営情報と検証方針" class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Excel 2016 / 2019 / 2021 / 2024 / Microsoft 365、Windows版Excel、Word差し込み印刷を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a></div><p>© Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../about.html">運営者情報</a><span>|</span><a href="../../disclaimer.html">免責事項</a><span>|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
-<script src="../../script.js?v=20261103"></script>
-<script src="word-images.js?v=20261103" defer></script>
+<footer class="site-footer"><div aria-label="運営情報と検証方針" class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Excel 2016 / 2019 / 2021 / 2024 / Microsoft 365、Windows版Excel、Word差し込み印刷を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>© Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139" defer></script>
 </body>
 </html>

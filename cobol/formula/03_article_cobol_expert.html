@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/03_article_cobol_expert.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -57,20 +57,12 @@
       }
     },
     "datePublished": "2026-03-18",
-    "dateModified":"2026-12-18"
+    "dateModified":"2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/03_article_cobol_expert.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-      {"@type": "ListItem", "position": 3, "name": "複合関数編"}
-    ]
-  }
-  </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"複合関数編","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/03_article_cobol_expert.html"}]}</script>
 
 <!-- ページ専用のテーブル微調整 CSS -->
 <style>
@@ -217,7 +209,8 @@
   .demo-table .cell-formula { font-size: 0.7rem; }
 }
 </style>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -239,18 +232,18 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
 <strong>複合関数編</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-maniac" style="background-color:#000;color:#fff;">難易度：&starf;&starf;&starf;&starf;&star;（超高度）</span>
 <span class="badge badge-all">Excel 2016以降対応あり</span>
 <span class="badge badge-maniac">COBOL/マニアック</span>
-<span class="article-date">更新日: 2026-12-18</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">【複合関数編】複雑なCOBOL帳票の整理｜ヘッダー紐付け・フィルダウンをExcel関数で自動化</h1>
 <p class="article-summary" data-seo-lead="true">ヘッダー行の情報（伝票番号・日付など）を下の明細行へ引き継ぐ「フィルダウン」を関数で行い、親子構造の帳票を1行1レコードの表に整える複合式を解説します。</p>
@@ -268,7 +261,7 @@
 </aside>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-intro">親情報を明細へ紐付ける設計</a></li>
 <li><a href="#sec-trial3">【試練3】親グループ情報をすべての明細に紐付ける</a></li>
@@ -309,44 +302,44 @@
 </div>
 <div class="xdemo-wrap" style="margin-top:15px;margin-bottom:20px;">
 <div class="xdemo-step-label">貼付シート側のイメージ（下にコピーしていくと自動で下の行へ浸透する）</div>
-<table class="xdemo-table" style="width:100%;max-width:680px;">
+<table class="xdemo-table" style="width:100%;max-width:680px;"><caption class="sr-only">貼付シート側のイメージ（下にコピーしていくと自動で下の行へ浸透する）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col" style="color:#d32f2f;">A</td>
-<td class="xd-col">B</td>
+<th scope="col" class="xd-col" style="color:#d32f2f;">A</th>
+<th scope="col" class="xd-col">B</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">会社名の引継ぎ列</td>
-<td class="xd-head">貼り付けたデータ</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">会社名の引継ぎ列</th>
+<th scope="col" class="xd-head">貼り付けたデータ</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-formula" style="background:#e3f2fd;color:#1565c0;">=IF(MIDB(B2,1,2)="■", B2, A1)<br><span class="font-sm-normal-gray">結果: ■...第一商事</span></td>
 <td class="xd-data"><strong class="text-blue-dark">■ 伝票番号：9001　取引先：㈱第一商事</strong></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-formula theme-red">=IF(MIDB(B3,1,2)="■", B3, A2)<br><span class="font-sm-normal-gray">結果: ■...第一商事 (A2を参照)</span></td>
 <td class="xd-data" style="color:#999;text-align:center;">------------------------------------------</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-formula theme-red">=IF(MIDB(B4,1,2)="■", B4, A3)<br><span class="font-sm-normal-gray">結果: ■...第一商事 (A3を参照)</span></td>
 <td class="xd-data">A 101 消しゴム 100</td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-formula theme-red">=IF(MIDB(B5,1,2)="■", B5, A4)<br><span class="font-sm-normal-gray">結果: ■...第一商事 (A4を参照)</span></td>
 <td class="xd-data">A 102 えんぴつ 150</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-formula" style="background:#e8f5e9;color:#2e7d32;">=IF(MIDB(B6,1,2)="■", B6, A5)<br><span class="font-sm-normal-gray">結果: ■...第二物産 (新データに切替)</span></td>
 <td class="xd-data"><strong class="color-2e7d32">■ 伝票番号：9002　取引先：第二物産</strong></td>
 </tr>
 <tr>
-<td class="xd-row">7</td>
+<th scope="row" class="xd-row">7</th>
 <td class="xd-formula theme-red">=IF(MIDB(B7,1,2)="■", B7, A6)<br><span class="font-sm-normal-gray">結果: ■...第二物産 (A6を参照)</span></td>
 <td class="xd-data">A 990 ノート 200</td>
 </tr>
@@ -383,51 +376,51 @@
 </div>
 <div class="xdemo-wrap" style="margin-top:15px;margin-bottom:20px;">
 <div class="xdemo-step-label">貼付シート側の最終イメージ（C列に生データを貼る）</div>
-<table class="xdemo-table" style="width:100%;max-width:780px;">
+<table class="xdemo-table" style="width:100%;max-width:780px;"><caption class="sr-only">貼付シート側の最終イメージ（C列に生データを貼る）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col" style="color:#d32f2f;">A</td>
-<td class="xd-col" style="color:#d32f2f;">B</td>
-<td class="xd-col">C</td>
+<th scope="col" class="xd-col" style="color:#d32f2f;">A</th>
+<th scope="col" class="xd-col" style="color:#d32f2f;">B</th>
+<th scope="col" class="xd-col">C</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">明細フラグ(ROW)</td>
-<td class="xd-head">親情報引継ぎ</td>
-<td class="xd-head">貼り付けたデータ</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">明細フラグ(ROW)</th>
+<th scope="col" class="xd-head">親情報引継ぎ</th>
+<th scope="col" class="xd-head">貼り付けたデータ</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-data"></td>
 <td class="xd-data" style="background:#e3f2fd;color:#1565c0;">■...第一商事</td>
 <td class="xd-data"><strong class="text-blue-dark">■ 伝票番号：9001　取引先：㈱第一商事</strong></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-data"></td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data" style="color:#999;text-align:center;">------------------------------------------</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-master" style="color:#d32f2f;font-weight:700;text-align:center;">4</td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data">A 101 消しゴム 100</td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-master" style="color:#d32f2f;font-weight:700;text-align:center;">5</td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data">A 102 えんぴつ 150</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-data"></td>
 <td class="xd-data" style="background:#e8f5e9;color:#2e7d32;">■...第二物産</td>
 <td class="xd-data"><strong class="color-2e7d32">■ 伝票番号：9002　取引先：第二物産</strong></td>
 </tr>
 <tr>
-<td class="xd-row">7</td>
+<th scope="row" class="xd-row">7</th>
 <td class="xd-master" style="color:#d32f2f;font-weight:700;text-align:center;">7</td>
 <td class="xd-data theme-red">■...第二物産</td>
 <td class="xd-data">A 990 ノート 200</td>
@@ -471,7 +464,7 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(MIDB(C2,5,1)="-", A1+1, A1)</span>
 </div>
-<div class="code-readonly" data-lang="補足">
+<div class="code-readonly" data-lang="補足" data-no-copy>
 <span class="code-line">※明細行に来たら+1、それ以外はそのまま維持。A1の初期値は0。</span>
 </div>
 <p class="code-label">抽出シート!A2（MATCH方式で抽出）</p>
@@ -484,51 +477,51 @@
 </div>
 <div class="xdemo-wrap" style="margin-top:15px;margin-bottom:20px;">
 <div class="xdemo-step-label">連番フラグ方式のイメージ（貼付シート A列が連番に変わる）</div>
-<table class="xdemo-table" style="width:100%;max-width:780px;">
+<table class="xdemo-table" style="width:100%;max-width:780px;"><caption class="sr-only">連番フラグ方式のイメージ（貼付シート A列が連番に変わる）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col" style="color:#ef6c00;">A</td>
-<td class="xd-col" style="color:#d32f2f;">B</td>
-<td class="xd-col">C</td>
+<th scope="col" class="xd-col" style="color:#ef6c00;">A</th>
+<th scope="col" class="xd-col" style="color:#d32f2f;">B</th>
+<th scope="col" class="xd-col">C</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">連番フラグ</td>
-<td class="xd-head">親情報引継ぎ</td>
-<td class="xd-head">貼り付けたデータ</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">連番フラグ</th>
+<th scope="col" class="xd-head">親情報引継ぎ</th>
+<th scope="col" class="xd-head">貼り付けたデータ</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-data" style="background:#fff3e0;color:#ef6c00;text-align:center;font-weight:700;">0</td>
 <td class="xd-data" style="background:#e3f2fd;color:#1565c0;">■...第一商事</td>
 <td class="xd-data"><strong class="text-blue-dark">■ 伝票番号：9001　取引先：㈱第一商事</strong></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-data" style="background:#fff3e0;color:#ef6c00;text-align:center;font-weight:700;">0</td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data" style="color:#999;text-align:center;">------------------------------------------</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-data" style="background:#fff9c4;color:#d32f2f;text-align:center;font-weight:700;">1</td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data">A 101 消しゴム 100</td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-data" style="background:#fff9c4;color:#d32f2f;text-align:center;font-weight:700;">2</td>
 <td class="xd-data theme-red">■...第一商事</td>
 <td class="xd-data">A 102 えんぴつ 150</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-data" style="background:#fff3e0;color:#ef6c00;text-align:center;font-weight:700;">2</td>
 <td class="xd-data" style="background:#e8f5e9;color:#2e7d32;">■...第二物産</td>
 <td class="xd-data"><strong class="color-2e7d32">■ 伝票番号：9002　取引先：第二物産</strong></td>
 </tr>
 <tr>
-<td class="xd-row">7</td>
+<th scope="row" class="xd-row">7</th>
 <td class="xd-data" style="background:#fff9c4;color:#d32f2f;text-align:center;font-weight:700;">3</td>
 <td class="xd-data theme-red">■...第二物産</td>
 <td class="xd-data">A 990 ノート 200</td>
@@ -545,27 +538,27 @@
           </div>
 <div class="xdemo-wrap" style="margin-top:15px;margin-bottom:20px;">
 <div class="xdemo-step-label">抽出シート側の最終イメージ（A列・B列に生データを抽出し、D列以降でMIDBにより各フィールドに分解）</div>
-<table class="xdemo-table" style="width:100%;max-width:1100px;">
+<table class="xdemo-table" style="width:100%;max-width:1100px;"><caption class="sr-only">抽出シート側の最終イメージ（A列・B列に生データを抽出し、D列以降でMIDBにより各フィールドに分解）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col text-blue-dark">A</td>
-<td class="xd-col text-blue-dark">B</td>
-<td class="xd-col" style="color:#888;">C</td>
-<td class="xd-col" style="color:#f57f17;">D</td>
-<td class="xd-col" style="color:#f57f17;">E</td>
-<td class="xd-col" style="color:#f57f17;">F</td>
+<th scope="col" class="xd-col text-blue-dark">A</th>
+<th scope="col" class="xd-col text-blue-dark">B</th>
+<th scope="col" class="xd-col" style="color:#888;">C</th>
+<th scope="col" class="xd-col" style="color:#f57f17;">D</th>
+<th scope="col" class="xd-col" style="color:#f57f17;">E</th>
+<th scope="col" class="xd-col" style="color:#f57f17;">F</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">明細データ (&larr;貼付C列)</td>
-<td class="xd-head">親情報 (&larr;貼付B列)</td>
-<td class="xd-head">No.</td>
-<td class="xd-head">会社名 (MIDB)</td>
-<td class="xd-head">商品名 (MIDB)</td>
-<td class="xd-head">金額 (MIDB)</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">明細データ (&larr;貼付C列)</th>
+<th scope="col" class="xd-head">親情報 (&larr;貼付B列)</th>
+<th scope="col" class="xd-head">No.</th>
+<th scope="col" class="xd-head">会社名 (MIDB)</th>
+<th scope="col" class="xd-head">商品名 (MIDB)</th>
+<th scope="col" class="xd-head">金額 (MIDB)</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="bg-e8f5e9">A 101 消しゴム 100</td>
 <td class="xd-data" style="background:#e3f2fd;color:#1565c0;">■...㈱第一商事</td>
 <td class="xd-data" style="background:#f5f5f5;color:#888;text-align:center;font-weight:700;">1</td>
@@ -574,7 +567,7 @@
 <td class="xd-formula" style="background:#fff9c4;color:#d84315;">=MIDB(A2,20,5)*1<br><span class="font-sm-normal-gray">結果: 100</span></td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="bg-e8f5e9">A 102 えんぴつ 150</td>
 <td class="xd-data" style="background:#e3f2fd;color:#1565c0;">■...㈱第一商事</td>
 <td class="xd-data" style="background:#f5f5f5;color:#888;text-align:center;font-weight:700;">2</td>
@@ -583,7 +576,7 @@
 <td class="xd-formula" style="background:#fff9c4;color:#d84315;">=MIDB(A3,20,5)*1<br><span class="font-sm-normal-gray">結果: 150</span></td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="bg-e8f5e9">A 990 ノート 200</td>
 <td class="xd-data" style="background:#e3f2fd;color:#2e7d32;">■...第二物産</td>
 <td class="xd-data" style="background:#f5f5f5;color:#888;text-align:center;font-weight:700;">3</td>
@@ -636,19 +629,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ(Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

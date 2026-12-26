@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/intro/03_article_cobol_output_patterns.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -47,21 +47,14 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2026-05-19",
-    "dateModified": "2026-12-18"
+    "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/intro/03_article_cobol_output_patterns.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-      {"@type": "ListItem", "position": 3, "name": "COBOL帳票の出力パターン集"}
-    ]
-  }
-  </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"COBOL帳票の出力パターン集","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/intro/03_article_cobol_output_patterns.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -83,11 +76,11 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-    <a href="../../">ホーム</a><span>&gt;</span>
-    <a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+    <a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
     <strong>COBOL帳票の出力パターン集</strong>
-  </div>
+  </nav>
 
 <article class="article-body">
 <div class="article-header">
@@ -95,7 +88,7 @@
     <span class="badge badge-all">Excel 2016以降</span>
     <span class="badge badge-maniac">COBOL/帳票構造</span>
     <span class="badge badge-2016">サンプルデータあり</span>
-    <span class="article-date">更新日: 2026-12-18</span>
+    <span class="article-date">更新日: 2026-12-24</span>
   </div>
   <h1 class="article-title">COBOL帳票データの出力パターン集：Excelで整形しやすい帳票・難しい帳票</h1>
   <p class="article-summary" data-seo-lead="true">COBOL帳票は、見た目が似ていても構造が違います。この記事では、実務でよくある出力パターンを10種類に分け、自分の帳票がどれに近いか、Excelでどう整形すればよいかを見取り図として整理します。</p>
@@ -103,7 +96,7 @@
 </div>
 
 <div class="toc-box">
-  <h3 aria-level="2">この記事の内容</h3>
+  <h2>この記事の内容</h2>
   <ol>
     <li><a href="#sec-start">はじめに：処理方法より先に帳票構造を見る</a></li>
     <li><a href="#sec-dummy">サンプルデータについて</a></li>
@@ -153,11 +146,11 @@
 
 <section class="method-section" id="pattern-1">
   <h2>パターン1：1行1レコード型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★☆☆☆☆</td></tr>
-    <tr><th>よくある用途</th><td>社員一覧、得意先一覧、給与一覧、売上一覧</td></tr>
-    <tr><th>問題点</th><td>固定長の場合は、見た目ではなくバイト位置で列を切る必要がある</td></tr>
-    <tr><th>Excel整形の考え方</th><td><code>MIDB</code>で列を切り出し、<code>TRIM</code>や<code>VALUE</code>で整える</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン1：1行1レコード型</caption>
+    <tr><th scope="row">難易度</th><td>★☆☆☆☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>社員一覧、得意先一覧、給与一覧、売上一覧</td></tr>
+    <tr><th scope="row">問題点</th><td>固定長の場合は、見た目ではなくバイト位置で列を切る必要がある</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td><code>MIDB</code>で列を切り出し、<code>TRIM</code>や<code>VALUE</code>で整える</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">社員番号    氏名        部署        金額</span>
@@ -171,11 +164,11 @@
 
 <section class="method-section" id="pattern-2">
   <h2>パターン2：ページヘッダー混在型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★☆☆☆</td></tr>
-    <tr><th>よくある用途</th><td>紙印刷前提の一覧表、月次帳票、部署別帳票</td></tr>
-    <tr><th>問題点</th><td>タイトル行、日付、ページ番号、見出し行が明細に混ざる</td></tr>
-    <tr><th>Excel整形の考え方</th><td>明細行と不要行を判定し、不要行を除外してから列分割する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン2：ページヘッダー混在型</caption>
+    <tr><th scope="row">難易度</th><td>★★☆☆☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>紙印刷前提の一覧表、月次帳票、部署別帳票</td></tr>
+    <tr><th scope="row">問題点</th><td>タイトル行、日付、ページ番号、見出し行が明細に混ざる</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>明細行と不要行を判定し、不要行を除外してから列分割する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">売上一覧表                         2026/05/19</span>
@@ -199,11 +192,11 @@
 
 <section class="method-section" id="pattern-3">
   <h2>パターン3：親子構造型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★☆</td></tr>
-    <tr><th>よくある用途</th><td>部署別一覧、得意先別明細、支店別集計、勘定科目別明細</td></tr>
-    <tr><th>問題点</th><td>部署コードや部署名などの親情報が、明細行に毎回出てこない</td></tr>
-    <tr><th>Excel整形の考え方</th><td>親行を判定し、下の明細行へ親情報を補完する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン3：親子構造型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>部署別一覧、得意先別明細、支店別集計、勘定科目別明細</td></tr>
+    <tr><th scope="row">問題点</th><td>部署コードや部署名などの親情報が、明細行に毎回出てこない</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>親行を判定し、下の明細行へ親情報を補完する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">部署コード: 1001  部署名: 総務部</span>
@@ -219,8 +212,8 @@
 <span class="code-line">000004      高橋美咲    22000</span>
   </div>
   <p>整形後は、親情報を明細行に持たせます。</p>
-  <table class="format-table">
-    <tr><th>部署コード</th><th>部署名</th><th>社員番号</th><th>氏名</th><th>金額</th></tr>
+  <table class="format-table"><caption class="sr-only">パターン3：親子構造型（部署コード・部署名・社員番号・氏名 ほか）</caption>
+    <tr><th scope="col">部署コード</th><th scope="col">部署名</th><th scope="col">社員番号</th><th scope="col">氏名</th><th scope="col">金額</th></tr>
     <tr><td>1001</td><td>総務部</td><td>000001</td><td>山田太郎</td><td class="text-right">12000</td></tr>
     <tr><td>1001</td><td>総務部</td><td>000002</td><td>佐藤花子</td><td class="text-right">18000</td></tr>
     <tr><td>1002</td><td>営業部</td><td>000003</td><td>鈴木一郎</td><td class="text-right">15000</td></tr>
@@ -232,11 +225,11 @@
 
 <section class="method-section" id="pattern-4">
   <h2>パターン4：可変明細型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★★</td></tr>
-    <tr><th>よくある用途</th><td>伝票別明細、請求明細、受注伝票、入出庫明細</td></tr>
-    <tr><th>問題点</th><td>1つの親データに対して、明細行数が毎回変わる</td></tr>
-    <tr><th>Excel整形の考え方</th><td>固定行数で処理せず、レコード開始行・明細行・終了行を判定する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン4：可変明細型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★★</td></tr>
+    <tr><th scope="row">よくある用途</th><td>伝票別明細、請求明細、受注伝票、入出庫明細</td></tr>
+    <tr><th scope="row">問題点</th><td>1つの親データに対して、明細行数が毎回変わる</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>固定行数で処理せず、レコード開始行・明細行・終了行を判定する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">伝票番号: A001  得意先: 東京商事</span>
@@ -259,11 +252,11 @@
 
 <section class="method-section" id="pattern-5">
   <h2>パターン5：小計・合計混在型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★☆☆</td></tr>
-    <tr><th>よくある用途</th><td>部署別集計、支店別売上、勘定科目別残高、給与集計</td></tr>
-    <tr><th>問題点</th><td>明細行の間に小計行や総合計行が混ざる</td></tr>
-    <tr><th>Excel整形の考え方</th><td>データ化では除外し、検算ではチェック用に使う</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン5：小計・合計混在型</caption>
+    <tr><th scope="row">難易度</th><td>★★★☆☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>部署別集計、支店別売上、勘定科目別残高、給与集計</td></tr>
+    <tr><th scope="row">問題点</th><td>明細行の間に小計行や総合計行が混ざる</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>データ化では除外し、検算ではチェック用に使う</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">部署コード: 1001  総務部</span>
@@ -285,11 +278,11 @@
 
 <section class="method-section" id="pattern-6">
   <h2>パターン6：複数行で1レコード型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★★</td></tr>
-    <tr><th>よくある用途</th><td>住所録、顧客台帳、支払通知、個人別明細</td></tr>
-    <tr><th>問題点</th><td>1件のデータが複数行に分かれている</td></tr>
-    <tr><th>Excel整形の考え方</th><td>レコード開始行を判定し、複数行を横1行へ展開する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン6：複数行で1レコード型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★★</td></tr>
+    <tr><th scope="row">よくある用途</th><td>住所録、顧客台帳、支払通知、個人別明細</td></tr>
+    <tr><th scope="row">問題点</th><td>1件のデータが複数行に分かれている</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>レコード開始行を判定し、複数行を横1行へ展開する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">社員番号: 000001  氏名: 山田太郎</span>
@@ -303,8 +296,8 @@
 <span class="code-line">金額    : 18000</span>
   </div>
   <p>整形後は、複数行に散らばっていた情報を1行へまとめます。</p>
-  <table class="format-table">
-    <tr><th>社員番号</th><th>氏名</th><th>住所</th><th>電話</th><th>金額</th></tr>
+  <table class="format-table"><caption class="sr-only">パターン6：複数行で1レコード型（社員番号・氏名・住所・電話 ほか）</caption>
+    <tr><th scope="col">社員番号</th><th scope="col">氏名</th><th scope="col">住所</th><th scope="col">電話</th><th scope="col">金額</th></tr>
     <tr><td>000001</td><td>山田太郎</td><td>東京都千代田区サンプル町1-2-3</td><td>03-0000-0000</td><td class="text-right">12000</td></tr>
     <tr><td>000002</td><td>佐藤花子</td><td>大阪府大阪市サンプル区4-5-6</td><td>06-0000-0000</td><td class="text-right">18000</td></tr>
   </table>
@@ -314,11 +307,11 @@
 
 <section class="method-section" id="pattern-7">
   <h2>パターン7：最大8行まで膨らむ可変ブロック明細型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★★</td></tr>
-    <tr><th>よくある用途</th><td>作業指示書、点検票、工程別実績、設備別の複数項目チェック</td></tr>
-    <tr><th>問題点</th><td>1件の中に入る明細行が2〜3行では収まらず、条件によって最大8行程度まで膨らむ</td></tr>
-    <tr><th>Excel整形の考え方</th><td>行番号の決め打ちではなく、ブロック開始・行種別・ブロック終了を判定してから正規化する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン7：最大8行まで膨らむ可変ブロック明細型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★★</td></tr>
+    <tr><th scope="row">よくある用途</th><td>作業指示書、点検票、工程別実績、設備別の複数項目チェック</td></tr>
+    <tr><th scope="row">問題点</th><td>1件の中に入る明細行が2〜3行では収まらず、条件によって最大8行程度まで膨らむ</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>行番号の決め打ちではなく、ブロック開始・行種別・ブロック終了を判定してから正規化する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">案件ID: WK-0101  設備: プレスA   実施日: 2026/05/19</span>
@@ -339,8 +332,8 @@
   </div>
   <p>この形式が厄介なのは、「1件は必ず3行」といった固定ルールが使えない点です。ある案件は8行、別の案件は4行というように、帳票上の情報量によってブロックの長さが変わります。</p>
   <p>この場合、最初に作るべきなのは列分割ではなく、行種別の判定です。案件ID行をブロック開始、01〜08のような行番号を明細種別、END行をブロック終了として扱い、親情報を各明細行へ補完してから、必要に応じて横持ち化または縦持ちの正規化テーブルへ変換します。</p>
-  <table class="format-table">
-    <tr><th>案件ID</th><th>設備</th><th>行番号</th><th>項目</th><th>値</th></tr>
+  <table class="format-table"><caption class="sr-only">パターン7：最大8行まで膨らむ可変ブロック明細型（案件ID・設備・行番号・項目 ほか）</caption>
+    <tr><th scope="col">案件ID</th><th scope="col">設備</th><th scope="col">行番号</th><th scope="col">項目</th><th scope="col">値</th></tr>
     <tr><td>WK-0101</td><td>プレスA</td><td>01</td><td>点検区分</td><td>外観確認</td></tr>
     <tr><td>WK-0101</td><td>プレスA</td><td>02</td><td>圧力</td><td>0150</td></tr>
     <tr><td>WK-0101</td><td>プレスA</td><td>03</td><td>温度</td><td>0038</td></tr>
@@ -353,11 +346,11 @@
 
 <section class="method-section" id="pattern-8">
   <h2>パターン8：主情報と複数付属情報を統合する型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★★</td></tr>
-    <tr><th>よくある用途</th><td>設備台帳と付属部品、契約本体とオプション、申請本体と添付項目、出荷単位と同梱品</td></tr>
-    <tr><th>問題点</th><td>左側に主情報、右側に複数の付属情報が並び、見た目は表でもデータとしては1対多になっている</td></tr>
-    <tr><th>Excel整形の考え方</th><td>主情報を下方向へ補完し、付属情報を1行ずつ明細化するか、付属1〜付属Nの列へ横展開する</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン8：主情報と複数付属情報を統合する型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★★</td></tr>
+    <tr><th scope="row">よくある用途</th><td>設備台帳と付属部品、契約本体とオプション、申請本体と添付項目、出荷単位と同梱品</td></tr>
+    <tr><th scope="row">問題点</th><td>左側に主情報、右側に複数の付属情報が並び、見た目は表でもデータとしては1対多になっている</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>主情報を下方向へ補完し、付属情報を1行ずつ明細化するか、付属1〜付属Nの列へ横展開する</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">主設備コード  主設備名        付属コード  付属名        数量</span>
@@ -371,8 +364,8 @@
   </div>
   <p>これは、1列目に主となる情報があり、2列目以降に複数の付属情報がぶら下がる帳票です。人間には「加工ラインAに3つの付属部品がある」と読めますが、Excelでは2行目以降の主設備コードが空白なので、そのままでは主情報と付属情報の関係が切れてしまいます。</p>
   <p>整形方針は2つあります。分析や照合に使うなら、主情報をフィルダウンして「主設備1件 × 付属1件」の明細表にします。入力画面が「付属1、付属2、付属3」のような横並びなら、いったん明細化したあと、付属番号を振って横展開します。</p>
-  <table class="format-table">
-    <tr><th>主設備コード</th><th>主設備名</th><th>付属番号</th><th>付属コード</th><th>付属名</th><th>数量</th></tr>
+  <table class="format-table"><caption class="sr-only">パターン8：主情報と複数付属情報を統合する型（主設備コード・主設備名・付属番号・付属コード ほか）</caption>
+    <tr><th scope="col">主設備コード</th><th scope="col">主設備名</th><th scope="col">付属番号</th><th scope="col">付属コード</th><th scope="col">付属名</th><th scope="col">数量</th></tr>
     <tr><td>EQ-A001</td><td>加工ラインA</td><td>1</td><td>OP-101</td><td>センサーS1</td><td>1</td></tr>
     <tr><td>EQ-A001</td><td>加工ラインA</td><td>2</td><td>OP-102</td><td>保護カバー</td><td>2</td></tr>
     <tr><td>EQ-A001</td><td>加工ラインA</td><td>3</td><td>OP-103</td><td>交換ベルト</td><td>1</td></tr>
@@ -385,11 +378,11 @@
 
 <section class="method-section" id="pattern-9">
   <h2>パターン9：全角半角混在の固定長型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★★☆</td></tr>
-    <tr><th>よくある用途</th><td>氏名・部署名・会社名を含む固定長データ</td></tr>
-    <tr><th>問題点</th><td>文字数で切るとズレる。Shift_JIS系のバイト位置で考える必要がある</td></tr>
-    <tr><th>Excel整形の考え方</th><td><code>MID</code>ではなく、必要に応じて<code>MIDB</code>で切り出す</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン9：全角半角混在の固定長型</caption>
+    <tr><th scope="row">難易度</th><td>★★★★☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>氏名・部署名・会社名を含む固定長データ</td></tr>
+    <tr><th scope="row">問題点</th><td>文字数で切るとズレる。Shift_JIS系のバイト位置で考える必要がある</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td><code>MID</code>ではなく、必要に応じて<code>MIDB</code>で切り出す</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">000001山田太郎    総務部    000012000</span>
@@ -403,11 +396,11 @@
 
 <section class="method-section" id="pattern-10">
   <h2>パターン10：半角QR入力へつなげやすい項目中心型</h2>
-  <table class="format-table">
-    <tr><th>難易度</th><td>★★★☆☆</td></tr>
-    <tr><th>よくある用途</th><td>対象者抽出後の別システム入力、月次処理、承認画面への定型入力</td></tr>
-    <tr><th>問題点</th><td>確認用の日本語項目と、入力用の半角コード・数値が混在する</td></tr>
-    <tr><th>Excel整形の考え方</th><td>氏名・部署名は確認列に残し、QRへ送る項目は半角英数字・半角記号・数値に絞る</td></tr>
+  <table class="format-table"><caption class="sr-only">パターン10：半角QR入力へつなげやすい項目中心型</caption>
+    <tr><th scope="row">難易度</th><td>★★★☆☆</td></tr>
+    <tr><th scope="row">よくある用途</th><td>対象者抽出後の別システム入力、月次処理、承認画面への定型入力</td></tr>
+    <tr><th scope="row">問題点</th><td>確認用の日本語項目と、入力用の半角コード・数値が混在する</td></tr>
+    <tr><th scope="row">Excel整形の考え方</th><td>氏名・部署名は確認列に残し、QRへ送る項目は半角英数字・半角記号・数値に絞る</td></tr>
   </table>
   <div class="code-block" data-lang="text">
 <span class="code-line">対象者一覧                         2026/05/19</span>
@@ -417,8 +410,8 @@
   </div>
   <p>COBOL帳票をExcelで整形したあと、その結果を別システムへ入力したい場合があります。このとき、帳票内のすべてをQRコード化するのではなく、入力先が受け付ける半角コードや数値だけをQR用文字列にします。</p>
   <p>氏名や部署名は、人間が対象者を確認するための列として残します。一方、QRに入れるのは職員コード、部署コード、対象年月、金額、処理区分など、入力画面の項目に対応する半角データだけにします。</p>
-  <table class="format-table">
-    <tr><th>項目</th><th>Excel上での役割</th><th>QRに入れるか</th></tr>
+  <table class="format-table"><caption class="sr-only">パターン10：半角QR入力へつなげやすい項目中心型（表2）</caption>
+    <tr><th scope="col">項目</th><th scope="col">Excel上での役割</th><th scope="col">QRに入れるか</th></tr>
     <tr><td>職員コード</td><td>入力対象者の指定</td><td>入れる</td></tr>
     <tr><td>氏名</td><td>人間の確認用</td><td>原則入れない</td></tr>
     <tr><td>部署コード</td><td>システム入力値</td><td>入れる</td></tr>
@@ -431,8 +424,8 @@
 <section class="method-section" id="sec-difficulty">
   <h2>どのパターンが難しいか</h2>
   <p>難しさは、帳票の見た目の派手さではなく「明細行だけを安定して取り出せるか」「親情報を補完する必要があるか」「1件の行数が固定か」で決まります。</p>
-  <table class="format-table">
-    <tr><th>パターン</th><th>難易度</th><th>難所</th><th>主な対策</th></tr>
+  <table class="format-table"><caption class="sr-only">どのパターンが難しいか</caption>
+    <tr><th scope="col">パターン</th><th scope="col">難易度</th><th scope="col">難所</th><th scope="col">主な対策</th></tr>
     <tr><td>1行1レコード型</td><td>★☆☆☆☆</td><td>固定長の列位置</td><td>MIDB、TRIM</td></tr>
     <tr><td>ページヘッダー混在型</td><td>★★☆☆☆</td><td>不要行の除外</td><td>行種判定、FILTER</td></tr>
     <tr><td>親子構造型</td><td>★★★★☆</td><td>親情報の補完</td><td>フィルダウン、直前値参照</td></tr>
@@ -493,19 +486,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

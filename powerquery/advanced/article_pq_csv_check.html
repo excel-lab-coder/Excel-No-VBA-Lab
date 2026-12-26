@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryのフォルダー結合で更新結果が合わないときの確認表｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="月別CSVを更新しても行が増えない、列が欠ける、見出しが混ざる、ピボットでエラーになるときに、どのクエリの何を確認するかを症状から選べます。">
+<meta name="difficulty" content="4">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_check.html">
+<meta property="og:title" content="Power Queryのフォルダー結合で更新結果が合わないときの確認表">
+<meta property="og:description" content="月別CSVを更新しても行が増えない、列が欠ける、見出しが混ざる、ピボットでエラーになるときに、どのクエリの何を確認するかを症状から選べます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_check.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/d15z.png">
+<meta property="og:image:alt" content="サンプルファイルの変換でソースの設定を確認する画面">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryのフォルダー結合で更新結果が合わないときの確認表",
+  "description": "月別CSVを更新しても行が増えない、列が欠ける、見出しが混ざる、ピボットでエラーになるときに、どのクエリの何を確認するかを症状から選べます。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/d15z.png"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_check.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "更新後に件数や金額が合わないときの確認表",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_check.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>更新後に件数や金額が合わないときの確認表</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header"><div class="article-meta"><span class="pq-kicker">月別データの実習　8 / 8</span><span class="article-date">更新日: 2026-12-26</span></div>
+<h1 class="article-title">Power Queryのフォルダー結合で更新結果が合わないときの確認表</h1>
+<p class="article-summary" data-seo-lead="true">更新を繰り返す前に、<strong>元のファイル、見本の変換、全月の結果</strong>のどこで違いが出たかを1か月分で探します。</p>
+</header>
+<nav class="pq-cases" aria-label="症状別の目次"><a href="#files"><strong>行数が増えない</strong><span>元フォルダーと絞り込み →</span></a><a href="#header"><strong>見出しが途中に入る</strong><span>削除するクエリの場所 →</span></a><a href="#missing"><strong>社員や列が足りない</strong><span>ソースの列数と残した列 →</span></a><a href="#error"><strong>ピボットでエラー</strong><span>同じ交点の重複と型 →</span></a><a href="#amount"><strong>金額だけ合わない</strong><span>合計行と手当名 →</span></a><a href="#answer"><strong>練習結果と比較する</strong><span>第1〜7回の正解と参照先 →</span></a></nav><aside class="pq-check"><strong>作業を始める前に</strong><p>Windows版Excel 2016以降の例です。結果のブックを複製し、取り込み用フォルダーの外へ保存して検証します。実務の元データを削除せず、更新中は完了を待ちます。</p></aside>
+<section class="method-section">
+<h2 id="files">翌月を追加したのに行数が増えない</h2>
+<ol class="pq-steps">
+  <li>Excelの表で［データ］→［クリア］。先月だけを表示するフィルターが残っていないか確認します。</li>
+  <li>［データ］→［クエリと接続］から結合結果をダブルクリック。［ソース］を選び、［Name］に新しいファイル名があるか確認します。なければフォルダーの指定、保存場所、同期状況を確認します。</li>
+  <li>ファイル一覧にあれば、ステップを上から選びます。最初に新しいファイルが消えるステップで、名前・拡張子・フォルダーパスの絞り込みを見直します。</li>
+</ol>
+<p>同じブックで月ごとにテーブルを追加した場合は、<a href="article_pq_payroll_append.html#append">追加するテーブルの一覧</a>に新しい月を入れます。フォルダーの更新と動作が違います。</p>
+</section>
+<section class="method-section">
+<h2 id="header">途中に帳票名や見出しが混ざる</h2>
+<p>［Source.Name］が2月に切り替わる場所を見ます。そこで「月次売上一覧」や「売上日」がもう一度現れるなら、先頭行の処理が最初のファイルだけに適用されていないかを確認します。</p>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/h15.png" width="390" height="186" alt="［サンプル ファイルの変換］で1件のファイルを整えます。"><figcaption>［サンプル ファイルの変換］で1件のファイルを整えます。</figcaption></figure></div>
+<p>見本で不要行を削除し、見出しにしたい行が上に来てから［1行目をヘッダーとして使用］を押します。全体に戻り、各月の先頭が明細であることを確認します。<a href="article_pq_csv_skip_header.html">先頭1行を除く例</a>。月によって余白の行数が違うときは、一律に5行削る前に形式を分けます。</p>
+</section>
+<section class="method-section">
+<h2 id="missing">行数は合うのに手当が抜ける、または右端の人がいない</h2>
+<div class="table-wrapper"><table class="pq-example "><caption>追加した月を見本にして、初めて欠ける場所を探します。</caption><thead><tr><th scope="col">確認場所</th><th scope="col">見るもの</th><th scope="col">対処</th></tr></thead>
+<tbody><tr><th scope="row">ソース</th><td>右端の列</td><td>Columns の固定を確認</td></tr>
+<tr><th scope="row">見本の末尾</th><td>新しい社員や手当</td><td>その他の列をピボット解除</td></tr>
+<tr><th scope="row">全月の表</th><td>展開後の列名</td><td>見本を一定の列構成にする</td></tr>
+<tr><th scope="row">読み込み後</th><td>表示中の行</td><td>フィルターを解除</td></tr></tbody></table></div>
+<p>縦並びでは<a href="article_pq_payroll_columns.html#unpivot">社員コードと氏名を残す方法</a>、横並びでは<a href="article_pq_payroll_staff.html#unpivot">項目だけを残す方法</a>を使います。1月だけを見本にして全月へ展開すると、1月にない手当が展開の対象から外れる場合があります。手当名をデータの行に移してから展開します。</p>
+</section>
+<section class="method-section">
+<h2 id="error">［集計しない］でエラーになる</h2>
+<p>ピボットの1つ前のステップを選択し、失敗したファイル名、社員コード、項目名で絞り込みます。同じ交点に2件あると、Excelはどちらの値を置くか決められません。</p>
+<div class="table-wrapper"><table class="pq-example "><caption>同じ人・同じ月に手当が2回出ている例</caption><thead><tr><th scope="col">社員</th><th scope="col">項目</th><th scope="col">金額</th><th scope="col">明細番号</th></tr></thead>
+<tbody><tr><th scope="row">E0001</th><td>夜勤手当</td><td>7,000</td><td>01</td></tr>
+<tr><th scope="row">E0001</th><td>夜勤手当</td><td>5,000</td><td>02</td></tr></tbody></table></div>
+<p>2件が別の明細なら明細番号を残すか、合算する業務上の根拠を確認します。1件の複製なら元ファイルの二重取り込みを調べます。［合計］に変えてエラーだけを消すと、重複を見逃すおそれがあります。</p>
+<aside class="pq-check"><strong>「値を数値に変換できません」と表示されたら</strong><p>氏名と金額を含む横並びの表では、［値］をピボットする前に整数にしません。項目が列に戻ってから、金額や時間だけに型を指定します。</p></aside>
+</section>
+<section class="method-section">
+<h2 id="amount">行数と金額を別々に照合する</h2>
+<p>1か月に絞って元の明細件数、最終社員、基本給の合計、新しい手当の順に調べます。「合計」行が含まれると、金額を二重に足すことがあります。列名の余分な空白や「交通費」と「通勤手当」の混在も確認します。</p>
+<p>月を区別するファイル名が異なる場合でも、同じ年月・同じ社員のデータが2回入ることがあります。対象年月と社員コードを組み合わせて件数を数え、複数回の正当な支給なら支給回も識別に使います。</p>
+</section>
+<section class="method-section">
+<h2 id="answer">第1〜7回の練習ファイルと照合する</h2>
+<div class="table-wrapper"><table class="pq-example "><caption>各回のデータは別々のフォルダーに置いてください。</caption><thead><tr><th scope="col">実習</th><th scope="col">確認する数</th><th scope="col">もう1つの確認</th></tr></thead>
+<tbody><tr><th scope="row"><a href="article_pq_csv_basic.html">1　基本</a></th><td>12→15件</td><td>12,810円</td></tr>
+<tr><th scope="row"><a href="article_pq_csv_skip_header.html">2　帳票名</a></th><td>12→15件</td><td>見出しは1組</td></tr>
+<tr><th scope="row"><a href="article_pq_csv_month_cell.html">3　年月</a></th><td>98件</td><td>24,231,600円</td></tr>
+<tr><th scope="row"><a href="article_pq_csv_transpose.html">4　転置</a></th><td>144行</td><td>44,357,750円</td></tr>
+<tr><th scope="row"><a href="article_pq_payroll_append.html">5　追加</a></th><td>36行</td><td>基本給10,245,000円</td></tr>
+<tr><th scope="row"><a href="article_pq_payroll_columns.html">6　縦並び</a></th><td>144→156行</td><td>休日手当7,500円</td></tr>
+<tr><th scope="row"><a href="article_pq_payroll_staff.html">7　横並び</a></th><td>144→157行</td><td>E0013の夜勤手当12,000円</td></tr></tbody></table></div>
+<p>第6回の休日手当は追加月のE0001で確認します。同じ144行から始まる第4・6・7回でも、使うファイルと確認する金額が違います。</p>
+</section>
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><a href="article_pq_csv_basic.html">見出しから始まる売上CSVを結合する</a></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を明細に残す</a></li>
+    <li><a href="article_pq_csv_transpose.html">横長の給与表を転置して総支給額を求める</a></li>
+    <li><a href="article_pq_payroll_append.html">月別のExcelテーブルを見出しでそろえる</a></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><a href="article_pq_payroll_staff.html">横並びの給与CSVで社員も手当も増える</a></li>
+    <li><span aria-current="page">更新後に件数や金額が合わないときの確認表</span></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>確認した範囲</strong>　各回の配布用データと実演の変換手順から整理しました。設定場所の名称はWindows版Excelのバージョンで異なります。</p>
+<p class="pq-sources">参考　Microsoft Learn の <a href="https://learn.microsoft.com/ja-jp/power-query/combine-files-overview">ファイルの結合</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/csv-document">Csv.Document の Columns</a>、<a href="https://learn.microsoft.com/ja-jp/power-query/pivot-columns">列のピボット</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_advanced.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-24",
   "headline": "XLOOKUP関数で複数列を返す方法と末尾からの検索",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "XLOOKUPの応用編。戻り配列に複数列を指定するスピル展開や、近似一致・ワイルドカード検索などの高度な使い方を解説。"
+  "description": "XLOOKUPの応用編。戻り配列に複数列を指定するスピル展開や、近似一致・ワイルドカード検索などの高度な使い方を解説。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_advanced.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "XLOOKUP関数で複数列を返す方法と末尾からの検索",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_advanced.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"XLOOKUPシリーズ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_basic.html"},{"@type":"ListItem","position":4,"name":"応用編","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_advanced.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,25 +64,34 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
-<a href="article_xlookup_basic.html">XLOOKUPシリーズ</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
+<a href="article_xlookup_basic.html">XLOOKUPシリーズ</a><span aria-hidden="true">&gt;</span>
 <strong>応用編</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-12-18</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">XLOOKUP 応用編：複数列一括返却・高速化・後ろから検索</h1>
 <p class="article-lead">同じ商品コードの履歴が複数行あるときは、末尾から検索すると一番下の行が見つかります。日付順に並んでいない表では、その行が最新とは限りません。まず日付列と行の並びを確認しましょう。</p>
 </div>
+<details class="auto-toc" open>
+<summary>目次（4項目）</summary>
+<ol>
+<li><a href="#sec-1">【1】複数列を1本の数式で一気に返す（スピル展開）</a></li>
+<li><a href="#sec-2">【2】第5引数・第6引数：一致モードと検索モード</a></li>
+<li><a href="#sec-3">【3】末尾から逆順に検索する（最新の履歴を取得）</a></li>
+<li><a href="#sec-4">【4】INDEX+MATCHが最新Excelでも現役な理由：行オフセット技</a></li>
+</ol>
+</details>
 <!-- シリーズナビ -->
 <div class="series-nav">
-<h4 aria-level="2">📚 XLOOKUPシリーズ</h4>
+<h2>📚 XLOOKUPシリーズ</h2>
 <ul>
 <li><a href="article_xlookup_basic.html">① 基本編</a> &horbar; 構文・引数・動作イメージ</li>
 <li class="current">② 応用編（このページ）&horbar; 複数列返却・第5/6引数・後ろから検索</li>
@@ -114,44 +103,44 @@
          【1】複数列一括返却（スピル展開）
       ========================================================= -->
 <section class="method-section">
-<h3>【1】複数列を1本の数式で一気に返す（スピル展開）</h3>
+<h2 id="sec-1">【1】複数列を1本の数式で一気に返す（スピル展開）</h2>
 <p>通常の検索関数は「1つの値を返す」のが基本です。しかしXLOOKUPは、
           第3引数（戻り配列）に<em>複数列の範囲</em>を指定するだけで、
           ヒットした行の複数列を<strong>横並びに一気に展開（スピル）</strong>してくれます。</p>
 <!-- ① マスタ表 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">① マスタ表（F〜I列）</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">① マスタ表（F〜I列）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">F</td>
-<td class="xd-col">G</td>
-<td class="xd-col">H</td>
-<td class="xd-col">I</td>
+<th scope="col" class="xd-col">F</th>
+<th scope="col" class="xd-col">G</th>
+<th scope="col" class="xd-col">H</th>
+<th scope="col" class="xd-col">I</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">社員ID</td>
-<td class="xd-head">氏名</td>
-<td class="xd-head">部署</td>
-<td class="xd-head">役職</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">社員ID</th>
+<th scope="col" class="xd-head">氏名</th>
+<th scope="col" class="xd-head">部署</th>
+<th scope="col" class="xd-head">役職</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-hit"><strong>1001</strong></td>
 <td class="xd-hit">田中 太郎</td>
 <td class="xd-hit">営業部</td>
 <td class="xd-hit">主任</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">1002</td>
 <td class="xd-master">鈴木 花子</td>
 <td class="xd-master">総務部</td>
 <td class="xd-master">係長</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-master">1003</td>
 <td class="xd-master">佐藤 健</td>
 <td class="xd-master">開発部</td>
@@ -168,23 +157,23 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=XLOOKUP(A2, F:F, G:I, "未登録")</span>
 </div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">【1】複数列を1本の数式で一気に返す（スピル展開）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
-<td class="xd-col">C</td>
-<td class="xd-col">D</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
+<th scope="col" class="xd-col">C</th>
+<th scope="col" class="xd-col">D</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">入力（社員ID）</td>
-<td class="xd-head">氏名</td>
-<td class="xd-head">部署</td>
-<td class="xd-head">役職</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">入力（社員ID）</th>
+<th scope="col" class="xd-head">氏名</th>
+<th scope="col" class="xd-head">部署</th>
+<th scope="col" class="xd-head">役職</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-key">1001</td>
 <td class="xd-formula">=XLOOKUP(A2, F:F, G:I, "未登録")</td>
 <td class="xd-data">（空）</td>
@@ -199,13 +188,13 @@
 <!-- ③ 結果 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">③ 結果イメージ（スピル展開後）</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">③ 結果イメージ（スピル展開後）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
-<td class="xd-col">C</td>
-<td class="xd-col">D</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
+<th scope="col" class="xd-col">C</th>
+<th scope="col" class="xd-col">D</th>
 </tr>
 <tr>
 <td class="xd-row" style="font-size:0.7em;color:#888;"></td>
@@ -215,14 +204,14 @@
 <td class="xd-result-label">結果③ 役職</td>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">入力（社員ID）</td>
-<td class="xd-head">氏名</td>
-<td class="xd-head">部署</td>
-<td class="xd-head">役職</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">入力（社員ID）</th>
+<th scope="col" class="xd-head">氏名</th>
+<th scope="col" class="xd-head">部署</th>
+<th scope="col" class="xd-head">役職</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-key">1001</td>
 <td class="xd-spill-origin">田中 太郎</td>
 <td class="xd-spill">営業部</td>
@@ -239,23 +228,23 @@
 <!-- ④ INDEX+MATCH との対比 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">④ INDEX+MATCH &horbar; 3本の数式が必要</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">④ INDEX+MATCH ― 3本の数式が必要</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
-<td class="xd-col">C</td>
-<td class="xd-col">D</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
+<th scope="col" class="xd-col">C</th>
+<th scope="col" class="xd-col">D</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">入力（社員ID）</td>
-<td class="xd-head">氏名</td>
-<td class="xd-head">部署</td>
-<td class="xd-head">役職</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">入力（社員ID）</th>
+<th scope="col" class="xd-head">氏名</th>
+<th scope="col" class="xd-head">部署</th>
+<th scope="col" class="xd-head">役職</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-key">1001</td>
 <td class="xd-formula">=INDEX(G:G,MATCH(A2,F:F,0))</td>
 <td class="xd-formula-dup">=INDEX(H:H,MATCH(A2,F:F,0))</td>
@@ -270,7 +259,7 @@
 <!-- ⑤ 比較サマリー -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">⑤ 比較サマリー（3列取得したい場合）</div>
-<div class="table-wrapper"><table class="formula-count-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="formula-count-table"><caption class="sr-only">⑤ 比較サマリー（3列取得したい場合）</caption>
 <thead>
 <tr>
 <th scope="col">比較項目</th>
@@ -322,13 +311,13 @@
          【2】第5引数・第6引数
       ========================================================= -->
 <section class="method-section">
-<h3>【2】第5引数・第6引数：一致モードと検索モード</h3>
+<h2 id="sec-2">【2】第5引数・第6引数：一致モードと検索モード</h2>
 <p>XLOOKUPには省略可能な第5・第6引数があり、検索の動作を細かく制御できます。<br>
           通常は省略（完全一致・先頭から線形検索）で問題ありませんが、
           データの特性に応じて使い分けると検索負荷を抑えられる場合があります。</p>
-<h4>第5引数：一致モード（match_mode）</h4>
+<h3>第5引数：一致モード（match_mode）</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="arg-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="arg-table"><caption class="sr-only">第5引数：一致モード（match_mode）</caption>
 <thead>
 <tr><th scope="col">値</th><th scope="col">意味</th></tr>
 </thead>
@@ -352,9 +341,9 @@
 </tbody>
 </table></div>
 </div>
-<h4>第6引数：検索モード（search_mode）</h4>
+<h3>第6引数：検索モード（search_mode）</h3>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="arg-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="arg-table"><caption class="sr-only">第6引数：検索モード（search_mode）</caption>
 <thead>
 <tr><th scope="col">値</th><th scope="col">意味</th></tr>
 </thead>
@@ -464,7 +453,7 @@
          【3】末尾から逆順に検索する（第6引数 -1）
       ========================================================= -->
 <section class="tips-section">
-<h3>【3】末尾から逆順に検索する（最新の履歴を取得）</h3>
+<h2 id="sec-3">【3】末尾から逆順に検索する（最新の履歴を取得）</h2>
 <p>同じ値が複数行に存在する場合、<strong>最後に登録されたデータ（最新の履歴）</strong>を取得したいケースがあります。<br>
           第6引数に <code>-1</code> を指定すると、末尾から先頭に向かって検索します。</p>
 <div class="code-block" data-lang="excel">
@@ -482,16 +471,16 @@
          【4】INDEX+MATCHが最新Excelでも現役な理由
       ========================================================= -->
 <section class="tips-section">
-<h3>【4】INDEX+MATCHが最新Excelでも現役な理由：行オフセット技</h3>
+<h2 id="sec-4">【4】INDEX+MATCHが最新Excelでも現役な理由：行オフセット技</h2>
 <p>XLOOKUPが登場しても、INDEX+MATCHが完全に不要になったわけではありません。</p>
 <p>MATCHは「検索値が何行目にあるか」という<em>行番号（数値）</em>を返します。
           この数値に <code>+1</code> や <code>-1</code> を足すことで、
           <strong>ヒットした行の1行下・1行上のデータ</strong>を自在に取得できます。</p>
-<h4>例：D列で「商品A」を見つけ、その<strong>1行下</strong>のC列の値を取る</h4>
+<h3>例：D列で「商品A」を見つけ、その<strong>1行下</strong>のC列の値を取る</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=INDEX(C:C, MATCH("商品A", D:D, 0) + 1)</span>
 </div>
-<h4>例：D列で「商品A」を見つけ、その<strong>1行上</strong>のC列の値を取る</h4>
+<h3>例：D列で「商品A」を見つけ、その<strong>1行上</strong>のC列の値を取る</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=INDEX(C:C, MATCH("商品A", D:D, 0) - 1)</span>
 </div>
@@ -504,7 +493,7 @@
 </section>
 <!-- シリーズナビ（下部） -->
 <div class="series-nav" style="margin-top:40px;">
-<h4>📚 XLOOKUPシリーズ &horbar; 次のステップへ</h4>
+<h2>📚 XLOOKUPシリーズ &horbar; 次のステップへ</h2>
 <ul>
 <li><a href="article_xlookup_basic.html">① 基本編</a> &horbar; 構文・引数・動作イメージ</li>
 <li class="current">② 応用編（このページ）</li>
@@ -532,19 +521,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_multi.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -35,21 +35,14 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2023-10-01",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_multi.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "関数", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},
-      {"@type": "ListItem", "position": 3, "name": "XLOOKUP ネスト（多条件検索）"}
-    ]
-  }
-  </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"XLOOKUP ネスト（多条件検索）","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_xlookup_multi.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -70,25 +63,40 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>XLOOKUP ネスト（多条件検索）</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-29</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">XLOOKUP ネスト（多条件検索）：配列計算で複数列の条件をスパッと射抜く</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（10項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">この記事を読む前に知っておくべきこと</a></li>
+<li><a href="#sec-3">サンプルデータ（この記事で使う共通のマスタ表）</a></li>
+<li><a href="#sec-4">全方式の俯瞰マップ</a></li>
+<li><a href="#sec-5">方式①：XLOOKUP ＆結合（推奨） 2021～</a></li>
+<li><a href="#sec-6">方式②：XLOOKUP ブール論理（乗算） 2021～</a></li>
+<li><a href="#sec-7">旧バージョンでの代替法（全方式の解説）</a></li>
+<li><a href="#sec-8">CSE配列数式（Ctrl+Shift+Enter）の限界と問題点</a></li>
+<li><a href="#sec-9">全方式の最終比較まとめ</a></li>
+<li><a href="#sec-10">小技・注意点</a></li>
+</ol>
+</details>
 <!-- =========================================================
          やりたいこと
     ========================================================= -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>「店舗」と「商品名」など、<strong>複数の条件（列）の組み合わせが完全に一致する行</strong>を探し出し、別の列（売上など）を取り出したい。
           たとえば「東京店」の「パソコン」の売上だけをピンポイントで抽出する、といった場面です。</p>
 </section>
@@ -96,7 +104,7 @@
          重要な前提知識
     ========================================================= -->
 <section class="method-section">
-<h3><span class="icon">📌</span> この記事を読む前に知っておくべきこと</h3>
+<h2 id="sec-2"><span class="icon">📌</span> この記事を読む前に知っておくべきこと</h2>
 <div class="xdemo-note-info">
 <strong>「＆結合」や「ブール論理による多条件検索」は、XLOOKUP の専売特許ではありません。</strong><br>
 <code>INDEX+MATCH</code> でも <code>VLOOKUP+CHOOSE</code>
@@ -111,62 +119,62 @@
          サンプルデータ
     ========================================================= -->
 <section class="method-section">
-<h3>サンプルデータ（この記事で使う共通のマスタ表）</h3>
+<h2 id="sec-3">サンプルデータ（この記事で使う共通のマスタ表）</h2>
 <p>以下の売上データ（D〜G列）を使って、すべてのテクニックを説明します。</p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">マスタ表（D〜G列）</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">マスタ表（D〜G列）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">D</td>
-<td class="xd-col">E</td>
-<td class="xd-col">F</td>
-<td class="xd-col">G</td>
+<th scope="col" class="xd-col">D</th>
+<th scope="col" class="xd-col">E</th>
+<th scope="col" class="xd-col">F</th>
+<th scope="col" class="xd-col">G</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">店舗</td>
-<td class="xd-head">商品名</td>
-<td class="xd-head">売上</td>
-<td class="xd-head">数量</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">店舗</th>
+<th scope="col" class="xd-head">商品名</th>
+<th scope="col" class="xd-head">売上</th>
+<th scope="col" class="xd-head">数量</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-master">東京店</td>
 <td class="xd-master">パソコン</td>
 <td class="xd-master">500,000</td>
 <td class="xd-master">5</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">東京店</td>
 <td class="xd-master">スマホ</td>
 <td class="xd-master">300,000</td>
 <td class="xd-master">15</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-hit"><strong>大阪店</strong></td>
 <td class="xd-hit"><strong>パソコン</strong></td>
 <td class="xd-hit"><strong>450,000</strong></td>
 <td class="xd-hit"><strong>4</strong></td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-master">大阪店</td>
 <td class="xd-master">スマホ</td>
 <td class="xd-master">280,000</td>
 <td class="xd-master">12</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-master">福岡店</td>
 <td class="xd-master">パソコン</td>
 <td class="xd-master">380,000</td>
 <td class="xd-master">3</td>
 </tr>
 <tr>
-<td class="xd-row">7</td>
+<th scope="row" class="xd-row">7</th>
 <td class="xd-master">福岡店</td>
 <td class="xd-master">スマホ</td>
 <td class="xd-master">220,000</td>
@@ -180,21 +188,21 @@
 </div>
 <p>検索側（A〜C列）はこのようなレイアウトです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">サンプルデータ（この記事で使う共通のマスタ表）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">A</td>
-<td class="xd-col">B</td>
-<td class="xd-col">C</td>
+<th scope="col" class="xd-col">A</th>
+<th scope="col" class="xd-col">B</th>
+<th scope="col" class="xd-col">C</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-head">店舗</td>
-<td class="xd-head">商品名</td>
-<td class="xd-head">売上（結果）</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-head">店舗</th>
+<th scope="col" class="xd-head">商品名</th>
+<th scope="col" class="xd-head">売上（結果）</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-key">大阪店</td>
 <td class="xd-key">パソコン</td>
 <td class="xd-data">（ここに数式を入れる）</td>
@@ -206,10 +214,9 @@
          全方式の一覧表（先に俯瞰）
     ========================================================= -->
 <section class="comparison-section">
-<h3><span class="icon">🗺️</span> 全方式の俯瞰マップ</h3>
+<h2 id="sec-4"><span class="icon">🗺️</span> 全方式の俯瞰マップ</h2>
 <p>この記事で紹介する多条件検索の方式を先に一覧で示します。詳細は後述します。</p>
-<div class="table-responsive">
-<div class="table-wrapper"><table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">全方式の俯瞰マップ</caption>
 <thead>
 <tr>
 <th scope="col" style="min-width:50px;">方式</th>
@@ -278,13 +285,12 @@
 </tr>
 </tbody>
 </table></div>
-</div>
 </section>
 <!-- =========================================================
          方式①：XLOOKUP ＆結合（推奨）
     ========================================================= -->
 <section class="method-section">
-<h3>方式①：XLOOKUP ＆結合（推奨） <span class="badge badge-2021" style="font-size:0.7em;">2021～</span></h3>
+<h2 id="sec-5">方式①：XLOOKUP ＆結合（推奨） <span class="badge badge-2021" style="font-size:0.7em;">2021～</span></h2>
 <div class="method-card">
 <div class="method-card-title method-card-title-green">数式</div>
 <div class="code-block" data-lang="excel">
@@ -300,17 +306,17 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">D列 & E列 &rarr; 仮想配列</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">D列 &amp; E列 → 仮想配列</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">D</td>
+<th scope="col" class="xd-col">D</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:10px;"></td>
-<td class="xd-col">E</td>
+<th scope="col" class="xd-col">E</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:10px;"></td>
-<td class="xd-virtual-head">仮想配列</td>
+<th scope="col" class="xd-virtual-head">仮想配列</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-master">東京店</td>
 <td style="border:none;text-align:center;padding:0;font-weight:bold;color:#999;">&</td>
 <td class="xd-master">パソコン</td>
@@ -318,7 +324,7 @@
 <td class="xd-virtual">東京店パソコン</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">東京店</td>
 <td style="border:none;text-align:center;padding:0;font-weight:bold;color:#999;">&</td>
 <td class="xd-master">スマホ</td>
@@ -326,7 +332,7 @@
 <td class="xd-virtual">東京店スマホ</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-hit"><strong>大阪店</strong></td>
 <td style="border:none;text-align:center;padding:0;font-weight:bold;color:#e65100;">&</td>
 <td class="xd-hit"><strong>パソコン</strong></td>
@@ -335,7 +341,7 @@
 <strong>大阪店パソコン &checkmark;</strong></td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-master">大阪店</td>
 <td style="border:none;text-align:center;padding:0;font-weight:bold;color:#999;">&</td>
 <td class="xd-master">スマホ</td>
@@ -343,7 +349,7 @@
 <td class="xd-virtual">大阪店スマホ</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-master">福岡店</td>
 <td style="border:none;text-align:center;padding:0;font-weight:bold;color:#999;">&</td>
 <td class="xd-master">パソコン</td>
@@ -355,9 +361,9 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">結果</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">結果</caption>
 <tr>
-<td class="xd-col">C</td>
+<th scope="col" class="xd-col">C</th>
 </tr>
 <tr>
 <td class="xd-result"><strong>450,000</strong></td>
@@ -387,7 +393,7 @@
          方式②：XLOOKUP ブール論理
     ========================================================= -->
 <section class="method-section">
-<h3>方式②：XLOOKUP ブール論理（乗算） <span class="badge badge-2021" style="font-size:0.7em;">2021～</span></h3>
+<h2 id="sec-6">方式②：XLOOKUP ブール論理（乗算） <span class="badge badge-2021" style="font-size:0.7em;">2021～</span></h2>
 <div class="method-card">
 <div class="method-card-title method-card-title-blue">数式</div>
 <div class="code-block" data-lang="excel">
@@ -400,21 +406,21 @@
 <!-- ブール演算の内部動作図 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">内部動作：TRUE/FALSE &rarr; 0/1 &rarr; 乗算</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">内部動作：TRUE/FALSE → 0/1 → 乗算</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">D</td>
-<td class="xd-col">E</td>
+<th scope="col" class="xd-col">D</th>
+<th scope="col" class="xd-col">E</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:4px;"></td>
-<td class="xd-col" style="min-width:70px;">D=A2?</td>
-<td class="xd-col" style="min-width:70px;">E=B2?</td>
+<th scope="col" class="xd-col" style="min-width:70px;">D=A2?</th>
+<th scope="col" class="xd-col" style="min-width:70px;">E=B2?</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:4px;"></td>
-<td class="xd-col" style="min-width:56px;">乗算</td>
+<th scope="col" class="xd-col" style="min-width:56px;">乗算</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:4px;"></td>
-<td class="xd-col">F</td>
+<th scope="col" class="xd-col">F</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-master">東京店</td>
 <td class="xd-master">パソコン</td>
 <td class="border-none"></td>
@@ -426,7 +432,7 @@
 <td class="xd-master" style="color:#bbb;">500,000</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">東京店</td>
 <td class="xd-master">スマホ</td>
 <td class="border-none"></td>
@@ -438,7 +444,7 @@
 <td class="xd-master" style="color:#bbb;">300,000</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-hit"><strong>大阪店</strong></td>
 <td class="xd-hit"><strong>パソコン</strong></td>
 <td class="border-none"></td>
@@ -450,7 +456,7 @@
 <td class="xd-result"><strong>450,000</strong></td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-master">大阪店</td>
 <td class="xd-master">スマホ</td>
 <td class="border-none"></td>
@@ -462,7 +468,7 @@
 <td class="xd-master" style="color:#bbb;">280,000</td>
 </tr>
 <tr>
-<td class="xd-row">6</td>
+<th scope="row" class="xd-row">6</th>
 <td class="xd-master">福岡店</td>
 <td class="xd-master">パソコン</td>
 <td class="border-none"></td>
@@ -487,7 +493,7 @@
 <!-- 方式①②使い分け -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">＆結合 vs ブール論理 &horbar; どちらを使うべきか</div>
-<div class="table-wrapper"><table class="formula-count-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="formula-count-table"><caption class="sr-only">結合 vs ブール論理 ― どちらを使うべきか</caption>
 <thead>
 <tr>
 <th scope="col">比較項目</th>
@@ -537,7 +543,7 @@
          旧バージョンでの代替法（大幅拡充）
     ========================================================= -->
 <section class="legacy-section">
-<h3><span class="icon">🔧</span> 旧バージョンでの代替法（全方式の解説）</h3>
+<h2 id="sec-7"><span class="icon">🔧</span> 旧バージョンでの代替法（全方式の解説）</h2>
 <p>ここが重要なポイントです。<strong>＆結合もブール論理も、INDEX+MATCHやVLOOKUPでも昔から使えます。</strong>
           ただしExcelのバージョンによってCSEの要否が異なります。以下、方式ごとに正確に整理します。</p>
 <!-- ═══ 方式③：INDEX+MATCH ＆結合 ═══ -->
@@ -641,9 +647,9 @@
 <div class="xdemo-layout">
 <div class="xdemo-block">
 <div class="xdemo-block-title">ブール演算の結果</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">ブール演算の結果</caption>
 <tr>
-<td class="xd-col">乗算結果</td>
+<th scope="col" class="xd-col">乗算結果</th>
 </tr>
 <tr>
 <td class="xd-multiply">0</td>
@@ -667,9 +673,9 @@
 </div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">F列（売上）</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">F列（売上）</caption>
 <tr>
-<td class="xd-col">F</td>
+<th scope="col" class="xd-col">F</th>
 </tr>
 <tr>
 <td class="xd-master">500,000</td>
@@ -694,10 +700,10 @@
 <div class="xdemo-arrow">&rarr;</div>
 <div class="xdemo-block">
 <div class="xdemo-block-title">CHOOSE({1,2}, &hellip;) で生成される仮想テーブル</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">CHOOSE({1,2}, …) で生成される仮想テーブル</caption>
 <tr>
-<td class="xd-choose-head">列1</td>
-<td class="xd-choose-head">列2</td>
+<th scope="col" class="xd-choose-head">列1</th>
+<th scope="col" class="xd-choose-head">列2</th>
 </tr>
 <tr>
 <td class="xd-choose">0</td>
@@ -747,37 +753,37 @@
 <p>最も古典的で、最も理解しやすい手法。マスタ表の左端に結合キー列を追加し、VLOOKUPで検索します。</p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">作業列を追加（C列に結合キー）</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">作業列を追加（C列に結合キー）</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">C</td>
-<td class="xd-col">D</td>
-<td class="xd-col">E</td>
-<td class="xd-col">F</td>
+<th scope="col" class="xd-col">C</th>
+<th scope="col" class="xd-col">D</th>
+<th scope="col" class="xd-col">E</th>
+<th scope="col" class="xd-col">F</th>
 </tr>
 <tr>
-<td class="xd-row">1</td>
-<td class="xd-workkey-head">結合キー（作業列）</td>
-<td class="xd-head">店舗</td>
-<td class="xd-head">商品名</td>
-<td class="xd-head">売上</td>
+<th scope="row" class="xd-row">1</th>
+<th scope="col" class="xd-workkey-head">結合キー（作業列）</th>
+<th scope="col" class="xd-head">店舗</th>
+<th scope="col" class="xd-head">商品名</th>
+<th scope="col" class="xd-head">売上</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-workkey">東京店パソコン</td>
 <td class="xd-master">東京店</td>
 <td class="xd-master">パソコン</td>
 <td class="xd-master">500,000</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-workkey">東京店スマホ</td>
 <td class="xd-master">東京店</td>
 <td class="xd-master">スマホ</td>
 <td class="xd-master">300,000</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-workkey" style="background:#c8e6c9;color:#1b5e20;"><strong>大阪店パソコン</strong></td>
 <td class="xd-hit"><strong>大阪店</strong></td>
 <td class="xd-hit"><strong>パソコン</strong></td>
@@ -820,37 +826,37 @@
 <!-- AGGREGATE の動作図 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">AGGREGATE 方式の内部動作</div>
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">AGGREGATE 方式の内部動作</caption>
 <tr>
 <td class="xd-col"></td>
-<td class="xd-col">ROW()</td>
-<td class="xd-col">条件乗算</td>
+<th scope="col" class="xd-col">ROW()</th>
+<th scope="col" class="xd-col">条件乗算</th>
 <td class="xd-col" style="background:transparent;border:none;padding:0;min-width:4px;"></td>
-<td class="xd-col">ROW &divide; 乗算</td>
+<th scope="col" class="xd-col">ROW &divide; 乗算</th>
 </tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td class="xd-master">2</td>
 <td class="xd-multiply">0</td>
 <td class="border-none"></td>
 <td class="xd-bool-false">2&divide;0 = <strong>#DIV/0!</strong>（除外）</td>
 </tr>
 <tr>
-<td class="xd-row">3</td>
+<th scope="row" class="xd-row">3</th>
 <td class="xd-master">3</td>
 <td class="xd-multiply">0</td>
 <td class="border-none"></td>
 <td class="xd-bool-false">3&divide;0 = <strong>#DIV/0!</strong>（除外）</td>
 </tr>
 <tr>
-<td class="xd-row">4</td>
+<th scope="row" class="xd-row">4</th>
 <td class="xd-hit"><strong>4</strong></td>
 <td class="xd-multiply-hit"><strong>1</strong></td>
 <td class="border-none"></td>
 <td class="xd-result"><strong>4&divide;1 = 4</strong>（行番号として採用）</td>
 </tr>
 <tr>
-<td class="xd-row">5</td>
+<th scope="row" class="xd-row">5</th>
 <td class="xd-master">5</td>
 <td class="xd-multiply">0</td>
 <td class="border-none"></td>
@@ -875,7 +881,7 @@
          CSE配列数式の限界と問題点
     ========================================================= -->
 <section class="tips-section">
-<h3><span class="icon">⚠️</span> CSE配列数式（Ctrl+Shift+Enter）の限界と問題点</h3>
+<h2 id="sec-8"><span class="icon">⚠️</span> CSE配列数式（Ctrl+Shift+Enter）の限界と問題点</h2>
 <p>方式③④⑥で必要となるCSE配列数式は、<strong>数多くの深刻な制約と落とし穴</strong>を抱えています。
           XLOOKUPをはじめとする新しい動的配列関数が登場した最大の理由が、これらの問題を根本的に解消するためでした。</p>
 <!-- CSEの歴史タイムライン -->
@@ -961,7 +967,7 @@
 <!-- 体感速度の目安 -->
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">実務での体感速度の目安</div>
-<div class="table-wrapper"><table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">実務での体感速度の目安</caption>
 <thead>
 <tr>
 <th scope="col">データ規模</th>
@@ -1031,9 +1037,8 @@
          全方式の比較まとめ
     ========================================================= -->
 <section class="comparison-section">
-<h3>全方式の最終比較まとめ</h3>
-<div class="table-responsive">
-<div class="table-wrapper"><table class="comparison-table"><caption class="sr-only">データテーブル</caption>
+<h2 id="sec-9">全方式の最終比較まとめ</h2>
+<div class="table-wrapper"><table class="comparison-table"><caption class="sr-only">全方式の最終比較まとめ</caption>
 <thead>
 <tr>
 <th scope="col">項目</th>
@@ -1129,7 +1134,6 @@
 </tr>
 </tbody>
 </table></div>
-</div>
 <div class="xdemo-note-good">
 <strong>✅ 結論：</strong>Excel 2021/2024/Microsoft 365 が使えるなら<strong>方式①（XLOOKUP ＆結合）</strong>が第一選択。
           数値範囲条件が絡むなら<strong>方式②（ブール論理）</strong>。
@@ -1141,7 +1145,7 @@
          小技・注意点
     ========================================================= -->
 <section class="tips-section">
-<h3><span class="icon">📝</span> 小技・注意点</h3>
+<h2 id="sec-10"><span class="icon">📝</span> 小技・注意点</h2>
 <ul>
 <li>
 <strong>【大文字・小文字の区別】</strong><br>
@@ -1179,7 +1183,7 @@
 <h2><span class="icon">🔗</span> 関数・抽出テクニック 関連記事</h2>
 <p>実務で必須となる検索・抽出系の関数テクニックをカテゴリ別にまとめています。</p>
 <div style="background:#f5f8ff;padding:15px;border-radius:8px;margin-top:15px;">
-<h4 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;" aria-level="3">検索・抽出のステップアップ</h4>
+<h3 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">検索・抽出のステップアップ</h3>
 <ul style="line-height:1.8;">
 <li><a href="article_xlookup_basic.html">XLOOKUP：VLOOKUPの弱点を補う後継関数。左側検索もエラー回避もこれ1つ</a></li>
 <li><a class="font-bold" href="article_xlookup_multi.html">XLOOKUP ネスト（多条件検索）2021～ &larr; この記事</a></li>
@@ -1187,8 +1191,8 @@
 <li><a href="article_xmatch.html">XMATCH 2021～（MATCH関数との違いと代替）</a></li>
 <li><a href="../old/article_index_match.html">INDEX + MATCH 全ver &hellip;Excel 2016以降対応の王道テクニック</a></li>
 </ul>
-<h4 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
-          スピルを活用した高度な抽出（2021/2024/Microsoft 365～）</h4>
+<h3 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
+          スピルを活用した高度な抽出（2021/2024/Microsoft 365～）</h3>
 <ul style="line-height:1.8;">
 <li><a href="article_choosecols.html">CHOOSECOLS / CHOOSEROWS（Excel 2024 / Microsoft 365などの対応環境）</a></li>
 <li>DROP / TAKE（Excel 2024 / Microsoft 365などの対応環境）</li>
@@ -1196,16 +1200,16 @@
 <li><a href="article_unique.html">UNIQUE関数 2021～（重複を排除したリスト作成）</a></li>
 <li><a href="article_sort.html">SORT / SORTBY 2021～（数式での自動並び替え）</a></li>
 </ul>
-<h4 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
-            旧バージョンでの代替テクニック</h4>
+<h3 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
+            旧バージョンでの代替テクニック</h3>
 <ul style="line-height:1.8;">
 <li>INDEX で列・行を指定抽出 全ver（CHOOSECOLS代替）</li>
 <li>OFFSET + COUNTA 全ver（動的範囲の取得）</li>
 <li><a href="../old/article_countif_extract.html">COUNTIF + IF + SMALL + INDEX 全ver（FILTER代替の複数抽出）</a></li>
 <li>COUNTIF + IF で重複排除リスト 全ver（UNIQUE代替）</li>
 </ul>
-<h4 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
-            パフォーマンス・速度最適化</h4>
+<h3 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">
+            パフォーマンス・速度最適化</h3>
 <ul style="line-height:1.8;">
 <li><a class="font-bold" href="../../others/">速度カテゴリ &horbar; 関数の処理速度・メモリ効率の詳細比較</a></li>
 </ul>
@@ -1222,19 +1226,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab &horbar; コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

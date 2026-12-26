@@ -22,8 +22,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link href="../common.css?v=20261103" rel="stylesheet">
-<link href="../article.css?v=20261201" rel="stylesheet">
+<link href="../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../article.css?v=da1d160320" rel="stylesheet">
 <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -33,8 +33,9 @@
     "author":{"@type":"Organization","name":"Excel × No VBA Lab"},
     "publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},
     "datePublished":"2026-05-11",
-    "dateModified":"2026-12-01",
-    "mainEntityOfPage":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/14_qr_zebra_adf.html"
+    "dateModified":"2026-12-24",
+    "mainEntityOfPage":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/14_qr_zebra_adf.html",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp"
   }
 </script>
 <script type="application/ld+json">
@@ -48,7 +49,9 @@
     ]
   }
 </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="ExcelとQRリーダーを連携する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -68,11 +71,11 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/">COBOL帳票</a><a href="../qr/" aria-current="true">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-  <div class="breadcrumb">
-    <a href="../">ホーム</a><span>&gt;</span>
-    <a href="../qr/">QR Automation Lab</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="../">ホーム</a><span aria-hidden="true">&gt;</span>
+    <a href="../qr/">QR Automation Lab</a><span aria-hidden="true">&gt;</span>
     <strong>Zebra ADF 可変件数検証</strong>
-  </div>
+  </nav>
 
   <article class="article-body">
 
@@ -80,7 +83,7 @@
       <div class="article-meta">
         <span class="badge badge-all">Excel 2016以降</span>
         <span class="badge badge-maniac">Zebra / 123Scan / ADF / 可変件数</span>
-      <span class="article-date">更新日: 2026-12-01</span></div>
+      <span class="article-date">更新日: 2026-12-24</span></div>
       <h1 class="article-title"><span class="maker-title"><span class="maker-name maker-zebra">Zebra</span></span><br><span class="maker-tool">123Scan / ADF</span><br><span class="maker-topic">検証メモ — 区切り文字・Pause・可変件数で「!」が残る挙動</span></h1>
 <details class="method-section qr-convention">
 <summary>共通の設定例（Enter・トリガー文字）</summary>
@@ -96,9 +99,9 @@
 <section class="method-section qr-control-guide">
   <h2 id="sec-1"><span class="icon">↵</span> Enter / Tab の共通整理</h2>
   <p>QR入力では、読み取り先によって最初に試す制御を分けます。Num Enter は Excel の CHAR 関数では生成できないため、必要な場合はQRリーダー側のキー変換で確認します。</p>
-  <table class="format-table">
+  <table class="format-table"><caption class="sr-only">Enter / Tab の共通整理（用途・まず試すもの・備考）</caption>
     <thead>
-      <tr><th>用途</th><th>まず試すもの</th><th>備考</th></tr>
+      <tr><th scope="col">用途</th><th scope="col">まず試すもの</th><th scope="col">備考</th></tr>
     </thead>
     <tbody>
       <tr><td>Excelで次行へ移動</td><td><span class="code-inline">CHAR(10)</span> または <span class="code-inline">CHAR(13)</span></td><td>リーダー設定とExcelのEnter移動設定で変わるため、1件の試験で採用値を決めます。</td></tr>
@@ -130,8 +133,8 @@
 
     <section class="method-section">
       <h2 id="sec-3">検証環境</h2>
-      <table class="format-table">
-        <tr><th>項目</th><th>内容</th></tr>
+      <table class="format-table"><caption class="sr-only">検証環境</caption>
+        <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
         <tr><td>メーカー</td><td style="white-space:nowrap; word-break:keep-all; overflow-wrap:normal;">Zebra</td></tr>
         <tr><td>確認画面</td><td>123Scan</td></tr>
         <tr><td>機能</td><td>Advanced Data Formatting - v 1.1</td></tr>
@@ -172,9 +175,9 @@ SEND ALL THAT REMAINS</pre>
       <div class="sample-box">
 <pre>202605010001 !100001 !!19800412 1 01 10 1 !00</pre>
       </div>
-      <table class="key-table">
+      <table class="key-table"><caption class="sr-only">テストしたQRコード（部分・意味・確認ポイント）</caption>
         <thead>
-          <tr><th>部分</th><th>意味</th><th>確認ポイント</th></tr>
+          <tr><th scope="col">部分</th><th scope="col">意味</th><th scope="col">確認ポイント</th></tr>
         </thead>
         <tbody>
           <tr><td><span class="code-inline">202605010001</span></td><td>先頭データ</td><td>最初の区切りまで正しく送れるか</td></tr>
@@ -230,8 +233,8 @@ SEND ALL THAT REMAINS</pre>
     <section class="method-section">
       <h2 id="sec-7">実務上の対策：Excel側で記号の役割を分ける</h2>
       <p>今回の検証で重要なのは、Zebra側のADFだけで完全に吸収しようとせず、<strong>Excel側でQR文字列の作り方を調整する</strong>という考え方です。特に、すべてを <span class="code-inline">!!</span> で表すと読者も運用者も混乱しやすいため、待機・確定・ページ移動などは役割ごとに記号を分けます。</p>
-      <table class="format-table">
-        <tr><th>対策</th><th>内容</th><th>狙い</th></tr>
+      <table class="format-table"><caption class="sr-only">実務上の対策：Excel側で記号の役割を分ける</caption>
+        <tr><th scope="col">対策</th><th scope="col">内容</th><th scope="col">狙い</th></tr>
         <tr><td><span class="code-inline">!</span> は待機・区切り用に絞る</td><td>PauseやAHEAD確認の目印として使い、数はADF側の想定回数に合わせる</td><td>「何のための!か」を分かりやすくする</td></tr>
         <tr><td>Tabは <span class="code-inline">CHAR(9)</span> を優先</td><td>ExcelでQRを作る場合、Tabはキー変換ではなく <span class="code-inline">CHAR(9)</span> を直接埋め込む</td><td>不要なADFルールを増やさない</td></tr>
         <tr><td>特殊キーは別記号へ分ける</td><td>例：<span class="code-inline">/</span> をNumEnter、PageUp・PageDown・Homeなどは別の専用トリガーにする</td><td>すべてを <span class="code-inline">!!</span> に寄せず、読者が追いやすい設計にする</td></tr>
@@ -253,9 +256,9 @@ SEND ALL THAT REMAINS</pre>
 
     <section class="method-section">
       <h2 id="sec-8">この結果から見えるZebra ADFの特徴</h2>
-      <table class="method-choice-table">
+      <table class="method-choice-table"><caption class="sr-only">この結果から見えるZebra ADFの特徴</caption>
         <thead>
-          <tr><th>観点</th><th>見えてきた特徴</th><th>実務上の意味</th></tr>
+          <tr><th scope="col">観点</th><th scope="col">見えてきた特徴</th><th scope="col">実務上の意味</th></tr>
         </thead>
         <tbody>
           <tr><td>固定データ</td><td>想定した区切り数なら安定しやすい</td><td>定型入力・固定件数業務に向く</td></tr>
@@ -273,14 +276,14 @@ SEND ALL THAT REMAINS</pre>
     <section class="method-section">
       <h2 id="sec-9">3メーカー比較で見えるZebraの位置づけ</h2>
       <p>今回の整理では、Zebra は「最も万能」というより、<strong>現場展開しやすさが最も強いリーダー</strong>として位置づけます。特に、QRコード/設定バーコードでリーダー設定を展開しやすい点と、123Scan の分かりやすさは大きな強みです。</p>
-      <table class="format-table">
+      <table class="format-table"><caption class="sr-only">3メーカー比較で見えるZebraの位置づけ</caption>
         <tr>
-          <th style="white-space:nowrap; word-break:keep-all; overflow-wrap:normal;">メーカー</th>
-          <th>QRリーダー設定</th>
-          <th>設定ツール</th>
-          <th>ディレイ</th>
-          <th>キー・ポーズ設定</th>
-          <th>総合的な見方</th>
+          <th scope="col" style="white-space:nowrap; word-break:keep-all; overflow-wrap:normal;">メーカー</th>
+          <th scope="col">QRリーダー設定</th>
+          <th scope="col">設定ツール</th>
+          <th scope="col">ディレイ</th>
+          <th scope="col">キー・ポーズ設定</th>
+          <th scope="col">総合的な見方</th>
         </tr>
         <tr>
           <td style="white-space:nowrap; word-break:keep-all; overflow-wrap:normal;">Zebra</td>
@@ -336,8 +339,8 @@ SEND ALL THAT REMAINS</pre>
           <span class="step-title">件数別テスト</span>
           <span class="step-time">可変検証</span>
         </div>
-        <table class="key-table">
-          <thead><tr><th>テスト</th><th>確認内容</th><th>期待結果</th></tr></thead>
+        <table class="key-table"><caption class="sr-only">次に確認すべき調査項目（テスト・確認内容・期待結果）</caption>
+          <thead><tr><th scope="col">テスト</th><th scope="col">確認内容</th><th scope="col">期待結果</th></tr></thead>
           <tbody>
             <tr><td>1件</td><td>最小データで余計なキーが出ないか</td><td>不要な <span class="code-inline">!</span> が残らない</td></tr>
             <tr><td>2件</td><td>少件数で処理が止まらないか</td><td>区切りとポーズが正常</td></tr>
@@ -366,8 +369,8 @@ SEND ALL THAT REMAINS</pre>
 
     <section class="method-section">
       <h2 id="sec-11">現時点の暫定結論</h2>
-      <table class="format-table">
-        <tr><th>項目</th><th>結論</th></tr>
+      <table class="format-table"><caption class="sr-only">現時点の暫定結論</caption>
+        <tr><th scope="col">項目</th><th scope="col">結論</th></tr>
         <tr><td>Zebra ADFの基本動作</td><td><span class="code-inline">UP TO CHARACTER</span>、<span class="code-inline">PAUSE</span>、<span class="code-inline">AHEAD</span>、<span class="code-inline">SEND ALL THAT REMAINS</span> により、区切り文字を使った送信制御は可能。</td></tr>
         <tr><td>3個の <span class="code-inline">!</span></td><td>今回の検証では問題なし。</td></tr>
         <tr><td>4個の <span class="code-inline">!</span></td><td>最後の <span class="code-inline">!</span> が1個残るケースを確認。</td></tr>
@@ -386,7 +389,7 @@ SEND ALL THAT REMAINS</pre>
 </div>
 <div class="product-card-ad">
   <p class="product-card-store">リンク先はAmazon.co.jp</p>
-  <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB08PF8YNWS" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/4136V4+9jsL._SL160_.jpg" alt="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Zebra ゼブラ 二次元コード対応 バーコードリーダー DS2208SR-USBR（USB接続） (トワイライトブラック（スキャナー本体のみ）)</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+  <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB08PF8YNWS" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/4136V4+9jsL._SL160_.jpg" alt="" loading="lazy" decoding="async" width="160" height="160" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Zebra ゼブラ 二次元コード対応 バーコードリーダー DS2208SR-USBR（USB接続） (トワイライトブラック（スキャナー本体のみ）)</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
 </div>
 </aside>
     </section>
@@ -403,7 +406,7 @@ SEND ALL THAT REMAINS</pre>
       </ul>
     </section>
     <nav class="series-nav">
-      <h3>📱 QR Automation Lab ― 全17記事一覧</h3>
+      <h2>📱 QR Automation Lab ― 全17記事一覧</h2>
       <p class="text-sm-gray">
         <span class="text-blue-primary">🔵 基本</span>（⓪〜③）＝ まずここから ／
         <span class="color-orange">🟠 応用</span>（④〜⑲）＝ さらに自動化を極める
@@ -445,18 +448,10 @@ SEND ALL THAT REMAINS</pre>
       <a href="../samples/">サンプルデータ</a>
     </p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

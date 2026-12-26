@@ -21,16 +21,18 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_powerquery_intro_deep.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261201" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-01", "headline":"パワークエリとは【補足編】― データモデル・パラメータクエリ・クラウド連携・知られていない理由","description":"パワークエリの補足編。読み込み先の選択肢・パラメータクエリ・SharePoint連携などの発展的内容をVBA不要で解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_powerquery_intro_deep.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"パワークエリとは【補足編】― データモデル・パラメータクエリ・クラウド連携・知られていない理由","description":"パワークエリの補足編。読み込み先の選択肢・パラメータクエリ・SharePoint連携などの発展的内容をVBA不要で解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_powerquery_intro_deep.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -47,14 +49,26 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../powerquery/">パワークエリ</a><span>&gt;</span><a href="article_powerquery_intro.html">パワークエリとは</a><span>&gt;</span><strong>補足編</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span><a href="article_powerquery_intro.html">パワークエリとは</a><span aria-hidden="true">&gt;</span><strong>補足編</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-01</span></div>
+<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">パワークエリとは【補足編】&horbar; データモデル・パラメータクエリ・クラウド連携・知られていない理由</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（7項目）</summary>
+<ol>
+<li><a href="#sec-1">この記事の位置づけ</a></li>
+<li><a href="#sec-2">読み込み先の4つの選択肢</a></li>
+<li><a href="#sec-3">データモデル ― Excelの中に隠れたもう1つのデータベース</a></li>
+<li><a href="#sec-4">セルの値でクエリを動的に変える「パラメータクエリ」</a></li>
+<li><a href="#sec-5">補足：クラウド連携 ― SharePoint・Googleスプレッドシートとの接続</a></li>
+<li><a href="#sec-6">なぜパワークエリは「存在すら知られていない」のか</a></li>
+<li><a href="#sec-7">資料が少ない中でどう学ぶのがベストか</a></li>
+</ol>
+</details>
 <a class="prev-page-link" href="article_powerquery_intro.html">&larr; <span>パワークエリとは（本編）</span> を先に読む &horbar; 基本の全体像・VBA/関数との比較・メリット/デメリット</a>
-<div class="series-nav"><h4 aria-level="2">📚 パワークエリシリーズ</h4><ul>
+<div class="series-nav"><h2>📚 パワークエリシリーズ</h2><ul>
 <li><a href="article_powerquery_intro.html">① パワークエリとは（本編）</a></li>
 <li class="current">① 補足編（このページ）</li>
 <li><a href="article_pq_editor_ui.html">② 基本編</a> &horbar; 取得&rarr;変換&rarr;読込の3ステップ</li>
@@ -62,18 +76,18 @@
 <li><a href="../advanced/article_pq_m_language.html">④ M言語入門</a> &horbar; GUIの限界を超えるカスタム処理</li>
 </ul></div>
 <section class="goal-section">
-<h2><span class="icon">💡</span> この記事の位置づけ</h2>
+<h2 id="sec-1"><span class="icon">💡</span> この記事の位置づけ</h2>
 <p>本編では日常業務で必要な核心部分を解説しました。
         この補足編では、読み込み先の選択肢（接続のみ/データモデル）、セルの値でクエリを動的制御するパラメータクエリ、
         SharePoint・Googleスプレッドシート連携、そしてパワークエリがなぜ知られていないのかの構造的理由まで、一歩踏み込んだ内容を扱います。</p>
 </section>
 <!-- ===== 読み込み先 ===== -->
 <section class="method-section">
-<h3>読み込み先の4つの選択肢</h3>
+<h2 id="sec-2">読み込み先の4つの選択肢</h2>
 <p>「閉じて読み込む」の横にある▼から「閉じて次に読み込む&hellip;」を選ぶと、読み込み先を選択できます。</p>
 <div style="overflow-x:auto;">
-<table class="pq-load-table">
-<thead><tr><th>読み込み先</th><th>シートに展開</th><th>ファイルサイズ</th><th>104万行超</th><th>主な用途</th></tr></thead>
+<table class="pq-load-table"><caption class="sr-only">読み込み先の4つの選択肢</caption>
+<thead><tr><th scope="col">読み込み先</th><th scope="col">シートに展開</th><th scope="col">ファイルサイズ</th><th scope="col">104万行超</th><th scope="col">主な用途</th></tr></thead>
 <tbody>
 <tr><td class="load-name">テーブル（既定）</td><td>される</td><td>増える</td><td>不可</td><td class="text-left">加工結果をシート上で直接使いたい場合（最も一般的）</td></tr>
 <tr><td class="load-name">ピボットテーブル</td><td>ピボットのみ</td><td>やや増</td><td>DM併用で可</td><td class="text-left">集計結果だけ見たい場合</td></tr>
@@ -87,10 +101,10 @@
 </section>
 <!-- ===== データモデル ===== -->
 <section class="method-section">
-<h3>データモデル &horbar; Excelの中に隠れたもう1つのデータベース</h3>
+<h2 id="sec-3">データモデル &horbar; Excelの中に隠れたもう1つのデータベース</h2>
 <p>「このデータをデータモデルに追加する」にチェックを入れると、データがExcel内部の<strong>列指向圧縮データベース</strong>に格納されます。
         これが<strong>Power Pivot（パワーピボット）</strong>の世界への入口です。</p>
-<h4>データモデルのメリット</h4>
+<h3>データモデルのメリット</h3>
 <p><strong>104万行の壁を超えられる。</strong>
         データモデルはワークシートの行数制限に縛られず、PCメモリ次第で数百万行以上を保持可能です（理論上約20億行）。
         「接続のみ」＋「データモデルに追加」で読み込み、「挿入」&rarr;「ピボットテーブル」&rarr;「データモデルから」で集計できます。</p>
@@ -100,7 +114,7 @@
         前年比・累計などの高度な時系列分析がExcel上で可能になります。Power BIに移行する際もDAXの知識がそのまま活きます。</p>
 <p><strong>ファイルサイズが小さくなる。</strong>
         列指向圧縮により、シート展開より格段に小さくなります。45MBが3MBになった事例もあります。</p>
-<h4>データモデルの注意点</h4>
+<h3>データモデルの注意点</h3>
 <p>データモデル内のデータは読み取り専用で直接編集できません。変更はパワークエリ側で行います。
         通常のExcel関数（VLOOKUP、SUMIFS等）では直接参照できず、DAX関数やCUBE関数が必要です。
         データモデル・リレーション・DAXはパワークエリとは別の学習領域なので段階的に進むのがおすすめです。</p>
@@ -110,7 +124,7 @@
 </section>
 <!-- ===== パラメータクエリ ===== -->
 <section class="method-section">
-<h3>セルの値でクエリを動的に変える「パラメータクエリ」</h3>
+<h2 id="sec-4">セルの値でクエリを動的に変える「パラメータクエリ」</h2>
 <p><strong>「条件を変えるたびにエディターを開かなきゃいけないんでしょ？」</strong>&horbar;&horbar;これは明確な誤解です。
         パラメータクエリを使えば、シート上のセルに入力した値をフィルター条件・ファイルパス・検索値として渡し、
         エディターを開かずに「更新」だけで結果を切り替えられます。</p>
@@ -125,7 +139,7 @@
 <span class="pq-param-arrow">&rarr;</span>
 <div class="pq-param-step" style="background:#e8f5e9;border-color:#43a047;"><span class="color-2e7d32">⑤ セル変更＆更新</span><span class="ps-desc">「大阪」に変えて更新<br>&rarr; 結果が切り替わる</span></div>
 </div>
-<h4>仕組みの核心：Excel.CurrentWorkbook()</h4>
+<h3>仕組みの核心：Excel.CurrentWorkbook()</h3>
 <p>M言語の <code>Excel.CurrentWorkbook()</code> 関数で、現在のブック内のテーブル値をパワークエリ側で読み取ります。
         ドリルダウンで変数化し、メインクエリのフィルター条件に埋め込むだけです。</p>
 <div class="m-code-block">
@@ -150,11 +164,11 @@
 </section>
 <!-- ===== クラウド連携（補足的に） ===== -->
 <section class="method-section">
-<h3>補足：クラウド連携 &horbar; SharePoint・Googleスプレッドシートとの接続</h3>
+<h2 id="sec-5">補足：クラウド連携 &horbar; SharePoint・Googleスプレッドシートとの接続</h2>
 <p>このサイトは制限環境でのExcel活用がテーマですが、職場環境によってはクラウド連携が強力な武器になるため、補足として紹介します。</p>
 <div style="overflow-x:auto;">
-<table class="pq-ds-table">
-<thead><tr><th>カテゴリ</th><th>データソース</th><th>活用例</th></tr></thead>
+<table class="pq-ds-table"><caption class="sr-only">補足：クラウド連携 ― SharePoint・Googleスプレッドシートとの接続</caption>
+<thead><tr><th scope="col">カテゴリ</th><th scope="col">データソース</th><th scope="col">活用例</th></tr></thead>
 <tbody>
 <tr><td class="ds-cat">ファイル</td><td>Excel / CSV / PDF / JSON / XML</td><td>日常業務の取り込み全般</td></tr>
 <tr><td class="ds-cat">フォルダ</td><td>ローカル / ネットワーク共有</td><td>月別ファイルの一括結合</td></tr>
@@ -165,11 +179,11 @@
 </tbody>
 </table>
 </div>
-<h4>SharePoint連携</h4>
+<h3>SharePoint連携</h3>
 <p>Microsoft 365環境であれば、「SharePoint Onlineリストから」でSharePointリストのデータを直接取込、
         「SharePointフォルダーから」でドキュメントライブラリ内のファイルをフォルダ一括取得と同じ要領で結合できます。
         チームメンバーがSharePointにファイルを置くだけで、集約側Excelは「更新」1つで最新データを反映できます。</p>
-<h4>Googleスプレッドシート連携</h4>
+<h3>Googleスプレッドシート連携</h3>
 <p>Googleスプレッドシートの「ウェブに公開」機能でCSV形式のURLを発行し、パワークエリの「Webから」で接続すれば、
         Google Workspace環境のデータもExcelに直接取り込めます。</p>
 <div class="pq-note">
@@ -180,14 +194,14 @@
 </section>
 <!-- ===== 知られていない理由 ===== -->
 <section class="method-section">
-<h3>なぜパワークエリは「存在すら知られていない」のか</h3>
-<h4>資料が圧倒的に少ない</h4>
+<h2 id="sec-6">なぜパワークエリは「存在すら知られていない」のか</h2>
+<h3>資料が圧倒的に少ない</h3>
 <p>Amazonで「Excel VBA」は数百冊ヒットしますが「パワークエリ」の専門書は約10冊前後。
         VBAは1994年から30年以上の歴史がある一方、パワークエリの本格普及は2020年代からで、情報蓄積期間がVBAの10分の1しかありません。
         認知率・利用率と書籍出版の関係を裏付ける統計は、この記事では確認できていません。
         GUI操作は大量スクリーンショットが必要で書籍と相性が悪く、結果としてYouTubeに情報が集中し書籍は増えにくい構造です。
         M言語はMicrosoft独自の関数型言語のため既存の解説者が参入しにくく、日本語資料は特に希少です。</p>
-<h4>構造的に発見されない</h4>
+<h3>構造的に発見されない</h3>
 <p><strong>「データ」タブを開く人がそもそもいない。</strong>
         ほとんどのユーザーが使うのは「ホーム」「挿入」「数式」。存在を知らなければ検索もしません。</p>
 <p><strong>名前が何者か想像できない。</strong>
@@ -212,7 +226,7 @@
 </section>
 <!-- ===== 学び方 ===== -->
 <section class="tips-section">
-<h3><span class="icon">📝</span> 資料が少ない中でどう学ぶのがベストか</h3>
+<h2 id="sec-7"><span class="icon">📝</span> 資料が少ない中でどう学ぶのがベストか</h2>
 <p>正直に書くと、このサイトの筆者自身もパワークエリの学習には苦労しました。
         GUI操作の入門レベルまでは比較的スムーズに進みましたが、パラメータクエリやM言語の領域に踏み込んだ途端、参照できる日本語資料が激減しました。
         「Excel.CurrentWorkbook()でセルの値を取得する」「ドリルダウンで変数化する」といったパラメータクエリの仕組みは、
@@ -223,7 +237,7 @@
 <p>それでも学ぶ価値があると断言できるのは、一度仕組みを理解してしまえば、
         毎月のデータ取り込み作業が「更新」1クリックに変わり、その時間短縮効果が永続するからです。
         以下は、苦労した経験を踏まえたおすすめの学習ルートです。</p>
-<h4>書籍 &horbar; 少数だが良書あり</h4>
+<h3>書籍 &horbar; 少数だが良書あり</h3>
 <p>「できるYouTuber式 Excel パワークエリ 現場の教科書」「Excelパワークエリ データ収集・整形を自由自在にする本」「データ収集・整形の自動化がしっかりわかる Excel パワークエリの教科書」が定番です。
         GUI操作の入門〜初級レベルは書籍でカバーできますが、パラメータクエリやM言語の踏み込んだ解説は書籍だけでは不足する場面が出てきます。</p>
 <aside class="product-card">
@@ -234,16 +248,16 @@
 </div>
 <div class="product-card-ad">
   <p class="product-card-store">リンク先はAmazon.co.jp</p>
-  <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4798167088" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/41AZ9-s9bjL._SL160_.jpg" alt="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Excelパワークエリ データ収集・整形を自由自在にする本</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+  <a href="//af.moshimo.com/af/c/click?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4798167088" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://images-fe.ssl-images-amazon.com/images/I/41AZ9-s9bjL._SL160_.jpg" alt="" loading="lazy" decoding="async" width="160" height="160" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;"><br>Excelパワークエリ データ収集・整形を自由自在にする本</a><img src="//i.moshimo.com/af/i/impression?a_id=5531287&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
 </div>
 </aside>
-<h4>YouTube &horbar; GUI操作との相性が抜群</h4>
+<h3>YouTube &horbar; GUI操作との相性が抜群</h3>
 <p>マウス操作の手順を見せる形式はYouTubeとの相性が非常に良く、日本語の解説チャンネルも充実してきています。
         入門〜初級段階ではYouTubeが最も効率的な学習手段です。</p>
-<h4>Microsoft Learn（公式ドキュメント） &horbar; M言語の最終防衛ライン</h4>
+<h3>Microsoft Learn（公式ドキュメント） &horbar; M言語の最終防衛ライン</h3>
 <p>M言語リファレンスとして最も網羅的な情報源です。GUIだけでは解決できない問題に当たったときに参照すると効果的ですが、
         説明が簡潔すぎて初学者には厳しい部分もあります。英語版のほうが情報量が多いため、可能であれば英語版も併用することをおすすめします。</p>
-<h4>実務で使いながら覚える &horbar; これが最速</h4>
+<h3>実務で使いながら覚える &horbar; これが最速</h3>
 <p>今やっている「CSV取り込み」「ファイル結合」をパワークエリでやり直してみるだけで威力を実感できます。
         実務の課題を起点にすると、必要なM言語の構文もピンポイントで調べる動機が生まれるため、抽象的な文法学習より定着が早いです。</p>
 <div class="pq-note-warn">
@@ -254,7 +268,7 @@
 </section>
 <!-- シリーズナビ（下部） -->
 <div class="series-nav" style="margin-top:40px;">
-<h4>📚 パワークエリシリーズ &horbar; 次のステップへ</h4>
+<h2>📚 パワークエリシリーズ &horbar; 次のステップへ</h2>
 <ul>
 <li><a href="article_powerquery_intro.html">① パワークエリとは（本編）</a></li>
 <li class="current">① 補足編（このページ）</li>
@@ -284,19 +298,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

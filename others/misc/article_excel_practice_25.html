@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel実務の練習問題25選｜入力・検索・集計から宛名印刷まで｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="月末の18時が集計から漏れる、列を挿入すると単価がずれる。よくある失敗を小さな例で試し、結果を確かめながら自分の仕事に近い手順へ進めます。">
+<meta name="difficulty" content="3">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_excel_practice_25.html">
+<meta property="og:title" content="Excel実務の練習問題25選｜入力・検索・集計から宛名印刷まで">
+<meta property="og:description" content="月末の18時が集計から漏れる、列を挿入すると単価がずれる。よくある失敗を小さな例で試し、結果を確かめながら自分の仕事に近い手順へ進めます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_excel_practice_25.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp">
+<meta property="og:image:alt" content="Excelの現場実務ラボ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../../powerquery/csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Excel実務の練習問題25選｜入力・検索・集計から宛名印刷まで",
+  "description": "月末の18時が集計から漏れる、列を挿入すると単価がずれる。よくある失敗を小さな例で試し、結果を確かめながら自分の仕事に近い手順へ進めます。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_excel_practice_25.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "現場実務",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Excel実務の練習問題25選",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/misc/article_excel_practice_25.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">現場実務</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a> &gt; <a href="../">現場実務</a> &gt; 練習問題25選</nav>
+<article class="article-body pq-practice"><header class="article-header"><div class="article-meta"><span class="pq-kicker">実務演習　5テーマ</span><span class="article-date">更新日: 2026-12-26</span></div><h1 class="article-title">Excel実務の練習問題25選｜入力・検索・集計から宛名印刷まで</h1><p class="article-summary" data-seo-lead="true">手元にある表のコピーで、<strong>空欄を1つ作る、列を1本挿入する、翌月を1件加える</strong>。少し条件を変えて、いつもの操作がどこまで通用するか試しましょう。</p></header>
+<nav aria-label="練習するテーマの目次" class="pq-cases"><a href="#input"><strong>入力の準備とデータの点検</strong><span>6問を見る →</span></a><a href="#lookup"><strong>単価の照合から複数行の抽出へ</strong><span>5問を見る →</span></a><a href="#shape"><strong>表を整えて検索条件を切り替える</strong><span>5問を見る →</span></a><a href="#printing"><strong>住所の照合から用紙への印刷へ</strong><span>6問を見る →</span></a><a href="#speed"><strong>行数が増えてから重くなった場合</strong><span>3問を見る →</span></a></nav><aside class="pq-check"><strong>お使いのExcelに合わせて選べます</strong><p>Excel 2016・2019で複数行を返すなら第9問、Excel 2021以降なら第10問も試せます。第11〜13問はMicrosoft 365またはExcel 2024で新しい関数を使う例です。</p></aside><section class="method-section"><h2 id="input">入力の準備とデータの点検</h2>
+<section class="exercise"><h3>01　数式を残して入力欄だけ消す</h3><p>請求書を複製し、飛び飛びの数量・単価セルだけをCtrlで選んで「入力欄」と名付けます。名前ボックスから呼び出してDelete。金額の式が残り、次の数量で計算し直せたら成功です。</p><p><a href="../../others/ui/article_select_input_range.html" aria-label="解説を読む　数式を残して入力欄だけ消す">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>02　次の入力行へジャンプ</h3><p>A2〜A6のうちA4だけを空けてみます。件数から位置を決めると、既に埋まったセルに着くことがあります。最終入力の位置を調べ、リンク先がA7になることを確認します。</p><p><a href="../../others/ui/article_hyperlink_jump_last_row.html" aria-label="解説を読む　次の入力行へジャンプ">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>03　8桁の数字を日付に変換</h3><p>20240229と20230229を並べてDATEで組み立てます。存在しない2月29日は3月に繰り越されます。元の8桁と変換後の年月日を突き合わせ、後者だけを確認対象にします。</p><p><a href="../../functions/old/article_yyyymmdd_date_serial.html" aria-label="解説を読む　8桁の数字を日付に変換">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>04　条件に合う行だけ連番</h3><p>対象・対象外・対象の3行に、1・空欄・2と表示します。先頭から現在行までの件数を数え、対象外の行では番号を隠します。並べ替えると変わるので、固定の管理番号とは使い分けます。</p><p><a href="../../functions/old/article_countifs_serial_number.html" aria-label="解説を読む　条件に合う行だけ連番">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>05　表示した行だけ合計</h3><p>絞り込みを解除して、金額の入った行を1つ手で隠します。SUBTOTALの第1引数を9から109に変えて合計を比べます。109では手動で隠した行も外れます。</p><p><a href="../../functions/old/article_subtotal.html" aria-label="解説を読む　表示した行だけ合計">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>06　月末の集計漏れを防ぐ</h3><p>4月分の合計が3,000円の表に、4月30日18時の3,000円を追加します。合計が変わらなければ、上限を「4月30日以下」から「5月1日未満」へ。4月が6,000円になり、5月1日0時の売上は翌月に残ります。</p><p><a href="../../functions/old/article_edate_eomonth_sumifs_monthly.html" aria-label="解説を読む　月末の集計漏れを防ぐ">解説を読む →</a>　<small>Excel 2016以降</small></p></section></section>
+<section class="method-section"><h2 id="lookup">単価の照合から複数行の抽出へ</h2>
+<section class="exercise"><h3>07　列を挿入してもずれない検索</h3><p>検索表の単価の左に1列挿入します。列番号を固定したVLOOKUPが何を返すか、見出しで位置を探す方法や戻り列を直接指定するXLOOKUPと比較します。</p><p><a href="../../functions/latest/article_xlookup_vs.html" aria-label="解説を読む　列を挿入してもずれない検索">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>08　2条件で単価を検索</h3><p>同じ商品名のSとLを用意し、商品とサイズの両方で検索します。Lをもう1件足したら、COUNTIFSで2件だと分かるか確認します。最初の1件が返るだけでは、重複に気づけません。</p><p><a href="../../functions/latest/article_xlookup_multi.html" aria-label="解説を読む　2条件で単価を検索">解説を読む →</a>　<small>Excel 2021以降</small></p></section>
+<section class="exercise"><h3>09　部署を選んで複数行抽出</h3><p>部署を選ぶ入力規則を作り、該当行の位置を作業列に残します。SMALLで小さい順に位置を拾い、INDEXで社員名を返せば、Excel 2016でも複数の人を一覧にできます。</p><p><a href="../../functions/old/article_small_row_index_extract.html" aria-label="解説を読む　部署を選んで複数行抽出">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>10　対象者を重複なしで一覧化</h3><p>同じ人が2回出る名簿から対象者をFILTERで抽出し、UNIQUEで重複を除き、SORTで並べます。対象者がいない部署も試します。同姓同名を区別するなら氏名に加えてIDを残します。</p><p><a href="../../functions/latest/article_unique_filter_sort.html" aria-label="解説を読む　対象者を重複なしで一覧化">解説を読む →</a>　<small>Excel 2021以降</small></p></section>
+<section class="exercise"><h3>11　検索結果の列と順番を選ぶ</h3><p>一覧にある列を「2、1、3」の順で返します。CHOOSECOLSで並び替えた後、元表の途中に1列入れて試しましょう。見出しから列位置を求めると挿入にも対応できます。</p><p><a href="../../functions/latest/article_choosecols.html" aria-label="解説を読む　検索結果の列と順番を選ぶ">解説を読む →</a>　<small>Excel 2024以降</small></p></section></section>
+<section class="method-section"><h2 id="shape">表を整えて検索条件を切り替える</h2>
+<section class="exercise"><h3>12　区切り文字から表に分割</h3><p>1つのセルに「A,10;B,20」と入れ、TEXTSPLITでコンマを列、セミコロンを行の区切りにします。2行2列の出力先を空け、右下に20が出るかを確認します。</p><p><a href="../../functions/latest/article_textsplit.html" aria-label="解説を読む　区切り文字から表に分割">解説を読む →</a>　<small>Excel 2024以降</small></p></section>
+<section class="exercise"><h3>13　3行ずつの明細を1行に整形</h3><p>1人3行×3列なら9マスが1組です。途中を1マス空欄にし、TOROWで空欄も残してからWRAPROWSで9個ずつ折り返します。2人目の先頭がずれないことが確認点です。</p><p><a href="../../functions/latest/article_torow_wraprows_choosecols.html" aria-label="解説を読む　3行ずつの明細を1行に整形">解説を読む →</a>　<small>Excel 2024以降</small></p></section>
+<section class="exercise"><h3>14　COBOL帳票を一覧に変換</h3><p>固定長の帳票で商品コードの開始位置と長さを確認。全角を含む行と半角だけの行で同じ項目が取れるかを比べます。バイト位置で扱うときは元ファイルの文字コードにも注意します。</p><p><a href="../../cobol/formula/01_article_cobol_basic.html" aria-label="解説を読む　COBOL帳票を一覧に変換">解説を読む →</a></p></section>
+<section class="exercise"><h3>15　住所をセルで検索</h3><p>「名古屋」を入力して結果を更新し、次にB3を「愛知県名古屋市」に変えます。Enterと右クリックの［更新］の違いを見て、手で修正した結果が更新後どうなるかも試します。</p><p><a href="../../powerquery/advanced/article_pq_address_search.html" aria-label="解説を読む　住所をセルで検索">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>16　閉じた別ブックから抽出</h3><p>住所一覧を保存して閉じ、別ブックの検索欄から札幌市中央区を探します。先頭ゼロのある郵便番号を確認し、元のファイルを移した場合は［ソース］の参照先を変更します。</p><p><a href="../../powerquery/advanced/article_pq_external_address.html" aria-label="解説を読む　閉じた別ブックから抽出">解説を読む →</a>　<small>Excel 2016以降</small></p></section></section>
+<section class="method-section"><h2 id="printing">住所の照合から用紙への印刷へ</h2>
+<section class="exercise"><h3>17　住所から郵便番号を逆引き</h3><p>住所の「大字」を消す前に「大字植大字大前田」のように同じ文字が複数回現れる例で試します。候補が複数なら町域や通り名も確認し、事業所の個別番号と区別します。</p><p><a href="../../functions/old/article_zip_reverse.html" aria-label="解説を読む　住所から郵便番号を逆引き">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>18　リンク図で封筒印刷</h3><p>住所の候補表をリンク図として印刷枠の外に表示し、選んだ番号の宛名だけを左の封筒に出します。プレビューに候補表まで出ていないか確認します。</p><p><a href="../../others/misc/article_linked_picture_filter_serial_label.html" aria-label="解説を読む　リンク図で封筒印刷">解説を読む →</a>　<small>Microsoft 365</small></p></section>
+<section class="exercise"><h3>19　印刷範囲を最終行まで自動化</h3><p>一覧の末尾に1行追加し、途中を1行空白にします。プレビューの最終行が正しいか確認。印刷範囲を設定し直したときは、名前の管理でPrint_Areaが固定範囲に戻っていないか見ます。</p><p><a href="../../others/print/article_print_area.html#sec-2" aria-label="解説を読む　印刷範囲を最終行まで自動化">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>20　送り状を10件ずつ印刷</h3><p>12件の名簿なら最初の10件を出し、開始番号を11に変えて残り2件を確認します。各回の印刷操作は手動です。2回目に前の宛名が残らないかを先に見ます。</p><p><a href="../../others/print/article_print_area.html#sec-shipping" aria-label="解説を読む　送り状を10件ずつ印刷">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>21　ラベルを空き位置から印刷</h3><p>10面の用紙で開始面を9にすると、最初に使えるのは9面・10面の2か所です。開始番号を4にした場合は4番・5番がそこに出て、1〜8面は空白になります。</p><p><a href="../../others/print/article_label_scrap.html#p5" aria-label="解説を読む　ラベルを空き位置から印刷">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>22　ラベルを次の用紙へつなぐ</h3><p>前の例で使った2件を開始番号4に足すと、次の用紙は6番からです。最初は普通紙で試し、使いかけのラベル用紙はプリンターと用紙の双方で再給紙できると確認した場合だけ使います。</p><p><a href="../../others/print/article_label_scrap.html#p10" aria-label="解説を読む　ラベルを次の用紙へつなぐ">解説を読む →</a>　<small>Excel 2016以降</small></p></section></section>
+<section class="method-section"><h2 id="speed">行数が増えてから重くなった場合</h2>
+<section class="exercise"><h3>23　複数行抽出の速度比較</h3><p>抽出元の大きさと返す件数を固定し、SMALLで探す方法と、直前の行の連番を引き継いで位置を探す方法を比較。先に結果が同じことを確かめ、再計算にかかった時間を比べます。</p><p><a href="../../functions/old/article_countif_extract.html" aria-label="解説を読む　複数行抽出の速度比較">解説を読む →</a>　<small>Excel 2016以降</small></p></section>
+<section class="exercise"><h3>24　横に10列返すときの速度</h3><p>10列それぞれで同じIDを検索する方法と、先に求めた行位置を再利用する方法を試します。表の大きさ、計算方法、スレッド設定をそろえ、出力10列が一致するか確認します。</p><p><a href="../../thinking/article_spill_design_shift.html" aria-label="解説を読む　横に10列返すときの速度">解説を読む →</a>　<small>Excel 2021以降</small></p></section>
+<section class="exercise"><h3>25　ファイル容量とメモリの違い</h3><p>保存後のファイル容量と、開いて計算する際のメモリ使用量を別に記録します。参照するマスターを2列と200列で比べ、ファイルを開くときと再計算するときのどちらで待つかを見ます。</p><p><a href="../../others/speed/article_memory_swap.html" aria-label="解説を読む　ファイル容量とメモリの違い">解説を読む →</a>　<small>Excel 2016以降</small></p></section></section>
+<p><a href="../../powerquery/advanced/article_pq_csv_basic.html">次に進む　月別データをまとめるPower Query実習</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

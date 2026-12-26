@@ -33,8 +33,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/04_article_cobol_irregular.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -47,20 +47,12 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2026-03-18",
-    "dateModified":"2026-12-17"
+    "dateModified":"2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/04_article_cobol_irregular.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "COBOL帳票処理", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},
-      {"@type": "ListItem", "position": 3, "name": "行数バラバラの正規化展開"}
-    ]
-  }
-  </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"COBOLデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/"},{"@type":"ListItem","position":3,"name":"不規則明細・完結編","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/formula/04_article_cobol_irregular.html"}]}</script>
 
 <!-- ページ専用のテーブル微調整 CSS（03と共通方針） -->
 <style>
@@ -233,7 +225,8 @@
   .demo-table { font-size: 0.76rem; }
 }
 </style>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp" property="og:image">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -255,18 +248,18 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/" aria-current="true">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-  <div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../cobol/">COBOLデータ整形</a><span>&gt;</span>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../cobol/">COBOLデータ整形</a><span aria-hidden="true">&gt;</span>
 <strong>不規則明細・完結編</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-maniac" style="background-color:#455a64;color:#fff;">難易度：&starf;&starf;&starf;&starf;&star;（実践応用）</span>
 <span class="badge badge-all">Excel 2016以降対応あり</span>
 <span class="badge badge-maniac">COBOL/マニアック</span>
-<span class="article-date">更新日: 2026-12-17</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">【不規則明細・完結編】行数がバラバラなデータの「正規化展開」</h1>
 <p class="article-summary" data-seo-lead="true">1件あたりの明細行数がそろっていない帳票を、行の種類を判定しながら親情報と結び付け、正規化した表へ展開するシリーズ完結編です。</p>
@@ -283,7 +276,7 @@
 </aside>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-intro">伝票ごとに明細行数が違う帳票の攻略</a></li>
 <li><a href="#sec-data">今回の帳票データ</a></li>
@@ -370,26 +363,26 @@
 <p>行の先頭が「■」（ヘッダー行）であればそのデータを取り込み、そうでなければ直上セルの値を引き継ぎます。</p>
 <div class="xdemo-wrap">
 <span class="xdemo-step-label">貼付シート（A列＝フラグ、B列＝元データ、C列＝フィルダウン）</span>
-<table class="xdemo-table">
-<tr><td class="xd-col"></td><td class="xd-col">A（フラグ）</td><td class="xd-col">B（元データ）</td><td class="xd-col">C（フィルダウン）</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">フラグ</td><td class="xd-head">元データ</td><td class="xd-head">親情報</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-result"></td><td class="xd-data">■伝票 9001 ㈱第一商事</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-hit">4</td><td class="xd-data">  A 101 消しゴム        500</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-hit">5</td><td class="xd-data">  A 102 えんぴつ        300</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-hit">6</td><td class="xd-data">  A 103 ノート          800</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">8</td><td class="xd-result"></td><td class="xd-data">■伝票 9002 ㈱第二物産</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">9</td><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">10</td><td class="xd-hit">10</td><td class="xd-data">  A 201 ボールペン      120</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">11</td><td class="xd-hit">11</td><td class="xd-data">  A 202 クリップ         60</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">12</td><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">13</td><td class="xd-result"></td><td class="xd-data">■伝票 9003 ㈱第三工業</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">14</td><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">15</td><td class="xd-hit">15</td><td class="xd-data">  A 301 定規            150</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">16</td><td class="xd-hit">16</td><td class="xd-data">  A 302 ハサミ          400</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">17</td><td class="xd-hit">17</td><td class="xd-data">  A 303 テープ           90</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">18</td><td class="xd-hit">18</td><td class="xd-data">  A 304 のり            110</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<table class="xdemo-table"><caption class="sr-only">貼付シート（A列＝フラグ、B列＝元データ、C列＝フィルダウン）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A（フラグ）</th><th scope="col" class="xd-col">B（元データ）</th><th scope="col" class="xd-col">C（フィルダウン）</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">フラグ</th><th scope="col" class="xd-head">元データ</th><th scope="col" class="xd-head">親情報</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-result"></td><td class="xd-data">■伝票 9001 ㈱第一商事</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-hit">4</td><td class="xd-data">  A 101 消しゴム        500</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-hit">5</td><td class="xd-data">  A 102 えんぴつ        300</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-hit">6</td><td class="xd-data">  A 103 ノート          800</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">8</th><td class="xd-result"></td><td class="xd-data">■伝票 9002 ㈱第二物産</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">9</th><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">10</th><td class="xd-hit">10</td><td class="xd-data">  A 201 ボールペン      120</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">11</th><td class="xd-hit">11</td><td class="xd-data">  A 202 クリップ         60</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">12</th><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">13</th><td class="xd-result"></td><td class="xd-data">■伝票 9003 ㈱第三工業</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">14</th><td class="xd-result"></td><td class="xd-data">-------------------------------</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">15</th><td class="xd-hit">15</td><td class="xd-data">  A 301 定規            150</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">16</th><td class="xd-hit">16</td><td class="xd-data">  A 302 ハサミ          400</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">17</th><td class="xd-hit">17</td><td class="xd-data">  A 303 テープ           90</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">18</th><td class="xd-hit">18</td><td class="xd-data">  A 304 のり            110</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
 </table>
 </div>
 <div class="xdemo-note-good">
@@ -415,23 +408,23 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IFERROR(INDEX(貼付シート!C:C, SMALL(IF(貼付シート!A$2:A$50000&lt;&gt;"", ROW(貼付シート!A$2:A$50000)), ROW()-1)), "")</span>
 </div>
-<div class="code-readonly" data-lang="補足">
+<div class="code-readonly" data-lang="補足" data-no-copy>
 <span class="code-line">※ 全バージョン版は Ctrl+Shift+Enter で配列確定。</span>
 </div>
 <div class="xdemo-wrap">
 <span class="xdemo-step-label">抽出シート（明細行のみ）</span>
-<table class="xdemo-table">
-<tr><td class="xd-col"></td><td class="xd-col">A（元データ）</td><td class="xd-col">B（親情報）</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">元データ</td><td class="xd-head">親情報</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">  A 101 消しゴム        500</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-data">  A 102 えんぴつ        300</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-data">  A 103 ノート          800</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-data">  A 201 ボールペン      120</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-data">  A 202 クリップ         60</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-data">  A 301 定規            150</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">8</td><td class="xd-data">  A 302 ハサミ          400</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">9</td><td class="xd-data">  A 303 テープ           90</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
-<tr><td class="xd-row">10</td><td class="xd-data">  A 304 のり            110</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<table class="xdemo-table"><caption class="sr-only">抽出シート（明細行のみ）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A（元データ）</th><th scope="col" class="xd-col">B（親情報）</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">元データ</th><th scope="col" class="xd-head">親情報</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">  A 101 消しゴム        500</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-data">  A 102 えんぴつ        300</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-data">  A 103 ノート          800</td><td class="xd-result">■伝票 9001 ㈱第一商事</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-data">  A 201 ボールペン      120</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-data">  A 202 クリップ         60</td><td class="xd-result">■伝票 9002 ㈱第二物産</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-data">  A 301 定規            150</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">8</th><td class="xd-data">  A 302 ハサミ          400</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">9</th><td class="xd-data">  A 303 テープ           90</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
+<tr><th scope="row" class="xd-row">10</th><td class="xd-data">  A 304 のり            110</td><td class="xd-result">■伝票 9003 ㈱第三工業</td></tr>
 </table>
 </div>
 <p>第一商事は3件、第二物産は2件、第三工業は4件 &horbar; 件数がバラバラでも、明細行だけが正しく親情報と一緒に抽出されています。</p>
@@ -457,14 +450,14 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TRIM(MIDB(A2, 25, 8))*1</span>
 </div>
-<div class="code-readonly" data-lang="補足">
+<div class="code-readonly" data-lang="補足" data-no-copy>
 <span class="code-line">※ バイト位置は帳票仕様に合わせて調整してください。複合関数編と同一の位置指定です。</span>
 </div>
 </div>
 <!-- 最終結果 -->
 <h3 style="margin-top:25px;">最終的な正規化テーブル</h3>
-<table class="format-table">
-<tr><th>取引先</th><th>商品コード</th><th>商品名</th><th>金額</th></tr>
+<table class="format-table"><caption class="sr-only">最終的な正規化テーブル</caption>
+<tr><th scope="col">取引先</th><th scope="col">商品コード</th><th scope="col">商品名</th><th scope="col">金額</th></tr>
 <tr><td>㈱第一商事</td><td class="text-center">101</td><td>消しゴム</td><td class="text-right">500</td></tr>
 <tr><td>㈱第一商事</td><td class="text-center">102</td><td>えんぴつ</td><td class="text-right">300</td></tr>
 <tr><td>㈱第一商事</td><td class="text-center">103</td><td>ノート</td><td class="text-right">800</td></tr>
@@ -567,19 +560,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ(Google Forms)</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel × No VBA Lab — 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

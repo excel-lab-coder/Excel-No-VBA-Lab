@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryで横長の給与CSVを1人1行に並べ直す｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="社員が右に並ぶ給与CSVをPower Queryで1人1行に変換します。先頭5行の削除、行と列の入れ替え、見出しの設定、総支給額の追加を各月に適用し、12人×12か月の144行を確認します。">
+<meta name="difficulty" content="4">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_transpose.html">
+<meta property="og:title" content="Power Queryで横長の給与CSVを1人1行に並べ直す">
+<meta property="og:description" content="社員が右に並ぶ給与CSVをPower Queryで1人1行に変換します。先頭5行の削除、行と列の入れ替え、見出しの設定、総支給額の追加を各月に適用し、12人×12か月の144行を確認します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_transpose.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/wide-transpose.webp">
+<meta property="og:image:alt" content="Power Queryで給与表の行と列を入れ替える操作">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryで横長の給与CSVを1人1行に並べ直す",
+  "description": "社員が右に並ぶ給与CSVをPower Queryで1人1行に変換します。先頭5行の削除、行と列の入れ替え、見出しの設定、総支給額の追加を各月に適用し、12人×12か月の144行を確認します。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/wide-transpose.webp"
+  ],
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_transpose.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "横長の給与表を1人1行にする",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_transpose.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>横長の給与表を1人1行にする</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header">
+  <div class="article-meta">
+    <span class="pq-kicker">月別データの実習　4 / 8</span>
+    <span class="article-date">更新日: 2026-12-26</span>
+  </div>
+  <h1 class="article-title"><span>Power Queryで横長の給与CSVを</span><span>1人1行に並べ直す</span></h1>
+  <p class="article-summary" data-seo-lead="true">行と列を入れ替えると、<strong>青木さんのB列</strong>が明細の1行目になります。</p>
+</header>
+<figure class="pq-preview">
+  <div class="table-wrapper pq-source">
+    <table>
+      <caption><span>整形前</span>社員が横に並ぶ給与表</caption>
+      <thead><tr><th scope="col">行</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">6</th><td>社員コード</td><td class="pq-focus">E0001</td><td>E0002</td><td>E0003</td></tr>
+        <tr><th scope="row">7</th><td>氏名</td><td class="pq-focus">青木 葵</td><td>社員02</td><td>社員03</td></tr>
+        <tr><th scope="row">12</th><td>基本給</td><td class="pq-focus">280,000</td><td class="pq-number">320,000</td><td class="pq-number">245,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <svg class="pq-arrow" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h23m-9-9 9 9-9 9"/></svg>
+  <div class="table-wrapper pq-result">
+    <table>
+      <caption><span>整形後</span>社員1人につき1行</caption>
+      <thead><tr><th scope="col">社員コード</th><th scope="col">氏名</th><th scope="col">基本給</th></tr></thead>
+      <tbody>
+        <tr class="pq-focus"><td>E0001</td><td>青木 葵</td><td class="pq-number">280,000</td></tr>
+        <tr><td>E0002</td><td>社員02</td><td class="pq-number">320,000</td></tr>
+        <tr><td>E0003</td><td>社員03</td><td class="pq-number">245,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>1月の給与CSVから3人分の社員コード・氏名・基本給を抜粋。金額は円単位です。</figcaption>
+</figure>
+<section class="pq-practice-kit" aria-label="練習用ファイルと照合の目安">
+  <div><span>できあがりの目安</span><strong>12人 × 12か月で144行、青木さんの1月の総支給額は304,700円</strong></div>
+  <a class="pq-download" href="../../samples/powerquery/payroll-transpose.zip" download>横長の給与CSV 12ファイルを入手 <small>ZIP ↓</small></a>
+  <p><span class="badge badge-all">Windows版 Excel 2016以降</span> ZIPを展開すると、「給与CSV」に12か月分が入っています。各月の6行目には12人分の社員コードが横に並びます。給与データはすべて架空です。</p>
+</section>
+<p>毎月の項目が変わる場合は、<a href="article_pq_payroll_staff.html">社員数も手当も変わる例</a>で「項目」を行のまま全月分つなぎ、最後に列に戻します。</p>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#layout">完成形を決める。1人の1か月分で1行</a></li>
+  <li><a href="#sample">取り込み前に、月の情報をどこに残すか決める</a></li>
+  <li><a href="#transpose">先頭5行を削除して行と列を入れ替える</a></li>
+  <li><a href="#gross">基本給と3つの手当から総支給額を作る</a></li>
+  <li><a href="#verify">12か月分を読み込み、144行を確かめる</a></li>
+  <li><a href="#next-month">翌月の人数や項目数が変わったら</a></li>
+</ol></nav>
+</details>
+
+<section class="method-section">
+  <h2 id="layout">完成形を決める。1人の1か月分で1行</h2>
+<p>1月の給与表で、青木さんのB列を上からたどってみましょう。<strong>B6に社員コード「E0001」、B7に氏名「青木 葵」、B12に基本給280,000円</strong>があります。右隣のC列には、同じ順番で次の社員のデータが並んでいます。</p>
+<p>行と列を入れ替えると、A列にあった項目名が横に並びます。その行を見出しにすると、青木さんが明細の1行目、隣の社員が2行目になります。同じ操作を12か月分に適用します。</p>
+<p>このように基本給や手当を別々の列にしたいときは<strong>［入れ替え］</strong>を使います。「項目名」と「金額」の2列にして縦に積みたい場合は、<a href="article_pq_group_pivot.html#sec-4">ピボット解除</a>が適しています。</p>
+</section>
+
+<section class="method-section">
+  <h2 id="sample">取り込み前に、月の情報をどこに残すか決める</h2>
+<p>各ファイルの上部には、帳票名・事業所・対象年月・支給日・出力条件の5行があります。今回は <code>給与_2026年01月.csv</code> のようにファイル名で月を区別できるため、結合結果の <strong>Source.Name</strong> を残します。</p><aside class="pq-check"><strong>対象年月が上の5行にしかない場合</strong><p>先に年月の位置を確認します。練習ファイルではB3に「2026年1月」などの値があります。入れ替えと見出しの設定後、同じ見本クエリに <code>ソース{2}[Column2]</code> を使うカスタム列を追加すれば、元のB3を取得できます。<a href="article_pq_csv_month_cell.html#add-month">先頭のセルを参照する手順</a>もご覧ください。</p></aside><ol class="pq-steps">
+  <li>空のExcelブックを開き、<strong>［データ］→［データの取得］→［ファイルから］→［フォルダーから］</strong>を選びます。練習用ブックはCSVのフォルダーの外に保存します。</li>
+  <li>展開した「給与CSV」を選びます。プレビューの［Name］列で1月から12月までの12ファイルを確認し、<strong>［データの変換］</strong>を押します。取り込みたいCSV以外のファイルがあれば、［Extension］と［Folder Path］で絞ります。</li>
+  <li>［Content］の列名の右にある、下向きの矢印が2本並んだ<strong>［ファイルの結合］</strong>を押します。見本にはどの月を選んでも構いません。文字コードは UTF-8（65001）、区切り記号はコンマです。6行目の左端に「社員コード」があることを確認し、［OK］を押します。</li>
+  <li>左の一覧で結合結果の「給与CSV」が選択されます。右の［適用したステップ］に、変更前の列名を使う<strong>［変更された型］</strong>が自動作成された場合は、そのステップの左の×で削除します。型は列名が決まってから設定します。</li>
+  <li>左の［ヘルパー クエリ］にある<strong>［サンプル ファイルの変換］</strong>を選びます。プレビューが1ファイル分になったことを確認します。</li>
+  <li>練習用のクエリで、［ソース］の後に見出しの昇格や型の変更が自動追加されていたら、末尾からそれらを削除します。6行目の左端に「社員コード」があれば、次に進みます。</li>
+</ol>
+</section>
+
+<section class="method-section">
+  <h2 id="transpose">先頭5行を削除して行と列を入れ替える</h2>
+<ol class="pq-steps">
+  <li>［ホーム］→［行の削除］→［上位の行の削除］を選び、行数に <strong>5</strong> を指定します。先頭が「社員コード」、2行目が「氏名」になれば準備完了です。</li>
+  <li><strong>［変換］→［入れ替え］</strong>を押します。A列に並んでいた項目名が、先頭の行に横一列で並びます。青木さんのデータは2行目に移ります。</li>
+  <li>［ホーム］→<strong>［1行目をヘッダーとして使用］</strong>を押します。社員コード、氏名、所属などが列名になります。見本の明細は12行です。</li>
+</ol><figure class="article-screenshot">
+  <a href="../../image/pq-csv/wide-transpose.webp" target="_blank" rel="noopener" aria-label="先頭5行を削除した後の表。変換タブの入れ替えボタンが囲まれている。画像を拡大する">
+    <img src="../../image/pq-csv/wide-transpose-960.webp" width="960" height="540" alt="先頭5行を削除した後の表。変換タブの入れ替えボタンが囲まれている" loading="lazy" decoding="async">
+  </a>
+  <figcaption>入れ替える前はB列が青木さんの情報です。項目名を見出しにするのは、入れ替えた後です。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure><p>最初の5行を消す操作も入れ替えも、見本のクエリで行います。先に12ファイルを縦につないでから入れ替えると、各月の帳票名まで列に混ざります。</p>
+</section>
+
+<section class="method-section">
+  <h2 id="gross">基本給と3つの手当から総支給額を作る</h2>
+<p>［基本給］［役職手当］［残業手当］［通勤手当］の列名の左に、整数を示す「123」があるかを確認します。テキストの列は整数に変更します。残業時間は小数があるので、整数に丸めないようにします。</p>
+<p>［列の追加］→［カスタム列］を開き、新しい列名を「総支給額」にします。式欄の等号の右に、次の式を入力します。</p><div class="code-block" data-label="総支給額のカスタム列" data-lang="m"><span class="code-line">[基本給] + [役職手当] + [残業手当] + [通勤手当]</span></div><figure class="article-screenshot">
+  <a href="../../image/pq-csv/wide-formula.webp" target="_blank" rel="noopener" aria-label="カスタム列の式で基本給、役職手当、残業手当、通勤手当を加算する。画像を拡大する">
+    <img src="../../image/pq-csv/wide-formula-960.webp" width="960" height="540" alt="カスタム列の式で基本給、役職手当、残業手当、通勤手当を加算する" loading="lazy" decoding="async">
+  </a>
+  <figcaption>列名の前後は半角の角括弧です。右側の列一覧から挿入すると入力間違いを減らせます。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure><p>［OK］を押したら、追加した列も整数にします。見本が1月なら、E0001の計算をここで照合できます。別の月を見ているときは、次の手順で結合してから1月の行を確認します。</p>
+<p class="pq-equation">280,000 ＋ 0 ＋ 16,200 ＋ 8,500 <strong>＝ 304,700円</strong></p>
+<p>ここで足すのは、練習用の帳票で決めた4項目です。実務では項目の範囲を元帳票に合わせ、差引支給額や集計済みの行を重ねて足さないようにしてください。</p>
+</section>
+
+<section class="method-section">
+  <h2 id="verify">12か月分を読み込み、144行を確かめる</h2>
+<ol class="pq-steps">
+  <li>左側で結合結果の「給与CSV」を開き、［Source.Name］［社員コード］［氏名］が並んでいることを確認します。月順に並んでいれば、12件目は1月のE0012、13件目は2月のE0001です。</li>
+  <li>［ホーム］→［閉じて読み込む］を選びます。見出しを除いて<strong>12人 × 12か月 ＝ 144行</strong>です。</li>
+  <li>［Source.Name］で各月が12件ずつあることを確認します。［社員コード］をE0001だけに絞った場合は12件です。</li>
+</ol><figure class="article-screenshot">
+  <a href="../../image/pq-csv/wide-loaded.webp" target="_blank" rel="noopener" aria-label="Excelのクエリと接続に144行読み込まれましたと表示された結果。画像を拡大する">
+    <img src="../../image/pq-csv/wide-loaded-960.webp" width="960" height="540" alt="Excelのクエリと接続に144行読み込まれましたと表示された結果" loading="lazy" decoding="async">
+  </a>
+  <figcaption>実演の画面は元の帳票です。配布する簡略版でも、明細行数と1月の先頭の計算値は同じです。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure><aside class="pq-check"><strong>配布用CSVの照合値</strong><p>フィルターをすべて戻したとき、簡略版の総支給額は12か月で <strong>44,357,750円</strong> です。金額だけで判断せず、各月の社員コードにも抜けがないかを確認します。</p></aside>
+</section>
+
+<section class="method-section">
+  <h2 id="next-month">翌月の人数や項目数が変わったら</h2>
+<p>同じ形式の月が増えたら、取り込み元にCSVを追加し、Excelの結果表を右クリックして［更新］を選びます。何人分が何月に追加されたかを、先にメモしておくと照合しやすくなります。</p><div class="pq-answers">
+<details><summary>新しく増えた社員が出てこない</summary><p>見本の［ソース］の数式バーで <code>Csv.Document</code> の指定を確認します。たとえば <code>Columns=13</code> で固定されていると、項目名1列と社員12人までしか読まれません。複製したクエリで列数の指定を見直し、人数が増えた月の右端の社員まで表示されるか確認します。</p></details>
+<details><summary>総支給額に null や Error が出た</summary><p>4列のうち、空欄や文字が混ざっている列を確認します。手当なしの0と未入力は区別し、元帳票で意味を確認してから補います。</p></details>
+<details><summary>先頭の明細に「社員コード」「氏名」が入った</summary><p>入れ替えた後の［1行目をヘッダーとして使用］が抜けていないか確認します。右端に合計列がある帳票では、入れ替え後の合計行も除外します。</p></details>
+</div>
+</section>
+
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><a href="article_pq_csv_basic.html">見出しから始まる売上CSVを結合する</a></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を明細に残す</a></li>
+    <li><span aria-current="page">横長の給与表を転置して総支給額を求める</span></li>
+    <li><a href="article_pq_payroll_append.html">月別のExcelテーブルを見出しでそろえる</a></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><a href="article_pq_payroll_staff.html">横並びの給与CSVで社員も手当も増える</a></li>
+    <li><a href="article_pq_csv_check.html">更新後に件数や金額が合わないときの確認表</a></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>動作確認</strong>　Windows版Excel 16.0（ビルド20729）のPower Queryで練習用CSVを読み込みました。配布用の簡略版を月ごとに入れ替え、掲載した式で4項目を合算すると、各月12人で計144行・44,357,750円になりました。</p>
+<p class="pq-sources">操作の参考　Microsoft Learn の<a href="https://learn.microsoft.com/ja-jp/power-query/combine-files-overview">ファイルの結合</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/table-transpose">行と列の入れ替え</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/csv-document">Csv.Document の列数指定</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

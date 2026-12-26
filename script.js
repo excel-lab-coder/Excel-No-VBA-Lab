@@ -10,19 +10,42 @@
     var current = document.currentScript;
     return current && current.src ? new URL('./', current.src).href : new URL('./', document.baseURI).href;
   })();
-  var catalogPromise;
+  // 人気記事、検索、記事間のリンクで同じ読み込みを共有する。
+  var lab = window.ExcelLab = window.ExcelLab || {};
+  var preview = location.protocol === 'file:';
+  function previewCatalog() {
+    return new Promise(function (resolve, reject) {
+      var data = document.createElement('script');
+      data.src = SITE_ROOT + 'search-local.js';
+      data.onload = function () {
+        if (lab.previewData) resolve(lab.previewData);
+        else reject(new Error('プレビュー用の記事一覧がありません'));
+      };
+      data.onerror = function () { reject(new Error('プレビュー用の記事一覧を読み込めません')); };
+      document.head.appendChild(data);
+    });
+  }
+  function previewLinks() {
+    // A folder URL opens a directory listing instead of index.html in file: mode.
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      if (link.protocol !== 'file:' || !link.href.startsWith(SITE_ROOT) || !link.pathname.endsWith('/')) return;
+      var url = new URL(link.href);
+      url.pathname += 'index.html';
+      link.href = url.href;
+    });
+  }
   function loadCatalog() {
-    if (!catalogPromise) {
-      catalogPromise = fetch(SITE_ROOT + 'articles.json', {cache:'no-cache'}).then(function (response) {
-        if (!response.ok) throw new Error('記事一覧を取得できません');
-        return response.json();
-      }).catch(function (error) { catalogPromise = null; throw error; });
+    if (!lab.catalogPromise) {
+      var catalog = preview ? previewCatalog() : fetch(SITE_ROOT + 'articles.json', { cache: 'no-cache', credentials: 'omit' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('記事一覧を取得できません');
+          return response.json();
+        });
+      lab.catalogPromise = catalog.catch(function (error) { lab.catalogPromise = null; throw error; });
     }
-    return catalogPromise;
+    return lab.catalogPromise;
   }
-  function getRareTechConfig() {
-    return (window.ExcelLab && window.ExcelLab.rareTech) || window.RARETECH_CONFIG || null;
-  }
+  lab.loadCatalog = loadCatalog;
 
   function syncLayoutVars() {
     var root = document.documentElement;
@@ -53,26 +76,67 @@
   }
 
   function initResponsiveTables() {
-    var tables = document.querySelectorAll('.article-body table');
-    tables.forEach(function (table) {
-      if (table.closest('.table-wrapper, .excel-wrap, .formula-copy-list, .helper-display-table, .a4-paper, .a4-grid')) return;
+    var wrappers = '.table-wrapper, .table-responsive, .excel-demo-wrap';
+    var observer = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) { setScrollState(entry.target); });
+    }) : null;
+    function setScrollState(wrapper) {
+      var scrollable = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      wrapper.toggleAttribute('data-scrollable', scrollable);
+      if (scrollable) wrapper.tabIndex = 0;
+      else wrapper.removeAttribute('tabindex');
+    }
+    document.querySelectorAll('.article-body table').forEach(function (table) {
+      if (table.closest('.formula-copy-list, .helper-display-table, .a4-paper, .a4-grid')) return;
+      var wrapper = table.closest(wrappers);
+      if (!wrapper) {
+        wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      }
+      if (observer) observer.observe(wrapper);
+      else setScrollState(wrapper);
+      if (!wrapper.hasAttribute('role')) wrapper.setAttribute('role', 'group');
+      if (!wrapper.hasAttribute('aria-label') && !wrapper.hasAttribute('aria-labelledby')) {
+        var title = table.caption && table.caption.textContent.trim();
+        wrapper.setAttribute('aria-label', (title || '表') + '（幅が広い場合は横にスクロールできます）');
+      }
+    });
+  }
 
-      var wrapper = document.createElement('div');
-      wrapper.className = 'table-wrapper';
-      wrapper.tabIndex = 0;
-      wrapper.setAttribute('aria-label', '表を横スクロールできます');
-
-      table.parentNode.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
+  function initSheetTabs() {
+    document.querySelectorAll('button[data-spin-step]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = document.getElementById(button.getAttribute('aria-controls'));
+        var first = Math.max(1, Math.min(91, Number(value.textContent) + Number(button.dataset.spinStep)));
+        value.textContent = first;
+        var range = document.getElementById('spinRange');
+        if (range) range.textContent = first + '件目 〜 ' + (first + 9) + '件目';
+      });
+    });
+    document.querySelectorAll('.excel-wrap').forEach(function (book) {
+      var buttons = book.querySelectorAll('button.sheet-tab[aria-controls]');
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          buttons.forEach(function (tab) {
+            var panel = document.getElementById(tab.getAttribute('aria-controls'));
+            if (!panel || !book.contains(panel)) return;
+            var selected = tab === button;
+            tab.classList.toggle('active', selected);
+            tab.setAttribute('aria-pressed', String(selected));
+            panel.classList.toggle('active', selected);
+          });
+        });
+      });
     });
   }
 
   function getHeaderOffset() {
     var header = document.querySelector('.site-header');
-    var tabNav = document.querySelector('.tab-nav');
-    var headerHeight = header ? header.offsetHeight : 0;
-    var tabNavHeight = tabNav ? tabNav.offsetHeight : 0;
-    return headerHeight + tabNavHeight + 12;
+    var tabs = document.querySelector('.tab-nav');
+    var sticky = header && getComputedStyle(header).position === 'sticky';
+    return (sticky ? header.offsetHeight : 0) + (tabs ? tabs.offsetHeight : 0) + 12;
   }
 
   function scrollToMainContentTop() {
@@ -183,7 +247,7 @@
     if (shouldScroll) {
       requestAnimationFrame(function () {
         scrollToMainContentTop();
-        if (focusPanel) targetPanel.focus();
+        if (focusPanel) targetPanel.focus({ preventScroll: true });
       });
     } else if (focusPanel) {
       targetPanel.focus();
@@ -309,7 +373,8 @@
     // A section anchor such as #article-finder or #philosophy lives inside a tab:
     // show that tab and go to the section instead of restoring the previous state.
     if (validPanel && showSectionInTab(validPanel)) return;
-    if (new URLSearchParams(window.location.search).get('q')) return;
+    var params = new URLSearchParams(window.location.search);
+    if (['q', 'cat', 'ver'].some(function (key) { return params.get(key); })) return;
 
     if (shouldRestoreFromState()) {
       var state = readIndexState();
@@ -322,14 +387,12 @@
     }
   }
 
-  function updateRarityBadges() {
-    document.querySelectorAll('[data-rare-id]').forEach(function (badge) { badge.remove(); });
-  }
-
   window.switchRankingTab = function (btn, tabId) {
     var btns = btn.parentElement.querySelectorAll('.ranking-tab-btn');
-    btns.forEach(function (b) { b.classList.remove('active'); });
-    btn.classList.add('active');
+    btns.forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
 
     var card = btn.closest('.ranking-card');
     if (!card) return;
@@ -348,6 +411,7 @@
 
     return new Promise(function (resolve, reject) {
       try {
+        var focused = document.activeElement;
         var ta = document.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
@@ -356,10 +420,12 @@
         ta.select();
         ta.setSelectionRange(0, text.length);
         var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
         ok ? resolve() : reject(new Error('execCommand failed'));
       } catch (err) {
         reject(err);
+      } finally {
+        if (ta) ta.remove();
+        if (focused && focused.focus) focused.focus({ preventScroll: true });
       }
     });
   }
@@ -385,137 +451,105 @@
     }, 0);
   }
 
-  function initCopyButtons() {
-    var blocks = document.querySelectorAll('.code-block, .code-readonly');
-    blocks.forEach(function (block) {
-      if (block.querySelector('.copy-btn')) return;
+  // 原文はボタンの表示状態から切り離す。Word・Mなどの改行は維持する。
+  function codeText(block) {
+    if (!block) return '';
+    var clone = block.cloneNode(true);
+    clone.querySelectorAll('.copy-btn, .formula-copy-btn, [data-copy-ignore]').forEach(function (item) { item.remove(); });
+    clone.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+    var lines = Array.from(clone.querySelectorAll(':scope > .code-line'));
+    var text = lines.length ? lines.map(function (line) { return line.textContent; }).join('\n') : clone.textContent;
+    text = text.trim();
+    if (block.dataset.lang === 'excel' && /^\{=[\s\S]*\}$/.test(text)) text = text.slice(1, -1);
+    return text;
+  }
 
+  function copyWithFeedback(btn, text) {
+    if (!btn || btn.dataset.copyBusy) return;
+    if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.textContent;
+    window.clearTimeout(btn.copyTimer);
+    btn.dataset.copyBusy = 'true';
+    function finish(ok) {
+      delete btn.dataset.copyBusy;
+      btn.textContent = ok ? 'コピー済み' : '失敗';
+      btn.classList.toggle('copied', ok);
+      announceCopy(ok ? 'コピーしました' : 'コピーに失敗しました。原文を選択してコピーしてください。');
+      btn.copyTimer = window.setTimeout(function () {
+        btn.textContent = btn.dataset.copyLabel;
+        btn.classList.remove('copied');
+      }, 1600);
+      if (ok) {
+        var buttons = Array.from(document.querySelectorAll('.copy-btn, .formula-copy-btn'));
+        sendSiteEvent('code_copy', { code_index: buttons.indexOf(btn) + 1 });
+      }
+    }
+    if (!text) return finish(false);
+    copyText(text).then(function () { finish(true); }, function () { finish(false); });
+  }
+
+  function initCopyButtons() {
+    document.querySelectorAll('.code-block, .code-readonly').forEach(function (block) {
+      if (block.querySelector('.copy-btn') || block.hasAttribute('data-no-copy')) return;
       var btn = document.createElement('button');
       btn.className = 'copy-btn';
       btn.type = 'button';
       btn.textContent = 'コピー';
-      btn.setAttribute('aria-label', 'コードをコピーする');
-      btn.setAttribute('aria-live', 'polite');
-
-      btn.addEventListener('click', function () {
-        var clone = block.cloneNode(true);
-        var cloneBtn = clone.querySelector('.copy-btn');
-        if (cloneBtn && cloneBtn.parentNode) cloneBtn.parentNode.removeChild(cloneBtn);
-        var textToCopy = clone.innerText.trim();
-
-        copyText(textToCopy).then(function () {
-          btn.textContent = 'コピー済み';
-          btn.classList.add('copied');
-          announceCopy('コードをコピーしました');
-          setTimeout(function () {
-            btn.textContent = 'コピー';
-            btn.classList.remove('copied');
-          }, 1600);
-        }).catch(function () {
-          btn.textContent = '失敗';
-          announceCopy('コピーに失敗しました');
-          setTimeout(function () {
-            btn.textContent = 'コピー';
-          }, 1200);
-        });
-      });
-
+      var label = block.dataset.label || (block.dataset.lang === 'excel' ? '数式' : 'コード');
+      btn.setAttribute('aria-label', label + 'をコピーする');
+      btn.addEventListener('click', function () { copyWithFeedback(btn, codeText(block)); });
       block.appendChild(btn);
     });
-  }
-
-  function initFormulaCopyButtons() {
-    var buttons = document.querySelectorAll('.formula-copy-btn');
-    buttons.forEach(function (btn) {
-      if (btn.dataset.formulaCopyReady === 'true') return;
-      btn.dataset.formulaCopyReady = 'true';
+    document.querySelectorAll('.formula-copy-btn').forEach(function (btn) {
       btn.setAttribute('aria-label', '数式をコピーする');
-      btn.setAttribute('aria-live', 'polite');
-
       btn.addEventListener('click', function () {
         var row = btn.closest('.formula-copy-row');
-        var code = row ? row.querySelector('.formula-copy-code') : null;
-        var textToCopy = code ? code.textContent.trim() : '';
-
-        if (!textToCopy) {
-          btn.textContent = '失敗';
-          announceCopy('コピーする数式が見つかりません');
-          setTimeout(function () { btn.textContent = 'コピー'; }, 1200);
-          return;
-        }
-
-        copyText(textToCopy).then(function () {
-          btn.textContent = 'コピー済み';
-          btn.classList.add('copied');
-          announceCopy('数式をコピーしました');
-          setTimeout(function () {
-            btn.textContent = 'コピー';
-            btn.classList.remove('copied');
-          }, 1600);
-        }).catch(function () {
-          btn.textContent = '失敗';
-          announceCopy('コピーに失敗しました');
-          setTimeout(function () { btn.textContent = 'コピー'; }, 1200);
-        });
+        copyWithFeedback(btn, codeText(row && row.querySelector('.formula-copy-code')));
       });
     });
   }
 
   window.copyFormula = function (btn) {
-    var code = btn && btn.parentElement ? btn.parentElement.querySelector('code') : null;
-    var text = code ? code.textContent.trim() : '';
-
-    if (!text && btn && btn.parentElement) {
-      text = btn.parentElement.textContent.replace('コードをコピー', '').replace('コピー', '').trim();
-    }
-
-    copyText(text).then(function () {
-      var original = btn.textContent;
-      btn.textContent = 'コピー済み';
-      btn.classList.add('copied');
-      btn.setAttribute('aria-live', 'polite');
-      announceCopy('コードをコピーしました');
-      setTimeout(function () {
-        btn.textContent = original;
-        btn.classList.remove('copied');
-      }, 1600);
-    }).catch(function () {
-      btn.textContent = '失敗';
-      btn.setAttribute('aria-live', 'polite');
-      announceCopy('コピーに失敗しました');
-      setTimeout(function () { btn.textContent = 'コピー'; }, 1200);
-    });
+    var parent = btn && btn.parentElement;
+    if (parent) copyWithFeedback(btn, codeText(parent.querySelector('code') || parent));
   };
 
+  // 進捗バーと読了イベントは、同じ記事範囲を1フレームに1回だけ測定する。
   function initReadingProgress() {
-    var progressBar = document.querySelector('.reading-progress');
-    var articleBody = document.querySelector('.article-body');
-    if (!progressBar || !articleBody) return;
-
-    function updateProgress() {
-      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var articleTop = articleBody.getBoundingClientRect().top + scrollTop;
-      var articleHeight = articleBody.scrollHeight;
+    var body = document.querySelector('.article-body');
+    var bar = document.querySelector('.reading-progress');
+    var meta = getArticleMeta();
+    if (!body || (!bar && !meta)) return;
+    var sent75 = false, sent90 = false, pending = false;
+    function update() {
+      pending = false;
       var viewport = window.innerHeight || document.documentElement.clientHeight || 1;
-      var effectiveHeight = Math.max(articleHeight - viewport * 0.65, 1);
-      var ratio = (scrollTop - articleTop) / effectiveHeight;
-
-      if (ratio < 0) ratio = 0;
-      if (ratio > 1) ratio = 1;
-
-      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+      var ratio = -body.getBoundingClientRect().top / Math.max(body.scrollHeight - viewport * 0.65, 1);
+      if (bar) bar.style.width = (Math.max(0, Math.min(ratio, 1)) * 100).toFixed(2) + '%';
+      if (meta && ratio >= 0.75 && !sent75) {
+        sent75 = true;
+        sendArticleEvent('article_read_75', {
+          event_category: 'article_engagement', event_label: meta.path,
+          article_title: meta.title, article_path: meta.path, article_section: meta.section, read_depth: 75
+        });
+      }
+      if (meta && ratio >= 0.9 && !sent90) {
+        sent90 = true;
+        sendSiteEvent('scroll_90', { read_depth: 90 });
+      }
     }
-
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    window.addEventListener('orientationchange', updateProgress);
+    function schedule() {
+      if (!pending) { pending = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(body);
+    schedule();
   }
 
   function getArticleMeta() {
     var articleBody = document.querySelector('.article-body');
     var titleNode = document.querySelector('.article-header .article-title, .article-title');
-    if (!articleBody || !titleNode) return null;
+    if (!articleBody || !titleNode || !document.querySelector('meta[property="og:type"][content="article"]')) return null;
 
     var path = location.pathname || '';
     var fileName = path.split('/').pop() || '';
@@ -707,6 +741,15 @@
     confirmationLink.textContent = '確認フォームを開き直す';
     confirmationLink.hidden = true;
 
+    function invalidateConfirmation() {
+      if (confirmationLink.hidden) return;
+      confirmationLink.hidden = true;
+      confirmationLink.removeAttribute('href');
+      status.textContent = '内容が変わりました。改めて確認画面へ進んでください。';
+    }
+    textarea.addEventListener('input', invalidateConfirmation);
+    publishCheckbox.addEventListener('change', invalidateConfirmation);
+
     var detailLink = document.createElement('a');
     detailLink.className = 'article-feedback-detail-link';
     detailLink.href = 'https://forms.gle/6SnCHNWK6EcRy1XG8';
@@ -770,6 +813,7 @@
 
       button.addEventListener('click', function () {
         var previousReaction = selectedReaction;
+        if (selectedReaction !== reactionId) invalidateConfirmation();
         selectedReaction = reactionId;
         safeStorageSet(reactionStorageKey, reactionId);
         if (reactionId === 'solved') safeStorageSet(legacyStorageKey, '1');
@@ -822,43 +866,6 @@
     }
   }
 
-  function initArticleReadDepth() {
-    var meta = getArticleMeta();
-    if (!meta) return;
-
-    var sent = false;
-    var threshold = 0.75;
-
-    function checkDepth() {
-      if (sent) return;
-
-      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var articleTop = meta.body.getBoundingClientRect().top + scrollTop;
-      var articleHeight = meta.body.scrollHeight;
-      var viewport = window.innerHeight || document.documentElement.clientHeight || 1;
-      var effectiveHeight = Math.max(articleHeight - viewport * 0.65, 1);
-      var ratio = (scrollTop - articleTop) / effectiveHeight;
-
-      if (ratio >= threshold) {
-        sent = true;
-        window.removeEventListener('scroll', checkDepth);
-        sendArticleEvent('article_read_75', {
-          event_category: 'article_engagement',
-          event_label: meta.path,
-          article_title: meta.title,
-          article_path: meta.path,
-          article_section: meta.section,
-          read_depth: 75
-        });
-      }
-    }
-
-    checkDepth();
-    window.addEventListener('scroll', checkDepth, { passive: true });
-    window.addEventListener('resize', checkDepth);
-    window.addEventListener('orientationchange', checkDepth);
-  }
-
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'auto';
   }
@@ -879,37 +886,21 @@
   }
 
   function initAnalyticsEvents() {
-    var COPY_SELECTOR = '.copy-btn, .formula-copy-btn, [onclick*="copyFormula"]';
     document.addEventListener('click', function (event) {
       var target = event.target;
       if (!target || !target.closest) return;
-
-      // code_copy：コードのコピーボタン（code_index はページ内で何番目のボタンか）
-      var copyBtn = target.closest(COPY_SELECTOR);
-      if (copyBtn) {
-        var buttons = Array.prototype.slice.call(document.querySelectorAll(COPY_SELECTOR));
-        sendSiteEvent('code_copy', { code_index: buttons.indexOf(copyBtn) + 1 });
-        return;
-      }
-
       var link = target.closest('a[href]');
-
-      // sample_download：サンプルファイルのダウンロード
-      if (link && (link.hasAttribute('download') || /\/samples\/[^\/?#]+\.(csv|txt|xlsx|zip)(\?|#|$)/i.test(link.href))) {
-        sendSiteEvent('sample_download', { file_name: (link.getAttribute('href') || '').split('/').pop() });
-        return;
-      }
-
-      // tool_generate：ブラウザツールの生成ボタン（data-ga-tool-generate、または /tools/ の #gen）
-      var genBtn = target.closest('[data-ga-tool-generate]');
-      if (!genBtn && /\/tools\//.test(location.pathname)) genBtn = target.closest('#gen');
-      if (genBtn) {
-        sendSiteEvent('tool_generate', { tool_name: genBtn.getAttribute('data-ga-tool-generate') || getArticleSlug() });
-        return;
+      // 公開サンプルのファイル名だけを記録する。入力値・生成したURLは含めない。
+      if (link && link.href.startsWith(SITE_ROOT + 'samples/')) {
+        var file = new URL(link.href).pathname.split('/').pop();
+        if (/\.(csv|txt|xlsx|zip)$/i.test(file)) {
+          sendSiteEvent('sample_download', { file_name: file });
+          return;
+        }
       }
 
       // next_article_click：シリーズ・関連記事・次の記事へのリンク
-      if (link && link.closest('.stage-nav, .series-nav, .related-articles, .related-articles-section, .related, .next-article, [data-ga-next]')) {
+      if (link && link.closest('.stage-nav, .series-nav, .related-articles, .related-articles-section, .related, .next-article, .article-neighbors, [data-ga-next]')) {
         sendSiteEvent('next_article_click', {
           link_url: link.getAttribute('href') || '',
           link_text: (link.textContent || '').trim().slice(0, 80)
@@ -917,25 +908,7 @@
       }
     }, true);
 
-    // scroll_90：記事本文の90%まで読んだ
-    var body = document.querySelector('.article-body');
-    if (!body) return;
-    var sent = false;
-    function check() {
-      if (sent) return;
-      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var top = body.getBoundingClientRect().top + scrollTop;
-      var viewport = window.innerHeight || document.documentElement.clientHeight || 1;
-      var effective = Math.max(body.scrollHeight - viewport * 0.65, 1);
-      if ((scrollTop - top) / effective >= 0.9) {
-        sent = true;
-        window.removeEventListener('scroll', check);
-        sendSiteEvent('scroll_90', { read_depth: 90 });
-      }
-    }
-    window.addEventListener('scroll', check, { passive: true });
   }
-
 
   function initArticleSearch() {
     var form = document.getElementById('article-search-form');
@@ -956,10 +929,11 @@
     let headingRequest;
     async function getIndex() {
       if (!indexed) {
-        if (!headingRequest) {
+        if (!preview && !headingRequest) {
           headingRequest = fetch(SITE_ROOT + 'search-headings.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
         }
-        const [data,headings] = await Promise.all([loadCatalog(),headingRequest]);
+        const [data,remoteHeadings] = await Promise.all([loadCatalog(),headingRequest]);
+        const headings = preview ? data.headings : remoteHeadings;
         indexed = data.articles.filter(a => !a.is_prep).map(article => {
           const extra = [SEARCH_CATEGORIES[article.category], article.category, SEARCH_SUBCATEGORIES[article.subcategory], article.version].concat(article.tags || []).join(' ');
           return search.index(article,plainText(article.title),plainText(article.summary),extra,headings[article.url] || []);
@@ -1030,7 +1004,8 @@
     }
     function syncUrl(query, category, version) {
       if (!syncsUrl || !history.replaceState) return;
-      var params = new URLSearchParams();
+      var params = new URLSearchParams(window.location.search);
+      ['q', 'cat', 'ver'].forEach(function (key) { params.delete(key); });
       if (query) params.set('q', query);
       if (category) params.set('cat', category);
       if (version) params.set('ver', version);
@@ -1087,22 +1062,21 @@
       window.clearTimeout(debounce);
       run(true);
     });
-    input.addEventListener('input', function (event) {
+    function onSearchInput(event) {
       if (event.isComposing) return;
       window.clearTimeout(debounce);
       if (!input.value.trim()) { run(true); return; }
       if (input.value.trim().length < 2) {
         requestId++;
+        syncUrl('', categorySelect && categorySelect.value, versionSelect && versionSelect.value);
         list.replaceChildren();
         status.textContent = '1文字の検索は検索ボタンを押してください。';
         return;
       }
       debounce = window.setTimeout(function () { run(true); }, 300);
-    });
-    input.addEventListener('compositionend', function () {
-      window.clearTimeout(debounce);
-      debounce = window.setTimeout(function () { run(true); }, 300);
-    });
+    }
+    input.addEventListener('input', onSearchInput);
+    input.addEventListener('compositionend', onSearchInput);
     [categorySelect, versionSelect].forEach(function (select) {
       if (select) select.addEventListener('change', function () { run(true); });
     });
@@ -1137,7 +1111,11 @@
   // 公開済みの長い記事は _dev/add_static_toc.py で静的な目次を持つ。これは未処理の新規記事向けの補完。
   function initAutoToc() {
     var body = document.querySelector('.article-body');
-    if (!body || body.innerHTML.indexOf('目次') >= 0) return;
+    if (!body) return;
+    var existing = body.querySelector('details.auto-toc');
+    if (existing && window.matchMedia('(max-width: 768px)').matches) existing.open = false;
+    if (existing || body.querySelector('.toc-box, .toc, nav[aria-label*="目次"], [data-toc]')) return;
+    if (Array.from(body.querySelectorAll('h2, h3, h4, summary')).some(function (h) { return h.textContent.includes('目次'); })) return;
     var headings = Array.prototype.filter.call(body.querySelectorAll('h2'), function (heading) {
       return !heading.closest('.related-articles-section, .related-articles') && heading.textContent.indexOf('関連記事') < 0;
     });
@@ -1151,10 +1129,15 @@
     nav.setAttribute('aria-label', '記事内の目次');
     var list = document.createElement('ol');
     headings.forEach(function (heading, index) {
-      if (!heading.id) heading.id = 'sec-' + (index + 1);
+      var anchor = heading.id || (heading.parentElement.matches('section[id]') && heading.parentElement.querySelector('h2') === heading && heading.parentElement.id);
+      if (!anchor) {
+        var n = index + 1;
+        while (document.getElementById('sec-' + n)) n++;
+        heading.id = anchor = 'sec-' + n;
+      }
       var item = document.createElement('li');
       var link = document.createElement('a');
-      link.href = '#' + heading.id;
+      link.href = '#' + anchor;
       link.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
       item.appendChild(link); list.appendChild(item);
     });
@@ -1196,7 +1179,7 @@
         var hub = document.createElement('a');
         hub.className = 'article-neighbor-hub';
         var isWordGuide = self.subcategory === 'word';
-        hub.href = SITE_ROOT + (isWordGuide ? 'others/word/' : SEARCH_HUBS[self.category]);
+        hub.href = SITE_ROOT + (isWordGuide ? 'others/word/' : SEARCH_HUBS[self.category]) + (preview ? 'index.html' : '');
         hub.textContent = isWordGuide ? 'Word差し込み印刷ガイドへ' : SEARCH_CATEGORIES[self.category] + 'の記事一覧へ';
         nav.appendChild(hub);
         var feedback = body.querySelector('.article-feedback');
@@ -1222,19 +1205,21 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (preview) previewLinks();
     initArticleSearch();
     initCuratedCounts();
     initLayoutVars();
     initResponsiveTables();
+    initSheetTabs();
     initAutoToc();
     initArticleNeighbors();
     initTabs();
-    updateRarityBadges();
     initCopyButtons();
-    initFormulaCopyButtons();
     initReadingProgress();
     initArticleFeedback();
-    initArticleReadDepth();
     initAnalyticsEvents();
+    document.addEventListener('formula-generated', function (event) {
+      if (event.target.id === 'fw-gen') sendSiteEvent('tool_generate', { tool_name: 'fixed_width_formula_maker' });
+    });
   });
 })();

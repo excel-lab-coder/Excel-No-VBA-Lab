@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_midb.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "MID / MIDB関数 完全ガイド",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのMID/MIDB関数の違いとバイト単位での文字抽出方法を解説。COBOL固定長データや全角半角混在文字列への活用も紹介。"
+  "description": "ExcelのMID/MIDB関数の違いとバイト単位での文字抽出方法を解説。COBOL固定長データや全角半角混在文字列への活用も紹介。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_midb.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "MID / MIDB関数 完全ガイド",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_midb.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"MID / MIDB 関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_midb.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,16 +64,16 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>MID / MIDB 関数</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">既存環境向け</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">MID / MIDB 関数 完全ガイド &horbar; 「文字数」と「バイト数」で文字列を自在に抽出する</h1>
 </div>
@@ -104,7 +84,7 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 </div>
 <!-- ===== 目次 ===== -->
 <div class="toc-box">
-<h4 aria-level="2">📖 目次</h4>
+<h2>📖 目次</h2>
 <ol>
 <li><a href="#diff">MID と MIDB の違い</a></li>
 <li><a href="#mid-basic">MID関数：文字数で切り出す</a></li>
@@ -124,7 +104,7 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <section class="goal-section" id="diff">
 <h2><span class="section-num">1</span> MID と MIDB の違い</h2>
 <p>文字列の「途中」から指定した分だけテキストを抜き出す関数です。Excelには文字をカウントする基準が2つあります。</p>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">1 MID と MIDB の違い（関数・カウント基準・半角「A」・全角「あ」 ほか）</caption>
 <tr>
 <th scope="col">関数</th>
 <th scope="col">カウント基準</th>
@@ -156,11 +136,11 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MID(文字列, 開始位置, 文字数)</span>
 </div>
-<h3>具体例</h3>
+<h3>MIDで文字数を指定する例</h3>
 <p>対象文字列：<code>ABあいう123</code></p>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-head">文字</td><td>A</td><td>B</td><td class="xd-target">あ</td><td class="xd-target">い</td><td>う</td><td>1</td><td>2</td><td>3</td></tr>
-<tr><td class="xd-head">何文字目</td><td>1</td><td>2</td><td class="xd-target">3</td><td class="xd-target">4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">MIDで文字数を指定する例</caption>
+<tr><th scope="row" class="xd-head">文字</th><td>A</td><td>B</td><td class="xd-target">あ</td><td class="xd-target">い</td><td>う</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row" class="xd-head">何文字目</th><td>1</td><td>2</td><td class="xd-target">3</td><td class="xd-target">4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
 </table></div>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MID("ABあいう123", 3, 2)</span>
@@ -179,16 +159,16 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <span class="code-line">=MIDB(文字列, 開始バイト位置, バイト数)</span>
 </div>
 <h3>バイト数の数え方</h3>
-<div class="table-wrapper"><table class="byte-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="byte-table"><caption class="sr-only">バイト数の数え方</caption>
 <tr><th scope="col">文字種別</th><th scope="col">例</th><th scope="col">バイト数</th></tr>
 <tr><td>半角英数・半角カナ・半角スペース</td><td class="half">A, 1, ｱ</td><td class="half">1バイト</td></tr>
 <tr><td>全角ひらがな・漢字・全角英数</td><td class="full">あ, 漢, Ａ</td><td class="full">2バイト</td></tr>
 </table></div>
-<h3>具体例</h3>
+<h3>MIDBでバイト数を指定する例</h3>
 <p>対象文字列：<code>ABあいう123</code></p>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-head">文字</td><td class="xd-target">A</td><td class="xd-target">B</td><td>あ</td><td>い</td><td>う</td><td>1</td><td>2</td><td>3</td></tr>
-<tr><td class="xd-head">バイト位置</td><td class="xd-target">1</td><td class="xd-target">2</td><td>3-4</td><td>5-6</td><td>7-8</td><td>9</td><td>10</td><td>11</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">MIDBでバイト数を指定する例</caption>
+<tr><th scope="row" class="xd-head">文字</th><td class="xd-target">A</td><td class="xd-target">B</td><td>あ</td><td>い</td><td>う</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row" class="xd-head">バイト位置</th><td class="xd-target">1</td><td class="xd-target">2</td><td>3-4</td><td>5-6</td><td>7-8</td><td>9</td><td>10</td><td>11</td></tr>
 </table></div>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MIDB("ABあいう123", 1, 2)</span>
@@ -223,7 +203,7 @@ Microsoftは現在、<a href="https://support.microsoft.com/en-us/excel/function
 <section class="method-section" id="family">
 <h2><span class="section-num">5</span> 関連関数ファミリー（LEFT/RIGHT/LEN のB付き）</h2>
 <p>MID / MIDB と同様に、LEFT / RIGHT / LEN にも「B付き」のバイト版があります。既存のDBCS互換環境で固定長データを扱う場合に、これらを組み合わせることがあります。</p>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">5 関連関数ファミリー（LEFT/RIGHT/LEN のB付き）（文字数ベース・バイト数ベース・機能）</caption>
 <tr>
 <th scope="col">文字数ベース</th>
 <th scope="col">バイト数ベース</th>
@@ -277,7 +257,7 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <h2><span class="section-num">7</span> レイアウト定義書の読み方</h2>
 <p>固定長データを安全に分割するには「レイアウト定義書（フィールド仕様書）」でバイト位置とバイト数を確認します。文字コードと取り込み条件が定義書の前提を保っている場合に、その位置と長さを MIDB の引数として使えます。</p>
 <h3>定義書の例</h3>
-<div class="table-wrapper"><table class="layout-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="layout-table"><caption class="sr-only">定義書の例</caption>
 <tr><th scope="col">項目名</th><th scope="col">開始バイト</th><th scope="col">バイト数</th><th scope="col">型</th><th scope="col">備考</th></tr>
 <tr><td class="lt-field">従業員ID</td><td class="lt-byte">1</td><td class="lt-byte">6</td><td>半角英数</td><td></td></tr>
 <tr><td class="lt-field">氏名</td><td class="lt-byte">7</td><td class="lt-byte">16</td><td>混在</td><td>半角カナまたは全角。不足分はスペース埋め</td></tr>
@@ -306,12 +286,10 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <h2><span class="section-num">8</span> TRIM + MIDB：固定長処理での組み合わせ</h2>
 <p>固定長データはフィールドの長さが足りない分をスペースで埋めています。MIDBで切り出した直後の文字列は後ろに大量のスペースがくっついた状態です。</p>
 <span class="code-label">❌ TRIMなし：後ろにスペースが残る</span>
-<div class="code-readonly">
-<span class="code-line">=MIDB(A2, 7, 16)          &rarr; "ﾀﾅｶ ﾀﾛｳ     " （末尾にスペース）</span>
-<span class="code-line"></span>
-<span class="code-line">このままVLOOKUPに使うと「一致しない」エラーに。</span>
-<span class="code-line">"ﾀﾅｶ ﾀﾛｳ     " &ne; "ﾀﾅｶ ﾀﾛｳ"  （別の文字列として扱われる）</span>
+<div class="code-block" data-lang="excel">
+<span class="code-line">=MIDB(A2, 7, 16)</span>
 </div>
+<p class="formula-note">切り出した「ﾀﾅｶ ﾀﾛｳ」の末尾に半角スペースが残っていると、スペースのない検索値とは一致しません。次の式で前後の半角スペースを除きます。</p>
 <span class="code-label-good">✅ TRIMあり：クリーンな文字列</span>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TRIM(MIDB(A2, 7, 16))</span>
@@ -365,7 +343,7 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <section class="method-section" id="patterns">
 <h2><span class="section-num">10</span> 実務パターン集</h2>
 <div class="scenario-box">
-<h4 aria-level="3">パターン① 社員番号から部署コード・入社年・連番を分離</h4>
+<h3>パターン① 社員番号から部署コード・入社年・連番を分離</h3>
 <p>社員番号 <code>SL20230015</code> が「部署(2桁)＋入社年(4桁)＋連番(4桁)」の構成。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MID(A1, 1, 2)</span>
@@ -381,7 +359,7 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <p class="code-comment">連番 &rarr; 15（VALUE で数値化）</p>
 </div>
 <div class="scenario-box">
-<h4>パターン② 固定長レコードから全フィールドを一括切り出し</h4>
+<h3>パターン② 固定長レコードから全フィールドを一括切り出し</h3>
 <p>レイアウト定義書に基づいて MIDB + TRIM / VALUE でフィールドを分離。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TRIM(MIDB($A2, 1, 6))</span>
@@ -397,28 +375,28 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <p class="code-comment">給与（23〜34バイト）。ゼロ埋め文字列を数値に変換。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン③ 文字列を1文字ずつ分解（MID + ROW）</h4>
+<h3>パターン③ 文字列を1文字ずつ分解（MID + ROW）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MID($A$1, ROW(A1), 1)</span>
 </div>
 <p>これを下方向にコピーすると、A1の文字列が1文字ずつ縦に展開される。文字種の判定やカウントに便利。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン④ 日付文字列の分離（YYYYMMDD &rarr; YYYY/MM/DD）</h4>
+<h3>パターン④ 日付文字列の分離（YYYYMMDD &rarr; YYYY/MM/DD）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=MID(A1,1,4)&"/"&MID(A1,5,2)&"/"&MID(A1,7,2)</span>
 </div>
 <p class="code-comment">"20260408" &rarr; "2026/04/08"。日付として計算に使うならさらにDATEVALUEで変換。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑤ LENB で固定長レコードのバイト数を検証</h4>
+<h3>パターン⑤ LENB で固定長レコードのバイト数を検証</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(LENB(A2)=34, "OK", "NG: "&LENB(A2)&"バイト")</span>
 </div>
 <p>レコードが定義書どおり34バイトかどうかをチェック。バイト数がズレていればデータ不備。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑥ 半角/全角が混在するデータの桁揃え確認</h4>
+<h3>パターン⑥ 半角/全角が混在するデータの桁揃え確認</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LENB(A1)-LEN(A1)</span>
 </div>
@@ -429,7 +407,7 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <section class="method-section" id="vs-new">
 <h2><span class="section-num">11</span> TEXTBEFORE / TEXTAFTER との比較</h2>
 <p>区切り文字で文字列を分割する用途では、MID+FIND の組み合わせよりも TEXTBEFORE / TEXTAFTER（Excel 2024 / Microsoft 365）のほうが簡潔です。</p>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">11 TEXTBEFORE / TEXTAFTER との比較</caption>
 <tr>
 <th scope="col">やりたいこと</th>
 <th scope="col">MID + FIND</th>
@@ -459,7 +437,7 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
 <!-- ===== 12. まとめ ===== -->
 <section class="goal-section" id="summary">
 <h2><span class="section-num">12</span> まとめ</h2>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">12 まとめ</caption>
 <tr><th scope="col">場面</th><th scope="col">方法の例</th></tr>
 <tr><td>固定フォーマット（半角のみ）の切り出し</td><td class="good">MID</td></tr>
 <tr><td>区切り文字での分割</td><td class="good">MID + FIND（または TEXTAFTER/TEXTBEFORE）</td></tr>
@@ -496,19 +474,11 @@ CP932／Shift-JIS互換で「対象の全角文字は2バイト、半角文字�
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

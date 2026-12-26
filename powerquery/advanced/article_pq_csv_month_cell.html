@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryで給与CSVの対象年月を各社員の行に付ける｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="各CSVのE1にある対象年月を、Power Queryのカスタム列で社員ごとの明細に付けます。ソース{0}[Column5] の読み方、合計行の除外、12か月98件の照合までを練習できます。">
+<meta name="difficulty" content="4">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_month_cell.html">
+<meta property="og:title" content="Power Queryで給与CSVの対象年月を各社員の行に付ける">
+<meta property="og:description" content="各CSVのE1にある対象年月を、Power Queryのカスタム列で社員ごとの明細に付けます。ソース{0}[Column5] の読み方、合計行の除外、12か月98件の照合までを練習できます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_month_cell.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/month-cell.webp">
+<meta property="og:image:alt" content="先頭行のColumn5にある対象年月">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryで給与CSVの対象年月を各社員の行に付ける",
+  "description": "各CSVのE1にある対象年月を、Power Queryのカスタム列で社員ごとの明細に付けます。ソース{0}[Column5] の読み方、合計行の除外、12か月98件の照合までを練習できます。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/month-cell.webp"
+  ],
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_month_cell.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "先頭行の対象年月を残す",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_csv_month_cell.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>先頭行の対象年月を残す</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header">
+  <div class="article-meta">
+    <span class="pq-kicker">月別データの実習　3 / 8</span>
+    <span class="article-date">更新日: 2026-12-26</span>
+  </div>
+  <h1 class="article-title"><span>Power Queryで給与CSVの</span><span>対象年月を各社員の行に付ける</span></h1>
+  <p class="article-summary" data-seo-lead="true"><strong>E1の年月</strong>を全員の明細に付けると、同じ社員でも1月分と2月分を区別できます。</p>
+</header>
+<figure class="pq-preview">
+  <div class="table-wrapper pq-source">
+    <table>
+      <caption><span>整形前</span>1月の給与CSV</caption>
+      <thead><tr><th scope="col">行</th><th scope="col">A</th><th scope="col">B</th><th scope="col">E</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td></td><td></td><td class="pq-focus">2026年1月</td></tr>
+        <tr class="pq-labels"><th scope="row">2</th><td>社員コード</td><td>氏名</td><td>出勤日数</td></tr>
+        <tr><th scope="row">3</th><td>001</td><td>社員A</td><td class="pq-number">20</td></tr>
+        <tr><th scope="row">4</th><td>002</td><td>社員B</td><td class="pq-number">21</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <svg class="pq-arrow" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h23m-9-9 9 9-9 9"/></svg>
+  <div class="table-wrapper pq-result">
+    <table>
+      <caption><span>整形後</span>各行に「対象年月」を追加</caption>
+      <thead><tr><th scope="col">対象年月</th><th scope="col">社員コード</th><th scope="col">氏名</th><th scope="col">出勤日数</th></tr></thead>
+      <tbody>
+        <tr><td class="pq-focus">2026年1月</td><td>001</td><td>社員A</td><td class="pq-number">20</td></tr>
+        <tr><td class="pq-focus">2026年1月</td><td>002</td><td>社員B</td><td class="pq-number">21</td></tr>
+        <tr><td>2026年2月</td><td>001</td><td>社員A</td><td class="pq-number">21</td></tr>
+        <tr><td>2026年2月</td><td>002</td><td>社員B</td><td class="pq-number">22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>社員A・Bの出勤日数を抜粋。2月の行には、2月の給与CSVのE1から取り出した年月が入ります。</figcaption>
+</figure>
+<section class="pq-practice-kit" aria-label="練習用ファイルと照合の目安">
+  <div><span>できあがりの目安</span><strong>12か月で98件、社員コードは「001」のまま</strong></div>
+  <a class="pq-download" href="../../samples/powerquery/period-monthly.zip" download>年月付きCSV 12ファイルを入手 <small>ZIP ↓</small></a>
+  <p><span class="badge badge-all">Windows版 Excel 2016以降</span> ZIPを展開すると、「月別CSV」に payroll_2026_01.csv から payroll_2026_12.csv までの12ファイルが入っています。社員A〜社員Iの架空の給与データです。</p>
+</section>
+<p>先頭行を削るだけで済む帳票は<a href="article_pq_csv_skip_header.html">第2回</a>へ。今回は削る前の行から対象年月を取るため、元のステップを参照します。</p>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#layout">1月と2月の「001」を見分けるには</a></li>
+  <li><a href="#sample">見本のCSVで見出しを整える</a></li>
+  <li><a href="#add-month">カスタム列に ソース{0}[Column5] と入力する</a></li>
+  <li><a href="#totals">合計行を除き、ファイル名と年月を照合する</a></li>
+  <li><a href="#count">98件と総支給額の両方を確かめる</a></li>
+  <li><a href="#trouble">月が固定される・列が見つからないとき</a></li>
+</ol></nav>
+</details>
+
+<section class="method-section">
+  <h2 id="layout">1月と2月の「001」を見分けるには</h2>
+<p>社員Aのコードはどちらの月も「001」です。出勤日数は1月が20日、2月が21日。年月を残しておけば、2つの行を並べたときにどちらが何月の勤務分か分かります。</p>
+<p>練習用の給与CSVでは、見出しが2行目、最初の社員の明細が3行目にあります。対象年月を読み取るのは、見出しより上にある<strong>E1（1行目の5列目）</strong>です。Power Queryで見出しを設定する前の列名は <code>Column5</code> です。</p>
+<p>先頭行を削除した後でも、取り込み直後の<strong>［ソース］</strong>を参照すれば、各ファイルのE1を読み取れます。これを新しい列に入れます。</p>
+</section>
+
+<section class="method-section">
+  <h2 id="sample">見本のCSVで見出しを整える</h2>
+<ol class="pq-steps">
+  <li>空のExcelブックを開き、<strong>［データ］→［データの取得］→［ファイルから］→［フォルダーから］</strong>を選びます。練習用ブックはCSVのフォルダーの外に保存します。</li>
+  <li>展開した「月別CSV」を選びます。プレビューの［Name］列で1月から12月までの12ファイルを確認し、<strong>［データの変換］</strong>を押します。取り込みたいCSV以外のファイルがあれば、［Extension］と［Folder Path］で絞ります。</li>
+  <li>［Content］の列名の右にある、下向きの矢印が2本並んだ<strong>［ファイルの結合］</strong>を押します。見本にはどの月を選んでも構いません。文字コードは UTF-8（65001）、区切り記号はコンマです。「社員コード」が2行目にあることを確認し、［OK］を押します。</li>
+  <li>左の一覧で結合結果の「月別CSV」が選択されます。右の［適用したステップ］に、変更前の列名を使う<strong>［変更された型］</strong>が自動作成された場合は、そのステップの左の×で削除します。型は列名が決まってから設定します。</li>
+  <li>左の［ヘルパー クエリ］にある<strong>［サンプル ファイルの変換］</strong>を選びます。プレビューが1ファイル分になったことを確認します。</li>
+</ol><figure class="article-screenshot">
+  <a href="../../image/pq-csv/month-cell.webp" target="_blank" rel="noopener" aria-label="サンプル ファイルの変換で、1行目のColumn5に2026年10月と表示されている。画像を拡大する">
+    <img src="../../image/pq-csv/month-cell-960.webp" width="960" height="540" alt="サンプル ファイルの変換で、1行目のColumn5に2026年10月と表示されている" loading="lazy" decoding="async">
+  </a>
+  <figcaption>画面では10月が見本です。選ばれた月が違っても、参照する場所は同じです。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure><ol class="pq-steps">
+  <li>右の［適用したステップ］で<strong>［ソース］</strong>を選びます。1行目の <code>Column5</code> が対象年月かを確認します。見出しの昇格や型の変更が自動追加されていたら、練習用のクエリでは末尾からそれらを削除して［ソース］だけを残します。</li>
+  <li>［ホーム］→［行の削除］→［上位の行の削除］で <strong>1行</strong> を削除し、［1行目をヘッダーとして使用］を押します。</li>
+  <li>社員コードが「1」に変わったら、自動作成された［変更された型］を外して「001」に戻します。列名の左のアイコンから、社員コードの型を<strong>テキスト</strong>にします。</li>
+</ol><aside class="pq-check"><strong>先頭ゼロの確認</strong><p>数値の1をテキストに変換しても「001」には戻りません。先頭ゼロが残っているステップまで戻ってから型を指定します。</p></aside>
+</section>
+
+<section class="method-section">
+  <h2 id="add-month">カスタム列に ソース{0}[Column5] と入力する</h2>
+<p>［サンプル ファイルの変換］で見出しが整った最後のステップを選び、<strong>［列の追加］→［カスタム列］</strong>を開きます。新しい列名は「対象年月」です。式欄に次の式を入力します。式欄に元から表示されている等号は重ねて入力しません。</p><div class="code-block" data-label="対象年月に使うカスタム列の式" data-lang="m"><span class="code-line">ソース{0}[Column5]</span></div><figure class="article-screenshot">
+  <a href="../../image/pq-csv/month-column.webp" target="_blank" rel="noopener" aria-label="カスタム列の式にソース{0}[Column5]を入力し、新しい列名の「カスタム」を選択した状態。画像を拡大する">
+    <img src="../../image/pq-csv/month-column-960.webp" width="960" height="540" alt="カスタム列の式にソース{0}[Column5]を入力し、新しい列名の「カスタム」を選択した状態" loading="lazy" decoding="async">
+  </a>
+  <figcaption>画像は列名の変更前です。選択中の「カスタム」を「対象年月」に書き換えます。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure><div class="table-wrapper"><table class="pq-example"><caption>式は左から順に読みます</caption>
+<thead><tr><th scope="col">式の部分</th><th scope="col">参照先</th></tr></thead>
+<tbody>
+<tr><th scope="row">ソース</th><td>各CSVを読み込んだ直後のステップ</td></tr>
+<tr><th scope="row">{0}</th><td>その表の先頭行。最初の行は0から数えます</td></tr>
+<tr><th scope="row">[Column5]</th><td>その行の「Column5」という列の値。見本の10月なら「2026年10月」</td></tr>
+</tbody></table></div><p>［OK］を押すと、右端の新しい列に同じ対象年月が並びます。この段階で同じ月が並ぶのは、1ファイルだけを見ているためです。［対象年月］を選び、［変換］→［移動］→［先頭に移動］で左端に移します。</p><aside class="pq-check"><strong>ステップ名が違うとき</strong><p>先頭のステップが <code>Source</code> なら <code>Source{0}[Column5]</code> と書きます。空白を含む「元の 表」なら <code>#"元の 表"{0}[Column5]</code> の形です。列名とステップ名は画面の表示に合わせます。</p></aside>
+</section>
+
+<section class="method-section">
+  <h2 id="totals">合計行を除き、ファイル名と年月を照合する</h2>
+<ol class="pq-steps">
+  <li>［氏名］のフィルターを開き、<strong>「合計」のチェックを外します</strong>。月末の合計行を残すと、金額を二重に数えてしまいます。</li>
+  <li>左の一覧で「月別CSV」を選びます。［Source.Name］と［対象年月］を隣に並べ、末尾が <code>_01.csv</code> の行は「2026年1月」、<code>_02.csv</code> は「2026年2月」になっているかを確認します。</li>
+  <li>対象年月と社員コードはテキスト、総支給額は整数に設定します。追跡用にファイル名を残しても構いません。例と同じ並びにする場合は照合後に Source.Name を削除します。</li>
+  <li>［ホーム］→［閉じて読み込む］でExcelへ戻ります。</li>
+</ol><figure class="article-screenshot">
+  <a href="../../image/pq-csv/month-check.webp" target="_blank" rel="noopener" aria-label="Source.Nameと対象年月が並んだ結合結果。1月分の後に2月分の明細が続く。画像を拡大する">
+    <img src="../../image/pq-csv/month-check-960.webp" width="960" height="540" alt="Source.Nameと対象年月が並んだ結合結果。1月分の後に2月分の明細が続く" loading="lazy" decoding="async">
+  </a>
+  <figcaption>プレビューで1月から順に並んでいる場合、9件目は2月です。Excelでは見出しが加わり、10行目に当たります。<span class="pq-zoom">画像を選ぶと拡大できます</span></figcaption>
+</figure>
+</section>
+
+<section class="method-section">
+  <h2 id="count">98件と総支給額の両方を確かめる</h2>
+<div class="table-wrapper"><table class="pq-example pq-totals"><caption>練習ファイルの元明細数</caption>
+<thead><tr><th scope="col">月</th><th scope="col">1か月あたり</th><th scope="col">小計</th></tr></thead>
+<tbody>
+<tr><th scope="row">1〜10月</th><td>8件</td><td>80件</td></tr>
+<tr><th scope="row">11〜12月</th><td>9件</td><td>18件</td></tr>
+<tr><th scope="row">年間</th><td>12ファイル</td><td>98件</td></tr>
+</tbody></table></div><p>結果をA1に読み込んだ場合、先頭が見出しで最後は99行目です。「総支給額」の年間合計は<strong>24,231,600円</strong>です。12ファイルそれぞれの「合計」行にある総支給額を足した金額と一致します。</p>
+<p>1月と2月の「001」を絞り込み、どちらにも社員Aが1件ずつあれば、同じ社員の月別明細を区別できています。さらにピボットテーブルの［行］に対象年月、［列］に社員コード、［値］に社員コードの個数を設定します。同じ月・同じ社員の交点に「2」があれば、同じ明細を二度取り込んでいないか確認します。</p>
+</section>
+
+<section class="method-section">
+  <h2 id="trouble">月が固定される・列が見つからないとき</h2>
+<div class="pq-answers">
+<details><summary>すべての明細が同じ月になる</summary><p>月の値を直接入力していないか、カスタム列を結合結果側に追加していないかを確認します。見本から各ファイルへ適用するクエリの中で、そのファイルの［ソース］を参照します。</p></details>
+<details><summary>Column5 が見つからない</summary><p>［ソース］をクリックして列名を確認します。すでに見出しに変えた後の表や、フォルダーのファイル一覧を指していないか確認してください。</p></details>
+<details><summary>110件になった</summary><p>98件の明細に各月1件、計12件の合計行が加わった数です。氏名のフィルターを見直します。</p></details>
+<details><summary>他の帳票にも使えるか</summary><p>たとえば店舗名がB2にある帳票なら、元の表の2行目と2列目を <code>ソース{1}[Column2]</code> で読み取れます。毎回同じ位置にあるかを先に確認してください。</p></details>
+</div>
+</section>
+
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><a href="article_pq_csv_basic.html">見出しから始まる売上CSVを結合する</a></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><span aria-current="page">先頭行の対象年月を明細に残す</span></li>
+    <li><a href="article_pq_csv_transpose.html">横長の給与表を転置して総支給額を求める</a></li>
+    <li><a href="article_pq_payroll_append.html">月別のExcelテーブルを見出しでそろえる</a></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><a href="article_pq_payroll_staff.html">横並びの給与CSVで社員も手当も増える</a></li>
+    <li><a href="article_pq_csv_check.html">更新後に件数や金額が合わないときの確認表</a></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>動作確認</strong>　Windows版Excel 16.0（ビルド20729）のPower Queryで練習用CSVを読み込みました。掲載した式で各月を取得し、氏名が「合計」の行を除くと、社員コードの先頭ゼロを保ったまま98件・24,231,600円になりました。</p>
+<p class="pq-sources">操作の参考　Microsoft Learn の<a href="https://learn.microsoft.com/ja-jp/power-query/combine-files-overview">ファイルの結合</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/m-spec-operators">行とフィールドの参照</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/table-promoteheaders">見出しの昇格</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.article-screenshot a { cursor: zoom-in; }
+.article-image-viewer{box-sizing:border-box;margin:auto;width:calc(100vw - 32px);max-width:1440px;height:calc(100vh - 32px);height:calc(100dvh - 32px);max-height:100dvh;padding:16px;border:1px solid #b8c8c0;border-radius:10px;background:#f6f8f7;color:#243c32;overflow:hidden;}
+.article-image-viewer[open]{display:flex;flex-direction:column;gap:12px;}
+.article-image-viewer::backdrop{background:rgba(12,25,20,.78);}
+.article-image-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-shrink:0;}
+.article-image-toolbar button,.article-image-toolbar a{font:inherit;font-size:.92rem;line-height:1.4;padding:9px 12px;border:1px solid #9aafa3;border-radius:6px;background:#fff;color:#174f38;cursor:pointer;}
+.article-image-toolbar button[aria-pressed="true"]{background:#185b3f;color:#fff;}
+.article-image-toolbar [data-close]{margin-left:auto;}
+.article-image-description{margin:0;font-size:.9rem;line-height:1.6;max-height:5em;overflow:auto;flex-shrink:0;}
+.article-image-scroll{flex:1;min-height:0;overflow:auto;background:#e6ebe8;border:1px solid #c8d3cc;overscroll-behavior:contain;}
+.article-image-viewer:not(.is-original) .article-image-scroll{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;}
+.article-image-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;margin:auto;object-fit:contain;}
+.article-image-viewer.is-original .article-image-scroll img{max-width:none;max-height:none;}
+@media(max-width:600px){.article-image-viewer{width:calc(100vw - 12px);height:calc(100vh - 12px);height:calc(100dvh - 12px);padding:10px;}.article-image-toolbar{gap:6px;}.article-image-toolbar button,.article-image-toolbar a{font-size:.82rem;padding:10px 8px;}.article-image-toolbar [data-close]{margin-left:0;}.article-image-description{max-height:4.8em;}}
+
+@media(max-width:600px) and (orientation:portrait){
+  .article-image-viewer:not(.is-original){height:fit-content;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);}
+  .article-image-viewer:not(.is-original) .article-image-scroll{display:block;flex:0 1 auto;}
+  .article-image-viewer:not(.is-original) img{max-height:55dvh;}
+}
+@media(max-height:440px){
+  .article-image-viewer{padding:8px;}
+  .article-image-viewer[open]{gap:6px;}
+  .article-image-toolbar button,.article-image-toolbar a{font-size:.8rem;padding:6px;}
+  .article-image-description{max-height:1.65em;font-size:.82rem;}
+}

@@ -26,13 +26,15 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-04-23", "headline":"新しい列を作る ― 条件列・インデックス・カスタム列・例からの列","description":"Power Queryで新しい列を追加する方法を完全解説。条件列（IF的な列）・カスタム列・インデックス列・例からの列・重複する列をGUI操作中心に、Before/After付きで丁寧に解説します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_add_columns.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"新しい列を作る ― 条件列・インデックス・カスタム列・例からの列","description":"Power Queryで新しい列を追加する方法を完全解説。条件列（IF的な列）・カスタム列・インデックス列・例からの列・重複する列をGUI操作中心に、Before/After付きで丁寧に解説します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_add_columns.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -49,10 +51,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../powerquery/">パワークエリ</a><span>&gt;</span><strong>新しい列を作る</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span><strong>新しい列を作る</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-04-23</span></div>
+<div class="article-meta"><span class="badge badge-365">365</span><span class="badge badge-2016">2016～</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">新しい列を作る &horbar; 条件列・インデックス・カスタム列・例からの列</h1>
 </div>
 <details class="auto-toc" open><summary>目次（10項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">このページのゴール</a></li><li><a href="#sec-2">「列の追加」タブの全体像</a></li><li><a href="#sec-3">条件列 &horbar; GUIだけでIF的な列を作る</a></li><li><a href="#sec-4">カスタム列 &horbar; M言語で自由に列を作る</a></li><li><a href="#sec-5">インデックス列 &horbar; 連番を振る</a></li><li><a href="#sec-6">例からの列 &horbar; 入力例から数式を自動推定</a></li><li><a href="#sec-7">重複する列 &horbar; 列のコピーを作る</a></li><li><a href="#sec-8">実践例 &horbar; 売上データにランクと連番を付ける</a></li><li><a href="#sec-9">どの機能を使うべきか &horbar; 判断フローチャート</a></li><li><a href="#sec-10">まとめ</a></li></ol></nav></details>
@@ -65,8 +67,8 @@
 <section id="overview">
 <h2 id="sec-2">「列の追加」タブの全体像</h2>
 <p>「列の追加」タブには以下のボタンが並んでいます。このページで扱うのは太字の4つです。</p>
-<table class="ref-table">
-<thead><tr><th>ボタン</th><th>何ができるか</th><th>M言語の知識</th><th>このページでの扱い</th></tr></thead>
+<table class="ref-table"><caption class="sr-only">「列の追加」タブの全体像（ボタン・何ができるか・M言語の知識・このページでの扱い）</caption>
+<thead><tr><th scope="col">ボタン</th><th scope="col">何ができるか</th><th scope="col">M言語の知識</th><th scope="col">このページでの扱い</th></tr></thead>
 <tbody>
 <tr><td><strong>条件列</strong></td><td>IF的な分岐ロジックで新列を作る</td><td>不要（GUIだけ）</td><td>詳しく解説</td></tr>
 <tr><td><strong>カスタム列</strong></td><td>M言語の数式で自由に新列を作る</td><td>少し必要</td><td>基本パターンを解説</td></tr>
@@ -84,13 +86,13 @@
 <p>ExcelのIF関数（=IF(A1&gt;=70,"合格","不合格")）と同じことを、数式を一切書かずにダイアログだけで実現できます。Power Queryでもっとも活用場面の多い機能の一つです。</p>
 <h3>基本操作：1つの条件</h3>
 <div class="step-box">
-<h4>操作手順</h4>
+<h4>条件を1つ指定する手順</h4>
 <p>1. <strong>列の追加 タブ &rarr; 条件列</strong> をクリックします。<br>
           2. 「条件列の追加」ダイアログが表示されます。<br>
           3. <strong>新しい列名</strong>を入力します（例：「合否」）。<br>
           4. 条件を設定します：</p>
-<table class="ba-table">
-<thead><tr><th>設定項目</th><th>説明</th><th>例</th></tr></thead>
+<table class="ba-table"><caption class="sr-only">基本操作：1つの条件</caption>
+<thead><tr><th scope="col">設定項目</th><th scope="col">説明</th><th scope="col">例</th></tr></thead>
 <tbody>
 <tr><td>列名</td><td>判定に使う列</td><td>点数</td></tr>
 <tr><td>演算子</td><td>比較条件</td><td>次の値以上</td></tr>
@@ -104,7 +106,7 @@
 <div class="before-after">
 <div>
 <p><strong>Before</strong></p>
-<table><thead><tr><th>氏名</th><th>点数</th></tr></thead>
+<table><caption class="sr-only">条件を1つ指定する手順（氏名・点数）</caption><thead><tr><th scope="col">氏名</th><th scope="col">点数</th></tr></thead>
 <tbody>
 <tr><td>田中</td><td>85</td></tr>
 <tr><td>佐藤</td><td>60</td></tr>
@@ -113,7 +115,7 @@
 </div>
 <div>
 <p><strong>After</strong></p>
-<table><thead><tr><th>氏名</th><th>点数</th><th>合否</th></tr></thead>
+<table><caption class="sr-only">条件を1つ指定する手順（氏名・点数・合否）</caption><thead><tr><th scope="col">氏名</th><th scope="col">点数</th><th scope="col">合否</th></tr></thead>
 <tbody>
 <tr><td>田中</td><td>85</td><td>合格</td></tr>
 <tr><td>佐藤</td><td>60</td><td>不合格</td></tr>
@@ -136,7 +138,7 @@
 <div class="before-after">
 <div>
 <p><strong>Before</strong></p>
-<table><thead><tr><th>氏名</th><th>点数</th></tr></thead>
+<table><caption class="sr-only">操作手順（例：A評価・B評価・C評価）（氏名・点数）</caption><thead><tr><th scope="col">氏名</th><th scope="col">点数</th></tr></thead>
 <tbody>
 <tr><td>田中</td><td>85</td></tr>
 <tr><td>佐藤</td><td>60</td></tr>
@@ -146,7 +148,7 @@
 </div>
 <div>
 <p><strong>After</strong></p>
-<table><thead><tr><th>氏名</th><th>点数</th><th>評価</th></tr></thead>
+<table><caption class="sr-only">操作手順（例：A評価・B評価・C評価）（氏名・点数・評価）</caption><thead><tr><th scope="col">氏名</th><th scope="col">点数</th><th scope="col">評価</th></tr></thead>
 <tbody>
 <tr><td>田中</td><td>85</td><td>A</td></tr>
 <tr><td>佐藤</td><td>60</td><td>B</td></tr>
@@ -156,8 +158,8 @@
 </div>
 </div>
 <h3>使える演算子</h3>
-<table class="ref-table">
-<thead><tr><th>演算子</th><th>意味</th><th>使用例</th></tr></thead>
+<table class="ref-table"><caption class="sr-only">使える演算子</caption>
+<thead><tr><th scope="col">演算子</th><th scope="col">意味</th><th scope="col">使用例</th></tr></thead>
 <tbody>
 <tr><td>等しい</td><td>完全一致</td><td>部署 が 等しい 「営業部」</td></tr>
 <tr><td>等しくない</td><td>不一致</td><td>ステータス が 等しくない 「削除済み」</td></tr>
@@ -183,7 +185,7 @@
 <h2 id="sec-4">カスタム列 &horbar; M言語で自由に列を作る</h2>
 <p>条件列のGUIだけでは対応できない場合（AND/OR条件、計算式、複雑な文字列加工）に使います。「M言語入門」は後のページで扱いますが、ここではすぐに使える基本パターンだけ紹介します。</p>
 <div class="step-box">
-<h4 aria-level="3">操作手順</h4>
+<h3>カスタム列を追加する手順</h3>
 <p>1. <strong>列の追加 タブ &rarr; カスタム列</strong> をクリックします。<br>
           2. ダイアログが表示されます。上部に「新しい列名」、中央に「カスタム列の式」を入力する欄があります。<br>
           3. 右側の「使用できる列」リストから列名をダブルクリックすると、数式欄に [列名] の形式で挿入されます。<br>
@@ -210,11 +212,11 @@
 <h2 id="sec-5">インデックス列 &horbar; 連番を振る</h2>
 <p>全行に通し番号を付ける操作です。ExcelのROW関数に近い役割ですが、Power Queryではデータの並び順に基づいて番号が振られます。</p>
 <div class="step-box">
-<h4 aria-level="3">操作手順</h4>
+<h3>連番を振る手順</h3>
 <p>1. <strong>列の追加 タブ &rarr; インデックス列</strong> のドロップダウンをクリックします。<br>
           2. 開始番号を選択します：</p>
-<table class="ba-table">
-<thead><tr><th>選択肢</th><th>動作</th></tr></thead>
+<table class="ba-table"><caption class="sr-only">連番を振る手順（選択肢・動作）</caption>
+<thead><tr><th scope="col">選択肢</th><th scope="col">動作</th></tr></thead>
 <tbody>
 <tr><td><strong>0から</strong></td><td>0, 1, 2, 3, &hellip; の連番</td></tr>
 <tr><td><strong>1から</strong></td><td>1, 2, 3, 4, &hellip; の連番</td></tr>
@@ -235,7 +237,7 @@
 <h2 id="sec-6">例からの列 &horbar; 入力例から数式を自動推定</h2>
 <p>Power Queryのユニークな機能です。新しい列の最初の数行に「こういう結果がほしい」という例を手入力すると、Power Queryがパターンを学習して残りの行を自動的に埋めてくれます。</p>
 <div class="step-box">
-<h4 aria-level="3">操作手順</h4>
+<h3>入力例から列を作る手順</h3>
 <p>1. <strong>列の追加 タブ &rarr; 例からの列 &rarr; すべての列から</strong>をクリックします。<br>
           2. 右端に空の新列が追加され、編集モードになります。<br>
           3. 最初のセルに期待する出力を入力します（例：元データが「2026/03/21」の行に「2026年3月」と入力）。<br>
@@ -243,8 +245,8 @@
           5. 推定結果が正しければ「OK」をクリックします。間違っている行があれば、その行にも正しい値を手入力して推定精度を上げます。</p>
 </div>
 <h3>よくある使用例</h3>
-<table class="ref-table">
-<thead><tr><th>元データ</th><th>入力する例</th><th>Power Queryが推定する処理</th></tr></thead>
+<table class="ref-table"><caption class="sr-only">よくある使用例</caption>
+<thead><tr><th scope="col">元データ</th><th scope="col">入力する例</th><th scope="col">Power Queryが推定する処理</th></tr></thead>
 <tbody>
 <tr><td>2026/03/21</td><td>2026年3月</td><td>年と月の抽出＋書式整形</td></tr>
 <tr><td>田中 太郎</td><td>T.Tanaka</td><td>姓のローマ字頭文字＋名のローマ字（※日本語では精度が下がることがある）</td></tr>
@@ -266,7 +268,7 @@
 <h2 id="sec-7">重複する列 &horbar; 列のコピーを作る</h2>
 <p>元の列を残したまま加工したいとき、まず列のコピーを作ってからコピー側を加工するという安全な方法で使います。</p>
 <div class="step-box">
-<h4 aria-level="3">操作手順</h4>
+<h3>列を複製する手順</h3>
 <p>1. コピーしたい列のヘッダーをクリックして選択します。<br>
           2. <strong>列の追加 タブ &rarr; 重複する列</strong>（または右クリック &rarr;「列の複製」）をクリックします。<br>
           3. 右端に「列名 - コピー」という列が追加されます。</p>
@@ -278,8 +280,8 @@
 <h2 id="sec-8">実践例 &horbar; 売上データにランクと連番を付ける</h2>
 <p>売上データに「売上ランク」列と「連番」列を追加する例です。</p>
 <h3>サンプルデータ</h3>
-<table class="ba-table">
-<thead><tr><th>商品名</th><th>カテゴリ</th><th>売上</th></tr></thead>
+<table class="ba-table"><caption class="sr-only">サンプルデータ</caption>
+<thead><tr><th scope="col">商品名</th><th scope="col">カテゴリ</th><th scope="col">売上</th></tr></thead>
 <tbody>
 <tr><td>商品A</td><td>食品</td><td>1500000</td></tr>
 <tr><td>商品B</td><td>雑貨</td><td>800000</td></tr>
@@ -304,8 +306,8 @@
 <p>列の追加 &rarr; インデックス列 &rarr; 1から</p>
 </div>
 <h3>After</h3>
-<table class="ba-table">
-<thead><tr><th>インデックス</th><th>商品名</th><th>カテゴリ</th><th>売上</th><th>売上ランク</th></tr></thead>
+<table class="ba-table"><caption class="sr-only">After</caption>
+<thead><tr><th scope="col">インデックス</th><th scope="col">商品名</th><th scope="col">カテゴリ</th><th scope="col">売上</th><th scope="col">売上ランク</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>商品C</td><td>食品</td><td>3200000</td><td>S</td></tr>
 <tr><td>2</td><td>商品A</td><td>食品</td><td>1500000</td><td>A</td></tr>
@@ -351,18 +353,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

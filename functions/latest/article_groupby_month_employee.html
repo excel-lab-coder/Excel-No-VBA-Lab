@@ -16,8 +16,8 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html" property="og:url">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -30,22 +30,14 @@
   "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
   "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"},
   "datePublished": "2026-06-28",
-  "dateModified": "2026-06-28",
-  "mainEntityOfPage": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html"
+  "dateModified": "2026-12-24",
+  "mainEntityOfPage": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-    {"@type": "ListItem", "position": 2, "name": "関数", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},
-    {"@type": "ListItem", "position": 3, "name": "GROUPBY関数で月別集計", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html"}
-  ]
-}
-</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"GROUPBYで月別集計","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_groupby_month_employee.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -65,12 +57,12 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../">関数</a><span>&gt;</span><strong>GROUPBYで月別集計</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">関数</a><span aria-hidden="true">&gt;</span><strong>GROUPBYで月別集計</strong></nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-365">Microsoft 365</span>
-<span class="article-date">更新日: 2026-06-28</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">ExcelのGROUPBY関数で月別集計する方法<br>&horbar; 社員番号別の集計も解説</h1>
 <p class="article-lead">日付と価格が並んだ明細から「4月はいくら、5月はいくら」と月ごとの合計を出し、さらに社員番号ごとの内訳まで作る方法を解説します。ポイントは、日付を<code>TEXT</code>で年月へ変換し、複数の基準を<code>HSTACK</code>で横に並べて<code>GROUPBY</code>へ渡すことです。</p>
@@ -104,8 +96,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <h2 id="sec-2">2. サンプルデータ</h2>
 <p>A1:C7に、次のような売上データがあるものとします。1行目は見出し、2行目以降が集計対象です。</p>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>A列：日付</th><th>B列：価格</th><th>C列：社員番号</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">2. サンプルデータ（A列：日付・B列：価格・C列：社員番号）</caption>
+<thead><tr><th scope="col">A列：日付</th><th scope="col">B列：価格</th><th scope="col">C列：社員番号</th></tr></thead>
 <tbody>
 <tr><td>2026/4/25</td><td>1000</td><td>101</td></tr>
 <tr><td>2026/4/26</td><td>2000</td><td>101</td></tr>
@@ -131,8 +123,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 </div>
 <p>今回の3つの引数は、次の意味です。</p>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>引数</th><th>今回指定する内容</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">3. GROUPBY関数の基本（引数・今回指定する内容）</caption>
+<thead><tr><th scope="col">引数</th><th scope="col">今回指定する内容</th></tr></thead>
 <tbody>
 <tr><td>グループ化する項目</td><td>年月、または年月＋社員番号</td></tr>
 <tr><td>集計する値</td><td>価格</td></tr>
@@ -163,8 +155,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <div class="code-block" data-lang="excel"><span class="code-line">TEXT(A2:A99,"yyyymm")</span></div>
 <p>これは、A列の日付を<code>202604</code>や<code>202605</code>のような年月へ変換する部分です。日付の「日」を取り除いて同じ年月表記にそろえるため、4月の日付を1つのグループとして扱えます。</p>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>元の日付</th><th>変換後</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">1 TEXT(A2:A99,"yyyymm")（元の日付・変換後）</caption>
+<thead><tr><th scope="col">元の日付</th><th scope="col">変換後</th></tr></thead>
 <tbody>
 <tr><td>2026/4/25</td><td>202604</td></tr>
 <tr><td>2026/4/26</td><td>202604</td></tr>
@@ -190,8 +182,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <section class="method-section">
 <h2 id="sec-6">6. 1列集計の結果イメージ</h2>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>年月</th><th>合計</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">6. 1列集計の結果イメージ</caption>
+<thead><tr><th scope="col">年月</th><th scope="col">合計</th></tr></thead>
 <tbody>
 <tr><td>202604</td><td class="xd-result">4500</td></tr>
 <tr><td>202605</td><td class="xd-result">6500</td></tr>
@@ -234,8 +226,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <p><strong>HSTACKは、複数の列を横に並べる関数です。</strong>今回の場合は、年月の列と社員番号の列を横に並べて、GROUPBYに渡しています。</p>
 <p>Excel内部では、次のような2列の表を一時的に作っているイメージです。</p>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>年月</th><th>社員番号</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">9. なぜ社員番号もグループ化できるのか</caption>
+<thead><tr><th scope="col">年月</th><th scope="col">社員番号</th></tr></thead>
 <tbody>
 <tr><td>202604</td><td>101</td></tr>
 <tr><td>202604</td><td>101</td></tr>
@@ -264,8 +256,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <section class="method-section">
 <h2 id="sec-10">10. 2列集計の結果イメージ</h2>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>年月</th><th>社員番号</th><th>合計</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">10. 2列集計の結果イメージ</caption>
+<thead><tr><th scope="col">年月</th><th scope="col">社員番号</th><th scope="col">合計</th></tr></thead>
 <tbody>
 <tr><td>202604</td><td>101</td><td class="xd-result">3000</td></tr>
 <tr><td>202604</td><td>102</td><td class="xd-result">1500</td></tr>
@@ -280,8 +272,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <section class="method-section">
 <h2 id="sec-11">11. 1列集計と2列集計の違い</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>集計方法</th><th>数式</th><th>集計内容</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">11. 1列集計と2列集計の違い</caption>
+<thead><tr><th scope="col">集計方法</th><th scope="col">数式</th><th scope="col">集計内容</th></tr></thead>
 <tbody>
 <tr><td>1列集計</td><td><code>=GROUPBY(TEXT(A2:A99,"yyyymm"),B2:B99,SUM,0,0)</code></td><td>年月ごとに合計</td></tr>
 <tr><td>2列集計</td><td><code>=GROUPBY(HSTACK(TEXT(A2:A99,"yyyymm"),C2:C99),B2:B99,SUM,0,0)</code></td><td>年月と社員番号ごとに合計</td></tr>
@@ -328,8 +320,8 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 </div>
 <p><code>条件,A2:A99&lt;&gt;""</code>で「A列の日付が空白ではない行」を条件として名前を付けています。その条件を3つのFILTERで共通して使い、日付・社員番号・価格を同じ行だけに絞ってから集計します。</p>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>部分</th><th>役割</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">12. 空白行がある場合の対策（部分・役割）</caption>
+<thead><tr><th scope="col">部分</th><th scope="col">役割</th></tr></thead>
 <tbody>
 <tr><td><code>LET(条件,...)</code></td><td>空白ではないという条件に名前を付ける</td></tr>
 <tr><td><code>FILTER(A2:A99,条件)</code></td><td>日付がある行だけを取り出す</td></tr>
@@ -456,8 +448,9 @@ GROUPBYの第1引数に複数列を指定すれば、その複数列の組み合
 <p><strong>想定する環境:</strong> Excel 2024 / Microsoft 365、Windows版Excel。関数の対応状況はMicrosoft公式情報もご確認ください。</p>
 </div>
 <p>&copy; Excel × No VBA Lab</p>
-<p class="site-footer-legal-links"><a href="../../about.html">運営者情報</a><span>|</span><a href="../../disclaimer.html">免責事項</a><span>|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
+<p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

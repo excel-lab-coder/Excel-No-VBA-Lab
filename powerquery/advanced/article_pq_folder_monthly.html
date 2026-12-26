@@ -13,17 +13,18 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_folder_monthly.html" property="og:url">
 <meta content="Excel × No VBA Lab" property="og:site_name">
 <meta content="ja_JP" property="og:locale">
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_folder_monthly.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Power Queryで毎月のファイルをまとめる：翌月も更新だけで使える設計", "description": "Power Queryの「フォルダーから」で、毎月届くCSVやExcelファイルを1つの表にまとめる方法を解説。ファイル名のルール、余計なファイルの除外、二重取り込みの確認、列名が変わった月の対応まで扱います。", "datePublished": "2026-11-01", "dateModified": "2026-11-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_folder_monthly.html"}, "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Power Queryで毎月のファイルをまとめる：翌月も更新だけで使える設計", "description": "Power Queryの「フォルダーから」で、毎月届くCSVやExcelファイルを1つの表にまとめる方法を解説。ファイル名のルール、余計なファイルの除外、二重取り込みの確認、列名が変わった月の対応まで扱います。", "datePublished": "2026-11-01", "dateModified": "2026-12-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_folder_monthly.html"}, "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "inLanguage": "ja","image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"}, {"@type": "ListItem", "position": 2, "name": "パワークエリ", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"}, {"@type": "ListItem", "position": 3, "name": "毎月のファイルをまとめる", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_folder_monthly.html"}]}
@@ -37,10 +38,11 @@
 <header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../powerquery/">パワークエリ</a><span>&gt;</span><strong>毎月のファイルをまとめる</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span><strong>毎月のファイルをまとめる</strong></nav>
 <article class="article-body">
-<div class="article-header"><div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-11-04</span></div><h1 class="article-title">Power Queryで毎月のファイルをまとめる：翌月も更新だけで使える設計</h1>
-<p class="article-summary" data-seo-lead="true">毎月届くファイルのコピー＆貼り付けを、Power Queryの「フォルダーから」で自動化します。翌月以降もファイルを入れて更新するだけで使えるように、フォルダーの決め方、二重取り込みの防ぎ方、列名が変わった月への対処まで、月次業務の例で説明します。</p></div>
+<div class="article-header"><div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-12-26</span></div><h1 class="article-title">Power Queryで毎月のファイルをまとめる：翌月も更新だけで使える設計</h1>
+<p class="article-summary" data-seo-lead="true">毎月届くファイルのコピー＆貼り付けを、Power Queryの「フォルダーから」で自動化します。翌月以降もファイルを入れて更新するだけで使えるように、フォルダーの決め方、二重取り込みの防ぎ方、列名が変わった月への対処まで、月次業務の例で説明します。</p>
+<aside class="tip-box"><strong>手元で更新を試すには</strong><p><a href="article_pq_csv_basic.html">売上CSVを12件から15件に更新する練習</a>から始めます。月によって列が違うときは<a href="article_pq_payroll_columns.html">見出しが増えるCSVの実習</a>に進みます。</p></aside></div>
 <details class="auto-toc" open><summary>目次（9項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 やりたいこと</a></li><li><a href="#sec-2">手順1：フォルダーとファイル名のルールを決める</a></li><li><a href="#sec-3">手順2：フォルダーから取り込む</a></li><li><a href="#sec-4">手順3：余計なファイルを読み込まない絞り込みを入れる</a></li><li><a href="#sec-5">手順4：どのファイルの行か分かるようにする（Source.Name）</a></li><li><a href="#sec-6">手順5：二重取り込みを防ぐ</a></li><li><a href="#sec-7">手順6：列名が変わった月に備える</a></li><li><a href="#sec-8">手順7：読み込んで、翌月からの運用を決める</a></li><li><a href="#sec-9">月次運用のチェックリスト</a></li></ol></nav></details>
 
 <section class="goal-section">
@@ -55,7 +57,7 @@
 <h2 id="sec-2">手順1：フォルダーとファイル名のルールを決める</h2>
 <p>Power Queryは「フォルダーの中のファイルを全部」読み込みます。最初にルールを決めておくことが、いちばんの事故防止です。</p>
 <div class="table-wrapper"><table class="comparison-table"><caption>おすすめのフォルダー構成</caption>
-<thead><tr><th>フォルダー</th><th>入れるもの</th></tr></thead>
+<thead><tr><th scope="col">フォルダー</th><th scope="col">入れるもの</th></tr></thead>
 <tbody>
 <tr><td><code>月次売上\元データ\</code></td><td>システムから届いたCSVだけ（<strong>ここ以外のファイルは置かない</strong>）</td></tr>
 <tr><td><code>月次売上\集計\</code></td><td>Power Queryで集計するExcelブック</td></tr>
@@ -108,7 +110,7 @@
 <h2 id="sec-6">手順5：二重取り込みを防ぐ</h2>
 <p>月次の集計で一番怖いのは、<strong>同じ月のデータが2回入って金額が倍になる</strong>ことです。原因は、ほとんどが次のどれかです。</p>
 <div class="table-wrapper"><table class="comparison-table"><caption>二重取り込みの原因と対策</caption>
-<thead><tr><th>原因</th><th>対策</th></tr></thead>
+<thead><tr><th scope="col">原因</th><th scope="col">対策</th></tr></thead>
 <tbody>
 <tr><td>同じ月のファイルが2つある（「売上_2026-10 - コピー.csv」など）</td><td>手順1のルール（差し替え時は古い方を「保管」へ）と、手順3の「売上_で始まる」絞り込み。</td></tr>
 <tr><td>集計結果のファイルを元データのフォルダーに保存した</td><td>集計用ブックは別のフォルダーに置く（手順1）。</td></tr>
@@ -117,7 +119,7 @@
 <h3>二重取り込みに気づくための確認表を作る</h3>
 <p>結合したクエリを右クリック →「参照」で新しいクエリを作り、「年月」で<strong>グループ化</strong>（「ホーム」→「グループ化」、操作は「行数のカウント」と「Source.Name」の個別の値の数）して読み込みます。</p>
 <div class="table-wrapper"><table class="comparison-table"><caption>確認表の例</caption>
-<thead><tr><th>年月</th><th>行数</th><th>ファイル数</th></tr></thead>
+<thead><tr><th scope="col">年月</th><th scope="col">行数</th><th scope="col">ファイル数</th></tr></thead>
 <tbody>
 <tr><td>2026-09</td><td>1,204</td><td>1</td></tr>
 <tr><td>2026-10</td><td>2,410</td><td><strong>2</strong> ← 同じ月が2ファイル</td></tr>
@@ -170,6 +172,9 @@
 </section>
 
 <section class="related-articles-section" style="margin-top:30px; border-top:2px dashed #ccc; padding-top:20px;"><h2><span class="icon">🔗</span> 関連記事</h2><ul class="line-height-2">
+<li><a href="article_pq_csv_skip_header.html">売上CSVの帳票名を除く（練習用CSV付き）</a></li>
+<li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を残す（練習用CSV付き）</a></li>
+<li><a href="article_pq_csv_transpose.html">横長の給与表を1人1行にする（練習用CSV付き）</a></li>
 <li><a href="../../others/data/article_batch_merge_text.html">バッチファイルでフォルダ内のCSV・テキストを1つに結合する</a></li>
 <li><a href="article_pq_sheets_combine.html">Power Queryで複数シートを1つにまとめる</a></li>
 <li><a href="article_pq_import_patterns.html">データ取り込みパターン集 ― CSV・Excel・PDF・Web・フォルダ</a></li>
@@ -181,7 +186,7 @@
 </ul></section>
 </article>
 </main>
-<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../about.html">運営者情報</a><span>|</span><a href="../../disclaimer.html">免責事項</a><span>|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
-<script src="../../script.js?v=20261103"></script>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

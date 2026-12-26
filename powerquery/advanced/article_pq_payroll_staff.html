@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryで横並びの給与CSVを結合する｜社員数も手当も変わる場合｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="社員が右に、手当が下に増える給与表を1人1行にします。13人目の社員コードと新しい手当が抜けていないか、更新後の157行で確かめます。">
+<meta name="difficulty" content="5">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_staff.html">
+<meta property="og:title" content="Power Queryで横並びの給与CSVを結合する｜社員数も手当も変わる場合">
+<meta property="og:description" content="社員が右に、手当が下に増える給与表を1人1行にします。13人目の社員コードと新しい手当が抜けていないか、更新後の157行で確かめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_staff.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/l29.png">
+<meta property="og:image:alt" content="属性を社員コードに変更し、氏名や金額は値に残した画面">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryで横並びの給与CSVを結合する｜社員数も手当も変わる場合",
+  "description": "社員が右に、手当が下に増える給与表を1人1行にします。13人目の社員コードと新しい手当が抜けていないか、更新後の157行で確かめます。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-csv/l29.png"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_staff.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "横並びの給与CSVで社員も手当も増える",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_payroll_staff.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>横並びの給与CSVで社員も手当も増える</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header"><div class="article-meta"><span class="pq-kicker">月別データの実習　7 / 8</span><span class="article-date">更新日: 2026-12-26</span></div>
+<h1 class="article-title">Power Queryで横並びの給与CSVを結合する｜社員数も手当も変わる場合</h1>
+<p class="article-summary" data-seo-lead="true">社員が右に、手当が下に増える表です。<strong>13人目を読み取る設定</strong>と、<strong>新しい項目を列に戻す操作</strong>を分けると、人数と手当を別々に確かめられます。</p>
+</header>
+<div class="table-wrapper"><table class="pq-example "><caption>追加する翌年1月の給与表。間の社員を省略しています。</caption><thead><tr><th scope="col">A列の項目</th><th scope="col">B列</th><th scope="col">…</th><th scope="col">N列</th></tr></thead>
+<tbody><tr><th scope="row">社員コード</th><td>E0001</td><td>…</td><td>E0013</td></tr>
+<tr><th scope="row">氏名</th><td>青木 葵</td><td>…</td><td>森 結衣</td></tr>
+<tr><th scope="row">夜勤手当</th><td>0</td><td>…</td><td>12,000</td></tr></tbody></table></div><section class="pq-practice-kit" aria-label="練習用ファイルと照合の目安">
+<div><span>できあがりの目安</span><strong>144行から157行へ。13人目の夜勤手当は12,000円</strong></div>
+<a class="pq-download" href="../../samples/powerquery/payroll-staff.zip" download>横並びの給与CSVと追加月 <small>ZIP ↓</small></a>
+<p><span class="badge badge-all">Windows版 Excel 2016以降</span> 練習用の氏名・金額は架空です。ZIPを展開してから、指定したフォルダーだけを選びます。 「月別給与」の12ファイルだけで開始し、「追加用」は後で使います。</p></section>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#shape">2月と3月の表を見比べる</a></li>
+  <li><a href="#columns">右端の社員を切り落とさないようにする</a></li>
+  <li><a href="#headers">各ファイルで5行を削除し、6行目を見出しにする</a></li>
+  <li><a href="#unpivot">「項目」だけを残し、社員コードを行にする</a></li>
+  <li><a href="#pivot">全月の表で「項目」をピボットする</a></li>
+  <li><a href="#refresh">翌年1月を追加し、森さんの夜勤手当を探す</a></li>
+</ol></nav>
+</details>
+<section class="method-section">
+<h2 id="shape">2月と3月の表を見比べる</h2>
+<p>最初の5行は帳票情報、6行目は社員コード、7行目は氏名です。1月のB列にある青木さんの数字をたどり、2月・3月の同じ社員と比べてください。住宅手当と資格手当は、月によって入る位置が変わります。</p>
+<div class="table-wrapper"><table class="pq-example pq-month-view"><caption>青木さん（E0001）の手当を見出しでそろえた結果。金額は円単位。</caption><thead><tr><th scope="col">月</th><th scope="col">住宅手当</th><th scope="col">資格手当</th><th scope="col">在宅手当</th></tr></thead>
+<tbody><tr><th scope="row">1月</th><td>―</td><td>―</td><td>―</td></tr>
+<tr><th scope="row">2月</th><td>20,000</td><td>―</td><td>―</td></tr>
+<tr><th scope="row">3月</th><td>―</td><td>5,000</td><td>―</td></tr>
+<tr><th scope="row">4月</th><td>20,000</td><td>5,000</td><td>―</td></tr>
+<tr><th scope="row">7月</th><td>20,000</td><td>5,000</td><td>0</td></tr></tbody></table></div><p>「―」はその月のCSVに項目がないため、結合後は <code>null</code> になる場所です。7月の在宅手当は項目があり、金額が0円です。元のセルが未入力でも空欄になるため、実務では元の見出しも照合します。</p>
+<p>毎月同じ項目なら<a href="article_pq_csv_transpose.html">行と列を入れ替える方法</a>でも一覧にできます。ここでは、手当の名前を各ファイルで行として残し、全員・全月をつないだ後に列へ戻します。</p>
+</section>
+<section class="method-section">
+<h2 id="columns">右端の社員を切り落とさないようにする</h2>
+<ol class="pq-steps">
+  <li>空のブックを開き、<strong>［データ］→［データの取得］→［ファイルから］→［フォルダーから］</strong>を選びます。結果を保存するブックは取り込み元の外に置きます。</li>
+  <li>「月別給与」を指定し、［Name］のファイル名を確認して<strong>［データの変換］</strong>を押します。余分なファイルがあれば［Extension］と［Folder Path］を絞っておきます。</li>
+  <li>［Content］の右にある二重の下向き矢印で［ファイルの結合］を開きます。12ファイルを確認し、見本には「給与_2026年01月.csv」を選びます。6行目に社員コードが見えたら［OK］を押します。 文字コードはUTF-8（65001）、区切り記号はコンマです。</li>
+</ol>
+<p>結合結果の末尾に自動で付いた［変更された型］があれば外します。左で<strong>［サンプル ファイルの変換］</strong>を選び、右の［適用したステップ］で［ソース］を押します。数式バーが見えなければ［表示］で［数式バー］をオンにします。</p>
+<p>この例では <code>Columns=13</code> があると、A列の項目名とB〜M列の12人分までしか読めず、翌年1月のN列が抜けるおそれがあります。指定がなく、追加分も読み取れる場合は次の節へ進みます。</p>
+<ol class="pq-steps">
+  <li>［ソース］の右の歯車を押します。［形式を指定してファイルを開く］で<strong>［テキスト ファイル］</strong>に変え、<strong>いったん［OK］</strong>を押します。1行が1列にまとまれば途中経過は正常です。</li>
+  <li>同じ歯車をもう一度開き、<strong>［CSV ドキュメント］</strong>に戻します。コンマとUTF-8を確認し、［OK］を押します。</li>
+  <li>［ソース］の数式バーを再確認します。<code>Csv.Document</code> の中に <code>Columns=13</code> が残っていないことを確認します。区切り方や引用符を含む列も元のCSVと比べます。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/d15z.png" width="461" height="207" alt="編集するのは見本の［ソース］です。"><figcaption>編集するのは見本の［ソース］です。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/d16v0.png" width="680" height="207" alt="テキスト ファイルを選び、いったん確定します。"><figcaption>テキスト ファイルを選び、いったん確定します。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/d19v0.png" width="680" height="207" alt="同じ設定画面を開き直し、CSVに戻します。"><figcaption>同じ設定画面を開き直し、CSVに戻します。</figcaption></figure></div>
+<aside class="pq-check"><strong>列数の指定が残る版では</strong><p>表示や再判定の動作はExcelの版で異なります。クエリのコピーで［ソース］を選び、たとえば <code>[Delimiter=",", Columns=13, Encoding=65001]</code> の <code>Columns=13,</code> だけを取り除きます。ほかの引数は元のまま残します。<code>Columns</code> の指定が消えても、後続で特定の列だけを固定していないか、追加月を使って確認します。</p></aside>
+<section class="pq-lab" data-pq-lab="staff"><h3>右端の取り込みを試す</h3><p>翌年1月のCSVで、読む範囲を切り替えてください。枠の外は薄い灰色で示します。</p><div class="pq-buttons" hidden><button type="button" data-mode="limited" aria-pressed="false">13列までに固定</button><button type="button" data-mode="all" aria-pressed="true">右端まで読む</button></div><div class="pq-digits"><span data-col="0">L｜E0011</span><span data-col="1">M｜E0012</span><span data-col="2">N｜E0013</span></div><p class="pq-result-note" aria-live="polite">13人分を取得。144＋13＝157行、E0013の夜勤手当は12,000円です。</p><small>配布CSVの右端を抜粋した説明用の例です。実際のExcelでは設定によってエラーになる場合もあります。</small></section>
+</section>
+<section class="method-section">
+<h2 id="headers">各ファイルで5行を削除し、6行目を見出しにする</h2>
+<ol class="pq-steps">
+  <li>見本の［ソース］に戻り、先頭行に「帳票名」が見えることを確認します。すでにその行が見出しに変わっていたら、見本で自動挿入された型変更と見出しの昇格を末尾から外します。</li>
+  <li><strong>［サンプル ファイルの変換］</strong>で［ホーム］→［行の削除］→［上位の行の削除］を選び、<strong>5</strong>を入力して［OK］。左上が「社員コード」、右隣がE0001になります。</li>
+  <li>［ホーム］→［1行目をヘッダーとして使用］。Column2の見出しがE0001になります。社員コードを列名として固定した［変更された型］があれば、この段階で外します。</li>
+  <li>左端の見出し「社員コード」をダブルクリックし、<strong>項目</strong>に変更します。見出しの下が氏名、所属、雇用区分の順になっているかを確認します。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/l24z.png" width="490" height="197" alt="この列の中身は項目名です。見出しだけを「項目」に変えます。"><figcaption>この列の中身は項目名です。見出しだけを「項目」に変えます。</figcaption></figure></div>
+<aside class="pq-check"><strong>5行を削る場所に注意</strong><p>結合後の表で5行を削除すると、2月以降の帳票名が残ります。見本に戻って最初の月だけが表示された状態で作業します。この例では対象年月をファイル名に残しています。</p></aside>
+</section>
+<section class="method-section">
+<h2 id="unpivot">「項目」だけを残し、社員コードを行にする</h2>
+<ol class="pq-steps">
+  <li>［項目］の見出し<strong>だけ</strong>を選び、［変換］→［列のピボット解除］の▼→［その他の列のピボット解除］を選択します。</li>
+  <li>［項目］［属性］［値］の3列になります。［属性］には元の列名のE0001などが並ぶので、見出しを<strong>社員コード</strong>に変えます。</li>
+  <li>左の［月別給与］を選び、Source.Name・項目・社員コード・値の4列を確認します。今回は［値］に氏名、所属、時間、金額が混在するので、ここで整数に変えません。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/l29.png" width="548" height="146" alt="「属性」を「社員コード」に変更。値には氏名も入っています。"><figcaption>「属性」を「社員コード」に変更。値には氏名も入っています。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/l33.png" width="479" height="146" alt="全月の結果に戻って［項目］を選びます。"><figcaption>全月の結果に戻って［項目］を選びます。</figcaption></figure></div>
+<div class="table-wrapper"><table class="pq-example "><caption>2月の「住宅手当」が1件ずつ縦に並んだ状態</caption><thead><tr><th scope="col">項目</th><th scope="col">社員コード</th><th scope="col">値</th></tr></thead>
+<tbody><tr><th scope="row">氏名</th><td>E0001</td><td>青木 葵</td></tr>
+<tr><th scope="row">住宅手当</th><td>E0001</td><td>20000</td></tr>
+<tr><th scope="row">住宅手当</th><td>E0003</td><td>0</td></tr></tbody></table></div>
+</section>
+<section class="method-section">
+<h2 id="pivot">全月の表で「項目」をピボットする</h2>
+<ol class="pq-steps">
+  <li>結合結果で［項目］を選び、［変換］→［列のピボット］。［値列］は<strong>値</strong>、［詳細設定オプション］は<strong>集計しない</strong>で［OK］。</li>
+  <li>ファイル名と社員コードの組み合わせごとに1行になります。氏名や所属はテキスト、基本給などの金額は整数、残業時間は小数を扱える型にします。後から増えた列の型も確認しましょう。</li>
+  <li>［ホーム］→［閉じて読み込む］で144行・23列です。ファイル名、社員コード、氏名がA〜C列なら、D2を選択して［表示］→［ウィンドウ枠の固定］→［ウィンドウ枠の固定］。右に移動しても見出しと氏名を確認できます。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/d31v2.png" width="680" height="207" alt="［値列］には［値］を指定します。"><figcaption>［値列］には［値］を指定します。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/l36.png" width="349" height="155" alt="［詳細設定オプション］を開きます。"><figcaption>［詳細設定オプション］を開きます。</figcaption></figure>
+<figure class="article-screenshot"><img loading="lazy" decoding="async" src="../../image/pq-csv/d33.png" width="581" height="130" alt="1つの交点に1件だけ入る例です。"><figcaption>1つの交点に1件だけ入る例です。</figcaption></figure></div>
+<aside class="pq-check"><strong>同じ意味の手当なのに2列になる場合</strong><p>「通勤手当」と「交通費」は別の文字列です。社内の項目定義を確認し、同じ意味ならピボットする前に［項目］列で［値の置換］を使います。置換後に同じ社員・項目が重ならないかも確認します。</p></aside>
+</section>
+<section class="method-section">
+<h2 id="refresh">翌年1月を追加し、森さんの夜勤手当を探す</h2>
+<ol class="pq-steps">
+  <li>「追加用」の<strong>給与_2027年01月.csv</strong>を「月別給与」にコピーし、結果の表を右クリック→［更新］。</li>
+  <li>［Source.Name］で追加月だけを表示して13人いることを確認します。最終行の位置に頼らず、社員コードE0013を探します。</li>
+  <li>森 結衣さんの夜勤手当は12,000円、同じ月のE0001は0円です。絞り込みを解除すると<strong>144＋13＝157行</strong>、新しい手当を含めて24列になるのが目安です。</li>
+</ol>
+<aside class="pq-check"><strong>156行で止まったら</strong><p>追加月が12人しか入っていません。見本の［ソース］に列数の固定が残っていないか、E0001〜E0012だけを個別に指定していないか、追加月を見本にするとN列が見えるかを調べます。<a href="article_pq_csv_check.html">更新結果の確認表へ</a>。</p></aside>
+</section>
+<nav class="series-nav pq-next" aria-label="月別データの実習">
+  <h2>Power Queryで月別データをまとめる全8回</h2>
+  <ol>
+    <li><a href="article_pq_csv_basic.html">見出しから始まる売上CSVを結合する</a></li>
+    <li><a href="article_pq_csv_skip_header.html">各CSVの先頭にある帳票名を除く</a></li>
+    <li><a href="article_pq_csv_month_cell.html">先頭行の対象年月を明細に残す</a></li>
+    <li><a href="article_pq_csv_transpose.html">横長の給与表を転置して総支給額を求める</a></li>
+    <li><a href="article_pq_payroll_append.html">月別のExcelテーブルを見出しでそろえる</a></li>
+    <li><a href="article_pq_payroll_columns.html">縦並びの給与CSVで手当の列が増える</a></li>
+    <li><span aria-current="page">横並びの給与CSVで社員も手当も増える</span></li>
+    <li><a href="article_pq_csv_check.html">更新後に件数や金額が合わないときの確認表</a></li>
+  </ol>
+  <p><a href="article_pq_folder_monthly.html">フォルダーの運用と二重取り込み対策</a>　<a href="../">Power Queryの記事一覧へ</a></p>
+</nav>
+<p class="pq-sources"><strong>確認した範囲</strong>　実演で保存された12か月分の144行・23列と元CSVを照合しました。追加後の157行・24列は、翌年1月を含む13ファイルを社員コードと項目名で集計した期待値です。</p>
+<p class="pq-sources">参考　Microsoft Learn の <a href="https://learn.microsoft.com/ja-jp/powerquery-m/csv-document">Csv.Document の Columns</a>、<a href="https://learn.microsoft.com/ja-jp/power-query/unpivot-column">その他の列のピボット解除</a>、<a href="https://learn.microsoft.com/ja-jp/power-query/pivot-columns">列のピボット</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+<script src="../csv-practice.js?v=68d9bb5dcb"></script>
+</body>
+</html>

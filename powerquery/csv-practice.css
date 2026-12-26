@@ -1,0 +1,176 @@
+/* 月別CSVの実習。記事の基本書式は article.css を使用する。 */
+.pq-practice { --ink:#133c37; --green:#006446; }
+.pq-practice .article-header { margin-bottom:18px; padding-bottom:0; border:0; }
+.pq-practice .article-meta { margin-bottom:8px; justify-content:space-between; }
+.pq-practice .pq-kicker { color:var(--green); font-size:.92rem; font-weight:700; margin-right:6px; }
+.pq-practice .article-title { color:var(--ink); line-height:1.45; letter-spacing:0; }
+.pq-practice .article-title span { display:inline-block; max-width:100%; text-wrap:balance; }
+.pq-practice .article-summary { color:#294452; font-size:1.05rem; line-height:1.75; margin:6px 0 0; }
+.pq-practice .article-summary strong { color:var(--green); display:inline-block; }
+
+/* CSVと整形後の明細。行番号と列記号は元のファイルに合わせる。 */
+.pq-practice .pq-preview {
+  display:grid; grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);
+  align-items:start; margin:0;
+}
+.pq-preview .table-wrapper, .pq-preview .table-wrapper table { margin:0; }
+.pq-preview .table-wrapper table {
+  border-color:#c1d1dd; border-radius:8px; box-shadow:none; font-size:1rem;
+  font-variant-numeric:tabular-nums; color:#162f40;
+}
+.pq-preview .pq-result table { border-color:#80b8a2; }
+.pq-preview caption {
+  color:#223f53; font-size:1.12rem; font-weight:700; line-height:1.5;
+  text-align:left; padding:0 0 10px;
+}
+.pq-preview caption span {
+  display:inline-block; padding:3px 10px; border-radius:5px; margin-right:10px;
+  background:#e7eef4; color:#294762; font-size:.86em; vertical-align:2px;
+}
+.pq-result caption { color:var(--ink); }
+.pq-result caption span { color:#00553c; background:#d9f3e6; }
+.pq-practice .pq-preview .table-wrapper table tr > :is(th,td) {
+  min-width:0; text-align:center; white-space:nowrap; padding:8px 6px;
+  line-height:1.45; border-color:#d9e4e9;
+}
+.pq-preview .pq-source table tr th { background:#edf2f6; color:#41596d; }
+.pq-preview .pq-source tbody th { width:10%; }
+.pq-preview .pq-source .pq-labels td { background:#f2f7fa; font-weight:700; }
+.pq-preview .pq-result table thead th { color:white; background:var(--green); }
+.pq-practice .pq-preview .table-wrapper table tr > td.pq-number { text-align:right; padding-right:clamp(8px,2vw,24px); }
+.pq-preview .pq-source .pq-remove > :is(th,td) { color:#983721; background:#ffebe5; }
+.pq-preview .pq-source .pq-remove td { text-decoration:line-through 2px; }
+.pq-preview table tbody tr td.pq-focus, .pq-preview table tbody tr.pq-focus td {
+  color:#654203; background:#ffedb1; font-weight:700;
+}
+.pq-preview .pq-arrow { align-self:center; justify-self:center; color:var(--green); margin-top:38px; }
+.pq-preview figcaption { grid-column:1/-1; margin-top:10px; color:#4d6474; font-size:.88rem; line-height:1.6; }
+
+@media (max-width:1000px) {
+  .pq-practice .pq-preview { grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); }
+  .pq-preview caption { font-size:1rem; }
+  .pq-preview .table-wrapper table { font-size:.91rem; }
+}
+@media (max-width:800px) {
+  .pq-practice .pq-preview { grid-template-columns:minmax(0,1fr); }
+  .pq-preview .pq-arrow { width:24px; height:24px; margin:4px 0; transform:rotate(90deg); }
+}
+@media (max-width:600px) {
+  .article-body.pq-practice { padding:10px 12px 22px; }
+  .pq-practice .article-meta { margin-bottom:4px; }
+  .pq-practice .article-title { font-size:clamp(1.14rem,5.5vw,1.32rem); margin-top:0; }
+  .pq-practice .pq-kicker { font-size:.84rem; }
+  .pq-practice .article-header { margin-bottom:12px; }
+  .pq-practice .article-summary { font-size:.97rem; line-height:1.6; }
+  .pq-preview caption { padding-bottom:6px; }
+  .pq-preview caption span { padding:2px 8px; margin-right:8px; vertical-align:1px; }
+  .pq-practice .pq-preview .table-wrapper table tr > :is(th,td) { padding:4px; line-height:1.38; }
+  .pq-preview figcaption { font-size:.8rem; }
+}
+@media (max-width:360px) {
+  .pq-preview .table-wrapper table { font-size:.81rem; }
+  .pq-preview caption { font-size:.91rem; }
+  .pq-practice .pq-preview .table-wrapper table tr > :is(th,td) { padding:4px 2px; }
+}
+.pq-practice-kit {
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:14px 24px;
+  margin:20px 0 22px; padding:24px 26px; background:#edf8f2; border:1px solid #bddccd; border-radius:12px;
+}
+.pq-practice-kit > div > span { display:block; font-size:.88rem; font-weight:700; color:var(--green); margin-bottom:.25rem; }
+.pq-practice-kit .badge { margin-right:.35em; padding:2px 7px; font-size:.8rem; }
+.pq-practice-kit strong { font-size:1.18rem; line-height:1.6; color:var(--ink); }
+.pq-practice-kit p { grid-column:1/-1; font-size:.93rem; line-height:1.75; margin:0; }
+.pq-practice .pq-download {
+  display:inline-flex; gap:.6em; align-items:center; justify-content:center;
+  padding:14px 18px; border-radius:7px; background:var(--green); color:#fff;
+  font-size:.96rem; font-weight:700; line-height:1.45; text-decoration:none;
+}
+.pq-practice .pq-download:hover { background:#004e37; }
+.pq-download small { white-space:nowrap; color:#dcffed; }
+.pq-practice .pq-example { width:100%; font-variant-numeric:tabular-nums; }
+.pq-example caption { text-align:left; color:#385563; font-weight:700; padding:8px 0; }
+.pq-practice table.pq-example thead tr th { background:#154c43; color:#fff; }
+.pq-practice table.pq-example tbody tr th { background:#eff7f4; color:var(--ink); }
+.pq-practice .pq-steps { list-style:decimal; padding-left:1.6em; margin:16px 0; }
+.pq-practice .pq-steps li { padding-left:.35em; margin:.85em 0; line-height:1.85; }
+.pq-steps li::marker { color:var(--green); font-weight:800; }
+.pq-practice .article-screenshot { margin:24px auto; max-width:900px; }
+.pq-practice .article-screenshot img { height:auto; width:100%; }
+.pq-practice .article-screenshot figcaption { text-align:left; color:#41566a; line-height:1.7; }
+.pq-zoom { display:block; color:var(--green); font-size:.85rem; }
+.pq-check, .pq-equation { padding:16px 20px; margin:22px 0; border-left:4px solid #258565; background:#f0f8f3; }
+.pq-check > strong, .pq-equation strong { color:var(--green); }
+.pq-check p { margin:.4em 0 0; }
+.pq-practice .pq-equation { line-height:1.9; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+.pq-equation strong { display:inline-block; }
+.pq-answers details { padding:4px 0; border-bottom:1px solid #cfdae2; }
+.pq-answers summary { cursor:pointer; font-weight:700; color:var(--ink); padding:13px 2px; line-height:1.65; }
+.pq-answers details[open] summary { color:var(--green); }
+.pq-answers p { margin:0 0 14px; }
+.pq-practice .pq-next { display:block; padding:20px 24px; margin:30px 0 16px; background:#f5f8fa; border:1px solid #d9e3e9; border-radius:10px; }
+.pq-practice .pq-next h2 { margin:0 0 12px; font-size:1.14rem; padding:0; border:0; color:var(--ink); background:none; box-shadow:none; }
+.pq-practice .pq-next ol { list-style:decimal; padding-left:1.6em; }
+.pq-next li { margin:.55em 0; }
+.pq-next li::marker { color:var(--green); font-weight:700; }
+.pq-next [aria-current] { color:var(--ink); font-weight:700; }
+.pq-next [aria-current]::after { content:"この記事"; display:inline-block; margin-left:.5em; padding:.1em .5em; border-radius:4px; font-size:.8rem; background:#dcefe8; color:var(--green); }
+.pq-practice .pq-sources { font-size:.88rem; line-height:1.8; color:#476073; }
+.pq-practice .pq-totals :is(td,th):not(:first-child) { text-align:right; }
+.pq-practice .pq-totals tbody tr:last-child td { color:var(--ink); background:#e5f5eb; font-weight:700; }
+@media (max-width:760px) {
+  .pq-practice .table-wrapper > table.pq-example { font-size:.87rem; }
+  .pq-practice .table-wrapper > table.pq-example tr > :is(th, td) { min-width:0; padding:9px 5px; }
+  .pq-practice .pq-example tr:has(> :nth-child(3)) td { white-space:nowrap; }
+  .pq-practice .pq-example tr:not(:has(> :nth-child(3))) th[scope="row"] { white-space:nowrap; }
+  .pq-practice-kit { grid-template-columns:1fr; gap:12px; padding:16px; }
+  .pq-practice-kit strong { font-size:1.05rem; }
+  .pq-practice .pq-download { width:100%; font-size:.9rem; padding:13px 8px; }
+  .pq-practice .pq-next { padding:18px 16px; }
+}
+
+/* 月別ファイル実習の部分拡大と動作例 */
+.pq-practice .pq-shots {
+  display:flex; align-items:flex-start; justify-content:center; gap:18px;
+  flex-wrap:wrap; margin:22px auto;
+}
+.pq-practice .pq-shots .article-screenshot {
+  display:flex; flex:1 1 220px; flex-direction:column; align-items:center;
+  min-width:0; margin:0; border:1px solid #d5e4e2; padding:14px;
+  background:#fff; border-radius:10px;
+}
+.pq-practice .pq-shots img { max-width:100%; width:auto; max-height:220px; object-fit:contain; }
+.pq-practice .pq-shots figcaption { font-size:.94rem; margin-top:12px; width:100%; }
+.pq-practice .pq-month-view td { text-align:right; font-variant-numeric:tabular-nums; }
+.pq-practice .pq-month-view tr:nth-child(2) td:nth-child(2),
+.pq-practice .pq-month-view tr:nth-child(3) td:nth-child(3) { background:#fff0c7; font-weight:700; color:#683d00; }
+.pq-practice .pq-month-view tr:nth-child(5) td:last-child { background:#dbf3ed; color:#094d42; font-weight:700; }
+.pq-practice .pq-lab { margin:1.5rem 0; padding:clamp(14px,3vw,26px); background:#f3f8fb; border-radius:12px; border:1px solid #cadde8; }
+.pq-practice .pq-lab h3 { margin:0 0 10px; color:#17445f; }
+.pq-practice .pq-lab p { margin:12px 0; }
+.pq-lab .pq-buttons:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; }
+.pq-buttons button { background:white; color:#124763; border:1px solid #286386; font:inherit; font-weight:700; border-radius:7px; cursor:pointer; padding:9px 14px; min-height:44px; }
+.pq-buttons button[aria-pressed="true"] { color:white; background:#124763; }
+.pq-lab .pq-digits { display:flex; flex-wrap:wrap; margin:16px 0; gap:4px; }
+.pq-digits span { flex:1 1 128px; padding:10px 6px; text-align:center; background:#006446; color:white; font-weight:700; }
+.pq-digits .pq-unread { color:#464e54; background:#e0e4e6; text-decoration:line-through; }
+.pq-result-note { color:#14394f; font-weight:700; }
+.pq-lab small { display:block; color:#475d69; font-size:.87rem; }
+.pq-cases { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin:24px 0; }
+.pq-practice .pq-cases a { padding:16px; background:#f2f8f6; color:#064f40; border:1px solid #b4d5ca; border-radius:8px; text-decoration:none; }
+.pq-cases a:is(:hover,:focus-visible) strong { text-decoration:underline; }
+.pq-cases span { display:block; font-size:.9rem; color:#334f58; margin-top:4px; }
+.pq-flow { margin:22px 0; display:flex; gap:16px; align-items:center; color:#254554; }
+.pq-flow div { flex:1; background:#f0f8f4; border:1px solid #bedccd; padding:16px; border-radius:10px; }
+.pq-flow strong { display:block; color:#07553e; margin:5px 0; font-size:1.16rem; }
+.pq-flow > span { font-size:1.45rem; }
+.pq-copy { max-width:100%; overflow:auto; white-space:pre; tab-size:10; }
+.pq-practice code { overflow-wrap:anywhere; }
+@media (max-width:620px){
+ .pq-flow { flex-direction:column; gap:2px; }
+ .pq-flow div { width:100%; }
+ .pq-flow > span { transform:rotate(90deg); }
+ .pq-practice .pq-shots { gap:10px; }
+ .pq-buttons button { flex:1 1 max-content; padding:10px 8px; font-size:.93rem; }
+ .pq-lab .pq-digits span { flex:1 1 100%; }
+ .pq-practice .pq-example tbody th a { white-space:normal; }
+}

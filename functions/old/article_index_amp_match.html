@@ -20,65 +20,36 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_amp_match.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <meta content="Excel × No VBA Lab" property="og:site_name">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_amp_match.html" property="og:url">
+<link rel="stylesheet" href="index-diagram.css?v=1cbb79cd00">
 <style>
-  /* ===== ページ固有スタイル：セル図解 ===== */
-  .ix-grid{border-collapse:collapse;font-size:.92em;margin:0;width:auto}
-  .ix-grid th,.ix-grid td{border:1px solid #cfd8dc;padding:6px 12px;text-align:center;white-space:nowrap;background:#fff;color:#263238}
-  .ix-grid th{background:#eceff1;font-weight:700}
-  .article-body table.ix-grid td.ix-a{background:#e3f2fd !important;color:#0d47a1}
-  .article-body table.ix-grid td.ix-b{background:#e8f5e9 !important;color:#1b5e20}
-  .article-body table.ix-grid td.ix-key{background:#fff8e1 !important;color:#5d4037}
-  .article-body table.ix-grid td.ix-hit{background:#ffe082 !important;color:#5d4037;font-weight:700;outline:2px solid #f57c00;outline-offset:-2px}
   .ix-num td,.ix-num th{text-align:right}
   .ix-num td:first-child,.ix-num th:first-child,.ix-num td:nth-child(2),.ix-num th:nth-child(2){text-align:left}
-  .article-body table.ix-grid td.ix-on{background:#c8e6c9 !important;color:#1b5e20;font-weight:700}
   @media (max-width:600px){.article-body table.ix-grid.ix-num{min-width:0 !important;width:100% !important;font-size:.8em}.article-body table.ix-grid.ix-num th,.article-body table.ix-grid.ix-num td{padding:5px 6px;white-space:normal;min-width:0 !important}.article-body table.ix-grid.ix-num td:nth-child(n+3){white-space:nowrap}}
-  .ix-caption{font-size:.9em;font-weight:700;margin:14px 0 6px;color:#37474f}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-24",
   "headline": "A列とB列を結合して検索する方法：作業列なしのINDEX+MATCH",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "A列とB列を数式の中で結合し、1つのセルの値をMATCHで検索する方法を手順どおりに解説します。作業列との負荷の違いも実測で比較します。"
+  "description": "A列とB列を数式の中で結合し、1つのセルの値をMATCHで検索する方法を手順どおりに解説します。作業列との負荷の違いも実測で比較します。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_amp_match.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "A列とB列を結合して検索",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_amp_match.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"A列とB列を結合して検索","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_amp_match.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -99,21 +70,32 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>A列とB列を結合して検索</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-11-05</span></div>
+<span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">A列とB列を結合して検索する方法：作業列なしのINDEX+MATCH</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-table">使用する表</a></li>
+<li><a href="#sec-steps">数式の組み立て方</a></li>
+<li><a href="#sec-forms">INDEX&amp;INDEXをMATCHに渡す書き方</a></li>
+<li><a href="#sec-load">作業列と比べると重い</a></li>
+<li><a href="#sec-use">うまくいかないとき</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>「大阪」と「みかん」のように、A列とB列の組み合わせで検索して売上を取り出したい。でも、表に結合用の列（作業列）は足したくない。そんなときは、A列とB列を<strong>数式の中で結合</strong>して、MATCHで探します。</p>
 <div class="xdemo-note-good">
 <strong>完成した数式</strong><br>
@@ -126,13 +108,13 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <h2 id="sec-table">使用する表</h2>
 <p>F2に探したい値を1つ入れ、G2に売上を表示します。検索値は「大阪みかん」のように、A列とB列をつないだ文字にします。</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">支店、商品、売上の表と検索値</caption>
-<thead><tr><th></th><th>A：支店</th><th>B：商品</th><th>C：売上</th><th></th><th>F：検索値</th><th>G：結果</th></tr></thead>
+<thead><tr><th></th><th scope="col">A：支店</th><th scope="col">B：商品</th><th scope="col">C：売上</th><th></th><th scope="col">F：検索値</th><th scope="col">G：結果</th></tr></thead>
 <tbody>
-<tr><th>2</th><td>東京</td><td>りんご</td><td>120</td><td></td><td class="ix-key">大阪みかん</td><td class="ix-hit">60</td></tr>
-<tr><th>3</th><td>東京</td><td>みかん</td><td>80</td><td></td><td></td><td></td></tr>
-<tr><th>4</th><td>大阪</td><td>りんご</td><td>200</td><td></td><td></td><td></td></tr>
-<tr><th>5</th><td class="ix-hit">大阪</td><td class="ix-hit">みかん</td><td class="ix-hit">60</td><td></td><td></td><td></td></tr>
-<tr><th>6</th><td>名古屋</td><td>りんご</td><td>150</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">2</th><td>東京</td><td>りんご</td><td>120</td><td></td><td class="ix-key">大阪みかん</td><td class="ix-hit">60</td></tr>
+<tr><th scope="row">3</th><td>東京</td><td>みかん</td><td>80</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">4</th><td>大阪</td><td>りんご</td><td>200</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">5</th><td class="ix-hit">大阪</td><td class="ix-hit">みかん</td><td class="ix-hit">60</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">6</th><td>名古屋</td><td>りんご</td><td>150</td><td></td><td></td><td></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -150,13 +132,13 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <p>この部分は、計算の中だけに、次のような結合した列を作ります。セルには何も増えません。</p>
 <p class="ix-caption">図1：数式の中だけにできる結合の列</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">A列とB列を結合した結果</caption>
-<thead><tr><th>何番目</th><th>A列</th><th></th><th>B列</th><th></th><th>結合した結果</th></tr></thead>
+<thead><tr><th scope="col">何番目</th><th scope="col">A列</th><th></th><th scope="col">B列</th><th></th><th scope="col">結合した結果</th></tr></thead>
 <tbody>
-<tr><th>1</th><td class="ix-a">東京</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">東京りんご</td></tr>
-<tr><th>2</th><td class="ix-a">東京</td><td>&amp;</td><td class="ix-b">みかん</td><td>→</td><td class="ix-key">東京みかん</td></tr>
-<tr><th>3</th><td class="ix-a">大阪</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">大阪りんご</td></tr>
-<tr><th>4</th><td class="ix-a">大阪</td><td>&amp;</td><td class="ix-b">みかん</td><td>→</td><td class="ix-hit">大阪みかん</td></tr>
-<tr><th>5</th><td class="ix-a">名古屋</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">名古屋りんご</td></tr>
+<tr><th scope="row">1</th><td class="ix-a">東京</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">東京りんご</td></tr>
+<tr><th scope="row">2</th><td class="ix-a">東京</td><td>&amp;</td><td class="ix-b">みかん</td><td>→</td><td class="ix-key">東京みかん</td></tr>
+<tr><th scope="row">3</th><td class="ix-a">大阪</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">大阪りんご</td></tr>
+<tr><th scope="row">4</th><td class="ix-a">大阪</td><td>&amp;</td><td class="ix-b">みかん</td><td>→</td><td class="ix-hit">大阪みかん</td></tr>
+<tr><th scope="row">5</th><td class="ix-a">名古屋</td><td>&amp;</td><td class="ix-b">りんご</td><td>→</td><td class="ix-key">名古屋りんご</td></tr>
 </tbody>
 </table></div>
 
@@ -175,7 +157,7 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <h2 id="sec-forms">INDEX&amp;INDEXをMATCHに渡す書き方</h2>
 <p>INDEX同士をそのまま結合して渡すこともできますが、Excel 2016では入力方法に注意が必要です。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEXの書き方と入力方法の関係</caption>
-<thead><tr><th>MATCHの第2引数</th><th>Excel 2016：通常のEnter</th><th>Excel 2016：Ctrl+Shift+Enter</th><th>Microsoft 365：Enter</th></tr></thead>
+<thead><tr><th scope="col">MATCHの第2引数</th><th scope="col">Excel 2016：通常のEnter</th><th scope="col">Excel 2016：Ctrl+Shift+Enter</th><th scope="col">Microsoft 365：Enter</th></tr></thead>
 <tbody>
 <tr><td><code>INDEX(A2:A6&amp;B2:B6,0)</code>（おすすめ）</td><td>4</td><td>4</td><td>4</td></tr>
 <tr><td><code>INDEX(INDEX(A2:A6,0)&amp;INDEX(B2:B6,0),0)</code></td><td>4</td><td>4</td><td>4</td></tr>
@@ -188,11 +170,11 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <section class="method-section">
 <h2 id="sec-load">作業列と比べると重い</h2>
 <p>この数式は表を変えずに済みますが、負荷は作業列より高くなります。数式の<strong>セルごとに、全行の結合をやり直す</strong>からです。作業列なら、結合は各行で1回だけで、MATCHは出来上がった列を探すだけです。</p>
-<div class="code-block" data-lang="excel" data-label="比較：作業列の場合（Excel 2016以降）"><span class="code-line">D2に =A2&amp;B2 を入れて下へコピー</span>
-<span class="code-line">=INDEX(C2:C6,MATCH(F2,D2:D6,0))</span></div>
+<p class="formula-note">D2に =A2&amp;B2 を入れて下へコピー</p>
+<div class="code-block" data-lang="excel" data-label="比較：作業列の場合（Excel 2016以降）"><span class="code-line">=INDEX(C2:C6,MATCH(F2,D2:D6,0))</span></div>
 <p class="ix-caption">図2：全体を再計算したときの時間（ミリ秒）</p>
 <div class="table-wrapper"><table class="ix-grid ix-num"><caption class="sr-only">数式内で結合する方法と作業列の再計算時間</caption>
-<thead><tr><th>データ行数</th><th>検索する回数</th><th>数式の中で結合</th><th>作業列</th></tr></thead>
+<thead><tr><th scope="col">データ行数</th><th scope="col">検索する回数</th><th scope="col">数式の中で結合</th><th scope="col">作業列</th></tr></thead>
 <tbody>
 <tr><td>1万行</td><td>1回</td><td>4.1</td><td>3.6</td></tr>
 <tr><td>1万行</td><td>1,000回</td><td>436</td><td>44</td></tr>
@@ -210,7 +192,7 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <li><strong>検索値を1つ変えるだけでも差が出る：</strong>45万行で約50ミリ秒に対し、作業列は約2ミリ秒でした。</li>
 </ul>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">方法の選び方</caption>
-<thead><tr><th>状況</th><th>向いている方法</th></tr></thead>
+<thead><tr><th scope="col">状況</th><th scope="col">向いている方法</th></tr></thead>
 <tbody>
 <tr><td>数千行までで、数式も数個〜数十個</td><td>この記事の数式</td></tr>
 <tr><td>表に列を足せない</td><td>この記事の数式。範囲はデータの行数に絞ります</td></tr>
@@ -223,7 +205,7 @@ F2に「大阪みかん」と入れると、売上の 60 が返ります。Excel
 <section class="method-section">
 <h2 id="sec-use">うまくいかないとき</h2>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">よくある問題と対処</caption>
-<thead><tr><th>こんなとき</th><th>原因</th><th>対処</th></tr></thead>
+<thead><tr><th scope="col">こんなとき</th><th scope="col">原因</th><th scope="col">対処</th></tr></thead>
 <tbody>
 <tr><td>結果が <code>#N/A</code></td><td>一致するものがない</td><td>余分な空白、全角と半角を確認します。表示を変えるなら <code>=IFERROR(数式,"該当なし")</code> で包みます</td></tr>
 <tr><td>A列・B列が数値で <code>#N/A</code></td><td>結合した結果は文字列なので、F2が数値だと一致しない</td><td><code>MATCH(F2&amp;"",…)</code> と書くか、F2を文字列にします</td></tr>
@@ -267,19 +249,11 @@ Microsoft 365版Excel（ビルド16.0.20625、確認日2026-11-05）で結果を
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

@@ -20,65 +20,37 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_compound_lookup.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <meta content="Excel × No VBA Lab" property="og:site_name">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_compound_lookup.html" property="og:url">
+<link rel="stylesheet" href="index-diagram.css?v=1cbb79cd00">
 <style>
-  /* ===== ページ固有スタイル：セル図解 ===== */
-  .ix-grid{border-collapse:collapse;font-size:.88em;margin:0;width:auto}
-  .ix-grid th,.ix-grid td{border:1px solid #cfd8dc;padding:5px 9px;text-align:center;white-space:nowrap;background:#fff;color:#263238}
-  .ix-grid th{background:#eceff1;font-weight:700}
-  .article-body table.ix-grid td.ix-on{background:#c8e6c9 !important;color:#1b5e20;font-weight:700}
-  .article-body table.ix-grid td.ix-hit{background:#ffe082 !important;color:#5d4037;font-weight:700;outline:2px solid #f57c00;outline-offset:-2px}
-  .ix-grid td.ix-out{color:#90a4ae}
   .ix-num td,.ix-num th{text-align:right}
   .ix-num td:first-child,.ix-num th:first-child{text-align:left;white-space:normal;min-width:9em}
   .ix-text2 td:nth-child(2),.ix-text2 th:nth-child(2){text-align:left;white-space:normal;min-width:10em}
   .ix-text2 code{white-space:normal;word-break:break-all}
-  .ix-caption{font-size:.88em;font-weight:700;margin:14px 0 6px;color:#37474f}
-  .ix-steps{margin:12px 0 18px;padding-left:1.5em;line-height:1.9}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-24",
   "headline": "INDEX&INDEXと複合検索：作業列なしの検索と45万行の実測",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "INDEXとMATCHで複合キー検索、複数条件検索、複数列の一括取得を作業列なしで組む手順と、45万行の実測による作業列方式との比較をまとめます。"
+  "description": "INDEXとMATCHで複合キー検索、複数条件検索、複数列の一括取得を作業列なしで組む手順と、45万行の実測による作業列方式との比較をまとめます。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_compound_lookup.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "INDEX&INDEXと複合検索",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_compound_lookup.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"INDEX&INDEXと複合検索","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_compound_lookup.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -99,17 +71,17 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>INDEX&amp;INDEXと複合検索</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
 <span class="badge badge-2021">XLOOKUPの節は2021以降</span>
-<span class="article-date">更新日: 2026-11-05</span></div>
+<span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">INDEX&amp;INDEXと複合検索：作業列なしの検索と45万行の実測</h1>
 </div>
 
@@ -140,14 +112,14 @@
 <h2 id="sec-contrast">1. INDEX:INDEXとINDEX&amp;INDEXの違い</h2>
 <p>記号1文字の違いですが、作るものが違います。A列が部署、B列が社員の表で比べます。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEX:INDEXとINDEX&amp;INDEXの比較</caption>
-<thead><tr><th></th><th>INDEX:INDEX</th><th>INDEX&amp;INDEX</th></tr></thead>
+<thead><tr><th></th><th scope="col">INDEX:INDEX</th><th scope="col">INDEX&amp;INDEX</th></tr></thead>
 <tbody>
-<tr><th>作るもの</th><td>セル範囲（参照）</td><td>文字列（値）</td></tr>
-<tr><th>例（Excel 2016以降）</th><td><code>INDEX(A2:E2,1,2):INDEX(A2:E2,1,5)</code></td><td><code>INDEX(A2:E2,1,2)&amp;INDEX(A2:E2,1,5)</code></td></tr>
-<tr><th>A2:E2が 10〜50 のとき</th><td>B2:E2（SUMすると 140）</td><td>文字列「2050」</td></tr>
-<tr><th>主な用途</th><td>集計範囲や検索範囲の切り替え</td><td>複数の値をつないだ検索キー</td></tr>
-<tr><th>数値の型</th><td>元のセルのまま</td><td>数値も文字列になる</td></tr>
-<tr><th>読みに行くセル</th><td>範囲を受け取った関数が読む</td><td>連結する時点で値を読む</td></tr>
+<tr><th scope="row">作るもの</th><td>セル範囲（参照）</td><td>文字列（値）</td></tr>
+<tr><th scope="row">例（Excel 2016以降）</th><td><code>INDEX(A2:E2,1,2):INDEX(A2:E2,1,5)</code></td><td><code>INDEX(A2:E2,1,2)&amp;INDEX(A2:E2,1,5)</code></td></tr>
+<tr><th scope="row">A2:E2が 10〜50 のとき</th><td>B2:E2（SUMすると 140）</td><td>文字列「2050」</td></tr>
+<tr><th scope="row">主な用途</th><td>集計範囲や検索範囲の切り替え</td><td>複数の値をつないだ検索キー</td></tr>
+<tr><th scope="row">数値の型</th><td>元のセルのまま</td><td>数値も文字列になる</td></tr>
+<tr><th scope="row">読みに行くセル</th><td>範囲を受け取った関数が読む</td><td>連結する時点で値を読む</td></tr>
 </tbody>
 </table></div>
 <p>以降の複合キーでは、列全体を要素ごとに連結します。1つのセル同士の連結とは次の点が違います。</p>
@@ -162,10 +134,10 @@
 <p>部署コードと社員コードの組み合わせで、名前を探す例です。部署コードと社員コードは文字列として入っています。</p>
 <p class="ix-caption">図1：使用する表と検索値</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">部署、社員、名前の表と検索値</caption>
-<thead><tr><th></th><th>A：部署</th><th>B：社員</th><th>C：名前</th><th></th><th>G：部署</th><th>H：社員</th></tr></thead>
+<thead><tr><th></th><th scope="col">A：部署</th><th scope="col">B：社員</th><th scope="col">C：名前</th><th></th><th scope="col">G：部署</th><th scope="col">H：社員</th></tr></thead>
 <tbody>
-<tr><th>2</th><td class="ix-hit">12</td><td class="ix-hit">345</td><td class="ix-hit">田中</td><td></td><td>12</td><td>345</td></tr>
-<tr><th>3</th><td>123</td><td>45</td><td>鈴木</td><td></td><td>123</td><td>45</td></tr>
+<tr><th scope="row">2</th><td class="ix-hit">12</td><td class="ix-hit">345</td><td class="ix-hit">田中</td><td></td><td>12</td><td>345</td></tr>
+<tr><th scope="row">3</th><td>123</td><td>45</td><td>鈴木</td><td></td><td>123</td><td>45</td></tr>
 </tbody>
 </table></div>
 <h3>手順1：キーの作り方を1行で確かめる</h3>
@@ -185,7 +157,7 @@
 <h3>通常のEnterで動く式、動かない式</h3>
 <p>確認した結果は次のとおりです。「通常」は旧来の評価方式での結果で、検索値が表の1行目に一致する条件です。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">入力方法ごとの数式の動作</caption>
-<thead><tr><th>数式</th><th>通常のEnter</th><th>Ctrl+Shift+Enter</th></tr></thead>
+<thead><tr><th scope="col">数式</th><th scope="col">通常のEnter</th><th scope="col">Ctrl+Shift+Enter</th></tr></thead>
 <tbody>
 <tr><td><code>=MATCH(G2&amp;"|"&amp;H2,INDEX(A2:A100&amp;"|"&amp;B2:B100,0),0)</code></td><td>1（正しい）</td><td>1</td></tr>
 <tr><td><code>=MATCH(G2&amp;"|"&amp;H2,A2:A100&amp;"|"&amp;B2:B100,0)</code></td><td><code>#VALUE!</code></td><td>1</td></tr>
@@ -209,11 +181,11 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 <p>文字列をつながず、条件ごとの判定を掛け算する方法です。こちらは比較を列ごとに行うので、文字列の衝突が起きません。</p>
 <p class="ix-caption">図2：判定の配列を掛け算する（G3=123、H3=45で探す）</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">条件判定の配列の掛け算</caption>
-<thead><tr><th>行</th><th>A2:A100=G3</th><th>×</th><th>B2:B100=H3</th><th>=</th><th>結果</th></tr></thead>
+<thead><tr><th scope="col">行</th><th scope="col">A2:A100=G3</th><th scope="col">×</th><th scope="col">B2:B100=H3</th><th scope="col">=</th><th scope="col">結果</th></tr></thead>
 <tbody>
-<tr><th>2</th><td>FALSE</td><td>×</td><td>FALSE</td><td>=</td><td class="ix-out">0</td></tr>
-<tr><th>3</th><td class="ix-on">TRUE</td><td>×</td><td class="ix-on">TRUE</td><td>=</td><td class="ix-hit">1</td></tr>
-<tr><th>4</th><td>FALSE</td><td>×</td><td>FALSE</td><td>=</td><td class="ix-out">0</td></tr>
+<tr><th scope="row">2</th><td>FALSE</td><td>×</td><td>FALSE</td><td>=</td><td class="ix-out">0</td></tr>
+<tr><th scope="row">3</th><td class="ix-on">TRUE</td><td>×</td><td class="ix-on">TRUE</td><td>=</td><td class="ix-hit">1</td></tr>
+<tr><th scope="row">4</th><td>FALSE</td><td>×</td><td>FALSE</td><td>=</td><td class="ix-out">0</td></tr>
 </tbody>
 </table></div>
 <div class="code-block" data-lang="excel" data-label="Excel 2016以降・通常のEnter"><span class="code-line">=MATCH(1,INDEX((A2:A100=G3)*(B2:B100=H3),0),0)</span></div>
@@ -221,14 +193,14 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 <div class="code-block" data-lang="excel" data-label="Excel 2016以降・通常のEnter"><span class="code-line">=INDEX(C2:C100,MATCH(1,INDEX((A2:A100=G3)*(B2:B100=H3),0),0))</span></div>
 <p class="code-comment">結果は 鈴木。INDEXで包まない <code>=MATCH(1,(A2:A100=G3)*(B2:B100=H3),0)</code> は、Excel 2016では<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>が必要です。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">アンド方式と掛け算方式の比較</caption>
-<thead><tr><th></th><th>「&amp;」の複合キー</th><th>「*」の条件判定</th></tr></thead>
+<thead><tr><th></th><th scope="col">「&amp;」の複合キー</th><th scope="col">「*」の条件判定</th></tr></thead>
 <tbody>
-<tr><th>比較のしかた</th><td>つないだ文字列を1回で比較</td><td>列ごとに比較</td></tr>
-<tr><th>文字列の衝突</th><td>起きることがある</td><td>起きない</td></tr>
-<tr><th>数値と文字列</th><td>区別されない</td><td>区別される</td></tr>
-<tr><th>ワイルドカード</th><td>検索値の <code>*</code> <code>?</code> が働く</td><td>「=」では文字どおりの比較</td></tr>
-<tr><th>検索値の長さ</th><td>300文字で <code>#VALUE!</code></td><td>300文字でも比較できた</td></tr>
-<tr><th>45万行の実測（1回の検索あたり）</th><td>約30ミリ秒</td><td>約40ミリ秒</td></tr>
+<tr><th scope="row">比較のしかた</th><td>つないだ文字列を1回で比較</td><td>列ごとに比較</td></tr>
+<tr><th scope="row">文字列の衝突</th><td>起きることがある</td><td>起きない</td></tr>
+<tr><th scope="row">数値と文字列</th><td>区別されない</td><td>区別される</td></tr>
+<tr><th scope="row">ワイルドカード</th><td>検索値の <code>*</code> <code>?</code> が働く</td><td>「=」では文字どおりの比較</td></tr>
+<tr><th scope="row">検索値の長さ</th><td>300文字で <code>#VALUE!</code></td><td>300文字でも比較できた</td></tr>
+<tr><th scope="row">45万行の実測（1回の検索あたり）</th><td>約30ミリ秒</td><td>約40ミリ秒</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -239,10 +211,10 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 <p>部署12・社員345と、部署123・社員45を、区切りなしでつなぐと、どちらも「12345」になります。</p>
 <p class="ix-caption">図3：区切り文字の有無で変わる結果（部署123・社員45で検索）</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">区切り文字の有無での比較</caption>
-<thead><tr><th>行</th><th>部署</th><th>社員</th><th>区切りなし</th><th>区切りあり</th></tr></thead>
+<thead><tr><th scope="col">行</th><th scope="col">部署</th><th scope="col">社員</th><th scope="col">区切りなし</th><th scope="col">区切りあり</th></tr></thead>
 <tbody>
-<tr><th>2</th><td>12</td><td>345</td><td class="ix-hit">12345 ← 誤一致</td><td>12|345</td></tr>
-<tr><th>3</th><td>123</td><td>45</td><td>12345</td><td class="ix-on">123|45 ← 正しい</td></tr>
+<tr><th scope="row">2</th><td>12</td><td>345</td><td class="ix-hit">12345 ← 誤一致</td><td>12|345</td></tr>
+<tr><th scope="row">3</th><td>123</td><td>45</td><td>12345</td><td class="ix-on">123|45 ← 正しい</td></tr>
 </tbody>
 </table></div>
 <div class="code-block" data-lang="excel" data-label="Excel 2016以降・誤った結果の例"><span class="code-line">=MATCH(G3&amp;H3,INDEX(A2:A100&amp;B2:B100,0),0)</span></div>
@@ -251,7 +223,7 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 
 <h3>確認した動作の一覧</h3>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">複合キーと複数条件の注意点</caption>
-<thead><tr><th>項目</th><th>「&amp;」の複合キー</th><th>「*」の条件判定</th><th>対策</th></tr></thead>
+<thead><tr><th scope="col">項目</th><th scope="col">「&amp;」の複合キー</th><th scope="col">「*」の条件判定</th><th scope="col">対策</th></tr></thead>
 <tbody>
 <tr><td>数値と文字列<br>（数値の7と8で検索。文字列の行が先、数値の行が後）</td><td>先にある文字列の行に一致</td><td>数値の行に一致</td><td>元データの型をそろえる。「*」で型を無視するには <code>A2:A100&amp;""=G2&amp;""</code></td></tr>
 <tr><td>空白セル</td><td>検索値が両方空白だと、両方空白の行に一致（キーは「|」）</td><td>同じ</td><td>検索値の空白を先に判定する</td></tr>
@@ -280,7 +252,7 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 </ol>
 <p>1行につきMATCHは1回です。確認に使った小さな表（5列）でも、K4で検索して 42, 43, 44, 45, 46 が一度に返りました。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">複数列取得で起きること</caption>
-<thead><tr><th>場面</th><th>結果</th></tr></thead>
+<thead><tr><th scope="col">場面</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>通常の<kbd>Enter</kbd>で1セルだけに入力</td><td>取得する表の列と重ならない位置では <code>#VALUE!</code>。重なる列に置くと、その列の値だけが表示され、エラーにならないので注意が必要です。</td></tr>
 <tr><td>取得列より多いセルを選択</td><td>余ったセルは <code>#N/A</code></td></tr>
@@ -305,7 +277,7 @@ Microsoft 365とExcel 2021では、どの式も<kbd>Enter</kbd>だけで配列�
 <div class="code-block" data-lang="excel" data-label="Excel 2016以降・同じ範囲をINDEXで"><span class="code-line">=SUM(INDEX(C2:C6,MATCH("K3",A2:A6,0)):INDEX(C2:C6,MATCH("K5",A2:A6,0)))</span></div>
 <p class="code-comment">どちらも結果は 129。Microsoftの説明にもXLOOKUPの戻り値を範囲として使う例があります。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEXとXLOOKUPの比較</caption>
-<thead><tr><th>やりたいこと</th><th>Excel 2016以降</th><th>Excel 2021以降・Microsoft 365</th></tr></thead>
+<thead><tr><th scope="col">やりたいこと</th><th scope="col">Excel 2016以降</th><th scope="col">Excel 2021以降・Microsoft 365</th></tr></thead>
 <tbody>
 <tr><td>複数列の取得</td><td><code>INDEX(範囲,MATCH(…),0)</code> を配列数式で</td><td><code>XLOOKUP(…)</code> がスピル</td></tr>
 <tr><td>範囲の作成</td><td><code>INDEX(…):INDEX(…)</code></td><td><code>XLOOKUP(…):XLOOKUP(…)</code></td></tr>
@@ -324,17 +296,17 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 <h3>測定条件</h3>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">測定条件</caption>
 <tbody>
-<tr><th>Excel</th><td>Microsoft 365版、ビルド16.0.20625、64ビット。測定日2026-11-05</td></tr>
-<tr><th>PC</th><td>Core Ultra 7 258V（8コア8スレッド）、メモリ約32GB、Windows 11。計算スレッド8</td></tr>
-<tr><th>データ</th><td>1万、10万、30万、45万行。A列はランダムな順の8文字の文字列ID（重複なし）、B〜K列は数値、ほかに数式なし</td></tr>
-<tr><th>検索</th><td>A〜Eは2,000回×10列（20,000セル）。Fは100回×位置のみ。検索値はすべて存在するIDをランダムに選択</td></tr>
-<tr><th>再計算</th><td>全体の再計算（<code>Application.CalculateFull</code>）を連続5回測定した中央値。結果の合計も照合済み</td></tr>
+<tr><th scope="row">Excel</th><td>Microsoft 365版、ビルド16.0.20625、64ビット。測定日2026-11-05</td></tr>
+<tr><th scope="row">PC</th><td>Core Ultra 7 258V（8コア8スレッド）、メモリ約32GB、Windows 11。計算スレッド8</td></tr>
+<tr><th scope="row">データ</th><td>1万、10万、30万、45万行。A列はランダムな順の8文字の文字列ID（重複なし）、B〜K列は数値、ほかに数式なし</td></tr>
+<tr><th scope="row">検索</th><td>A〜Eは2,000回×10列（20,000セル）。Fは100回×位置のみ。検索値はすべて存在するIDをランダムに選択</td></tr>
+<tr><th scope="row">再計算</th><td>全体の再計算（<code>Application.CalculateFull</code>）を連続5回測定した中央値。結果の合計も照合済み</td></tr>
 </tbody>
 </table></div>
 
 <h3>方式の比較（全体の再計算）</h3>
 <div class="table-wrapper"><table class="ix-grid ix-num ix-text2"><caption class="sr-only">方式別の再計算時間（ミリ秒、中央値）</caption>
-<thead><tr><th>方式</th><th>数式の形</th><th>1万行</th><th>10万行</th><th>30万行</th><th>45万行</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">数式の形</th><th scope="col">1万行</th><th scope="col">10万行</th><th scope="col">30万行</th><th scope="col">45万行</th></tr></thead>
 <tbody>
 <tr><td>A VLOOKUPを10列</td><td><code>VLOOKUP(id,表,列,FALSE)</code></td><td>112</td><td>1,357</td><td>5,236</td><td>8,431</td></tr>
 <tr><td>B INDEX+MATCHを10列</td><td><code>INDEX(表,MATCH(…),列)</code></td><td>124</td><td>1,358</td><td>5,482</td><td>8,355</td></tr>
@@ -357,7 +329,7 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 <h3>時間は検索回数に比例するとは限らない</h3>
 <p>45万行で検索回数を変えました（3回の中央値、ミリ秒）。</p>
 <div class="table-wrapper"><table class="ix-grid ix-num"><caption class="sr-only">検索回数ごとの再計算時間</caption>
-<thead><tr><th>方式</th><th>200回</th><th>2,000回</th><th>20,000回</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">200回</th><th scope="col">2,000回</th><th scope="col">20,000回</th></tr></thead>
 <tbody>
 <tr><td>B INDEX+MATCHを10列</td><td>7,438</td><td>8,282</td><td>9,463</td></tr>
 <tr><td>C 作業列＋INDEX</td><td>8,265</td><td>7,744</td><td>8,144</td></tr>
@@ -373,7 +345,7 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 <h3>作業列の効果が出るのは編集のとき</h3>
 <p>全体の再計算では差がなかった作業列ですが、セルを1つ変更した後の再計算（<kbd>F9</kbd>に相当、5回の中央値）では結果が大きく変わります。45万行、2,000回×10列です。</p>
 <div class="table-wrapper"><table class="ix-grid ix-num"><caption class="sr-only">セルを1つ編集した後の再計算時間</caption>
-<thead><tr><th>方式</th><th>値の列を1セル編集</th><th>キー列を1セル編集</th><th>検索値を1セル編集</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">値の列を1セル編集</th><th scope="col">キー列を1セル編集</th><th scope="col">検索値を1セル編集</th></tr></thead>
 <tbody>
 <tr><td>A VLOOKUPを10列</td><td>8,046</td><td>8,193</td><td>1.6</td></tr>
 <tr><td>B INDEX+MATCHを10列</td><td>8,197</td><td>8,362</td><td>1.5</td></tr>
@@ -390,7 +362,7 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 <h3>複合キーは検索回数に比例して重くなる</h3>
 <p>全域検索と違い、配列を作る方式は検索回数に比例して時間が増えました。45万行、位置だけを求める1列です（3回の中央値、ミリ秒）。</p>
 <div class="table-wrapper"><table class="ix-grid ix-num ix-text2"><caption class="sr-only">複合キー方式の検索回数別の再計算時間</caption>
-<thead><tr><th>方式</th><th>数式の形</th><th>100回</th><th>1,000回</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">数式の形</th><th scope="col">100回</th><th scope="col">1,000回</th></tr></thead>
 <tbody>
 <tr><td>F1 文字列の配列</td><td><code>INDEX(A&amp;"|"&amp;B,0)</code></td><td>2,818</td><td>28,093</td></tr>
 <tr><td>F2 条件判定の配列</td><td><code>INDEX((A=x)*(B=y),0)</code></td><td>4,232</td><td>39,652</td></tr>
@@ -420,7 +392,7 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 <h2 id="sec-choice">8. 作業列なしと作業列の使い分け</h2>
 <p>測定はMicrosoft 365版Excelのものなので、下の表は目安です。データが大きいときは、上の手順で実際のブックのコピーを測ってから決めてください。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">状況別の方式の選び方</caption>
-<thead><tr><th>状況</th><th>向いている方式</th><th>理由</th></tr></thead>
+<thead><tr><th scope="col">状況</th><th scope="col">向いている方式</th><th scope="col">理由</th></tr></thead>
 <tbody>
 <tr><td>数千行程度で、検索も少ない</td><td>作業列なし（<code>INDEX((A=x)*(B=y),0)</code> など）</td><td>表を変えずに済み、数式1本で完結します。</td></tr>
 <tr><td>同じキーで複数列を取り、値の列をよく編集する</td><td>検索シートに作業列（MATCH）＋INDEX</td><td>編集後の再計算でMATCHが実行されません。</td></tr>
@@ -454,7 +426,7 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
 
 <h3>保守性の比較</h3>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">方式ごとの保守性の比較</caption>
-<thead><tr><th>方式</th><th>良い点</th><th>注意点</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">良い点</th><th scope="col">注意点</th></tr></thead>
 <tbody>
 <tr><td>作業列なしの1本の式</td><td>列を増やさず、コピーしやすい</td><td>長くなりやすく、途中の結果を確認しにくい</td></tr>
 <tr><td>検索シートの作業列</td><td>途中の位置が見え、エラーの原因を切り分けやすい</td><td>列が増える。列を隠すなら説明を残す</td></tr>
@@ -510,19 +482,11 @@ Microsoft 365版Excelでの測定です。<b>Excel 2016では測っていませ�
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

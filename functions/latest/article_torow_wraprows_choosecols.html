@@ -13,11 +13,13 @@
 <meta content="article" property="og:type"><meta content="ja_JP" property="og:locale"><meta content="Excel × No VBA Lab" property="og:site_name">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_torow_wraprows_choosecols.html" property="og:url">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_torow_wraprows_choosecols.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet"><link href="../../article.css?v=20261103" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-06-28", "dateModified": "2026-10-07", "headline":"TOROW・WRAPROWS・CHOOSECOLSで複数行データを1行に整形","description":"TOROWで複数行データを横一列に平坦化し、WRAPROWSでレコード単位へ戻し、CHOOSECOLSで必要列だけ抽出する方法を解説します。","author":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"TOROW・WRAPROWS・CHOOSECOLSでデータ整形","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_torow_wraprows_choosecols.html"}]}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet"><link href="../../article.css?v=da1d160320" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-06-28", "dateModified": "2026-12-24", "headline":"TOROW・WRAPROWS・CHOOSECOLSで複数行データを1行に整形","description":"TOROWで複数行データを横一列に平坦化し、WRAPROWSでレコード単位へ戻し、CHOOSECOLSで必要列だけ抽出する方法を解説します。","author":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_torow_wraprows_choosecols.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"TOROW×WRAPROWS×CHOOSECOLS","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_torow_wraprows_choosecols.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -27,18 +29,33 @@
 <header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">制限環境こそが最高の教師。</span></p></div></div></header>
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../">関数</a><span>&gt;</span><strong>TOROW×WRAPROWS×CHOOSECOLS</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">関数</a><span aria-hidden="true">&gt;</span><strong>TOROW×WRAPROWS×CHOOSECOLS</strong></nav>
 <article class="article-body">
-<div class="article-header"><div class="article-meta"><span class="badge badge-new">Excel 2024</span><span class="badge badge-365">Microsoft 365</span><span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span><span class="article-date">更新日: 2026-10-07</span></div>
+<div class="article-header"><div class="article-meta"><span class="badge badge-new">Excel 2024</span><span class="badge badge-365">Microsoft 365</span><span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">TOROW・WRAPROWS・CHOOSECOLSで複数行データを1行に整形<br>&horbar; いったん横一列にして必要列だけ仕上げる</h1></div>
+<details class="auto-toc" open>
+<summary>目次（10項目）</summary>
+<ol>
+<li><a href="#sec-1">使うケース：1件が3行ずつ出力されるデータを1行1件へ直す</a></li>
+<li><a href="#sec-2">今回の元データ：1件が3行×3列</a></li>
+<li><a href="#sec-3">STEP 1 TOROW：元データをいったん長い1行にする</a></li>
+<li><a href="#sec-4">STEP 2 WRAPROWS：9セルごとに折り返して1行1件へ戻す</a></li>
+<li><a href="#sec-5">STEP 3 CHOOSECOLS：必要な列だけを取り出す</a></li>
+<li><a href="#sec-6">列の順番も同時に変えられる</a></li>
+<li><a href="#sec-7">空白無視「1」は便利だが、列ずれに注意</a></li>
+<li><a href="#sec-8">この組み合わせが向くデータ・向かないデータ</a></li>
+<li><a href="#sec-9">よくあるエラー</a></li>
+<li><a href="#sec-10">まとめ：崩す・戻す・選ぶ</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> 使うケース：1件が3行ずつ出力されるデータを1行1件へ直す</h2>
+<h2 id="sec-1"><span class="icon">💡</span> 使うケース：1件が3行ずつ出力されるデータを1行1件へ直す</h2>
 <p>業務システムや帳票から出力したデータが、必ず「1件＝3行」の同じ並びになっていることがあります。見た目は読みやすくても、Excelで集計・検索・並べ替えをするには扱いにくい形です。</p>
 <p>このような<strong>3行ごとに同じ項目が繰り返されるデータ</strong>を、1行1件の明細表へ直すときに、TOROW・WRAPROWS・CHOOSECOLSの組み合わせが使えます。</p>
 
 <figure class="extract-figure"><figcaption>完成イメージ：3行で1件の出力データを、1行で1件の表へ</figcaption>
-<div class="table-wrapper"><table class="xdemo-table"><thead><tr><th>整形前</th><th>処理</th><th>整形後</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">完成イメージ：3行で1件の出力データを、1行で1件の表へ</caption><thead><tr><th scope="col">整形前</th><th scope="col">処理</th><th scope="col">整形後</th></tr></thead><tbody>
 <tr><td>注文1：3行<br>注文2：3行<br>注文3：3行</td><td class="xd-hit">3段階で整形</td><td>注文1：1行<br>注文2：1行<br>注文3：1行</td></tr>
 </tbody></table></div></figure>
 
@@ -54,10 +71,10 @@
 </section>
 
 <section class="method-section">
-<h3>今回の元データ：1件が3行×3列</h3>
+<h2 id="sec-2">今回の元データ：1件が3行×3列</h2>
 <p>B2:D10には注文が3件あります。注文番号から状態まで、1件分の9項目が3行に分かれて同じ順番で並んでいます。</p>
 <figure class="extract-figure"><figcaption>図1：3行ごとに同じ項目が繰り返される</figcaption>
-<div class="table-wrapper"><table class="xdemo-table"><thead><tr><th>行</th><th>B列</th><th>C列</th><th>D列</th><th>意味</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">図1：3行ごとに同じ項目が繰り返される</caption><thead><tr><th scope="col">行</th><th scope="col">B列</th><th scope="col">C列</th><th scope="col">D列</th><th scope="col">意味</th></tr></thead><tbody>
 <tr><td>2</td><td class="xd-hit">P001</td><td>2026/6/1</td><td>A</td><td>注文1：番号・日付・区分</td></tr>
 <tr><td>3</td><td>りんご</td><td>12</td><td>2,400</td><td>注文1：商品・数量・金額</td></tr>
 <tr><td>4</td><td>山田</td><td>X01</td><td>出荷済</td><td>注文1：担当・内部コード・状態</td></tr>
@@ -72,21 +89,21 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 1</span> TOROW：元データをいったん長い1行にする</h3>
+<h2 id="sec-3"><span class="step-badge">STEP 1</span> TOROW：元データをいったん長い1行にする</h2>
 <div class="formula-copy-list"><div class="formula-copy-row"><div class="formula-copy-label">全セルを1行へ</div><div class="formula-copy-code">=TOROW(B2:D10)</div><button class="formula-copy-btn" type="button">コピー</button></div></div>
 <p>TOROWは、B2からD10までを<strong>左から右、上から下</strong>の順に読み、27個のセルを横一列に並べます。</p>
 <figure class="extract-figure"><figcaption>図2：3件分のセルを、順番を保ったまま1行へ並べる</figcaption>
-<div class="table-wrapper"><table class="xdemo-table"><tbody><tr><td>P001</td><td>2026/6/1</td><td>A</td><td>りんご</td><td>12</td><td>2,400</td><td>山田</td><td>X01</td><td>出荷済</td><td>P002</td><td>2026/6/2</td><td>…</td></tr></tbody></table></div></figure>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">図2：3件分のセルを、順番を保ったまま1行へ並べる</caption><tbody><tr><td>P001</td><td>2026/6/1</td><td>A</td><td>りんご</td><td>12</td><td>2,400</td><td>山田</td><td>X01</td><td>出荷済</td><td>P002</td><td>2026/6/2</td><td>…</td></tr></tbody></table></div></figure>
 <p>この時点では、注文1・注文2・注文3がすべて横につながった長い1行です。まだ完成ではありません。</p>
 <div class="xdemo-note-warn"><strong>第3引数は省略する</strong><br><code>TOROW(B2:D10,,TRUE)</code>のようにTRUEを指定すると列方向に読むため、今回の3行1件の順序が崩れます。</div>
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 2</span> WRAPROWS：9セルごとに折り返して1行1件へ戻す</h3>
+<h2 id="sec-4"><span class="step-badge">STEP 2</span> WRAPROWS：9セルごとに折り返して1行1件へ戻す</h2>
 <div class="formula-copy-list"><div class="formula-copy-row"><div class="formula-copy-label">9セルで1件</div><div class="formula-copy-code">=WRAPROWS(TOROW(B2:D10),9,"")</div><button class="formula-copy-btn" type="button">コピー</button></div></div>
 <p>1件分は3行×3列＝9セルでした。WRAPROWSの第2引数へ9を指定すると、TOROWで作った長い1行を9セルごとに折り返します。</p>
 <figure class="extract-figure"><figcaption>図3：9セルで区切ると、3件が3行に分かれる</figcaption>
-<div class="table-wrapper"><table class="xdemo-table"><thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">図3：9セルで区切ると、3件が3行に分かれる</caption><thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody>
 <tr><td>P001</td><td>2026/6/1</td><td>A</td><td>りんご</td><td>12</td><td>2,400</td><td>山田</td><td>X01</td><td>出荷済</td></tr>
 <tr><td>P002</td><td>2026/6/2</td><td>B</td><td>みかん</td><td>8</td><td>1,600</td><td>佐藤</td><td>X02</td><td>確認中</td></tr>
 <tr><td>P003</td><td>2026/6/3</td><td>A</td><td>バナナ</td><td>15</td><td>3,000</td><td>鈴木</td><td>X03</td><td>未処理</td></tr>
@@ -96,10 +113,10 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 3</span> CHOOSECOLS：必要な列だけを取り出す</h3>
+<h2 id="sec-5"><span class="step-badge">STEP 3</span> CHOOSECOLS：必要な列だけを取り出す</h2>
 <div class="formula-copy-list"><div class="formula-copy-row"><div class="formula-copy-label">必要な6列を抽出</div><div class="formula-copy-code">=CHOOSECOLS(WRAPROWS(TOROW(B2:D10),9,""),1,2,4,5,7,9)</div><button class="formula-copy-btn" type="button">コピー</button></div></div>
 <p>WRAPROWSで作った9列のうち、必要な「1・2・4・5・7・9列目」だけを指定します。</p>
-<div class="table-wrapper"><table class="compare-table"><thead><tr><th>列番号</th><th>中身</th><th>残す？</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">STEP 3 CHOOSECOLS：必要な列だけを取り出す（列番号・中身・残す？）</caption><thead><tr><th scope="col">列番号</th><th scope="col">中身</th><th scope="col">残す？</th></tr></thead><tbody>
 <tr><td>1</td><td>注文番号</td><td class="xd-result">残す</td></tr>
 <tr><td>2</td><td>日付</td><td class="xd-result">残す</td></tr>
 <tr><td>3</td><td>区分</td><td>除く</td></tr>
@@ -111,7 +128,7 @@
 <tr><td>9</td><td>状態</td><td class="xd-result">残す</td></tr>
 </tbody></table></div>
 <figure class="extract-figure"><figcaption>図4：必要な列だけの1行1件データが完成</figcaption>
-<div class="table-wrapper"><table class="xdemo-table"><thead><tr><th>注文番号</th><th>日付</th><th>商品名</th><th>数量</th><th>担当者</th><th>状態</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">図4：必要な列だけの1行1件データが完成</caption><thead><tr><th scope="col">注文番号</th><th scope="col">日付</th><th scope="col">商品名</th><th scope="col">数量</th><th scope="col">担当者</th><th scope="col">状態</th></tr></thead><tbody>
 <tr><td>P001</td><td>2026/6/1</td><td>りんご</td><td>12</td><td>山田</td><td>出荷済</td></tr>
 <tr><td>P002</td><td>2026/6/2</td><td>みかん</td><td>8</td><td>佐藤</td><td>確認中</td></tr>
 <tr><td>P003</td><td>2026/6/3</td><td>バナナ</td><td>15</td><td>鈴木</td><td>未処理</td></tr>
@@ -120,16 +137,16 @@
 </section>
 
 <section class="method-section">
-<h3>列の順番も同時に変えられる</h3>
+<h2 id="sec-6">列の順番も同時に変えられる</h2>
 <p>CHOOSECOLSは抽出だけでなく、指定順に列を並べ替えます。</p>
 <div class="formula-copy-list"><div class="formula-copy-row"><div class="formula-copy-label">商品名を先頭へ</div><div class="formula-copy-code">=CHOOSECOLS(WRAPROWS(TOROW(B2:D10),9,""),4,1,2,5,7,9)</div><button class="formula-copy-btn" type="button">コピー</button></div></div>
 <p>結果は「商品名、注文番号、日付、数量、担当者、状態」の順になります。CHOOSECOLSの数字を並べる順番が、そのまま完成表の列順です。</p>
 </section>
 
 <section class="method-section">
-<h3>空白無視「1」は便利だが、列ずれに注意</h3>
+<h2 id="sec-7">空白無視「1」は便利だが、列ずれに注意</h2>
 <p><code>TOROW(B2:D10,1)</code>の第2引数1は空白を無視します。しかし、空白が「未入力の項目」なら、そのセルを消すことで後ろの項目が左へずれます。</p>
-<div class="table-wrapper"><table class="compare-table"><thead><tr><th>空白の意味</th><th>TOROWの指定</th><th>理由</th></tr></thead><tbody>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">空白無視「1」は便利だが、列ずれに注意（空白の意味・TOROWの指定・理由）</caption><thead><tr><th scope="col">空白の意味</th><th scope="col">TOROWの指定</th><th scope="col">理由</th></tr></thead><tbody>
 <tr><td>単なる行間・飾り用セル</td><td><code>TOROW(範囲,1)</code></td><td>消してもレコード構造が変わらない</td></tr>
 <tr><td>住所2、備考など未入力でも必要な項目</td><td><code>TOROW(範囲)</code></td><td>空白位置を残さないと列がずれる</td></tr>
 <tr><td>空白とエラーを両方無視</td><td><code>TOROW(範囲,3)</code></td><td>エラーまで隠すため、通常は慎重に使う</td></tr>
@@ -138,8 +155,8 @@
 </section>
 
 <section class="method-section">
-<h3>この組み合わせが向くデータ・向かないデータ</h3>
-<div class="table-wrapper"><table class="compare-table"><thead><tr><th>元データ</th><th>おすすめ</th><th>理由</th></tr></thead><tbody>
+<h2 id="sec-8">この組み合わせが向くデータ・向かないデータ</h2>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">この組み合わせが向くデータ・向かないデータ</caption><thead><tr><th scope="col">元データ</th><th scope="col">おすすめ</th><th scope="col">理由</th></tr></thead><tbody>
 <tr><td>1件が毎回3行×3列</td><td class="xd-result">向く</td><td>1件9セルの規則が固定</td></tr>
 <tr><td>帳票レイアウトに不要列が固定で存在</td><td class="xd-result">向く</td><td>CHOOSECOLSで列番号指定できる</td></tr>
 <tr><td>すでに1行1件の整った表</td><td>CHOOSECOLSだけ</td><td>TOROWとWRAPROWSは遠回り</td></tr>
@@ -149,8 +166,8 @@
 </section>
 
 <section class="method-section">
-<h3>よくあるエラー</h3>
-<div class="table-wrapper"><table class="compare-table"><thead><tr><th>エラー</th><th>原因</th><th>対処</th></tr></thead><tbody>
+<h2 id="sec-9">よくあるエラー</h2>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">よくあるエラー</caption><thead><tr><th scope="col">エラー</th><th scope="col">原因</th><th scope="col">対処</th></tr></thead><tbody>
 <tr><td>#SPILL!</td><td>出力先に値や結合セルがある</td><td>スピル範囲を空ける</td></tr>
 <tr><td>#VALUE!</td><td>CHOOSECOLSの列番号が0または列数超過</td><td>WRAPROWS後の列数を確認</td></tr>
 <tr><td>#N/A</td><td>最後のレコードの項目不足</td><td>WRAPROWSの第3引数へ<code>""</code></td></tr>
@@ -159,7 +176,7 @@
 </section>
 
 <section class="legacy-section">
-<h3>まとめ：崩す・戻す・選ぶ</h3>
+<h2 id="sec-10">まとめ：崩す・戻す・選ぶ</h2>
 <div class="xdemo-note"><strong>3関数の役割</strong><br>TOROW＝元の2次元表を横一列へ崩す<br>WRAPROWS＝1件分の項目数で表へ戻す<br>CHOOSECOLS＝必要列だけを選び、列順を仕上げる</div>
 <p>元データの1レコードあたりのセル数が固定なら、この3段階は非常に強力です。最初から完成式だけを覚えず、TOROW、WRAPROWS、CHOOSECOLSの途中結果を順番に確認するのが理解への近道です。</p>
 </section>
@@ -170,5 +187,6 @@
 <li><a href="https://support.microsoft.com/en-us/excel/functions/choosecols-function" rel="noopener" target="_blank">Microsoft：CHOOSECOLS関数</a></li>
 </ul></section>
 </article></main>
-<footer class="site-footer"><div class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。</p><p><strong>想定する環境:</strong> Excel 2024 / Microsoft 365、Windows版Excel。</p></div><p>&copy; Excel × No VBA Lab</p><p class="site-footer-legal-links"><a href="../../about.html">運営者情報</a><span>|</span><a href="../../disclaimer.html">免責事項</a><span>|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
-<script src="../../script.js?v=20261103"></script></body></html>
+<footer class="site-footer"><div class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。</p><p><strong>想定する環境:</strong> Excel 2024 / Microsoft 365、Windows版Excel。</p></div><p>&copy; Excel × No VBA Lab</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
+</footer>
+<script src="../../script.js?v=58706ed009"></script></body></html>

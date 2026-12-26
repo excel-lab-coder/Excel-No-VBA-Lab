@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -33,7 +33,7 @@
     .compare-table .rec{color:#2e7d32;font-weight:700}
     .compare-table .dep{color:#c62828;font-weight:700}
     .compare-table .ok{color:#1565c0;font-weight:700}
-    .excel-wrap{border:2px solid #217346;border-radius:6px;overflow:hidden;margin:1.2em 0;background:#fff}
+    .excel-wrap{border:2px solid #217346;border-radius:6px;overflow-x:auto;margin:1.2em 0;background:#fff}
     .excel-sheet{display:none}
     .excel-sheet.active{display:block}
     .excel-sheet table{width:100%;border-collapse:collapse;font-size:.84rem}
@@ -41,7 +41,7 @@
     .excel-sheet td{border:1px solid #c8e6c9;padding:.4em .7em}
     .excel-sheet tr:nth-child(even) td{background:#f6fbf4}
     .cell-formula{background:#fff8e1;font-family:Consolas,monospace;font-size:.78rem;color:#6a1b9a}
-    .sheet-tab-bar{display:flex;gap:0;background:#d6d6d6;padding:3px 6px 0;border-top:1px solid #bbb}
+    .sheet-tab-bar{display:flex;flex-wrap:wrap;gap:0;background:#d6d6d6;padding:3px 6px 0;border-top:1px solid #bbb}
     .sheet-tab{padding:5px 16px;font-size:.78rem;border-radius:6px 6px 0 0;background:#e0e0e0;color:#555;cursor:pointer;border:1px solid #bbb;border-bottom:none;margin-right:2px;transition:all .15s;user-select:none}
     .sheet-tab:hover{background:#f5f5f5}
     .sheet-tab.active{background:#fff;color:#1b5e20;font-weight:700;border-color:#bbb;position:relative}
@@ -78,7 +78,7 @@
     .a4-paper .label-face .lbl-name{font-weight:700;color:#1b5e20;font-size:.76rem}
     .a4-paper .label-face .lbl-addr{color:#555;font-size:.66rem}
     .a4-paper .label-face .lbl-zip{color:#888;font-size:.62rem}
-    .a4-no-print-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-size:1.15rem;color:#e53935;font-weight:700;white-space:nowrap;pointer-events:none;text-shadow:0 0 6px #fff,0 0 6px #fff}
+    .a4-no-print-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-size:1.15rem;color:#e53935;font-weight:700;width:94%;text-align:center;white-space:normal;overflow-wrap:anywhere;pointer-events:none;text-shadow:0 0 6px #fff,0 0 6px #fff}
     .steps{counter-reset:step-counter;margin:1.2em 0}
     .step-item{position:relative;padding:0 0 1em 3.2em;margin-bottom:.2em}
     .step-item::before{counter-increment:step-counter;content:counter(step-counter);position:absolute;left:0;top:0;width:2.2em;height:2.2em;background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem}
@@ -117,13 +117,16 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-18", "headline":"🖨️ Excelの印刷範囲を数式で自動可変にする方法","description":"Excelの「名前の管理」でPrint_Areaを数式に変え、データに合わせて印刷範囲を調整します。VBAなしで25社分の送り状を10枚、10枚、5枚に分けて連続印刷する手順も紹介します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-25", "headline":"🖨️ Excelの印刷範囲を数式で自動可変にする方法","description":"Excelの「名前の管理」でPrint_Areaを数式に変え、データに合わせて印刷範囲を調整します。VBAなしで25社分の送り状を10枚、10枚、5枚に分けて連続印刷する手順も紹介します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_print_main-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_print_main-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Excelで帳票とラベルを印刷する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html" property="og:url">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"小技","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"印刷範囲を数式で自動可変にする方法","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"印刷・ラベル","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-print"},{"@type":"ListItem","position":4,"name":"印刷範囲を数式で自動可変にする方法","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_print_area.html"}]}</script>
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -140,17 +143,17 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../others/">現場実務ラボ</a><span>&gt;</span>
-<a href="../../others/">小技</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/#shelf-print">印刷・ラベル</a><span aria-hidden="true">&gt;</span>
 <strong>印刷範囲を数式で自動可変にする方法</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-12-18</span>
+<span class="article-date">更新日: 2026-12-25</span>
 </div>
 <h1 class="article-title">🖨️ Excelの印刷範囲を数式で自動可変にする方法</h1>
 <p style="color:#555;margin-top:.3em"><a href="#sec-shipping">第8回の実例　VBAなしで送り状を10件ずつ連続印刷する</a></p>
@@ -163,6 +166,7 @@
 <h2 id="sec-1"><span class="icon">💡</span> はじめに &horbar; 固定の印刷範囲が起こす問題</h2>
 <p>Excelで印刷範囲を手動設定していると、データの増減に追従できず「空白ページが大量に出る」「最新データが切れる」といった問題が頻発します。</p>
 <p>Excelが印刷範囲を管理する名前 <strong>Print_Area</strong> に数式を入れると、売上一覧はデータの最終行まで、送り状や案内文書は必要な枚数分だけ印刷できます。ラベル用紙に複数の宛名を並べる場合も、同じ仕組みを使えます。</p>
+<p>25件の宛先を分けて印刷する場合は、<a data-ga-next href="#sec-shipping">送り状を10件・10件・5件に分ける例</a>から試せます。画面上のプレビューと発送リストを用意しました。</p>
 </section>
 <!-- ======================================================= -->
 <!-- 基本手順 -->
@@ -172,8 +176,8 @@
 <p>ここでは「売上一覧」シートの A〜E列にデータがあり、3行目からデータが始まる場合を例にします。</p>
 <div class="excel-wrap" id="ex-basic">
 <div class="excel-sheet active" data-sheet="売上一覧">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<table><caption class="sr-only">基本：Print_Area に数式を入れる手順</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr>
 <tr><td><strong>1</strong></td><td colspan="5" style="text-align:center;font-weight:700;background:#e8f5e9">売上一覧レポート</td></tr>
 <tr><td><strong>2</strong></td><td>No</td><td>日付</td><td>商品名</td><td>数量</td><td>金額</td></tr>
 <tr><td><strong>3</strong></td><td>1</td><td>2025/01/05</td><td>ウィジェットA</td><td>10</td><td>&yen;5,000</td></tr>
@@ -183,7 +187,7 @@
 </table>
 </div>
 <div class="sheet-tab-bar">
-<span class="sheet-tab active" onclick="switchSheet(this,'ex-basic')">売上一覧</span>
+<span class="sheet-tab active">売上一覧</span>
 </div>
 </div>
 <div class="steps">
@@ -199,7 +203,7 @@
 <h2 id="sec-3">数式バリエーション（3種）</h2>
 <h3>① XLOOKUP + INDEX版（Microsoft 365 推奨）</h3>
 <div class="formula-box"><span class="func">=売上一覧!$A$3:INDEX(売上一覧!$A:$E,<br>　　MAX(3, XLOOKUP(TRUE,INDEX(売上一覧!$B:$B&lt;&gt;"",0),<br>　　ROW(売上一覧!$B:$B),,0,-1)),5)</span></div>
-<p>B列を下から検索して最後の非空白セルの行番号を取得し、A3からその行のE列までを範囲とします。XLOOKUPの第5引数 <code>-1</code>（逆方向検索）がポイントです。データが0件のときは見出しの2行目が見つかるため、<code>MAX(3, &hellip;)</code> で最低でも3行目（空の1行）までにして、範囲が見出しにかからないようにしています。</p>
+<p>B列を下から検索して最後の非空白セルの行番号を取得し、A3からその行のE列までを範囲とします。XLOOKUPの第6引数 <code>-1</code>（逆方向検索）がポイントです。データが0件のときは見出しの2行目が見つかるため、<code>MAX(3, &hellip;)</code> で最低でも3行目（空の1行）までにして、範囲が見出しにかからないようにしています。</p>
 <h3>② INDEX + COUNTA版（旧バージョン推奨）</h3>
 <div class="formula-box"><span class="func">=売上一覧!$A$3:INDEX(売上一覧!$A:$E,<br>　　MAX(3, COUNTA(売上一覧!$B:$B)+1), 5)</span></div>
 <p>COUNTAでB列の入力済みセル数を数え、ヘッダー行分を加算（+1）して最終行を算出。<strong>揮発性関数を使わない</strong>ため再計算負荷が軽く済みます。</p>
@@ -210,16 +214,26 @@
 <h3>③ OFFSET + COUNTA版（非推奨）</h3>
 <div class="formula-box"><span class="comment">' 非推奨：揮発性関数のため再計算コストが高い</span><br><span class="func">=OFFSET(売上一覧!$A$3, 0, 0,<br>　　MAX(1, COUNTA(売上一覧!$B:$B)-1), 5)</span></div>
 <p>OFFSETは<strong>揮発性関数</strong>のため非推奨。INDEX+COUNTAで同じ結果が得られます。高さはデータ件数なので、COUNTA から見出しの1行を引きます。データが0件だと高さが0になって #REF! になるため、MAX(1, &hellip;) で最低1行にしています。</p>
-<table class="compare-table">
-<tr><th>項目</th><th>① XLOOKUP+INDEX</th><th>② INDEX+COUNTA</th><th>③ OFFSET+COUNTA</th></tr>
+<table class="compare-table"><caption class="sr-only">③ OFFSET + COUNTA版（非推奨）</caption>
+<tr><th scope="col">項目</th><th scope="col">① XLOOKUP+INDEX</th><th scope="col">② INDEX+COUNTA</th><th scope="col">③ OFFSET+COUNTA</th></tr>
 <tr><td>対応バージョン</td><td>365 / 2021以降</td><td>2007以降すべて</td><td>2007以降すべて</td></tr>
 <tr><td>揮発性</td><td class="rec">なし</td><td class="rec">なし</td><td class="dep">あり（非推奨）</td></tr>
 <tr><td>空白行の扱い</td><td class="rec">途中空白に強い</td><td>途中空白に弱い</td><td>途中空白に弱い</td></tr>
 <tr><td>評価</td><td class="rec">&starf;&starf;&starf; 推奨</td><td class="ok">&starf;&starf;&star; 旧版向け</td><td class="dep">&starf;&star;&star; 非推奨</td></tr>
 </table>
 <div class="xdemo-note-warn">
-<strong>💡 判定に使う列に固定の文字列を入れない：</strong>どの版も「判定に使う列（ここではB列）に何か入っている最後の行」までを印刷範囲にします。判定に使う列に、見出し・「様」・「敬具」などの<strong>固定の文字列</strong>がテンプレートとして入っていると、データがなくてもその行まで（テンプレート全体が）常に印刷範囲になります。判定に使う列は、データがないときに "" を返す数式だけにするか、データの件数そのものを数える方法（後述の活用例①）を使ってください。
-        </div>
+<strong>判定列を選ぶときの注意</strong><br>行末に「様」や「敬具」などの固定文字があると、データの範囲を正しく判定できません。①は最後の空でない値を探し、②と③は入力済みのセルを数えます。②と③では途中の空行や数式が返す空文字に注意します。
+</div>
+<h3 id="filter-print">旧Excelで、抽出した人数だけを印刷する</h3>
+<p><a data-ga-next href="../../functions/old/article_small_row_index_extract.html#sec-2">ROW・SMALL・INDEXの練習例</a>で使ったシートの名前を「抽出」にします。A2～A9には対象者の行番号、G1～I1には見出し、G2～I9には抽出式が入っています。作業列の数値をCOUNTで数えると、式が返す空文字を除外できます。</p>
+<div class="formula-copy-list">
+  <div class="formula-copy-row">
+    <div class="formula-copy-label">抽出シートの Print_Area</div>
+    <div class="formula-copy-code">=抽出!$G$1:INDEX(抽出!$I:$I,1+COUNT(抽出!$A$2:$A$9))</div>
+    <button class="formula-copy-btn" type="button">コピー</button>
+  </div>
+</div>
+<p>［名前の管理］で「抽出」シートの Print_Area の参照範囲に設定します。営業部4人なら見出しと明細のG1～I5、企画部2人ならG1～I3です。対象者が0人なら見出しだけが残るため、印刷しません。別の名簿を使うときは、作業列の範囲と抽出式を入れる行数もそろえます。</p>
 </section>
 <!-- ======================================================= -->
 <!-- 落とし穴 -->
@@ -268,9 +282,10 @@
 </figure>
 
 <h3>1. 発送リストと10枚分のひな形を用意する</h3>
+<p><a href="../../samples/shipping-list.csv" download>発送リストをダウンロード（CSV・架空の25件）</a>。新しいExcelブックに「宛先」シートを作り、CSVのA1～D26を見出しごとコピーしてB4に貼り付けます。25件目のB29が「銀河出版」なら準備完了です。練習用のため実際の発送には使えません。</p>
 <p>「宛先」シートの4行目に見出しを置き、<strong>B5:E1004</strong> に1社につき1行、最大1,000件を上から詰めて入力します。途中に空行があると、件数とリストの位置が合わなくなります。以下は架空の記入例です。</p>
 <div class="table-wrapper" role="region" aria-label="発送リストの入力例" tabindex="0">
-<table class="compare-table">
+<table class="compare-table"><caption class="sr-only">1. 発送リストと10枚分のひな形を用意する（行・B 宛先名・C 住所・D 送付物 ほか）</caption>
   <thead><tr><th scope="col">行</th><th scope="col">B　宛先名</th><th scope="col">C　住所</th><th scope="col">D　送付物</th><th scope="col">E　数量</th></tr></thead>
   <tbody>
     <tr><th scope="row">5</th><td>青葉商事</td><td>東京都新宿区西新宿…</td><td>商品カタログ</td><td>2部</td></tr>
@@ -333,6 +348,7 @@
   </div>
 </div>
   <p>F列に「要確認」がある場合や、K3が1以上の整数でない場合は、K6とK7が0になります。B〜E列の空欄や途中の空行、開始番号を確認してください。</p>
+  <p>練習用のコピーで、K3を21にして「宛先」のB10～E10の内容を消してみます。入力確認付きの式なら0枚です。元に戻して最終組が再び5枚になるまで、印刷はしないでください。</p>
 </details>
 
 <h3>4. 同じ番号で宛名と送付物を取り出す</h3>
@@ -423,8 +439,8 @@
 <p>宛先データを管理するシートを用意します。A列に連番（検索キー）を入れておくのがポイントです。</p>
 <div class="excel-wrap" id="ex-addr">
 <div class="excel-sheet active" data-sheet="宛先リスト">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<table><caption class="sr-only">宛先リストシートの構成（A・B・C・D）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr>
 <tr><td><strong>1</strong></td><td><strong>No</strong></td><td><strong>氏名</strong></td><td><strong>住所</strong></td><td><strong>部署</strong></td></tr>
 <tr><td><strong>2</strong></td><td>1</td><td>田中 太郎</td><td>東京都千代田区&hellip;</td><td>営業部</td></tr>
 <tr><td><strong>3</strong></td><td>2</td><td>鈴木 花子</td><td>大阪府大阪市&hellip;</td><td>総務部</td></tr>
@@ -435,15 +451,15 @@
 </table>
 </div>
 <div class="sheet-tab-bar">
-<span class="sheet-tab active" onclick="switchSheet(this,'ex-addr')">宛先リスト</span>
+<span class="sheet-tab active">宛先リスト</span>
 </div>
 </div>
 <h3>案内文書シートの構成 &horbar; スピンボタン＋縦並べテンプレート</h3>
 <p><strong>テンプレートを10通分縦に並べ</strong>、<strong>印刷範囲外のZ列に置いたスピンボタン</strong>で開始番号を制御。1回押すだけで10件ずつ切り替え印刷できます。</p>
 <div class="excel-wrap" id="ex-mail">
-<div class="excel-sheet active" data-sheet="案内文書">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th style="background:#455a64;color:#fff">&hellip;</th><th style="background:#37474f;color:#e0e0e0">Z（範囲外）</th></tr>
+<div class="excel-sheet active" id="ex-mail-sheet-1">
+<table><caption class="sr-only">案内文書シートの構成 ― スピンボタン＋縦並べテンプレート（A・B・C・D ほか）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col" style="background:#455a64;color:#fff">&hellip;</th><th scope="col" style="background:#37474f;color:#e0e0e0">Z（範囲外）</th></tr>
 <tr><td><strong>1</strong></td><td colspan="4" style="text-align:center;font-weight:700;background:#e8f5e9">【1通目】ご案内</td><td></td><td style="background:#eceff1"><strong>開始No ▶ <span style="color:#d32f2f">1</span></strong></td></tr>
 <tr><td><strong>2</strong></td><td class="cell-formula" colspan="4">=IFERROR(VLOOKUP(<strong>$Z$1</strong>, 宛先リスト!$A:$D, 2, FALSE) & " 様", "")</td><td></td><td style="background:#eceff1;font-size:.72rem">&uarr; スピンボタン(+10)</td></tr>
 <tr><td><strong>3</strong></td><td colspan="4">拝啓 時下ますます&hellip;（本文テンプレート）</td><td></td><td></td></tr>
@@ -458,9 +474,9 @@
 <tr><td><strong>500</strong></td><td colspan="4">敬具</td><td></td><td></td></tr>
 </table>
 </div>
-<div class="excel-sheet" data-sheet="宛先リスト">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<div class="excel-sheet" id="ex-mail-sheet-2">
+<table><caption class="sr-only">案内文書シートの構成 ― スピンボタン＋縦並べテンプレート（A・B・C・D）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr>
 <tr><td><strong>1</strong></td><td><strong>No</strong></td><td><strong>氏名</strong></td><td><strong>住所</strong></td><td><strong>部署</strong></td></tr>
 <tr><td><strong>2</strong></td><td>1</td><td>田中 太郎</td><td>東京都千代田区&hellip;</td><td>営業部</td></tr>
 <tr><td><strong>3</strong></td><td>2</td><td>鈴木 花子</td><td>大阪府大阪市&hellip;</td><td>総務部</td></tr>
@@ -469,18 +485,18 @@
 </table>
 </div>
 <div class="sheet-tab-bar">
-<span class="sheet-tab active" onclick="switchSheet(this,'ex-mail')">案内文書</span>
-<span class="sheet-tab" onclick="switchSheet(this,'ex-mail')">宛先リスト</span>
+<button type="button" class="sheet-tab active" aria-pressed="true" aria-controls="ex-mail-sheet-1">案内文書</button>
+<button type="button" class="sheet-tab" aria-pressed="false" aria-controls="ex-mail-sheet-2">宛先リスト</button>
 </div>
 </div>
 <!-- スピンボタン -->
 <h4>スピンボタンの設定</h4>
 <div class="spin-demo">
 <span class="cell-label">Z1 :</span>
-<div class="cell" id="spinVal">1</div>
+<div class="cell" id="spinVal" aria-live="polite">1</div>
 <div class="spin-btns">
-<button onclick="document.getElementById('spinVal').textContent=Math.min(parseInt(document.getElementById('spinVal').textContent)+10,91)">▲</button>
-<button onclick="document.getElementById('spinVal').textContent=Math.max(parseInt(document.getElementById('spinVal').textContent)-10,1)">▼</button>
+<button type="button" aria-controls="spinVal" aria-label="開始番号を10増やす" data-spin-step="10">▲</button>
+<button type="button" aria-controls="spinVal" aria-label="開始番号を10減らす" data-spin-step="-10">▼</button>
 </div>
 <span class="spin-hint">&larr; ▲▼ を押してみてください（+10 / -10）</span>
 </div>
@@ -578,8 +594,8 @@
         </div>
 <!-- ===== メリット・デメリット ===== -->
 <h4>この方式のメリットとデメリット</h4>
-<table class="compare-table">
-<tr><th>比較項目</th><th>Word差し込み印刷</th><th>Excel VBA</th><th>本方式（数式＋スピンボタン）</th></tr>
+<table class="compare-table"><caption class="sr-only">この方式のメリットとデメリット</caption>
+<tr><th scope="col">比較項目</th><th scope="col">Word差し込み印刷</th><th scope="col">Excel VBA</th><th scope="col">本方式（数式＋スピンボタン）</th></tr>
 <tr><td>セットアップ</td><td>中（Word+Excel連携）</td><td>高（コード知識が必要）</td><td class="rec">低（数式のみ）</td></tr>
 <tr><td>条件分岐</td><td>低（IFフィールドが煩雑）</td><td class="rec">高（何でもできる）</td><td class="ok">高（IF/VLOOKUP等）</td></tr>
 <tr><td>大量印刷</td><td class="rec">一括で楽</td><td class="rec">一括で楽</td><td class="ok">10件/50件ずつバッチ</td></tr>
@@ -666,9 +682,9 @@
 <p>上のシールイメージをExcel上ではこのように構成します。タブをクリックして宛先リストも確認できます。</p>
 <p>※ 表は1面の内容（〒・住所・氏名）を先頭行にまとめて簡略化して表示しています。実際は1面＝5行で、郵便番号・住所・氏名などを1行ずつ縦に並べます（<a href="article_label_print.html">10面ラベル印刷の記事</a>と同じ構成）。</p>
 <div class="excel-wrap" id="ex-label">
-<div class="excel-sheet active" data-sheet="ラベル">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<div class="excel-sheet active" id="ex-label-sheet-1">
+<table><caption class="sr-only">ラベルシートの Excel 上の構成（A・B・C・D ほか）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr>
 <tr><td colspan="7" style="background:#e8f5e9;text-align:center;font-weight:700;font-size:.78rem;padding:4px">&boxh;&boxh; シール1枚目（1ページ目：1〜25行）&boxh;&boxh;</td></tr>
 <tr><td><strong>1</strong></td><td class="bg-e8f5e9">〒100-0001</td><td class="bg-e8f5e9">東京都千代田区&hellip;</td><td class="bg-e8f5e9">田中 太郎 様</td><td class="bg-e8f5e9">〒530-0001</td><td class="bg-e8f5e9">大阪府大阪市&hellip;</td><td class="bg-e8f5e9">鈴木 花子 様</td></tr>
 <tr><td style="color:#aaa">2〜5</td><td colspan="3" style="color:#aaa;text-align:center;font-size:.78rem">（面1 の残り行）</td><td colspan="3" style="color:#aaa;text-align:center;font-size:.78rem">（面2 の残り行）</td></tr>
@@ -684,9 +700,9 @@
 <tr><td colspan="7" style="background:#fce4ec;text-align:center;font-weight:700;font-size:.78rem;padding:4px;color:#c62828">&boxh;&boxh; シール3枚目（51行〜）&horbar; データなし &rarr; 印刷されない &boxh;&boxh;</td></tr>
 </table>
 </div>
-<div class="excel-sheet" data-sheet="宛先リスト">
-<table>
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<div class="excel-sheet" id="ex-label-sheet-2">
+<table><caption class="sr-only">ラベルシートの Excel 上の構成（A・B・C・D）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr>
 <tr><td><strong>1</strong></td><td><strong>No</strong></td><td><strong>氏名</strong></td><td><strong>住所</strong></td><td><strong>郵便番号</strong></td></tr>
 <tr><td><strong>2</strong></td><td>1</td><td>田中 太郎</td><td>東京都千代田区&hellip;</td><td>〒100-0001</td></tr>
 <tr><td><strong>3</strong></td><td>2</td><td>鈴木 花子</td><td>大阪府大阪市&hellip;</td><td>〒530-0001</td></tr>
@@ -695,18 +711,18 @@
 </table>
 </div>
 <div class="sheet-tab-bar">
-<span class="sheet-tab active" onclick="switchSheet(this,'ex-label')">ラベル</span>
-<span class="sheet-tab" onclick="switchSheet(this,'ex-label')">宛先リスト</span>
+<button type="button" class="sheet-tab active" aria-pressed="true" aria-controls="ex-label-sheet-1">ラベル</button>
+<button type="button" class="sheet-tab" aria-pressed="false" aria-controls="ex-label-sheet-2">宛先リスト</button>
 </div>
 </div>
 <h3>データ件数と印刷範囲の対応</h3>
-<table class="compare-table">
+<table class="compare-table"><caption class="sr-only">データ件数と印刷範囲の対応</caption>
 <tr>
-<th>データ件数</th>
-<th>最終データ行</th>
-<th>CEILING<br>(最終行, 25)</th>
-<th>印刷されるA4用紙<br>（＝シール）の枚数</th>
-<th>Print_Areaに<br>設定される範囲</th>
+<th scope="col">データ件数</th>
+<th scope="col">最終データ行</th>
+<th scope="col">CEILING<br>(最終行, 25)</th>
+<th scope="col">印刷されるA4用紙<br>（＝シール）の枚数</th>
+<th scope="col">Print_Areaに<br>設定される範囲</th>
 </tr>
 <tr><td>5件</td><td>15行目</td><td>25</td><td>1枚</td><td>$A$1:$F$25</td></tr>
 <tr><td>10件</td><td>25行目</td><td>25</td><td>1枚</td><td>$A$1:$F$25</td></tr>
@@ -749,6 +765,7 @@
 <!-- ======================================================= -->
 <section class="method-section">
 <h2 id="verify">確認した環境と検証結果</h2>
+<p>2026年12月25日、Windows版Excel 16.0（ビルド20729）で練習用CSVを使って再計算しました。抽出結果が4人・2人・0人のとき、見出しを含む印刷範囲は5行・3行・1行でした。送り状のK7は開始番号1・11・21・31に対して10・10・5・0枚、入力確認付きでは途中に空行を入れると0枚になりました。ここで確認したのは参照範囲と枚数の式です。用紙への印刷は行っていません。</p>
 <p><strong>確認した環境：</strong>Microsoft 365 版 Excel（Windows、バージョン 2610）。2026年11月2日に、売上一覧の3種類の数式を入れた検証用のブック（架空の宛先データ）を作り、データ件数などを変えて、Excel が計算した印刷範囲（Print_Area）の行数を確かめました。<strong>紙への印刷はしていません。</strong>他のバージョンや Mac 版では、結果が異なる場合があります。</p>
 <figure class="article-screenshot"><a href="../../image/articles/2026-11-02/excel-verify/printarea-verify-table.jpg" target="_blank" rel="noopener" aria-label="画像を拡大：売上一覧の3つの数式で、件数を変えて印刷範囲の行数を確認した表。すべてOK"><img src="../../image/articles/2026-11-02/excel-verify/printarea-verify-table.jpg" alt="売上一覧の3つの数式で、件数を変えて印刷範囲の行数を確認した表。すべてOK" width="1250" height="360" loading="lazy" decoding="async"></a><figcaption>売上一覧の ①XLOOKUP版・②INDEX+COUNTA版・③OFFSET版を、データ0・1・3・10件で Excel に計算させた結果です。どの版も、データ件数ちょうど（0件のときは空の1行）になりました。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption></figure>
 <figure class="article-screenshot"><a href="../../image/articles/2026-11-02/excel-verify/printarea-sales-a3e5.jpg" target="_blank" rel="noopener" aria-label="画像を拡大：3件のときの改ページプレビュー。印刷範囲はA3からE5まで" style="--screenshot-width:600px"><img src="../../image/articles/2026-11-02/excel-verify/printarea-sales-a3e5.jpg" alt="3件のときの改ページプレビュー。印刷範囲はA3からE5まで" width="995" height="228" loading="lazy" decoding="async"></a><figcaption>3件のときの改ページ プレビューです。印刷範囲（青枠）は A3:E5 で、タイトル行と見出し行（1〜2行目）は含まれていません。 <span class="screenshot-enlarge">（画像をクリックで拡大）</span></figcaption></figure>
@@ -800,17 +817,9 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 <script>
   (function () {
@@ -851,20 +860,9 @@
     demo.hidden = false;
   })();
 
-  function switchSheet(tab, wrapId) {
-    var wrap = document.getElementById(wrapId);
-    if (!wrap) return;
-    var sheetName = tab.textContent.trim();
-    var tabs = wrap.querySelectorAll('.sheet-tab');
-    for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-    tab.classList.add('active');
-    var sheets = wrap.querySelectorAll('.excel-sheet');
-    for (var j = 0; j < sheets.length; j++) {
-      sheets[j].classList.toggle('active', sheets[j].getAttribute('data-sheet') === sheetName);
-    }
-  }
   </script>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139" defer></script>
 </body>
 </html>
 

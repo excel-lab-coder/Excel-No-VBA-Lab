@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_volatile.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <style>
 /* この記事の図・タイムライン・タグ専用 */
 .diagram-wrap { margin: 18px 0; }
@@ -78,39 +78,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "【保存版】Excel揮発性関数 完全ガイド",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "揮発性関数（INDIRECT・OFFSET・TODAY・NOW等）の仕組みと、Excelが重くなるのを防ぐ非揮発性代替関数への書き換え方法を解説。"
+  "description": "揮発性関数（INDIRECT・OFFSET・TODAY・NOW等）の仕組みと、Excelが重くなるのを防ぐ非揮発性代替関数への書き換え方法を解説。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_volatile.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "【保存版】Excel揮発性関数 完全ガイド",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_volatile.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数リファレンス","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"揮発性関数 完全ガイド","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_volatile.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -130,23 +110,23 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../others/">計算速度</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数リファレンス</a><span aria-hidden="true">&gt;</span>
 <strong>揮発性関数 完全ガイド</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-11-04</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">Excel 揮発性関数 完全ガイド<br><span style="font-size:.55em;font-weight:400;color:#666;">&horbar; 再計算の3種類・INDIRECT問題・条件付き書式の超揮発性・シート間設計・構成変更時の落とし穴まで全網羅 &horbar;</span></h1>
 </div>
 <div class="xdemo-note-warn"><strong>速度表記について：</strong><br>計算時間はデータ量やブック構成によって変わります。本記事の行数と秒数は仕組みを説明するための例であり、同じ待ち時間を保証するものではありません。</div>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-three">再計算の3種類を理解する</a></li>
 <li><a href="#sec-core">核心：「動く列」と「動かない列」を図で理解する</a></li>
@@ -175,7 +155,7 @@
 <section class="goal-section" id="sec-three">
 <h2><span class="icon">💡</span> 再計算の3種類を理解する</h2>
 <p>Excelの再計算はすべて同じではありません。以下の3種類を区別することが、パフォーマンス改善の出発点です。</p>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">再計算の3種類を理解する</caption>
 <tr>
 <th scope="col" style="width:22%">種類</th>
 <th scope="col" style="width:26%">トリガー</th>
@@ -374,7 +354,7 @@
           INDEX+MATCH は非揮発性なので、Z1の編集とは無関係 &rarr; A列もB列も一切動かない &rarr; フリーズしない。
         </div>
 <h3>まとめ：INDIRECTはB列まで動き、INDEX+MATCHはどちらも動かない</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">まとめ：INDIRECTはB列まで動き、INDEX+MATCHはどちらも動かない</caption>
 <tr>
 <th class="w-20" scope="col"></th>
 <th scope="col" style="width:40%">INDIRECT 方式</th>
@@ -413,7 +393,7 @@
 <section class="method-section" id="sec-list">
 <h2>【3】揮発性関数の一覧</h2>
 <p>以下はMicrosoft公式ドキュメントおよびCharles Williams（Decision Models / FastExcel）の検証に基づく揮発性関数の一覧です。</p>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">【3】揮発性関数の一覧</caption>
 <tr><th scope="col">関数</th><th scope="col">揮発性</th><th scope="col">リスク・備考</th></tr>
 <tr><td><span class="format-code">INDIRECT()</span></td><td><span class="tag-v">揮発性</span></td><td>シングルスレッド動作・閉じたブック不可・代替推奨</td></tr>
 <tr><td><span class="format-code">OFFSET()</span></td><td><span class="tag-v">揮発性</span></td><td>INDEXで代替可能</td></tr>
@@ -434,7 +414,7 @@
 <section class="method-section" id="sec-myth">
 <h2>【4】よくある誤解と真実（Myth Busters）</h2>
 <p>一部のサイトでは以下の関数が「揮発性」と記載されていますが、Microsoft公式ドキュメントとCharles Williamsのテストにより<strong>非揮発性</strong>が確認されています。</p>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">【4】よくある誤解と真実（Myth Busters）（関数・実際の揮発性・根拠）</caption>
 <tr><th scope="col">関数</th><th scope="col">実際の揮発性</th><th scope="col">根拠</th></tr>
 <tr><td><span class="format-code">ROW()</span></td><td><span class="tag-nv">非揮発性</span></td><td>行挿入時の再計算は依存関係追跡による正常動作</td></tr>
 <tr><td><span class="format-code">COLUMN()</span></td><td><span class="tag-nv">非揮発性</span></td><td>同上</td></tr>
@@ -457,13 +437,11 @@
 <h2>【5】SUMIF の条件付き揮発性</h2>
 <p><code>SUMIF</code> は通常は非揮発性ですが、第1引数（条件範囲）と第3引数（合計範囲）のサイズが異なる場合に揮発性になります。</p>
 <p class="color-red">❌ 揮発性になるケース（サイズ不一致）</p>
-<div class="code-readonly" data-lang="excel">
-<span class="code-line">=SUMIF(A1:A100, "&gt;0", B1)        &larr; A列100行 vs B列1セル &rarr; 揮発性</span>
-</div>
+<div class="code-block" data-lang="excel"><span class="code-line">=SUMIF(A1:A100, "&gt;0", B1)</span></div>
+<p class="formula-note">A列100行 vs B列1セル → 揮発性</p>
 <p class="color-2e7d32">✅ 非揮発性のケース（サイズ一致）</p>
-<div class="code-readonly" data-lang="excel">
-<span class="code-line">=SUMIF(A1:A100, "&gt;0", B1:B100)   &larr; 両方100行 &rarr; 非揮発性</span>
-</div>
+<div class="code-block" data-lang="excel"><span class="code-line">=SUMIF(A1:A100, "&gt;0", B1:B100)</span></div>
+<p class="formula-note">両方100行 → 非揮発性</p>
 <p>整形シートでSUMIFを大量に使う場合、範囲サイズを必ず一致させてください。</p>
 </section>
 <!-- ==========================================================
@@ -473,13 +451,13 @@
 <h2>【6】IF / CHOOSE の揮発性「感染」規則</h2>
 <p>揮発性かどうかは数式の<strong>構文解析（パース）</strong>の段階で決まり、<strong>実行時の評価とは無関係</strong>です。</p>
 <h3>2段階の処理フロー</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">2段階の処理フロー</caption>
 <tr><th class="w-20" scope="col">段階</th><th scope="col" style="width:45%">処理内容</th><th class="w-35" scope="col">揮発性判定への影響</th></tr>
 <tr><td class="col-item">① 構文解析<br><span style="font-size:.8em;font-weight:400">（Enter時・ブック読込時）</span></td><td>数式テキストに揮発性関数名が含まれるかチェック</td><td>含まれていればそのセルを「揮発性」としてマーク</td></tr>
 <tr><td class="col-item">② 実行<br><span style="font-size:.8em;font-weight:400">（再計算時）</span></td><td>数式を実際に計算し分岐を決定</td><td>影響なし。揮発性かどうかは①で決定済み</td></tr>
 </table></div>
 <h3>具体例</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">具体例</caption>
 <tr><th scope="col" style="width:45%">数式</th><th scope="col" style="width:18%">揮発性？</th><th scope="col" style="width:37%">理由</th></tr>
 <tr>
 <td class="col-item" style="font-size:.85em"><code>=IF(1&gt;0, 1, RAND())</code></td>
@@ -517,10 +495,10 @@
 <section class="method-section" id="sec-onecell">
 <h2>【7】揮発性関数を「1セルに閉じ込める」パターン</h2>
 <div class="scenario-box">
-<h4 aria-level="3">シナリオ：1000行の日付列で期限切れかどうかを判定したい</h4>
+<h3>シナリオ：1000行の日付列で期限切れかどうかを判定したい</h3>
 </div>
 <p class="color-red">❌ 悪い例：1000行すべてに TODAY() を直接書く</p>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">B1 =IF(A1&lt;TODAY(),"期限切れ","OK")  &larr; 構文にTODAYがある &rarr; 揮発性</span>
 <span class="code-line">B2 =IF(A2&lt;TODAY(),"期限切れ","OK")</span>
 <span class="code-line">...</span>
@@ -536,7 +514,7 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(A1&lt;$Z$1,"期限切れ","OK")</span>
 </div>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">&rarr; 揮発性数式はZ1の1つだけ</span>
 <span class="code-line">&rarr; ただし、B列はZ1に依存するので、再計算のたびに一緒に計算される</span>
 </div>
@@ -557,7 +535,7 @@
 <h3>トラップ①：名前の定義に揮発性関数を入れる</h3>
 <p>名前の管理で <code>今日 = TODAY()</code> のような定義を作ると、その名前を参照するすべての数式が揮発性になります。しかも<strong>名前が使われるたびに評価される</strong>ため、100箇所で「今日」を参照すると100回 <code>TODAY()</code> が実行されます。</p>
 <p class="color-red">❌ 名前の管理に揮発性関数を直接定義</p>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">名前の管理: 今日 = TODAY()</span>
 <span class="code-line">A1 =IF(B1&lt;今日,"期限切れ","OK")  &larr; 名前展開で TODAY() が埋め込まれる &rarr; 揮発性</span>
 <span class="code-line">&rarr; 100箇所で「今日」を使うと、TODAY() が100回評価される</span>
@@ -567,7 +545,7 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TODAY()</span>
 </div>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">名前の管理: 今日 = Sheet1!$Z$1</span>
 <span class="code-line">A1 =IF(B1&lt;今日,"期限切れ","OK")  &larr; 名前はセル参照に解決 &rarr; 非揮発性</span>
 <span class="code-line">&rarr; TODAY() の評価は Z1 の1回だけ</span>
@@ -584,7 +562,7 @@
       ========================================================== -->
 <section class="method-section" id="sec-indirect">
 <h2>【9】INDIRECT の3つの問題点</h2>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">【9】INDIRECT の3つの問題点</caption>
 <tr><th scope="col" style="width:8%">#</th><th class="w-25" scope="col">問題</th><th scope="col" style="width:67%">説明</th></tr>
 <tr><td>1</td><td class="col-item">常に揮発性</td><td class="text-left">引数や結果に関係なく、すべての再計算サイクルで再評価される。結果が前回と同じでも計算自体は毎回走る</td></tr>
 <tr><td>2</td><td class="col-item">閉じたブック参照不可</td><td class="text-left">参照先のブックが閉じているとエラー。INDEX/MATCHは閉じたブックでも動作する</td></tr>
@@ -601,7 +579,7 @@
 <section class="method-section" id="sec-actions">
 <h2>【10】揮発性アクション一覧</h2>
 <p>以下の操作は揮発性関数とは無関係に、影響範囲内のすべての数式を「dirty（要再計算）」としてマークします。これが③の再計算です。</p>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">【10】揮発性アクション一覧（操作・影響範囲・備考）</caption>
 <tr><th scope="col" style="width:32%">操作</th><th class="w-35" scope="col">影響範囲</th><th scope="col" style="width:33%">備考</th></tr>
 <tr><td>行・列・セルの挿入/削除/移動</td><td>名前付き範囲やクロスシート参照を含む場合、ブック全体</td><td>構造変更は参照を再構築するため</td></tr>
 <tr><td>名前の管理で名前を追加/変更/削除</td><td>ブック全体</td><td>参照先が単純なセル範囲であっても操作自体がトリガー</td></tr>
@@ -647,7 +625,7 @@
 </div>
 <p>さらに悪いことに、この30,000行にINDIRECTやOFFSETが含まれている場合、通常の揮発性再計算（②）に加えて揮発性アクション（③）のdirtyマークが重なり、二重に再計算が走ります。</p>
 <h3>特に危険な操作パターン</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">特に危険な操作パターン</caption>
 <tr><th class="w-35" scope="col">操作</th><th class="w-30" scope="col">影響</th><th class="w-35" scope="col">対策</th></tr>
 <tr>
 <td class="col-item">シート名の変更</td>
@@ -686,7 +664,7 @@
 <section class="method-section" id="sec-cond">
 <h2>【12】条件付き書式：「超揮発性」 <span class="tag-super">超揮発性</span></h2>
 <p>条件付き書式の数式は<strong>画面の再描画（repaint）</strong>のたびに評価されます。揮発性関数よりさらに強力です。</p>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">【12】条件付き書式：「超揮発性」 超揮発性（操作・通常の揮発性関数・条件付き書式の数式）</caption>
 <tr><th scope="col" style="width:34%">操作</th><th scope="col" style="width:33%">通常の揮発性関数</th><th scope="col" style="width:33%">条件付き書式の数式</th></tr>
 <tr><td class="col-item">セルの値を変更</td><td>再計算される</td><td>再評価される</td></tr>
 <tr><td class="col-item">スクロール</td><td><span class="diff-ok">再計算されない</span></td><td><span class="diff-ng">画面に入った行が再評価</span></td></tr>
@@ -709,10 +687,9 @@
 <p>1万行に <code>=AND($D1&gt;TODAY(), $E1="")</code> のような条件付き書式を設定した場合：スクロールするたびに画面に入った行の数式が全て評価されます（1画面30行なら30回）。TODAY()は揮発性なのでさらに重くなります。手動計算モードにしても条件付き書式の評価は止められません。上下にスクロールを繰り返すだけでExcelが目に見えてカクつきます。印刷プレビューを表示すると、全1万行を一気に描画しようとして数十秒フリーズすることもあります。</p>
 <h3>対策：補助列を使う</h3>
 <p class="color-red">❌ 条件付き書式にTODAY()を直接書く</p>
-<div class="code-readonly" data-lang="excel">
-<span class="code-line">条件付き書式の数式: =AND($D1&gt;TODAY(), $E1="")</span>
-<span class="code-line">&rarr; 描画のたびに TODAY() を含む数式が評価される</span>
-</div>
+<p class="formula-note">条件付き書式の数式</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=AND($D1&gt;TODAY(), $E1="")</span></div>
+<p class="formula-note">描画のたびに TODAY() を含む数式が評価される</p>
 <p class="color-2e7d32">✅ 補助列で計算し、条件付き書式は値比較のみ</p>
 <p class="code-label-good">Z1 に入れる数式</p>
 <div class="code-block" data-lang="excel">
@@ -726,7 +703,7 @@
 <div class="code-block" data-lang="excel">
 <span class="code-line">=$F1=1</span>
 </div>
-<div class="code-readonly" data-lang="excel">
+<div class="code-readonly" data-lang="excel" data-no-copy>
 <span class="code-line">&rarr; 条件付き書式は単純な値比較だけ（高速）</span>
 <span class="code-line">&rarr; TODAY() の評価は Z1 の1回だけ</span>
 <span class="code-line">&rarr; F列はZ1に依存するので、再計算のたびに計算される</span>
@@ -749,7 +726,7 @@
 <div class="flow-sheet">出力シート<br><span style="font-size:.8em">XLOOKUPで表示・印刷</span></div>
 </div>
 <h3>整形シートが再計算される条件</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">整形シートが再計算される条件</caption>
 <tr><th scope="col" style="width:8%">#</th><th scope="col" style="width:52%">条件</th><th scope="col" style="width:40%">再計算の種類</th></tr>
 <tr><td>1</td><td class="text-left">元データの参照先セルが実際に変更された</td><td>① Smart Recalc（正常・必要な再計算）</td></tr>
 <tr><td>2</td><td class="text-left">整形シート自体に揮発性関数がある</td><td>② 揮発性関数による再計算</td></tr>
@@ -757,7 +734,7 @@
 </table></div>
 <p>出力シートで操作しても、整形シートの元データが変わっていなければ、整形シートの数式は動きません（条件2と3に該当しない限り）。出力シートにある揮発性関数に整形シートが依存していなければ、整形シートには波及しません。依存している場合は、値が同じでも依存する数式まで再計算されます。</p>
 <h3>整形シートの状態別：影響の比較</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">整形シートの状態別：影響の比較</caption>
 <tr>
 <th class="w-30" scope="col">整形シートの状態</th>
 <th class="w-20" scope="col">再計算回数</th>
@@ -839,7 +816,7 @@
 <section class="method-section" id="sec-filter">
 <h2>【14】オートフィルタ vs 関数による抽出</h2>
 <p>オートフィルタはフィルタを切り替えるたびにフィルタ範囲内の全数式が dirty としてマークされます（③揮発性アクション）。INDEX+MATCH や FILTER関数で別シートに抽出する方式は、①のSmart Recalcだけで動作します。</p>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">【14】オートフィルタ vs 関数による抽出</caption>
 <tr>
 <th class="w-25" scope="col">比較項目</th>
 <th class="w-25" scope="col">オートフィルタ</th>
@@ -865,17 +842,17 @@
 <p>どちらも非揮発性ですが、動作の仕組みが異なります。</p>
 <div class="compare-grid">
 <div class="compare-left">
-<h4 class="text-blue-dark" aria-level="3">INDEX+MATCH：1行1数式</h4>
+<h3 class="text-blue-dark">INDEX+MATCH：1行1数式</h3>
 <p><code>=INDEX(元データ!A:A, MATCH(H$1, 元データ!C:C, 0))</code><br><br>
             MATCHが最初の一致行番号を返し、INDEXがその行の値を取得。複数行を抽出するにはSMALL+IF等の追加工夫が必要。行ごとに1つの数式が必要。</p>
 </div>
 <div class="compare-right">
-<h4 style="color:#f57f17;">FILTER関数：1数式でスピル</h4>
+<h3 style="color:#f57f17;">FILTER関数：1数式でスピル</h3>
 <p><code>=FILTER(元データ!A:E, 元データ!C:C=H1, "該当なし")</code><br><br>
             条件に一致する全行が1つの数式から自動展開（スピル）。複数条件は * (AND) や + (OR) で組み合わせ。結果の行数が動的に変化。</p>
 </div>
 </div>
-<div class="table-wrapper"><table class="diff-table" style="margin-top:20px"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table" style="margin-top:20px"><caption class="sr-only">FILTER関数：1数式でスピル（比較項目・INDEX+MATCH・FILTER関数）</caption>
 <tr><th class="w-30" scope="col">比較項目</th><th class="w-35" scope="col">INDEX+MATCH</th><th class="w-35" scope="col">FILTER関数</th></tr>
 <tr><td class="col-item">揮発性</td><td><span class="tag-nv">非揮発性</span></td><td><span class="tag-nv">非揮発性</span></td></tr>
 <tr><td class="col-item">数式の数</td><td>抽出行数ぶん（多い）</td><td>1つ（スピルで展開）</td></tr>
@@ -938,7 +915,7 @@
 </div>
 <h3>INDIRECTの結果が変わらない場合の詳細</h3>
 <p>元データが一切変更されていない場合、30,000個のINDIRECTは全て再計算されますが、結果の値は前回と同じです。それでも、依存するB列の計算は止まりません。</p>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">INDIRECTの結果が変わらない場合の詳細</caption>
 <tr><th class="w-30" scope="col">状況</th><th class="w-35" scope="col">A列（INDIRECT）の再計算</th><th class="w-35" scope="col">B列（A列参照）の再計算</th></tr>
 <tr>
 <td class="col-item">元データ変更なし</td>
@@ -958,7 +935,7 @@
 </table></div>
 <p>つまり、この例では<strong>依存先への連鎖</strong>と<strong>INDIRECT数式自体が再評価されるコスト</strong>の両方を確認する必要があります。INDIRECTを含む計算部分はシングルスレッドで処理されます。</p>
 <h3>INDEX+MATCH / FILTER に置き換えた場合の比較</h3>
-<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table"><caption class="sr-only">INDEX+MATCH / FILTER に置き換えた場合の比較</caption>
 <tr><th class="w-30" scope="col">方式</th><th scope="col" style="width:28%">元データ変更なし時</th><th scope="col" style="width:22%">マルチスレッド</th><th class="w-20" scope="col">体感</th></tr>
 <tr>
 <td class="col-item">INDIRECT &times; 30,000</td>
@@ -991,7 +968,7 @@
 <h2>【17】揮発性関数の正しい使いどころ</h2>
 <p>揮発性関数は「悪」ではありません。適切な場面で使えば便利で、問題は使い方です。重要なのは「数」と「場所」のコントロールです。</p>
 <h3>適切なケース</h3>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">適切なケース</caption>
 <tr><th scope="col">ケース</th><th scope="col">関数</th><th scope="col">理由</th></tr>
 <tr><td>ダッシュボードの日付表示（1セル）</td><td><span class="format-code">TODAY()</span></td><td>依存する数式がなければコストはほぼゼロ</td></tr>
 <tr><td>乱数によるシミュレーション</td><td><span class="format-code">RAND()</span></td><td>毎回変わることが目的。使い終わったら値で貼り付け</td></tr>
@@ -999,7 +976,7 @@
 <tr><td>少数のシート動的参照</td><td><span class="format-code">INDIRECT()</span></td><td>数個なら影響は限定的。数百以上ならCHOOSE/XLOOKUPに置換</td></tr>
 </table></div>
 <h3>避けるべきケース</h3>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">避けるべきケース</caption>
 <tr><th scope="col">ケース</th><th scope="col">問題の関数</th><th scope="col">代替手段</th></tr>
 <tr><td>数千〜数万行のデータ整形</td><td><span class="format-code">INDIRECT / OFFSET</span></td><td>INDEX+MATCH / XLOOKUP / FILTER</td></tr>
 <tr><td>条件付き書式の数式</td><td><span class="format-code">TODAY()</span></td><td>補助列で計算、書式は値比較のみ</td></tr>
@@ -1028,7 +1005,7 @@
       ========================================================== -->
 <section class="method-section" id="sec-alt">
 <h2>【18】脱・揮発性！代替手段一覧</h2>
-<div class="table-wrapper"><table class="format-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="format-table"><caption class="sr-only">【18】脱・揮発性！代替手段一覧</caption>
 <tr><th class="w-25" scope="col">目的</th><th scope="col" style="width:38%">揮発性の方法</th><th scope="col" style="width:37%">非揮発性の代替</th></tr>
 <tr>
 <td>動的範囲の取得</td>
@@ -1062,7 +1039,7 @@
       ========================================================== -->
 <section class="goal-section" id="sec-summary" style="margin-top:40px;background:linear-gradient(135deg,#f5f8ff 0%,#e8eaf6 100%);border-radius:10px;padding:24px;">
 <h2><span class="icon">📝</span> まとめチェックリスト</h2>
-<div class="table-wrapper"><table class="diff-table" style="margin-top:16px"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="diff-table" style="margin-top:16px"><caption class="sr-only">まとめチェックリスト</caption>
 <tr><th scope="col" style="width:8%">#</th><th scope="col" style="width:92%">チェック項目</th></tr>
 <tr><td>1</td><td class="text-left">再計算は3種類：① Smart Recalc、② 揮発性関数、③ 揮発性アクション。②と③を最小化する</td></tr>
 <tr><td>2</td><td class="text-left">揮発性関数は「そのセル」と依存セルが毎回動く。<strong>結果が変わらなくても依存先の計算は止まらない</strong></td></tr>
@@ -1100,19 +1077,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

@@ -24,11 +24,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="robots" content="index, follow">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../common.css?v=20261103">
-    <link rel="stylesheet" href="../article.css?v=20261103">
+    <link rel="stylesheet" href="../common.css?v=2d2f9c0d44">
+    <link rel="stylesheet" href="../article.css?v=da1d160320">
 
     <script type="application/ld+json">
     {
@@ -45,43 +42,22 @@
             "name": "Excel × No VBA Lab"
         },
         "datePublished": "2026-05-14",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-24",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/19_qr_rpa_selenium_excel_qr_alternative.html"
-        }
+        },
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp"
     }
     </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Excel × No VBA Lab",
-                "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "QR Automation Lab",
-                "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "RPA・Selenium代替案"
-            }
-        ]
-    }
-    </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"QR Automation Lab","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/"},{"@type":"ListItem","position":3,"name":"⑲ RPA・Selenium代替案","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/qr/19_qr_rpa_selenium_excel_qr_alternative.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_qr-1024.webp" property="og:image">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:alt" content="ExcelとQRリーダーを連携する">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
-<body class="article-layout">
+<body>
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">本文へ移動</a>
 
@@ -90,7 +66,6 @@
             <a class="site-logo" href="../">Excel × No VBA Lab</a>
             <nav class="site-nav" aria-label="サイト内ナビゲーション">
                 <a href="../#home">ホーム</a>
-                <a href="../qr/">QR Automation</a>
                 <a href="./">QR総合ガイド</a>
             </nav>
         </div>
@@ -124,7 +99,7 @@
 </details>
 
                     <p class="article-summary" data-seo-lead>RPA・Selenium・VBA・UI Automationが使いにくい現場で、ExcelとQRリーダーを組み合わせて入力作業を減らす考え方を整理します。QRリーダーはキーボード扱いのため多くのソフトで動きますが、条件分岐はできない点も含めて整理します。</p>
-                    <div class="article-updated">最終更新日：2026年12月17日</div>
+                    <div class="article-updated">最終更新日：2026年12月24日</div>
                 </header>
 <details class="auto-toc" open><summary>目次（15項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">✅ 先に結論</a></li><li><a href="#sec-2">1. RPA・Selenium・VBAは強力だが、現場では使えないことがある</a></li><li><a href="#sec-3">2. RPAが向かない工程とは</a></li><li><a href="#sec-4">3. Seleniumが使いにくい現場</a></li><li><a href="#sec-5">4. VBAのSendKeysやUIAで詰まることもある</a></li><li><a href="#sec-6">5. QRリーダー入力自動化という考え方</a></li><li><a href="#sec-7">6. 画面を操作するのではなく、入力列を作る</a></li><li><a href="#sec-8">7. RPA・Selenium・UIA・QRリーダー入力の比較</a></li><li><a href="#sec-9">8. QRリーダー入力が向いている業務</a></li><li><a href="#sec-10">9. QRリーダー入力が向かない業務</a></li><li><a href="#sec-11">10. Enterが効かない場合はNum Enterを疑う</a></li><li><a href="#sec-12">11. 文字欠けや入力漏れにはディレイが必要になる</a></li><li><a href="#sec-13">12. COBOL帳票や固定長データとも相性がよい</a></li><li><a href="#sec-14">13. どの方法を選ぶべきか</a></li><li><a href="#sec-15">14. まとめ</a></li></ol></nav></details>
 
@@ -219,11 +194,11 @@
                         特に、次のような工程では、RPAよりも別の方法を検討した方がよい場合があります。
                       </p>
 
-                      <table class="format-table">
+                      <table class="format-table"><caption class="sr-only">2. RPAが向かない工程とは（RPAで困りやすい工程・理由）</caption>
                         <thead>
                           <tr>
-                            <th>RPAで困りやすい工程</th>
-                            <th>理由</th>
+                            <th scope="col">RPAで困りやすい工程</th>
+                            <th scope="col">理由</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -434,12 +409,12 @@
                         それぞれの方法には、向き不向きがあります。
                       </p>
 
-                      <table class="format-table">
+                      <table class="format-table"><caption class="sr-only">7. RPA・Selenium・UIA・QRリーダー入力の比較（方法・向いていること・苦手なこと）</caption>
                         <thead>
                           <tr>
-                            <th>方法</th>
-                            <th>向いていること</th>
-                            <th>苦手なこと</th>
+                            <th scope="col">方法</th>
+                            <th scope="col">向いていること</th>
+                            <th scope="col">苦手なこと</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -670,11 +645,11 @@
                         自動化方法は、業務の内容と職場の制約によって選ぶ必要があります。
                       </p>
 
-                      <table class="format-table">
+                      <table class="format-table"><caption class="sr-only">13. どの方法を選ぶべきか（状況・向いている方法）</caption>
                         <thead>
                           <tr>
-                            <th>状況</th>
-                            <th>向いている方法</th>
+                            <th scope="col">状況</th>
+                            <th scope="col">向いている方法</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -786,7 +761,7 @@
                       </p>
                 </section>
             <nav class="series-nav">
-      <h3>📱 QR Automation Lab ― 全17記事一覧</h3>
+      <h2>📱 QR Automation Lab ― 全17記事一覧</h2>
       <p class="text-sm-gray">
         <span class="text-blue-primary">🔵 基本</span>（⓪〜③）＝ まずここから ／
         <span class="color-orange">🟠 応用</span>（④〜⑲）＝ さらに自動化を極める
@@ -829,19 +804,11 @@
                 <a href="../samples/">サンプルデータ</a>
             </p>
         </div>
-        <div class="footer-contact-wrap">
-            <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-        </div>
+        <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
         <p>&copy; Excel × No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-      <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+      <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-    <script src="../script.js?v=20261103"></script>
+    <script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

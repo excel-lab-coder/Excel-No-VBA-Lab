@@ -178,24 +178,24 @@
   counter-increment: pipeline-step;
 }
 .pipeline-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.pipeline-card h4 { font-size: 1.05em; font-weight: 800; margin: 0 0 10px; padding: 0; }
+.pipeline-card :is(h3,h4) { font-size: 1.05em; font-weight: 800; margin: 0 0 10px; padding: 0; }
 .pipeline-card p { font-size: 0.88em; line-height: 1.7; color: #555; margin-bottom: 8px; }
 .pipeline-card p:last-child { margin-bottom: 0; }
 .pipeline-card.paste {
   border-color: #1976d2;
   background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 30%);
 }
-.pipeline-card.paste h4 { color: #0d47a1; }
+.pipeline-card.paste :is(h3,h4) { color: #0d47a1; }
 .pipeline-card.extract {
   border-color: #f57c00;
   background: linear-gradient(180deg, #fff3e0 0%, #ffffff 30%);
 }
-.pipeline-card.extract h4 { color: #bf4300; }
+.pipeline-card.extract :is(h3,h4) { color: #bf4300; }
 .pipeline-card.output {
   border-color: #2e7d32;
   background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 30%);
 }
-.pipeline-card.output h4 { color: #1b5e20; }
+.pipeline-card.output :is(h3,h4) { color: #1b5e20; }
 
 /* 目次 */
 .toc-box {
@@ -207,7 +207,7 @@
   margin: 24px 0 32px;
   box-shadow: var(--shadow-sm);
 }
-.toc-box h3 {
+.toc-box :is(h2,h3,h4) {
   margin: 0 0 12px;
   color: #0d47a1;
   font-size: 1.05em;
@@ -215,7 +215,7 @@
   align-items: center;
   gap: 6px;
 }
-.toc-box h3::before { content: "📑"; }
+.toc-box :is(h2,h3,h4)::before { content: "📑"; }
 .toc-box ol { margin: 0; padding-left: 22px; line-height: 2; }
 .toc-box ol li { font-size: 0.92em; }
 .toc-box a { color: #1565c0; text-decoration: none; transition: color var(--transition); }
@@ -326,7 +326,20 @@
   background: #2e7d32;
   border-color: #2e7d32;
 }
-.code-block .code-line { display: block; white-space: pre; }
+.code-block .code-line, .code-readonly .code-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-body .formula-note { font-size: .94rem; line-height: 1.65; margin: 14px 0 6px; font-weight: 600; color: #344b60; }
+.article-body .formula-note + .code-block { margin-top: 6px; }
+.article-body pre:not([class]) {
+  font: .91rem/1.65 Consolas, monospace;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: .9rem;
+  margin-block: 1rem;
+  background: #edf3fa;
+  color: #172f45;
+  border-left: 3px solid #527da6;
+}
 
 /* コードラベル */
 .code-label,
@@ -410,13 +423,29 @@
 }
 
 /* テーブル（基本） */
-.table-wrapper {
+.table-wrapper,
+.table-responsive {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 16px 0 24px;
 }
-.table-wrapper:focus-visible {
+.table-wrapper[data-scrollable]::before,
+.table-responsive[data-scrollable]::before,
+.excel-demo-wrap[data-scrollable]::before {
+  content: "横にスクロールできます →";
+  position: sticky;
+  left: 0;
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #37556d;
+  padding: 6px 10px;
+  background: #f3f7fb;
+}
+.table-wrapper:focus-visible, .table-responsive:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 8px;
@@ -455,6 +484,9 @@
 .compare-table tr:nth-child(even) { background: #f8fafc; }
 .compare-table tr:hover { background: #f1f5f9; }
 .compare-table .text-center { text-align: center; }
+/* 同じ処理の式を左右で読み比べられるよう、表の中でスクロールする。 */
+.article-body .formula-reference .label-col { min-width: 7.5em; }
+.article-body .formula-reference code { white-space: nowrap !important; }
 
 /* 記事内の compare-table は控えめ */
 .article-body .compare-table {
@@ -504,35 +536,6 @@
 .key-table tr:hover { background: #f1f5f9; }
 .key-table .text-center { text-align: center; }
 
-.transfer-choice-table {
-  margin-left: auto;
-  margin-right: auto;
-  table-layout: fixed;
-}
-.transfer-choice-table th:first-child,
-.transfer-choice-table td:first-child {
-  width: 52%;
-}
-.transfer-choice-table th:nth-child(2),
-.transfer-choice-table td:nth-child(2) {
-  width: 18%;
-  text-align: center;
-}
-.transfer-choice-table th:nth-child(n+3),
-.transfer-choice-table td:nth-child(n+3) {
-  width: 15%;
-  text-align: center;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.transfer-choice-table .choice-symbol {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.transfer-choice-table .choice-ok { color: #2e7d32; }
-.transfer-choice-table .choice-ng { color: #c62828; }
-
 /* Excel画面再現テーブル */
 .helper-display-table {
   width: 100%;
@@ -562,7 +565,7 @@
   text-align: center;
   width: 40px;
 }
-.helper-display-table .source-col { background: #f7f9fb; }
+
 .helper-display-table .result-col { background: #eef7ff; }
 .helper-display-table .hit-row { background: #e8f5e9; }
 .helper-display-table .data-hit { background: #dcedc8; font-weight: 700; }
@@ -607,7 +610,7 @@
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
-.scenario-card h4 {
+.scenario-card :is(h3,h4) {
   margin-top: 0;
   margin-bottom: 12px;
   color: #1a237e;
@@ -740,45 +743,9 @@
   top: 0;
 }
 
-/* メディアプレースホルダー */
-.media-placeholder {
-  background: #f0f4f8;
-  border: 2px dashed #b0bec5;
-  border-radius: 8px;
-  padding: 40px 20px;
-  text-align: center;
-  margin: 32px 0;
-  color: #546e7a;
-}
-
 /* ===================================================
    7-1. QR専用 / 文字パターン・ロードマップ・usecase
    =================================================== */
-.charmap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  gap: 4px;
-  margin: 1em 0;
-  padding: 12px;
-  background: #fafafa;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-}
-.charmap-cell {
-  text-align: center;
-  padding: 6px 2px;
-  border-radius: 4px;
-  font-family: Consolas, monospace;
-  font-size: 0.92rem;
-  line-height: 1.3;
-}
-.charmap-cell .ch { display: block; font-size: 1.05rem; font-weight: bold; }
-.charmap-cell .num { display: block; font-size: 0.7rem; color: #888; }
-.cm-digit { background: #c8e6c9; }
-.cm-upper { background: #bbdefb; }
-.cm-lower { background: #d1c4e9; }
-.cm-symbol { background: #fff9c4; }
-.cm-space { background: #f5f5f5; border: 1px dashed #bbb; }
 
 .char-table {
   width: 100%;
@@ -800,18 +767,6 @@
 }
 .char-table tr:nth-child(even) { background: #f5f7ff; }
 .char-table tr:hover { background: #e8eaf6; }
-.char-table .badge-safe,
-.char-table .badge-adv,
-.char-table .badge-exp {
-  display: inline-block;
-  color: #fff;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-.char-table .badge-safe { background: #43a047; }
-.char-table .badge-adv { background: #f57c00; }
-.char-table .badge-exp { background: #c62828; }
 
 .roadmap {
   display: flex;
@@ -833,7 +788,7 @@
   background: linear-gradient(135deg, #fff3e0, #ffe0b2);
   border: 2px solid #e65100;
 }
-.roadmap-card h4 { margin: 0 0 8px; font-size: 1.05rem; }
+.roadmap-card :is(h3,h4) { margin: 0 0 8px; font-size: 1.05rem; }
 .roadmap-card ul { margin: 0; padding-left: 1.4em; }
 .roadmap-card li { margin-bottom: 4px; font-size: 0.92rem; }
 
@@ -856,7 +811,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 .usecase-card .icon { font-size: 2rem; margin-bottom: 6px; }
-.usecase-card h4 { margin: 4px 0; font-size: 0.95rem; }
+.usecase-card :is(h3,h4) { margin: 4px 0; font-size: 0.95rem; }
 .usecase-card p { font-size: 0.85rem; color: #555; margin: 0; }
 
 /* 付録セクション */
@@ -893,15 +848,6 @@
   padding: 12px;
   border: 1px solid #e0e0e0;
   font-size: 0.9rem;
-}
-.method-choice-table .recommend {
-  background: #e3f2fd;
-  font-weight: 700;
-}
-.text-center-green-bold {
-  color: #2e7d32;
-  font-weight: 700;
-  text-align: center;
 }
 
 /* フローボックス */
@@ -1043,9 +989,7 @@
   color: #999;
   white-space: nowrap;
 }
-.arch-send { border-top: 4px solid #1e88e5; background: #e3f2fd; }
-.arch-paper { border-top: 4px solid #fbc02d; background: #fffde7; }
-.arch-receive { border-top: 4px solid #43a047; background: #e8f5e9; }
+
 .arch-qr { border-top: 4px solid #3949ab; background: #e8eaf6; color: #1a237e; }
 .arch-reader { border-top: 4px solid #f4511e; background: #fbe9e7; color: #bf360c; }
 .arch-pc { border-top: 4px solid #546e7a; background: #eceff1; color: #263238; }
@@ -1066,7 +1010,7 @@
   position: relative;
   box-shadow: var(--shadow-sm);
 }
-.compare-card h4 { margin-top: 24px; color: #333; }
+.compare-card :is(h3,h4) { margin-top: 24px; color: #333; }
 .compare-card ul { padding-left: 18px; font-size: 0.85rem; }
 .card-badge {
   position: absolute;
@@ -1122,6 +1066,7 @@
   display: block;
   background: #132534;
 }
+.qr-demo-video { width:100%; border-radius:8px; border:1px solid #ddd; }
 .article-demo-visual video.demo-video {
   width: 100%;
   border-radius: 12px;
@@ -1309,168 +1254,10 @@ video::cue {
   transition: width 0.1s linear;
 }
 
-.article-category-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  border-radius: 12px;
-  padding: 11px 14px;
-  margin: 10px 0 20px;
-  font-weight: 700;
-  border: 1px solid transparent;
-}
-.article-category-banner .category-icon {
-  font-size: 1.05rem;
-  line-height: 1;
-}
-.article-category-banner .category-name {
-  letter-spacing: 0.02em;
-}
-.article-category-banner .category-step {
-  margin-left: auto;
-  font-size: 0.83rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.article-category-banner.category-functions {
-  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
-  color: #1b5e20;
-  border-color: #c8e6c9;
-}
-.article-category-banner.category-powerquery {
-  background: linear-gradient(135deg, #fff3e0, #fff8e1);
-  color: #bf4300;
-  border-color: #ffe0b2;
-}
-.article-category-banner.category-cobol {
-  background: linear-gradient(135deg, #ffebee, #fce4ec);
-  color: #b71c1c;
-  border-color: #ffcdd2;
-}
-.article-category-banner.category-qr {
-  background: linear-gradient(135deg, #f3e5f5, #ede7f6);
-  color: #6a1b9a;
-  border-color: #e1bee7;
-}
-.article-category-banner.category-others {
-  background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
-  color: #0d47a1;
-  border-color: #bbdefb;
-}
-
-.reading-time,
-.article-difficulty {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #274b67;
-  background: #edf4fb;
-  border: 1px solid #d5e3f1;
-}
-.article-difficulty {
-  color: #6a1b9a;
-  background: #f5ebff;
-  border-color: #e3cffc;
-}
-
-.section-break {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 28px 0;
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: #eef4fa;
-  color: #456;
-  border: 1px dashed #c3d7ea;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-.section-break-icon {
-  font-size: 0.95rem;
-}
-
 .related-articles-section {
   margin-top: 36px;
   border-top: 2px dashed #d1d9e3;
   padding-top: 18px;
-}
-.related-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
-.related-card {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 14px 14px 12px;
-  border-radius: 12px;
-  text-decoration: none;
-  border: 1px solid #d7e1ee;
-  background: #f7fbff;
-  box-shadow: 0 2px 8px rgba(18, 56, 98, 0.06);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-.related-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(18, 56, 98, 0.12);
-  border-color: #b4c9e2;
-  text-decoration: none;
-}
-.related-card-label {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #39587a;
-  background: #e6eef7;
-  border-radius: 999px;
-  padding: 2px 9px;
-}
-.related-card-title {
-  color: #0f3253;
-  font-weight: 800;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-.related-card-desc {
-  color: #4e6278;
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-
-@media (max-width: 900px) {
-  .related-card-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .article-category-banner {
-    gap: 8px;
-    padding: 10px 12px;
-  }
-  .article-category-banner .category-step {
-    margin-left: 0;
-  }
-  .related-card-grid {
-    grid-template-columns: 1fr;
-  }
-  .section-break {
-    margin: 22px 0;
-    font-size: 0.8rem;
-  }
 }
 
 /* ===================================================
@@ -1538,7 +1325,6 @@ video::cue {
 }
 
 .pq-card-grid,
-.sample-grid,
 .card-row,
 .before-after {
   display: grid;
@@ -1572,11 +1358,23 @@ video::cue {
 
 .pq-flow,
 .pq-param-flow {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr) auto) minmax(0,1fr);
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
   margin: 18px 0 24px;
+}
+.pq-param-flow { grid-template-columns: repeat(4, minmax(0,1fr) auto) minmax(0,1fr); }
+.pq-step-box p { line-break: strict; overflow-wrap: anywhere; text-wrap: wrap; }
+@media (max-width: 1050px) {
+  .pq-flow, .pq-param-flow { grid-template-columns: minmax(0,1fr); }
+  .pq-flow .pq-flow-arrow, .pq-param-flow .pq-param-arrow {
+    justify-self: center;
+    width: 1.6rem;
+    min-width: 0;
+    height: 1.6rem;
+    transform: rotate(90deg);
+  }
 }
 .pq-flow-step,
 .pq-param-step,
@@ -1679,7 +1477,7 @@ video::cue {
   padding: 16px 20px;
   margin: 18px 0;
 }
-.pq-example {
+.pq-example:not(table) {
   background: #f9fbff;
   border: 1px dashed #aac4de;
   border-radius: 12px;
@@ -1802,14 +1600,9 @@ video::cue {
 .timeline {
   display: grid;
   gap: 12px;
-  margin: 18px 0 24px;
 }
 .tl-item {
-  background: #fff;
   border-left: 4px solid #64b5f6;
-  border-radius: 10px;
-  padding: 12px 14px;
-  box-shadow: var(--shadow-sm);
 }
 
 .pq-before-after {
@@ -1823,8 +1616,6 @@ video::cue {
 .w-20 { width: 20%; }
 .w-25 { width: 25%; }
 .w-30 { width: 30%; }
-.text-left { text-align: left; }
-.text-center { text-align: center; }
 .indent { padding-left: 1.2em; }
 .row-num,
 .helper-left {
@@ -1858,14 +1649,6 @@ video::cue {
   margin: 0 0 1.6em;
 }
 
-.badge-basic {
-  background: #1565c0;
-}
-
-.badge-classic {
-  background: #546e7a;
-}
-
 .comparison-section,
 .legacy-section {
   margin: 28px 0;
@@ -1884,8 +1667,8 @@ video::cue {
   border-left: 5px solid #d9982f;
 }
 
-.comparison-section > h3,
-.legacy-section > h3 {
+.comparison-section > :is(h2,h3),
+.legacy-section > :is(h2,h3) {
   margin-top: 0;
 }
 
@@ -1896,23 +1679,6 @@ video::cue {
 
 .comparison-section .table-wrapper:last-child {
   margin-bottom: 0;
-}
-
-.section-break-text {
-  font-weight: 800;
-  color: #1a237e;
-  letter-spacing: 0.02em;
-}
-
-.speed-note {
-  background: #eef6ff;
-  border: 1px solid #cfe0f1;
-  border-left: 5px solid #1976d2;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  margin: 18px 0;
-  padding: 16px 20px;
-  line-height: 1.8;
 }
 
 .xdemo-note-tip,
@@ -2239,13 +2005,6 @@ video::cue {
   border-radius: 6px;
 }
 
-.rarity-badge {
-  padding: 0.24em 0.78em;
-  background: #fff3e0;
-  color: #b26a00;
-  border: 1px solid #ffd180;
-}
-
 .antipattern-vs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -2551,7 +2310,8 @@ video::cue {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-width: max-content;
+  min-width: 0;
+  flex-wrap: wrap;
   margin: 10px 0;
 }
 
@@ -2627,17 +2387,9 @@ video::cue {
     margin-top: 6px;
     margin-left: 0;
   }
-  .timeline-row {
-    gap: 4px;
-  }
-  .tl-label {
-    flex-basis: 70px;
-  }
   .pq-before-after {
     grid-template-columns: 1fr;
   }
-  .pq-flow-arrow,
-  .pq-param-arrow,
   .arrow {
     min-height: 20px;
     transform: rotate(90deg);
@@ -2876,8 +2628,8 @@ video::cue {
 }
 
 .article-body .xdemo-table .xd-hit {
-  background: #e8f5e9;
-  color: #1b5e20;
+  background: #ffe0b2;
+  color: #803400;
   font-weight: 800;
 }
 
@@ -2906,12 +2658,8 @@ video::cue {
 }
 
 @media (max-width: 640px) {
-  .article-layout {
-    padding: 18px 10px 44px;
-  }
 
   .article-body {
-    padding: 22px 16px;
     border-radius: 12px;
   }
 
@@ -2934,21 +2682,15 @@ video::cue {
     right: 12px;
   }
 
+  /* スクロールは外枠が担当する。JavaScriptが無効で外枠のない表だけ自分でスクロール。 */
   .article-body table {
+    border-radius: 12px;
+  }
+  .article-body :not(.table-wrapper,.table-responsive,.excel-demo-wrap,.excel-wrap,.a4-paper,.a4-grid) > table:not(.helper-display-table) {
     display: block;
     overflow-x: auto;
-    border-radius: 12px;
-    font-size: 0.88rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .article-body table th,
-  .article-body table td {
-    min-width: 120px;
-    padding: 11px 12px;
   }
 }
-
 
 /* ===================================================
    Excel Demo Table（Excel風テーブルによる視覚説明）
@@ -2962,17 +2704,6 @@ video::cue {
   box-shadow: 0 4px 14px rgba(26,61,92,0.08);
   scrollbar-color: rgba(100,150,200,0.35) rgba(0,0,0,0.06);
   scrollbar-width: thin;
-}
-
-.excel-demo-title {
-  margin: 0;
-  padding: 10px 16px;
-  background: linear-gradient(135deg, #1a3d5c 0%, #2a5a80 100%);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 800;
-  border-radius: 9px 9px 0 0;
-  letter-spacing: 0.02em;
 }
 
 .excel-demo-table {
@@ -3004,37 +2735,6 @@ video::cue {
   text-align: center;
 }
 
-.excel-demo-table .excel-corner {
-  width: 40px;
-  min-width: 40px;
-  background: #e0eaf4 !important;
-  border-right: 2px solid #b0c8dc;
-}
-
-.excel-demo-table .excel-col {
-  text-align: center;
-  color: #1a3d5c !important;
-  font-weight: 800;
-}
-
-.excel-demo-table .excel-row {
-  background: #edf3fa;
-  color: #5c7ea3;
-  text-align: center;
-  font-weight: 700;
-  font-size: 0.84rem;
-  width: 40px;
-  min-width: 40px;
-  border-right: 2px solid #b0c8dc;
-}
-
-.excel-demo-table .excel-head {
-  background: #f0f5fb;
-  color: #1a3d5c;
-  font-weight: 700;
-  font-size: 0.86rem;
-}
-
 .excel-demo-table .excel-line1 {
   background: #f0faf0;
   color: #1b5e20;
@@ -3049,24 +2749,6 @@ video::cue {
   font-weight: 500;
 }
 
-.excel-demo-table .excel-formula {
-  background: #f5f8ff;
-  color: #0d47a1;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 0.84rem;
-  line-height: 1.7;
-}
-
-.excel-demo-table .excel-formula-result {
-  display: block;
-  margin-top: 5px;
-  padding-top: 5px;
-  border-top: 1px dashed #b0c4d8;
-  color: #1565c0;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .excel-demo-table .excel-result {
   background: #e8f5e9;
   color: #1b5e20;
@@ -3074,26 +2756,11 @@ video::cue {
   text-align: center;
 }
 
-.excel-demo-table .excel-spill {
-  background: #e3f2fd;
-  border: 1px dashed #1976d2;
-  color: #0d47a1;
-}
-
 .excel-demo-table .excel-empty {
   background: #f9fafb;
   color: #b0bec5;
   text-align: center;
   font-style: italic;
-}
-
-.excel-flow-arrow {
-  text-align: center;
-  padding: 16px 0;
-  color: #1a3d5c;
-  font-size: 1.08rem;
-  font-weight: 800;
-  line-height: 1.5;
 }
 
 .excel-demo-note {
@@ -3127,14 +2794,7 @@ video::cue {
     font-size: 0.82rem;
     min-width: 100px;
   }
-  .excel-demo-table .excel-corner,
-  .excel-demo-table .excel-row {
-    min-width: 32px;
-    width: 32px;
-  }
-  .excel-demo-title {
-    font-size: 0.84rem;
-  }
+
 }
 
 /* ===================================================
@@ -3290,113 +2950,27 @@ video::cue {
     min-width: 0;
   }
 
-  .table-wrapper,
-  .table-responsive,
-  .excel-demo-wrap,
-  .excel-wrap {
-    overflow-x: visible;
+  .article-body table {
+    width: 100%;
+    table-layout: auto;
+    font-size: 0.87rem;
   }
-
-  .article-body table,
-  .article-body .format-table,
-  .article-body .xdemo-table,
-  .article-body .ref-table,
-  .article-body .char-table,
-  .article-body .charmap-table,
-  .article-body .ba-table,
-  .article-body .excel-grid,
-  .article-body .formula-count-table,
-  .article-body .comparison-table,
-  .article-body .arg-table,
-  .article-body .sample-grid,
-  .article-body .vba-compare-table,
-  .article-body .mini-procon,
-  .article-body .form-tbl,
-  .article-body .vs-table,
-  .article-body .cmp-table,
-  .article-body .pattern-table,
-  .article-body .byte-table,
-  .article-body .layout-table,
-  .article-body .sample-table,
-  .article-body .func-table,
-  .article-body .demo-table,
-  .article-body .excel-demo-table,
-  .article-body .helper-display-table,
-  .article-body .compare-table,
-  .article-body .pq-compare-table,
-  .article-body .pq-learn-table,
-  .article-body .pq-ver-table,
-  .article-body .pq-matrix-table,
-  .article-body .pq-ds-table,
-  .article-body .pq-load-table,
-  .article-body .pq-type-table,
-  .article-body .pq-area-table,
-  .article-body .diff-table,
-  .article-body .judge-table,
-  .article-body .pq-mini-table {
-    display: table;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    table-layout: fixed;
-    overflow: visible;
-    font-size: 0.78rem;
-  }
-
-  .article-body table th,
-  .article-body table td,
-  .article-body .excel-demo-table th,
-  .article-body .excel-demo-table td,
-  .article-body .helper-display-table th,
-  .article-body .helper-display-table td {
-    min-width: 0 !important;
-    max-width: none !important;
-    width: auto !important;
-    padding: 7px 6px;
-    white-space: normal;
+  .article-body table :is(th, td) {
+    padding: 9px 10px;
+    line-height: 1.6;
     overflow-wrap: anywhere;
-    word-break: break-word;
-    line-height: 1.55;
+    word-break: normal;
   }
-
-  .article-body .format-table {
-    display: block !important;
+  /* 対応表は画面に合わせ、列数の多い表だけ表内でスクロールさせる。 */
+  .article-body :is(.table-wrapper,.table-responsive,.excel-demo-wrap) > table {
     width: 100% !important;
-    table-layout: auto !important;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
+    max-width: none;
+    min-width: 0;
+    table-layout: auto;
+    margin: 0;
   }
-
-  .article-body .format-table tbody,
-  .article-body .format-table thead,
-  .article-body .format-table tr,
-  .article-body .format-table th,
-  .article-body .format-table td {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  .article-body .format-table tr {
-    margin: 0 0 12px;
-    border: 1px solid #d8e3ef;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 6px 18px rgba(26, 61, 92, 0.06);
-  }
-
-  .article-body .format-table th,
-  .article-body .format-table td {
-    border-right: 0;
-    padding: 10px 12px;
-  }
-
-  .article-body .format-table th:not(:last-child),
-  .article-body .format-table td:not(:last-child) {
-    border-bottom: 1px solid #e6edf5;
+  .article-body :is(.table-wrapper,.table-responsive,.excel-demo-wrap) > table tr:has(> :nth-child(4)) > :is(th,td) {
+    min-width: 5em;
   }
 
   .article-body [style*="display:flex"],
@@ -3492,14 +3066,6 @@ video::cue {
     text-align: center;
   }
 
-  .pq-flow,
-  .pq-param-flow {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .pq-flow-arrow,
-  .pq-param-arrow,
   .arrow {
     width: 100%;
     min-width: 0;
@@ -3523,12 +3089,10 @@ video::cue {
     font-size: 0.72rem;
   }
 
-  .timeline-box {
-    overflow: hidden;
-  }
+}
 
+@media (max-width: 900px) {
   .timeline-row {
-    flex-wrap: wrap;
     align-items: flex-start;
     width: 100%;
     max-width: 100%;
@@ -3567,10 +3131,9 @@ video::cue {
     padding: 16px 10px;
   }
 
-  .article-body table,
   .article-body .excel-demo-table,
   .article-body .helper-display-table {
-    font-size: 0.72rem;
+    font-size: .82rem;
   }
 
   .article-body table th,
@@ -3661,7 +3224,7 @@ video::cue {
 
   .goal-section h2,
   .method-section h2,
-  .toc-box h3 {
+  .toc-box :is(h2,h3,h4) {
     font-size: 1.05rem;
     line-height: 1.55;
   }
@@ -3676,128 +3239,11 @@ video::cue {
     margin-bottom: 0.35em;
   }
 
-  .article-body .code-block,
-  .article-body .code-readonly,
-  .article-body .formula-box,
-  .article-body .code-block-large,
-  .article-body .m-code-block {
-    max-width: 100%;
-    overflow-x: auto !important;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    font-size: 0.84rem;
-    line-height: 1.6;
-    padding: 14px 14px;
-    white-space: pre !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-  }
-
-  .article-body .code-block,
-  .article-body .code-readonly,
-  .article-body .formula-box code,
-  .article-body .formula-copy-code,
-  .article-body .code-block .code-line,
-  .article-body .code-readonly .code-line,
-  .article-body .code-block span,
-  .article-body .code-readonly span,
-  .article-body .code-block-large span,
-  .article-body .m-code-block span {
-    white-space: pre !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    line-break: auto !important;
-  }
-
-  .article-body .code-block .code-line,
-  .article-body .code-readonly .code-line {
-    display: block;
-    width: max-content;
-    min-width: 100%;
-  }
-
-  .formula-copy-list {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .formula-copy-row {
-    grid-template-columns: 1fr;
-  }
-
-  .formula-copy-label {
-    border-right: none;
-    border-bottom: 1px solid #cfd8dc;
-  }
-
-  .formula-copy-code {
-    display: block;
-    overflow-x: auto;
-  }
-
-  .formula-copy-btn {
-    border-left: none;
-    border-top: 1px solid #cfd8dc;
-    padding: 10px;
-  }
-
   .table-wrapper,
   .table-responsive,
-  .excel-demo-wrap,
-  .excel-wrap {
+  .excel-demo-wrap {
     margin: 14px 0 22px;
-    border: 1px solid var(--color-border);
     border-radius: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .table-wrapper::before,
-  .table-responsive::before,
-  .excel-demo-wrap::before,
-  .excel-wrap::before {
-    content: "横にスクロールできます →";
-    display: block;
-    padding: 6px 10px;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    color: #666;
-    background: #f8f9fa;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .table-wrapper > table,
-  .table-responsive > table,
-  .excel-demo-wrap > table,
-  .excel-wrap > table {
-    width: max-content !important;
-    min-width: max(560px, 100%) !important;
-    table-layout: auto !important;
-    margin: 0;
-  }
-
-  .article-body table {
-    font-size: 0.84rem;
-  }
-
-  .article-body table th,
-  .article-body table td {
-    padding: 9px 10px;
-  }
-
-  .article-body .format-table {
-    font-size: 0.9rem;
-  }
-
-  .article-body .table-wrapper > table,
-  .article-body .table-responsive > table,
-  .article-body .excel-demo-wrap > table,
-  .article-body .excel-wrap > table {
-    display: table !important;
-    width: max-content !important;
-    min-width: max(560px, 100%) !important;
-    table-layout: auto !important;
   }
 }
 
@@ -4022,7 +3468,7 @@ video::cue {
   padding: 22px 26px;
   margin: 28px 0;
 }
-.stage-checklist h3 {
+.stage-checklist :is(h2,h3) {
   margin: 0 0 14px;
   padding: 0;
   border: none;
@@ -4032,7 +3478,7 @@ video::cue {
   align-items: center;
   gap: 8px;
 }
-.stage-checklist h3::before { content: "✅"; }
+.stage-checklist :is(h2,h3)::before { content: "✅"; }
 .stage-checklist ul {
   list-style: none;
   padding: 0;
@@ -4193,7 +3639,7 @@ video::cue {
 /* ===================================================
    コードブロック言語ラベル（data-lang）
    =================================================== */
-.code-block[data-lang]::before {
+.code-block[data-lang]:not([data-label])::before {
   content: attr(data-lang);
   display: block;
   background: #37474f;
@@ -4250,7 +3696,7 @@ video::cue {
   border: 3px solid #e3f2fd;
   border-radius: 50%;
 }
-.tl-item h4 {
+.tl-item :is(h3,h4) {
   margin: 0 0 8px;
   color: #1565c0;
   font-size: 1em;
@@ -4303,8 +3749,7 @@ video::cue {
 }
 .product-card-ad > a > img {
   max-width: 100%;
-  width: auto;
-  height: auto;
+  object-fit: contain;
   margin-bottom: 6px;
 }
 .product-card-ad > img {
@@ -4345,3 +3790,20 @@ video::cue {
     flex-basis: auto;
   }
 }
+
+/* ワークシートのサンプルと二分探索の図 */
+.article-body .xdemo-table .xd-spill-origin { background:#144d80; color:#fff; font-weight:700; }
+.article-body .xdemo-table .xd-spill { background:#e3f0fc; color:#164873; }
+.article-body .xdemo-table .xd-source-col { background:#ffe0b2; color:#703000; font-weight:700; }
+.article-body table .cell-good { background:#d9f5e3; color:#14542d; }
+.article-body table .cell-ok { background:#fff4cd; color:#60490f; }
+.article-body table .cell-bad { background:#ffe2df; color:#8e2520; }
+.binary-step { margin-block: 1rem; }
+.binary-step-num { font-weight:700; color:#125281; }
+.binary-range { display:flex; gap:3px; flex-wrap:wrap; margin-top:.4rem; }
+.binary-cell { display:inline-grid; min-width:2em; padding:.25rem; place-items:center; border:1px solid; border-radius:4px; font-variant-numeric:tabular-nums; }
+.bc-dead { color:#58636e; background:#f1f3f6; text-decoration:line-through; }
+.bc-mid { color:#733408; background:#ffe2b1; font-weight:bold; }
+.bc-active { color:#105030; background:#dcf6e8; }
+button.sheet-tab, button.ribbon-tab { border:0; font-family:inherit; color:inherit; }
+button.ribbon-tab:not(.active) { color:white; background:transparent; }

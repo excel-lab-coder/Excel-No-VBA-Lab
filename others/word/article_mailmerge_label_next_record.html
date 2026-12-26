@@ -15,21 +15,21 @@
 <meta content="ja_JP" property="og:locale"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_mailmerge_label_next_record.html" rel="canonical"/>
-<link href="../../common.css?v=20261103" rel="stylesheet"/>
-<link href="../../article.css?v=20261103" rel="stylesheet"/>
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet"/>
+<link href="../../article.css?v=da1d160320" rel="stylesheet"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="preload"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet"/></noscript>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordラベル差し込みで全ラベルが同じ宛名になる原因と直し方", "description": "Wordのラベル差し込みで全ラベルが同じ宛名になるときの直し方。自動反映をやり直し、宛名が順に切り替わる状態へ戻します。直らない場合のNext Recordの確認も解説します。", "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}}, "datePublished": "2026-06-22", "dateModified": "2026-11-03"}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"Word差し込み印刷","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/"},{"@type":"ListItem","position":4,"name":"Wordラベル差し込みで全ラベルが同じ宛名になる原因と直し方","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_mailmerge_label_next_record.html"}]}
-</script>
-<link href="word-guide.css?v=20261103" rel="stylesheet"/><meta content="2" name="difficulty"/>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordラベル差し込みで全ラベルが同じ宛名になる原因と直し方", "description": "Wordのラベル差し込みで全ラベルが同じ宛名になるときの直し方。自動反映をやり直し、宛名が順に切り替わる状態へ戻します。直らない場合のNext Recordの確認も解説します。", "author": {"@type": "Organization", "name": "Excel × No VBA Lab"}, "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}}, "datePublished": "2026-06-22", "dateModified": "2026-12-25","image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_mailmerge_label_next_record.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"Word差し込み印刷","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/"},{"@type":"ListItem","position":4,"name":"ラベル差し込み Next Record","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_mailmerge_label_next_record.html"}]}</script>
+<link href="word-guide.css?v=00e46ce0db" rel="stylesheet"/><meta content="2" name="difficulty"/>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_lab_main-1024.webp" property="og:image">
+<meta property="og:image:alt" content="現場実務ラボの操作と活用例">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/word/article_mailmerge_label_next_record.html" property="og:url">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
 </head>
 <body class="article-layout word-guide">
 <div aria-hidden="true" class="reading-progress"></div>
@@ -37,9 +37,9 @@
 <header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">現場実務ラボ</span></p></div></div></header>
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/" aria-current="true">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../others/">現場実務ラボ</a><span>&gt;</span><a href="./">Word差し込み印刷</a><span>&gt;</span><strong>ラベル差し込み Next Record</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span><a href="./">Word差し込み印刷</a><span aria-hidden="true">&gt;</span><strong>ラベル差し込み Next Record</strong></nav>
 <article class="article-body">
-<div class="article-header"><div class="article-meta"><span class="badge badge-all">Windows版 Word / Excel</span><span class="article-date">更新日: 2026-11-03</span></div><h1 class="article-title">Wordラベル差し込みで全ラベルが同じ宛名になる原因と直し方</h1><p class="article-summary" data-seo-lead="true">全部のラベルに同じ宛名が出るときの直し方です。ほとんどの場合、1面目を整えて反映し直すだけで直ります。</p></div><div class="word-answer"><span>結論</span><p>原因のほとんどは、2面目以降に次の人へ進む指示がないことです。<strong>左上の1面を整えて「複数ラベルに反映」を押し直します。</strong>コードの手修正は最初の手段にしません。</p></div>
+<div class="article-header"><div class="article-meta"><span class="badge badge-all">Windows版 Word / Excel</span><span class="article-date">更新日: 2026-12-25</span></div><h1 class="article-title">Wordラベル差し込みで全ラベルが同じ宛名になる原因と直し方</h1><p class="article-summary" data-seo-lead="true">全部のラベルに同じ宛名が出るときの直し方です。ほとんどの場合、1面目を整えて反映し直すだけで直ります。</p></div><div class="word-answer"><span>結論</span><p>原因のほとんどは、2面目以降に次の人へ進む指示がないことです。<strong>左上の1面を整えて「複数ラベルに反映」を押し直します。</strong>コードの手修正は最初の手段にしません。</p></div>
 <section aria-label="この記事の進め方" class="word-guide-intro"><p class="word-guide-level">やさしい（Lv.2）</p><ol class="word-guide-flow"><li>ひな形を開く</li><li>1面目を整える</li><li>反映し直す</li><li>順番を照合</li></ol><details class="word-guide-toc" open><summary>目次</summary><nav aria-label="記事内の目次"><ol><li><a href="#guide-step-1">最初に試すこと</a></li><li><a href="#guide-step-5">症状から確認する</a></li><li><a href="#guide-step-2">手順1：ひな形を開き、ラベル形式か確認する</a></li><li><a href="#guide-step-3">手順2：1面目を整えて、全体へ反映する</a></li><li><a href="#guide-step-4">手順3：プレビューと完成文書の両方を確認する</a></li><li><a href="#guide-step-7">参考</a></li></ol></nav></details></section>
 <section class="method-section" id="guide-step-1"><h2>最初に試すこと</h2>
 <p>左上の1面を作り直して、「複数ラベルに反映」を押します。ラベルの機能が、次の人へ進む指示を自動で配置します。最初からフィールドコードを編集する必要はありません。</p>
@@ -59,6 +59,7 @@
 <section class="method-section" id="guide-step-4"><h2><span class="word-step-no">手順3</span>プレビューと完成文書の両方を確認する</h2>
 <ol><li>「結果のプレビュー」をオンにし、1人目・2人目・3人目が順に並ぶかをExcelと照合します。</li><li>「完了と差し込み」→「個々のドキュメントの編集」→「すべて」→「OK」で新しい文書を作ります。</li></ol>
 <p class="word-check"><strong>確認</strong>先頭、ページの境目、最後を確認します。プレビューの矢印で1件ずつずらした画面は、ページ送りの結果とは別です。</p>
+<p>宛名が順番に切り替わったら、<a data-ga-next href="article_mailmerge_label_basic.html#guide-step-8">普通紙で試し刷りして上下のずれを確認</a>します。1ページ目と、余りのある最終ページを見比べます。</p>
 <figure class="article-screenshot"><a aria-label="画像を拡大：完成文書への出力画面です。「すべて」で出し、実際のページ区切りと順番を確かめます。" href="../../image/articles/2026-11-01/word-merge-to-new-document.jpg" rel="noopener" target="_blank" style="--screenshot-width:813.00px"><img alt="完成文書への出力画面です。「すべて」で出し、実際のページ区切りと順番を確かめます。" decoding="async" height="345" loading="lazy" src="../../image/articles/2026-11-01/word-merge-to-new-document.jpg" width="813"></a><figcaption>完成文書への出力画面です。「すべて」で出し、実際のページ区切りと順番を確かめます。 <span class="screenshot-enlarge">（クリックで拡大）</span></figcaption></figure>
 <aside class="word-advanced-link"><strong>自動反映で直らない場合</strong><a href="article_next_record_manual_layout.html">次のレコードの配置をコードで確認・修正する</a><span>難易度 Lv.5</span></aside>
 </section>
@@ -76,8 +77,8 @@
 </ul></section>
 </article>
 </main>
-<footer class="site-footer"><div aria-label="運営情報と検証方針" class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Excel 2016 / 2019 / 2021 / 2024 / Microsoft 365、Windows版Excel、Word差し込み印刷を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a></div><p>© Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../about.html">運営者情報</a><span>|</span><a href="../../disclaimer.html">免責事項</a><span>|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
-<script src="../../script.js?v=20261103"></script>
-<script src="word-images.js?v=20261103" defer></script>
+<footer class="site-footer"><div aria-label="運営情報と検証方針" class="site-footer-trust"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Excel 2016 / 2019 / 2021 / 2024 / Microsoft 365、Windows版Excel、Word差し込み印刷を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>© Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139" defer></script>
 </body>
 </html>

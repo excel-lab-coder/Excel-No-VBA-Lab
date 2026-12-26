@@ -21,29 +21,13 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
+<link rel="stylesheet" href="sheet-demo.css?v=021efc2888">
 <style>
-    .formula-box .tag{position:absolute;top:8px;right:12px;font-size:.65rem;background:#0078d4;color:#fff;padding:2px 10px;border-radius:4px}
 
-    .excel-wrap{border:1px solid #d0d0d0;border-radius:8px;overflow:hidden;margin:24px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-    .excel-ribbon{background:linear-gradient(180deg,#217346 0%,#185c37 100%);padding:6px 16px;display:flex;align-items:center;gap:10px}
-    .excel-ribbon span{color:#fff;font-size:.75rem;opacity:.85}
-    .excel-ribbon .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
     .excel-ribbon .dot.r{background:#ff605c}.excel-ribbon .dot.y{background:#ffbd44}.excel-ribbon .dot.g{background:#00ca4e}
-    .sheet-tabs{display:flex;background:#e8e8e8;border-top:1px solid #c8c8c8}
-    .sheet-tab{padding:6px 18px;font-size:.78rem;cursor:pointer;border-right:1px solid #c8c8c8;background:#e8e8e8;transition:.15s}
-    .sheet-tab:hover{background:#f5f5f5}
-    .sheet-tab.active{background:#fff;font-weight:700;border-bottom:2px solid #217346}
-    .sheet-body{padding:0;background:#fff}
-    .sheet-panel{display:none;padding:20px}
-    .sheet-panel.active{display:block}
 
-    .excel-grid{width:100%;border-collapse:collapse;font-size:.78rem}
-    .excel-grid th,.excel-grid td{border:1px solid #c8c8c8;padding:4px 8px;text-align:center;min-width:56px}
-    .excel-grid th{background:#f0f0f0;font-weight:600;color:#333}
-    .excel-grid .row-num{background:#f0f0f0;font-weight:600;color:#555;width:36px}
-    .excel-grid .formula-cell{background:#fffbe6;font-family:monospace;font-size:.72rem;text-align:left}
 
     .a4-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:20px 0}
     .a4-paper{width:260px;min-height:370px;border:2px solid #888;border-radius:4px;background:#fff;padding:16px 12px;box-shadow:2px 4px 12px rgba(0,0,0,.1);display:flex;flex-direction:column;position:relative}
@@ -57,10 +41,6 @@
     .a4-paper .a4-badge{position:absolute;top:-12px;right:-8px;background:#0078d4;color:#fff;font-size:.6rem;padding:2px 10px;border-radius:10px;font-weight:700}
     .a4-paper .a4-badge.warn{background:#ff9800}
 
-    .step-list{counter-reset:step;margin:16px 0}
-    .step-item{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
-    .step-num{flex-shrink:0;width:32px;height:32px;background:#217346;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
-    .step-text{flex:1;font-size:.88rem;line-height:1.6}
 
     .format-table .em{background:#e6f4ea;font-weight:600}
 
@@ -70,13 +50,16 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-18", "headline":"Excel シール残骸を活用 ― 開始位置を指定して途中から印刷する方法","description":"Excelのラベルシールで「使いかけの残骸」を無駄に活用する方法。開始面番号をセルに入力するだけで途中から印刷できます。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"Excel シール残骸を活用 ― 開始位置を指定して途中から印刷する方法","description":"Excelのラベルシールで「使いかけの残骸」を無駄に活用する方法。開始面番号をセルに入力するだけで途中から印刷できます。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_print_main-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_print_main-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Excelで帳票とラベルを印刷する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html" property="og:url">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"小技","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"シール残骸の活用","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"印刷・ラベル","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-print"},{"@type":"ListItem","position":4,"name":"シール残骸の活用","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/print/article_label_scrap.html"}]}</script>
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -88,10 +71,10 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../others/">現場実務ラボ</a><span>&gt;</span><a href="../../others/">小技</a><span>&gt;</span><strong>シール残骸の活用</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span><a href="../../others/#shelf-print">印刷・ラベル</a><span aria-hidden="true">&gt;</span><strong>シール残骸の活用</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-12-18</span></div>
+<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">Excel シール残骸を活用 &horbar; 開始位置を指定して途中から印刷する方法</h1>
 <p class="article-lead">最初の3面を使った用紙なら、4面目に最初の宛名が来るかを普通紙で試します。ラベルを一部はがした用紙を再給紙できるかは、プリンターと用紙の両方の取扱説明書で確認してください。</p>
 </div>
@@ -123,8 +106,8 @@
 <div class="concept-box">
 <div class="cb-left">
 <p><strong>この方法で使うパラメータは2つだけです。</strong></p>
-<table class="format-table">
-<tr><th>パラメータ</th><th>説明</th></tr>
+<table class="format-table"><caption class="sr-only">3. 仕組みの概要 ― 2つのパラメータ</caption>
+<tr><th scope="col">パラメータ</th><th scope="col">説明</th></tr>
 <tr><td><strong>設定!B2 セル</strong><br>開始面番号</td><td>残骸シールの何番目の面から印刷を始めるか。1〜10の数値。前回8面使ったなら <strong>9</strong> を入力。</td></tr>
 <tr><td><strong>設定!B3 セル</strong><br>データ件数<br>（自動計算）</td><td>宛先リストのデータ件数を COUNTA で自動算出。手入力不要。</td></tr>
 </table>
@@ -142,16 +125,16 @@
 <span>ラベル印刷_残骸対応.xlsx</span>
 </div>
 <div class="sheet-tabs" data-group="leftover-sheets">
-<div class="sheet-tab active" onclick="switchSheet('leftover-sheets','lo-label')">ラベル</div>
-<div class="sheet-tab" onclick="switchSheet('leftover-sheets','lo-list')">宛先リスト</div>
-<div class="sheet-tab" onclick="switchSheet('leftover-sheets','lo-setting')">設定</div>
+<button type="button" class="sheet-tab active" aria-pressed="true" aria-controls="lo-label">ラベル</button>
+<button type="button" class="sheet-tab" aria-pressed="false" aria-controls="lo-list">宛先リスト</button>
+<button type="button" class="sheet-tab" aria-pressed="false" aria-controls="lo-setting">設定</button>
 </div>
 <div class="sheet-body">
 <!-- ラベル -->
 <div class="sheet-panel active" id="lo-label">
 <p style="font-size:.82rem;color:#555;margin-bottom:10px">▼ ラベルシート（通常版と同じ6列レイアウト、ただし面番号の計算にオフセットが加わる）</p>
-<table class="excel-grid">
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<table class="excel-grid"><caption class="sr-only">4. シート構成（A・B・C・D ほか）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr>
 <tr><td class="row-num">1</td>
 <td class="formula-cell" colspan="3">面①：開始面&le;1 &rarr; データ1件目 / 開始面&gt;1 &rarr; 空白</td>
 <td class="formula-cell" colspan="3">面②：開始面&le;2 &rarr; データ / 開始面&gt;2 &rarr; 空白</td>
@@ -173,8 +156,8 @@
 <!-- 宛先リスト -->
 <div class="sheet-panel" id="lo-list">
 <p style="font-size:.82rem;color:#555;margin-bottom:10px">▼ 宛先リスト（通常版と同じ構成）</p>
-<table class="excel-grid">
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<table class="excel-grid"><caption class="sr-only">4. シート構成（A・B・C・D ほか）（表2）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr>
 <tr><td class="row-num">1</td><td>No</td><td>氏名</td><td>郵便番号</td><td>住所1</td><td>住所2</td><td>会社名・部署</td></tr>
 <tr><td class="row-num">2</td><td>1</td><td>山田太郎</td><td>100-0001</td><td>東京都千代田区&hellip;</td><td>&xcirc;&xcirc;ビル3F</td><td>株式会社ABC 営業部</td></tr>
 <tr><td class="row-num">&hellip;</td><td colspan="6" style="text-align:center;color:#aaa">（データを追加）</td></tr>
@@ -183,8 +166,8 @@
 <!-- 設定 -->
 <div class="sheet-panel" id="lo-setting">
 <p style="font-size:.82rem;color:#555;margin-bottom:10px">▼ 設定シート（パラメータ管理）</p>
-<table class="excel-grid">
-<tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+<table class="excel-grid"><caption class="sr-only">4. シート構成（A・B・C）</caption>
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
 <tr><td class="row-num">1</td><td class="font-bold-700">項目</td><td class="font-bold-700">値</td><td class="font-bold-700">説明</td></tr>
 <tr><td class="row-num">2</td><td>開始面番号</td><td style="background:#fff3e0;font-weight:700;font-size:1.1rem">9</td><td>残骸の空き面の位置（1〜10）</td></tr>
 <tr><td class="row-num">3</td><td>データ件数</td><td style="font-family:monospace;font-size:.72rem">=COUNTA(宛先リスト!B:B)-1</td><td>自動計算（手入力不要）</td></tr>
@@ -418,32 +401,32 @@
 <!-- ===== p10 ===== -->
 <h2 id="p10">10. シナリオ別の設定例</h2>
 <div class="scenario-card">
-<h4 aria-level="3">シナリオ1：前回7件印刷 &rarr; 残り3面 &rarr; 今回15件</h4>
-<table class="format-table">
-<tr><th>開始面番号（B2）</th><td><strong>8</strong>（前回7面使用、8面目から空き）</td></tr>
-<tr><th>データ件数</th><td>15件</td></tr>
-<tr><th>必要面数</th><td>(8-1)+15 = 22面</td></tr>
-<tr><th>印刷枚数</th><td>CEILING(22/10,1) = 3枚</td></tr>
+<h3>シナリオ1：前回7件印刷 &rarr; 残り3面 &rarr; 今回15件</h3>
+<table class="format-table"><caption class="sr-only">シナリオ1：前回7件印刷 → 残り3面 → 今回15件</caption>
+<tr><th scope="row">開始面番号（B2）</th><td><strong>8</strong>（前回7面使用、8面目から空き）</td></tr>
+<tr><th scope="row">データ件数</th><td>15件</td></tr>
+<tr><th scope="row">必要面数</th><td>(8-1)+15 = 22面</td></tr>
+<tr><th scope="row">印刷枚数</th><td>CEILING(22/10,1) = 3枚</td></tr>
 </table>
 <p>1枚目：面①〜⑦は空白、面⑧〜⑩にデータ1〜3。2枚目：面①〜⑩にデータ4〜13。3枚目：面①②にデータ14〜15、面③〜⑩は空き。</p>
 </div>
 <div class="scenario-card">
-<h4>シナリオ2：前回ぴったり10件 &rarr; 残骸なし &rarr; 今回3件</h4>
-<table class="format-table">
-<tr><th>開始面番号（B2）</th><td><strong>1</strong>（残骸なし）</td></tr>
-<tr><th>データ件数</th><td>3件</td></tr>
-<tr><th>必要面数</th><td>(1-1)+3 = 3面</td></tr>
-<tr><th>印刷枚数</th><td>1枚</td></tr>
+<h3>シナリオ2：前回ぴったり10件 &rarr; 残骸なし &rarr; 今回3件</h3>
+<table class="format-table"><caption class="sr-only">シナリオ2：前回ぴったり10件 → 残骸なし → 今回3件</caption>
+<tr><th scope="row">開始面番号（B2）</th><td><strong>1</strong>（残骸なし）</td></tr>
+<tr><th scope="row">データ件数</th><td>3件</td></tr>
+<tr><th scope="row">必要面数</th><td>(1-1)+3 = 3面</td></tr>
+<tr><th scope="row">印刷枚数</th><td>1枚</td></tr>
 </table>
 <p>1枚目：面①〜③にデータ、面④〜⑩は空き。通常印刷と同じ結果です。</p>
 </div>
 <div class="scenario-card">
-<h4>シナリオ3：前回9件印刷 &rarr; 残り1面 &rarr; 今回1件だけ</h4>
-<table class="format-table">
-<tr><th>開始面番号（B2）</th><td><strong>10</strong></td></tr>
-<tr><th>データ件数</th><td>1件</td></tr>
-<tr><th>必要面数</th><td>(10-1)+1 = 10面</td></tr>
-<tr><th>印刷枚数</th><td>1枚</td></tr>
+<h3>シナリオ3：前回9件印刷 &rarr; 残り1面 &rarr; 今回1件だけ</h3>
+<table class="format-table"><caption class="sr-only">シナリオ3：前回9件印刷 → 残り1面 → 今回1件だけ</caption>
+<tr><th scope="row">開始面番号（B2）</th><td><strong>10</strong></td></tr>
+<tr><th scope="row">データ件数</th><td>1件</td></tr>
+<tr><th scope="row">必要面数</th><td>(10-1)+1 = 10面</td></tr>
+<tr><th scope="row">印刷枚数</th><td>1枚</td></tr>
 </table>
 <p>1枚目：面①〜⑨は空白、面⑩にデータ1件。残骸シールの最後の1面だけを使い切ります。</p>
 </div>
@@ -499,31 +482,12 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
-<script>
-    function switchSheet(group, targetId){
-      const wrap = document.querySelector('[data-group="'+group+'"]');
-      if(!wrap) return;
-      const tabs = wrap.querySelectorAll('.sheet-tab');
-      const panels = wrap.closest('.excel-wrap').querySelectorAll('.sheet-panel');
-      tabs.forEach(t=>t.classList.remove('active'));
-      panels.forEach(p=>p.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      document.getElementById(targetId).classList.add('active');
-    }
-  </script>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139" defer></script>
 </body>
 </html>
 

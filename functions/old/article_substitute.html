@@ -20,8 +20,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_substitute.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,39 +32,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "headline": "SUBSTITUTE 多段ネスト",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのSUBSTITUTE多段ネストで複数の文字列置換を一括処理する方法を解説。㈱→株式会社など会社名表記の統一に活用。"
+  "description": "ExcelのSUBSTITUTE多段ネストで複数の文字列置換を一括処理する方法を解説。㈱→株式会社など会社名表記の統一に活用。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_substitute.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "SUBSTITUTE 多段ネスト",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_substitute.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"SUBSTITUTE 多段ネスト","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_substitute.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,15 +64,15 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb"><a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>SUBSTITUTE 多段ネスト</strong></div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>SUBSTITUTE 多段ネスト</strong></nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-11-04</span></div>
+<div class="article-meta"><span class="badge badge-all">Excel 2016以降</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">SUBSTITUTE 完全ガイド：多段ネスト・LET・REDUCE で複数文字を一括置換</h1>
 </div>
 <!-- ===== 目次 ===== -->
 <div class="toc-box">
-<h4 aria-level="2">📖 目次</h4>
+<h2>📖 目次</h2>
 <ol>
 <li><a href="#goal">やりたいこと</a></li>
 <li><a href="#basic">SUBSTITUTE の基本構文</a></li>
@@ -129,12 +109,12 @@
 <span class="code-line">=SUBSTITUTE(A1, "-", "")</span>
 </div>
 <p class="code-comment">置換文字列を空文字 <code>""</code> にすれば、該当文字を削除できる。電話番号のハイフン除去などに頻出。</p>
-<h3>動作イメージ</h3>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A（元データ）</td><td class="xd-col">B（数式の結果）</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-data">㈱山田商事</td><td class="xd-result">株式会社山田商事</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">㈱鈴木工業</td><td class="xd-result">株式会社鈴木工業</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-data">佐藤建設㈱</td><td class="xd-result">佐藤建設株式会社</td></tr>
+<h3>SUBSTITUTEで1種類の文字を置き換える</h3>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">SUBSTITUTEで1種類の文字を置き換える</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A（元データ）</th><th scope="col" class="xd-col">B（数式の結果）</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-data">㈱山田商事</td><td class="xd-result">株式会社山田商事</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">㈱鈴木工業</td><td class="xd-result">株式会社鈴木工業</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-data">佐藤建設㈱</td><td class="xd-result">佐藤建設株式会社</td></tr>
 </table></div>
 <p class="code-comment">「㈱」が先頭にあっても末尾にあっても、すべて「株式会社」に置換される。</p>
 </section>
@@ -147,9 +127,9 @@
 </div>
 <p class="code-comment">最初の（1番目の）ハイフンだけを削除。2番目以降のハイフンは残る。</p>
 <h3>活用例：区切り文字の選択的な置換</h3>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A（元データ）</td><td class="xd-col">B（全て置換）</td><td class="xd-col">C（1番目だけ）</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-data">090-1234-5678</td><td class="xd-result">09012345678</td><td class="xd-result">0901234-5678</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">活用例：区切り文字の選択的な置換</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A（元データ）</th><th scope="col" class="xd-col">B（全て置換）</th><th scope="col" class="xd-col">C（1番目だけ）</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-data">090-1234-5678</td><td class="xd-result">09012345678</td><td class="xd-result">0901234-5678</td></tr>
 </table></div>
 <div class="xdemo-note">
 <strong>💡 「最後のN番目」を置換したい場合</strong><br>
@@ -169,11 +149,11 @@
 <span class="code-line">=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A1, "㈱", "株式会社"), "（有）", "有限会社"), "　", " ")</span>
 </div>
 <p class="code-comment">内側から順に実行される。①「㈱」&rarr;「株式会社」 ②「（有）」&rarr;「有限会社」 ③ 全角スペース&rarr;半角スペース</p>
-<h3>動作イメージ</h3>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A（元データ）</td><td class="xd-col">B（結果）</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-data">㈱山田　商事</td><td class="xd-result">株式会社山田 商事</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">（有）鈴木　工業</td><td class="xd-result">有限会社鈴木 工業</td></tr>
+<h3>SUBSTITUTEを重ねて複数の文字を置き換える</h3>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">SUBSTITUTEを重ねて複数の文字を置き換える</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A（元データ）</th><th scope="col" class="xd-col">B（結果）</th></tr>
+<tr><th scope="row" class="xd-row">1</th><td class="xd-data">㈱山田　商事</td><td class="xd-result">株式会社山田 商事</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">（有）鈴木　工業</td><td class="xd-result">有限会社鈴木 工業</td></tr>
 </table></div>
 <div class="xdemo-note-warn">
 <strong>⚠️ ネストが深くなると可読性が激減</strong><br>
@@ -184,12 +164,13 @@
 <section class="method-section" id="let">
 <h2><span class="section-num">5</span> LET で可読性を改善</h2>
 <p>LET関数（Excel 2021以降）で中間結果を変数に入れることで、ネストをフラットに書き直せます。各ステップが「何をしているか」一目でわかるようになります。</p>
+<p>置換の途中結果には <code>step_1</code> のような名前を付けます。<code>S1</code> はセル番地と重なるため使えません。<a href="https://support.microsoft.com/ja-jp/excel/use-names-in-formulas">Microsoftの名前の付け方</a>も参考にしてください。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
-<span class="code-line">    s1, SUBSTITUTE(A1, "㈱", "株式会社"),</span>
-<span class="code-line">    s2, SUBSTITUTE(s1, "（有）", "有限会社"),</span>
-<span class="code-line">    s3, SUBSTITUTE(s2, "　", " "),</span>
-<span class="code-line">    s3</span>
+<span class="code-line">    step_1, SUBSTITUTE(A1, "㈱", "株式会社"),</span>
+<span class="code-line">    step_2, SUBSTITUTE(step_1, "（有）", "有限会社"),</span>
+<span class="code-line">    step_3, SUBSTITUTE(step_2, "　", " "),</span>
+<span class="code-line">    step_3</span>
 <span class="code-line">  )</span>
 </div>
 <p class="code-comment">各ステップが独立した行に。変数名を「会社名正規化」「スペース統一」のように日本語にすればさらにわかりやすくなります。</p>
@@ -201,17 +182,17 @@
 <span class="code-label-good">✅ LET版（読める）</span>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
-<span class="code-line">    s1, SUBSTITUTE(A1, "㈱", "株式会社"),</span>
-<span class="code-line">    s2, SUBSTITUTE(s1, "（有）", "有限会社"),</span>
-<span class="code-line">    s3, SUBSTITUTE(s2, "　", " "),</span>
-<span class="code-line">    s4, SUBSTITUTE(s3, "-", ""),</span>
-<span class="code-line">    s5, SUBSTITUTE(s4, "/", "／"),</span>
-<span class="code-line">    s5</span>
+<span class="code-line">    step_1, SUBSTITUTE(A1, "㈱", "株式会社"),</span>
+<span class="code-line">    step_2, SUBSTITUTE(step_1, "（有）", "有限会社"),</span>
+<span class="code-line">    step_3, SUBSTITUTE(step_2, "　", " "),</span>
+<span class="code-line">    step_4, SUBSTITUTE(step_3, "-", ""),</span>
+<span class="code-line">    step_5, SUBSTITUTE(step_4, "/", "／"),</span>
+<span class="code-line">    step_5</span>
 <span class="code-line">  )</span>
 </div>
 <div class="xdemo-note">
 <strong>💡 デバッグのコツ</strong><br>
-        最後の行を途中の変数名（例：<code>s2</code>）に変えるだけで、その段階までの置換結果を確認できます。ステップ実行のような感覚でデバッグできるのが LET の隠れた利点です。
+        最後の行を途中の変数名（例：<code>step_2</code>）に変えるだけで、その段階までの置換結果を確認できます。ステップ実行のような感覚でデバッグできるのが LET の隠れた利点です。
       </div>
 </section>
 <!-- ===== 6. REDUCE + LAMBDA ===== -->
@@ -219,14 +200,14 @@
 <h2><span class="section-num">6</span> REDUCE + LAMBDA で自動化</h2>
 <p>置換対象と置換後をテーブルとして管理し、REDUCE 関数（Excel 2024 / Microsoft 365）で全行を順番に適用すれば、置換対象がいくら増えても数式の構造が変わりません。</p>
 <h3>置換テーブル（E列・F列）を用意する</h3>
-<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">データテーブル</caption>
-<tr><td class="xd-col"></td><td class="xd-col">E</td><td class="xd-col">F</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">検索文字列</td><td class="xd-head">置換文字列</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-data">㈱</td><td class="xd-data">株式会社</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-data">（有）</td><td class="xd-data">有限会社</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-data">　</td><td class="xd-data">（半角スペース）</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-data">-</td><td class="xd-data">（空＝削除）</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-data">/</td><td class="xd-data">／</td></tr>
+<div class="table-wrapper"><table class="xdemo-table" style="margin:12px 0;"><caption class="sr-only">置換テーブル（E列・F列）を用意する</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">E</th><th scope="col" class="xd-col">F</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">検索文字列</th><th scope="col" class="xd-head">置換文字列</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-data">㈱</td><td class="xd-data">株式会社</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-data">（有）</td><td class="xd-data">有限会社</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-data">　</td><td class="xd-data">（半角スペース）</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-data">-</td><td class="xd-data">（空＝削除）</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-data">/</td><td class="xd-data">／</td></tr>
 </table></div>
 <h3>数式（1本で全置換が完了）</h3>
 <div class="code-block" data-lang="excel">
@@ -253,7 +234,7 @@
 <!-- ===== 7. 比較表 ===== -->
 <section class="method-section" id="compare">
 <h2><span class="section-num">7</span> 3つの手法 比較表</h2>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">7 3つの手法 比較表</caption>
 <tr>
 <th scope="col">比較項目</th>
 <th scope="col">多段ネスト</th>
@@ -328,7 +309,7 @@
 <section class="method-section" id="vs-replace">
 <h2><span class="section-num">9</span> SUBSTITUTE vs REPLACE vs CLEAN：使い分け</h2>
 <p>文字列を操作する関数は複数あり、混同されがちです。それぞれの守備範囲を整理しておきます。</p>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">9 SUBSTITUTE vs REPLACE vs CLEAN：使い分け</caption>
 <tr>
 <th scope="col">関数</th>
 <th scope="col">動作</th>
@@ -375,69 +356,69 @@
 <section class="method-section" id="patterns">
 <h2><span class="section-num">10</span> 実務パターン集</h2>
 <div class="scenario-box">
-<h4 aria-level="3">パターン① 会社名の正規化（㈱・㈲ &rarr; 正式名称）</h4>
+<h3>パターン① 会社名の正規化（㈱・㈲ &rarr; 正式名称）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SUBSTITUTE(SUBSTITUTE(A1, "㈱", "株式会社"), "㈲", "有限会社")</span>
 </div>
 </div>
 <div class="scenario-box">
-<h4>パターン② 電話番号のハイフン・スペース除去</h4>
+<h3>パターン② 電話番号のハイフン・スペース除去</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SUBSTITUTE(SUBSTITUTE(A1, "-", ""), " ", "")</span>
 </div>
 <p>ハイフンとスペースの両方を除去して数字だけにする。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン③ セル内改行の除去</h4>
+<h3>パターン③ セル内改行の除去</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=SUBSTITUTE(A1, CHAR(10), "")</span>
 </div>
 <p><code>CHAR(10)</code> は Alt+Enter で入力されるセル内改行。CLEAN でも除去できますが、SUBSTITUTE のほうが「何を消しているか」が明確です。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン④ 全角スペース&rarr;半角 + 全角英数字&rarr;半角（ASC併用）</h4>
+<h3>パターン④ 全角スペース&rarr;半角 + 全角英数字&rarr;半角（ASC併用）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=ASC(SUBSTITUTE(A1, "　", " "))</span>
 </div>
 <p>全角スペースは ASC 関数では変換されないため、先に SUBSTITUTE で半角に置換してから ASC で英数字を半角化します。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑤ CSV用のダブルクォートエスケープ</h4>
+<h3>パターン⑤ CSV用のダブルクォートエスケープ</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=""""&SUBSTITUTE(A1, """", """""")&""""</span>
 </div>
 <p>セル内のダブルクォートを2つに増やし、全体をダブルクォートで囲む。CSV出力時のエスケープ処理。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑥ Webコピペデータのクレンジング（見えない文字の除去）</h4>
+<h3>パターン⑥ Webコピペデータのクレンジング（見えない文字の除去）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=TRIM(SUBSTITUTE(CLEAN(A1), CHAR(160), " "))</span>
 </div>
 <p>CLEAN で制御文字を除去 &rarr; SUBSTITUTE でノーブレークスペースを通常スペースに &rarr; TRIM で余分なスペースを整理。Web からコピペしたデータの定番クレンジング3点セット。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑦ LET で5段階の住所クレンジング</h4>
+<h3>パターン⑦ LET で5段階の住所クレンジング</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LET(</span>
-<span class="code-line">    s1, SUBSTITUTE(A1, "　", " "),</span>
-<span class="code-line">    s2, SUBSTITUTE(s1, "ヶ", "ケ"),</span>
-<span class="code-line">    s3, SUBSTITUTE(s2, "ッ", "ツ"),</span>
-<span class="code-line">    s4, SUBSTITUTE(s3, "丁目", "-"),</span>
-<span class="code-line">    s5, SUBSTITUTE(s4, "番地", "-"),</span>
-<span class="code-line">    s5</span>
+<span class="code-line">    step_1, SUBSTITUTE(A1, "　", " "),</span>
+<span class="code-line">    step_2, SUBSTITUTE(step_1, "ヶ", "ケ"),</span>
+<span class="code-line">    step_3, SUBSTITUTE(step_2, "ッ", "ツ"),</span>
+<span class="code-line">    step_4, SUBSTITUTE(step_3, "丁目", "-"),</span>
+<span class="code-line">    step_5, SUBSTITUTE(step_4, "番地", "-"),</span>
+<span class="code-line">    step_5</span>
 <span class="code-line">  )</span>
 </div>
 <p>住所の表記揺れを段階的に正規化。各ステップの意図が明確なのでメンテナンスが容易。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑧ 特定文字の出現回数を数える（SUBSTITUTE応用）</h4>
+<h3>パターン⑧ 特定文字の出現回数を数える（SUBSTITUTE応用）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=LEN(A1)-LEN(SUBSTITUTE(A1, ",", ""))</span>
 </div>
 <p>SUBSTITUTEで対象文字を削除し、元の文字数との差で出現回数を算出。カンマの数を数えてCSVのフィールド数を確認する場面などに便利。</p>
 </div>
 <div class="scenario-box">
-<h4>パターン⑨ 数値の桁区切り除去（文字列&rarr;数値変換の前処理）</h4>
+<h3>パターン⑨ 数値の桁区切り除去（文字列&rarr;数値変換の前処理）</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=VALUE(SUBSTITUTE(SUBSTITUTE(A1, ",", ""), "&yen;", ""))</span>
 </div>
@@ -447,7 +428,7 @@
 <!-- ===== 11. まとめ ===== -->
 <section class="goal-section" id="summary">
 <h2><span class="section-num">11</span> まとめ</h2>
-<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="compare-table"><caption class="sr-only">11 まとめ</caption>
 <tr>
 <th scope="col">場面</th>
 <th scope="col">最適な手法</th>
@@ -502,19 +483,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

@@ -33,11 +33,12 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/cobol/">
 <meta property="og:site_name" content="Excel × No VBA Lab">
-<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp">
+<meta property="og:image:alt" content="COBOL帳票をExcelで整える">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="COBOL帳票データ整形ガイド｜VBA・マクロ禁止でもExcel関数・パワークエリで自動化｜Excel × No VBA Lab">
 <meta name="twitter:description" content="VBA・マクロ禁止環境でも、COBOL帳票や固定長データをExcel関数とPower Queryで整形する実務ガイドです。">
-<meta name="twitter:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg">
+<meta name="twitter:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_cobol-1024.webp">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -46,33 +47,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../common.css?v=20261103">
-<link rel="stylesheet" href="../index.css?v=20261103">
-<link rel="stylesheet" href="../article.css?v=20261103">
-<script>
-  window.ExcelLab = window.ExcelLab || {};
-  window.ExcelLab.rareTech = {
-    "cobol_irregular": { rarity: 1000 },
-    "cobol_expert": { rarity: 1000 },
-    "qr_hardware": { rarity: 1000 },
-    "qr_series": { rarity: 1000 },
-    "cobol_pq_midb": { rarity: 300 },
-    "print_area": { rarity: 300 },
-    "zip_reverse": { rarity: 300 },
-    "shape_circle": { rarity: 200 },
-    "filter_alt": { rarity: 200 },
-    "m_language": { rarity: 200 },
-    "cobol_advanced": { rarity: 200 },
-    "speed_formula": { rarity: 200 },
-    "speed_lookup": { rarity: 200 },
-    "pq_parameter": { rarity: 200 },
-    "volatile": { rarity: 100 },
-    "label_scrap": { rarity: 100 },
-    "qr_generate": { rarity: 100 },
-    "choosecols": { rarity: 50 }
-  };
-  window.RARETECH_CONFIG = window.ExcelLab.rareTech;
-</script>
+<link rel="stylesheet" href="../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../index.css?v=8dc434b5e7">
+<link rel="stylesheet" href="../article.css?v=da1d160320">
 <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -200,8 +177,8 @@
                    ]
 }
 </script>
-<link rel="stylesheet" href="../popular.css">
-<script defer src="../popular.js"></script>
+<link rel="stylesheet" href="../popular.css?v=4a0dcc7d65">
+<script defer src="../popular.js?v=adf59c597a"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
@@ -213,13 +190,13 @@
     </div>
   </div>
 </header>
-<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/" aria-current="true">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../#article-finder">🔍 記事を探す</a><a href="../functions/">関数</a><a href="../powerquery/">Power Query</a><a href="../cobol/" aria-current="page">COBOL帳票</a><a href="../qr/">QR入力</a><a href="../others/word/">Word差し込み</a><a href="../others/">現場実務</a><a href="../thinking/">技術の流れ</a><a href="../unlocked/">VBA・AI</a><a href="../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
   <nav aria-label="パンくずリスト">
-    <div class="breadcrumb">
-      <a href="../">ホーム</a><span>&gt;</span><strong>COBOL帳票処理</strong>
-    </div>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../">ホーム</a><span aria-hidden="true">&gt;</span><strong>COBOL帳票処理</strong>
+    </nav>
   </nav>
 
   <section class="method-section">
@@ -263,7 +240,7 @@
       <source type="image/avif" srcset="../image/hero_cobol-768.avif 768w, ../image/hero_cobol-1024.avif 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
       <source media="(max-width: 600px)" type="image/webp" srcset="../image/hero_cobol-480.webp 480w, ../image/hero_cobol-768.webp 768w" sizes="100vw">
       <source type="image/webp" srcset="../image/hero_cobol-768.webp 768w, ../image/hero_cobol-1024.webp 1024w" sizes="(max-width: 1100px) 90vw, 1024px">
-      <img alt="COBOL帳票処理 特集" decoding="async" height="576" loading="lazy" src="../image/hero_cobol.png" width="1024">
+      <img alt="COBOL帳票処理 特集" decoding="async" height="572" loading="lazy" src="../image/hero_cobol-1024.webp" width="1024">
     </picture>
     <div class="hero-copy">
       <div class="hero-copy-kicker">Legacy Data</div>
@@ -281,7 +258,7 @@
   <section class="cobol-selection-guide">
     <div class="guide-intro">
       <div class="guide-visual">
-        <video class="demo-video" aria-label="COBOL帳票をExcelで整形するデモ" controls loop muted playsinline preload="metadata" poster="../image/hero_cobol-1024.webp" width="1280" height="720">
+        <video class="demo-video" aria-label="COBOL帳票をExcelで整形するデモ" controls muted playsinline preload="none" poster="../image/hero_cobol-1024.webp" width="1280" height="720">
           <source src="../video/Cobol1.mp4" type="video/mp4">
           <img src="../Gif/Cobol.gif" alt="COBOL帳票をExcelで整形するデモ" decoding="async" loading="lazy" width="1280" height="720">
         </video>
@@ -359,7 +336,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-prereq">📖 前提知識 — 必ず先に読む</span></span>
       </div>
       <a class="article-link" href="../cobol/intro/01_article_cobol_fixed.html">扱っているデータはCOBOL固定長？見分け方と基礎知識</a>
@@ -369,7 +346,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-1">
         <span class="level-label">Lv.1 入門</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-prereq">📖 前提知識 — 必ず先に読む</span></span>
       </div>
       <a class="article-link" href="../cobol/intro/02_article_cobol_approach.html">COBOL帳票処理の3大アプローチ：難易度と完成時のメリット</a>
@@ -379,7 +356,7 @@
     <li class="article-item">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span><span class="tag-prereq">📖 前提知識</span><span class="tag-impact">サンプルデータあり</span></span>
       </div>
       <a class="article-link" href="../cobol/intro/03_article_cobol_output_patterns.html">COBOL帳票データの出力パターン集：Excelで整形しやすい帳票・難しい帳票</a>
@@ -393,7 +370,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../cobol/formula/01_article_cobol_basic.html">COBOL固定長データの切り出しと整形（MIDB＋TRIM 基本編）</a>
@@ -403,8 +380,8 @@
     <li class="article-item">
       <div class="level-bar lv-6">
         <span class="level-label">Lv.6 かなり難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="cobol_advanced"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"></span>
       </div>
       <a class="article-link" href="../cobol/formula/02_article_cobol_advanced.html">【関数応用編】不規則なCOBOL帳票の整理（不要行除外・縦持ち展開）</a>
       <p class="article-summary">不要なヘッダー行が混ざるデータや縦持ちデータを、関数だけで整形します。</p>
@@ -413,8 +390,8 @@
     <li class="article-item highlight">
       <div class="level-bar lv-8">
         <span class="level-label">数式例・解説あり</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="cobol_expert"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"></span>
       </div>
       <a class="article-link" href="../cobol/formula/03_article_cobol_expert.html">🔥【複合関数編】複雑なCOBOL帳票の整理｜ヘッダー紐付け・フィルダウンをExcel関数で自動化</a>
       <p class="article-summary">COBOL帳票のヘッダー紐付け・フィルダウンを、Excel関数だけで自動化する上級テクニックです。</p>
@@ -423,8 +400,8 @@
     <li class="article-item highlight">
       <div class="level-bar lv-8">
         <span class="level-label">数式例・解説あり</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="cobol_irregular"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"></span>
       </div>
       <a class="article-link" href="../cobol/formula/04_article_cobol_irregular.html">【不規則明細・完結編】行数がバラバラなデータの正規化展開</a>
       <p class="article-summary">明細行数が不規則な帳票に、数式だけで立ち向かう完結編です。</p>
@@ -433,7 +410,7 @@
     <li class="article-item">
       <div class="level-bar lv-6">
         <span class="level-label">Lv.6 かなり難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../cobol/formula/05_article_cobol_qr_bridge.html">【補助解説】COBOL帳票から対象者だけを抽出し、半角QRで別システムへ入力する実践編</a>
@@ -447,7 +424,7 @@
     <li class="article-item highlight">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
         <span class="tag-row"><span class="tag-impact">🔥 即戦力</span></span>
       </div>
       <a class="article-link" href="../cobol/pq/01_article_cobol_pq.html">【パワークエリ編】COBOL帳票データの不要行除去と一括結合</a>
@@ -457,7 +434,7 @@
     <li class="article-item">
       <div class="level-bar lv-4">
         <span class="level-label">Lv.4 やや難</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
       </div>
       <a class="article-link" href="../cobol/pq/02_article_cobol_pq3.html">【参考資料】パワークエリでCOBOL帳票を処理する全テクニック</a>
       <p class="article-summary">Power Queryの標準機能だけで完結する処理パターンを網羅した参考資料です。</p>
@@ -466,8 +443,8 @@
     <li class="article-item">
       <div class="level-bar lv-7">
         <span class="level-label">仕組みを解説</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="cobol_pq_midb"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"></span>
       </div>
       <a class="article-link" href="../cobol/pq/03_article_cobol_pq_midb_ref.html">【参考資料】M言語でMIDB相当の自作関数を作る</a>
       <p class="article-summary">Text.ToBinaryとBinary.Rangeを組み合わせ、バイト単位の切り出しを実現します。</p>
@@ -475,8 +452,8 @@
     <li class="article-item">
       <div class="level-bar lv-3">
         <span class="level-label">Lv.3 ふつう</span>
-        <span class="level-blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="tag-row"><span class="tag-rare" data-rare-id="cobol_pq_midb"></span></span>
+        <span class="level-blocks" aria-hidden="true"></span>
+        <span class="tag-row"></span>
       </div>
       <a class="article-link" href="../tools/fixed-width-formula-maker.html">【ツール】固定長レイアウトからMIDB式／M言語を作る</a>
       <p class="article-summary">項目名・開始位置・バイト数・型を入れるだけで、MIDB式とM言語のコードを作成。ブラウザ内だけで処理します。</p>
@@ -537,19 +514,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../samples/">サンプルデータ</a></p>
   </div>
-  <div class="footer-contact-wrap">
-    <a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a>
-  </div>
+  <div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
   <p>&copy; Excel &times; No VBA Lab &horbar; コンテンツは随時追加中です</p>
   <p><a href="../">🏠 ホームへ戻る</a></p>
-  <p class="site-footer-legal-links">
-    <a href="../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../script.js?v=20261103"></script>
+<script src="../script.js?v=58706ed009"></script>
 </body>
 </html>

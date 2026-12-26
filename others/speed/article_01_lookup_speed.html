@@ -20,22 +20,23 @@
 <meta content="article" property="og:type">
 <meta content="ja_JP" property="og:locale">
 <meta content="Excel &times; No VBA Lab" property="og:site_name">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-11-02", "headline":"検索関数の速度と参照範囲：VLOOKUP・INDEX+MATCH・XLOOKUPを比較","description":"VLOOKUP・INDEX+MATCH・XLOOKUPの参照範囲、保守性、検索方式の違いを整理し、環境依存のベンチマークを安全に読み解く方法とバイナリ検索の注意点を解説します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_01_lookup_speed.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-24", "headline":"検索関数の速度と参照範囲：VLOOKUP・INDEX+MATCH・XLOOKUPを比較","description":"VLOOKUP・INDEX+MATCH・XLOOKUPの参照範囲、保守性、検索方式の違いを整理し、環境依存のベンチマークを安全に読み解く方法とバイナリ検索の注意点を解説します。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_01_lookup_speed.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_speed_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excelの処理速度を改善する">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_01_lookup_speed.html" property="og:url">
 <meta content="VLOOKUP・INDEX+MATCH・XLOOKUPの参照範囲、保守性、検索方式の違いを整理し、環境依存のベンチマークを安全に読み解く方法とバイナリ検索の注意点を解説します。" property="og:description">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":4,"name":"検索関数の速度と参照範囲","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_01_lookup_speed.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"現場実務ラボ","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/"},{"@type":"ListItem","position":3,"name":"計算速度","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/#shelf-speed"},{"@type":"ListItem","position":4,"name":"検索関数の速度と参照範囲","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/speed/article_01_lookup_speed.html"}]}</script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -52,22 +53,35 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../others/">現場実務ラボ</a><span>&gt;</span>
-<a href="../../others/">計算速度</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
+<a href="../../others/#shelf-speed">計算速度</a><span aria-hidden="true">&gt;</span>
 <strong>検索関数の速度と参照範囲</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
 <span class="badge badge-365">365</span>
 <span class="badge badge-2021">2021～</span>
-<span class="article-date">更新日: 2026-11-02</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">検索関数の速度と参照範囲：VLOOKUP・INDEX+MATCH・XLOOKUPを比較</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（8項目）</summary>
+<ol>
+<li><a href="#sec-1">【1】数式で指定する参照範囲の違い</a></li>
+<li><a href="#sec-2">【2】掲載条件での速度比較 ― ベンチマークの読み方</a></li>
+<li><a href="#sec-3">【3】ベンチマーク参考値 ― 海外検証サイトのデータから</a></li>
+<li><a href="#sec-4">【4】通常規模では保守性を先に考える</a></li>
+<li><a href="#sec-5">【5】バイナリ検索（二分探索）はなぜ負荷を抑えやすいのか</a></li>
+<li><a href="#sec-6">【6】バイナリ検索の設定方法 ― XLOOKUPの第6引数</a></li>
+<li><a href="#sec-7">【7】SORT / SORTBY 関数でソートを保証する ― バイナリ検索を安全に運用する方法</a></li>
+<li><a href="#sec-8">【8】最終まとめ ― 速度・メモリ・保守性の総合判断</a></li>
+</ol>
+</details>
 <aside class="article-context-box" aria-labelledby="lookup-context-title">
 <h2 id="lookup-context-title">この記事の位置づけ</h2>
 <ul>
@@ -95,53 +109,53 @@
          【1】各関数の参照範囲の違い
       ========================================================= -->
 <section class="method-section">
-<h3 aria-level="2">【1】数式で指定する参照範囲の違い</h3>
+<h2 id="sec-1">【1】数式で指定する参照範囲の違い</h2>
 <p>検索関数のパフォーマンスには、指定する参照範囲、検索方式、数式数、キャッシュ、Excelの内部最適化など複数の要因が関係します。以下の図は、数式で明示的に指定している範囲の違いを理解するための概念図であり、Excel内部の実際のメモリ配置を断定するものではありません。</p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">各関数で数式上指定する範囲の比較</div>
 <div style="margin-bottom:16px;">
 <div style="font-size:.85em;font-weight:700;color:#1b5e20;margin-bottom:6px;">▼ INDEX + MATCH &horbar; 検索列と戻り列を個別指定</div>
-<table class="xdemo-table">
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">社員ID</td><td class="xd-head">氏名</td><td class="xd-head">部署</td><td class="xd-head">役職</td><td class="xd-head">給与</td></tr>
+<table class="xdemo-table"><caption class="sr-only">各関数で数式上指定する範囲の比較</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">社員ID</th><th scope="col" class="xd-head">氏名</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">役職</th><th scope="col" class="xd-head">給与</th></tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td style="background:#bbdefb;font-weight:700;color:#0d47a1;border:2px solid #1976d2;">1001</td>
 <td class="xd-data text-gray-ccc">田中</td><td class="xd-data text-gray-ccc">営業部</td><td class="xd-data text-gray-ccc">主任</td>
 <td style="background:#c8e6c9;font-weight:700;color:#1b5e20;border:2px solid #43a047;">350,000</td>
 </tr>
-<tr><td class="xd-row">:</td><td style="background:#e3f2fd;color:#1565c0;font-style:italic;">検索列</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td style="background:#e8f5e9;color:#1b5e20;font-style:italic;">取得列</td></tr>
+<tr><th scope="row" class="xd-row">:</th><td style="background:#e3f2fd;color:#1565c0;font-style:italic;">検索列</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td style="background:#e8f5e9;color:#1b5e20;font-style:italic;">取得列</td></tr>
 </table>
 <div class="code-block" data-lang="excel"><span class="code-line">=INDEX(E:E, MATCH(検索値, A:A, 0))</span></div>
 <p class="code-comment">数式上は、MATCHの検索列をA列、INDEXの戻り列をE列として別々に指定します。実際のメモリ読み込み方法はExcelの内部実装に依存します。</p>
 </div>
 <div style="margin-bottom:16px;">
 <div style="font-size:.85em;font-weight:700;color:#e65100;margin-bottom:6px;">▼ VLOOKUP &horbar; 検索列から取得列までを連続範囲で指定</div>
-<table class="xdemo-table">
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">社員ID</td><td class="xd-head">氏名</td><td class="xd-head">部署</td><td class="xd-head">役職</td><td class="xd-head">給与</td></tr>
+<table class="xdemo-table"><caption class="sr-only">【1】数式で指定する参照範囲の違い</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">社員ID</th><th scope="col" class="xd-head">氏名</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">役職</th><th scope="col" class="xd-head">給与</th></tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td style="background:#fff3e0;font-weight:700;color:#e65100;border:2px solid #ff9800;">1001</td>
 <td style="background:#fff3e0;color:#e65100;">田中</td><td style="background:#fff3e0;color:#e65100;">営業部</td><td style="background:#fff3e0;color:#e65100;">主任</td>
 <td style="background:#fff3e0;font-weight:700;color:#e65100;border:2px solid #ff9800;">350,000</td>
 </tr>
-<tr><td class="xd-row">:</td><td colspan="5" style="background:#fff8e1;color:#bf360c;text-align:center;font-style:italic;">数式ではA列〜E列を連続範囲として指定する</td></tr>
+<tr><th scope="row" class="xd-row">:</th><td colspan="5" style="background:#fff8e1;color:#bf360c;text-align:center;font-style:italic;">数式ではA列〜E列を連続範囲として指定する</td></tr>
 </table>
 <div class="code-block" data-lang="excel"><span class="code-line">=VLOOKUP(検索値, A:E, 5, FALSE)</span></div>
 <p class="code-comment">table_arrayとしてA:Eを指定します。中間列を含む広い範囲指定が計算負荷へ与える影響は、Excelのバージョンとブック構成によって異なります。</p>
 </div>
 <div>
 <div style="font-size:.85em;font-weight:700;color:#1565c0;margin-bottom:6px;">▼ XLOOKUP &horbar; 検索列と取得列を独立指定（INDEX+MATCHと同等）</div>
-<table class="xdemo-table">
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td><td class="xd-col">E</td></tr>
+<table class="xdemo-table"><caption class="sr-only">【1】数式で指定する参照範囲の違い（表2）</caption>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E</th></tr>
 <tr>
-<td class="xd-row">2</td>
+<th scope="row" class="xd-row">2</th>
 <td style="background:#bbdefb;font-weight:700;color:#0d47a1;border:2px solid #1976d2;">1001</td>
 <td class="xd-data text-gray-ccc">田中</td><td class="xd-data text-gray-ccc">営業部</td><td class="xd-data text-gray-ccc">主任</td>
 <td style="background:#c8e6c9;font-weight:700;color:#1b5e20;border:2px solid #43a047;">350,000</td>
 </tr>
-<tr><td class="xd-row">:</td><td style="background:#e3f2fd;color:#1565c0;font-style:italic;">検索配列</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td style="background:#e8f5e9;color:#1b5e20;font-style:italic;">戻り配列</td></tr>
+<tr><th scope="row" class="xd-row">:</th><td style="background:#e3f2fd;color:#1565c0;font-style:italic;">検索配列</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td class="xd-data text-gray-ccc">直接指定しない</td><td style="background:#e8f5e9;color:#1b5e20;font-style:italic;">戻り配列</td></tr>
 </table>
 <div class="code-block" data-lang="excel"><span class="code-line">=XLOOKUP(検索値, A:A, E:E)</span></div>
 <p class="code-comment">数式上は検索配列（A列）と戻り配列（E列）を個別に指定できます。内部のメモリ処理はExcelの実装に依存します。</p>
@@ -193,7 +207,7 @@
 <p>Excelの計算エンジンは依存関係や参照範囲に応じた最適化を行いますが、関数ごとのキャッシュ作成単位や実メモリ配置の詳細は公開されていません。同一範囲と異なる範囲で速度差が出ることはありますが、以下は内部実装の断定ではなく、比較テストを設計するための例として見てください。</p>
 <p>たとえば、1,000行の数式がすべて <code>=VLOOKUP(&hellip;, A:E, 5, FALSE)</code> と同じ table_array（A:E）を参照している場合、
             同一範囲を繰り返し参照する形になります。範囲を統一した場合と必要列だけに分けた場合のどちらが速いかは、取得列数やExcelの版で変わるため計測が必要です。</p>
-<h4 aria-level="3">VLOOKUPでの典型例</h4>
+<h3>VLOOKUPでの典型例</h3>
 <div class="antipattern-vs">
 <div class="antipattern-box antipattern-bad">
 <div class="antipattern-title-bad">比較案A：取得列ごとに範囲を変える</div>
@@ -232,7 +246,7 @@
 <code>K2 =INDEX(E:E, H2)</code>　&larr; 給与を取得
           </div>
 <!-- COUNTIFでの範囲設計 -->
-<h4>COUNTIF / SUMIF は「計算目的」を先に揃える</h4>
+<h3>COUNTIF / SUMIF は「計算目的」を先に揃える</h3>
 <div class="xdemo-note-danger">
 <strong>🔴 行ごとに広がるCOUNTIFは負荷を確認</strong><br>
             COUNTIFやSUMIFで開始位置を固定し、終了位置だけを行ごとに広げる式は、後ろの行ほど評価範囲が大きくなります。大量行では再計算時間を確認してください。
@@ -273,7 +287,7 @@
          【2】速度の実測比較
       ========================================================= -->
 <section class="method-section">
-<h3>【2】掲載条件での速度比較 &horbar; ベンチマークの読み方</h3>
+<h2 id="sec-2">【2】掲載条件での速度比較 &horbar; ベンチマークの読み方</h2>
 <p>「XLOOKUP は最新だから常に軽い」とは限らず、ベンチマーク結果は条件によって変わります。
           ただし、<strong>ベンチマーク上の速度だけで関数を選ぶのは危険</strong>です。対応バージョン、参照範囲、保守性と実測結果を合わせて判断します。</p>
 <div class="xdemo-note-speed">
@@ -323,9 +337,9 @@
 </div>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">単一列の完全一致検索 &horbar; 選択時の比較（固定順位ではありません）</div>
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">単一列の完全一致検索 ― 選択時の比較（固定順位ではありません）</caption>
 <thead>
-<tr><th style="min-width:140px;">関数</th><th>参照の指定</th><th>速度の読み方</th><th>主な選択理由</th></tr>
+<tr><th scope="col" style="min-width:140px;">関数</th><th scope="col">参照の指定</th><th scope="col">速度の読み方</th><th scope="col">主な選択理由</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -395,7 +409,7 @@
 <div class="method-card">
 <div class="method-card-title method-card-title-orange">ダブルVLOOKUPテクニックはもう不要 &horbar; XLOOKUPバイナリ検索で代わりに使える場面がある</div>
 <p>XLOOKUPが登場する以前、VLOOKUPで「高速かつ安全な完全一致」を実現するためには<strong>ダブルVLOOKUP</strong>という裏技が広く使われていました。</p>
-<div class="code-block" data-lang="excel"><span class="code-line">/* 旧来のダブルVLOOKUPテクニック */</span></div>
+<p class="formula-note">旧来のダブルVLOOKUPテクニック</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(VLOOKUP(A2, D:E, 1, TRUE)=A2, VLOOKUP(A2, D:E, 2, TRUE), "未登録")</span>
 </div>
@@ -443,7 +457,7 @@
          【3】ベンチマーク参考値
       ========================================================= -->
 <section class="method-section">
-<h3>【3】ベンチマーク参考値 &horbar; 海外検証サイトのデータから</h3>
+<h2 id="sec-3">【3】ベンチマーク参考値 &horbar; 海外検証サイトのデータから</h2>
 <p>以下は海外の著名なExcel検証サイト（Ablebits.com）が公開しているベンチマーク結果です。
           環境依存が大きいため、絶対値ではなく<strong>関数間の相対的な速度差</strong>を読み取ることが重要です。
           計測は Microsoft 365 の <strong>Excel 32ビット（バージョン2011・当時のベータチャネル）</strong>で行われ、64ビット版でも追試されています。ビット数によって結果に差があり、たとえば OFFSET+MATCH（範囲指定）は32ビットで約2.9秒、64ビットで約7.5秒でした。
@@ -451,9 +465,9 @@
 <p class="verify-note">出典：<a href="https://www.ablebits.com/office-addins-blog/vlookup-excel-fastest-formula/" target="_blank" rel="noopener">https://www.ablebits.com/office-addins-blog/vlookup-excel-fastest-formula/</a></p>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">Ablebits.com のベンチマーク（50万行メイン&times;500行マスタ・32bit Excel環境）</div>
-<table class="formula-count-table">
+<table class="formula-count-table"><caption class="sr-only">Ablebits.com のベンチマーク（50万行メイン×500行マスタ・32bit Excel環境）</caption>
 <thead>
-<tr><th>関数</th><th>範囲指定</th><th>列全体参照</th><th>テーブル参照</th><th>動的配列</th></tr>
+<tr><th scope="col">関数</th><th scope="col">範囲指定</th><th scope="col">列全体参照</th><th scope="col">テーブル参照</th><th scope="col">動的配列</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -492,7 +506,7 @@
          【4】通常は気にしなくていい
       ========================================================= -->
 <section class="tips-section">
-<h3>【4】通常規模では保守性を先に考える</h3>
+<h2 id="sec-4">【4】通常規模では保守性を先に考える</h2>
 <p>ここまで詳細に速度差を解説しましたが、小〜中規模のブックでは関数差を体感しにくい場合があります。</p>
 <p>マスタ数千行・数式数百行程度では、VLOOKUP・INDEX+MATCH・XLOOKUPの速度差を体感しにくい環境が多いと考えられます。
           関数選択では、掲載ベンチマークの順位だけでなく、<strong>保守性・可読性・対応バージョン</strong>を優先し、重さが問題になった時点で計測します。</p>
@@ -519,7 +533,7 @@
          【5】バイナリ検索の仕組み
       ========================================================= -->
 <section class="method-section">
-<h3>【5】バイナリ検索（二分探索）はなぜ負荷を抑えやすいのか</h3>
+<h2 id="sec-5">【5】バイナリ検索（二分探索）はなぜ負荷を抑えやすいのか</h2>
 <p>バイナリ検索とは、<strong>ソート済みのデータを「半分に分割しながら」目的の値を絞り込む</strong>アルゴリズムです。
           電話帳で名前を探すとき、最初のページから1ページずつめくるのではなく、真ん中あたりを開いて「探している名前はこれより前か後か」で判断する &horbar;&horbar; これがバイナリ検索の発想です。</p>
 <div class="xdemo-wrap">
@@ -578,8 +592,8 @@
 </div>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">データ件数ごとの最大比較回数</div>
-<table class="formula-count-table" style="max-width:560px;">
-<thead><tr><th>データ件数 (N)</th><th>線形検索<br>（最悪 N 回）</th><th>バイナリ検索<br>（最悪 log₂N 回）</th><th>速度差</th></tr></thead>
+<table class="formula-count-table" style="max-width:560px;"><caption class="sr-only">データ件数ごとの最大比較回数</caption>
+<thead><tr><th scope="col">データ件数 (N)</th><th scope="col">線形検索<br>（最悪 N 回）</th><th scope="col">バイナリ検索<br>（最悪 log₂N 回）</th><th scope="col">速度差</th></tr></thead>
 <tbody>
 <tr><td>100</td><td>100回</td><td class="fc-good">7回</td><td class="fc-good">探索回数 約1/14</td></tr>
 <tr><td>1,000</td><td>1,000回</td><td class="fc-good">10回</td><td class="fc-good">探索回数 約1/100</td></tr>
@@ -595,7 +609,7 @@
          【6】バイナリ検索の設定方法
       ========================================================= -->
 <section class="method-section">
-<h3>【6】バイナリ検索の設定方法 &horbar; XLOOKUPの第6引数</h3>
+<h2 id="sec-6">【6】バイナリ検索の設定方法 &horbar; XLOOKUPの第6引数</h2>
 <p>XLOOKUPでバイナリ検索を使うには、<strong>第5引数（一致モード）を 0（完全一致）、第6引数（検索モード）を 2（昇順バイナリ）または -2（降順バイナリ）</strong>に設定します。</p>
 <div class="code-block" data-lang="excel"><span class="code-line">=XLOOKUP(A2, D:D, E:E, "未登録", 0, 2)</span></div>
 <p class="code-comment">第5引数 <code>0</code>：完全一致 / 第6引数 <code>2</code>：バイナリ検索（昇順ソート済みデータ向け）。D列が昇順に並んでいることが前提条件です。</p>
@@ -636,7 +650,7 @@
          【7】SORT関数で安全にバイナリ検索を使う
       ========================================================= -->
 <section class="method-section">
-<h3>【7】SORT / SORTBY 関数でソートを保証する &horbar; バイナリ検索を安全に運用する方法</h3>
+<h2 id="sec-7">【7】SORT / SORTBY 関数でソートを保証する &horbar; バイナリ検索を安全に運用する方法</h2>
 <p>バイナリ検索の最大のリスクは「手動でソートするのを忘れた」「誰かがデータを追加してソート順が崩れた」「空白行が紛れ込んだ」というヒューマンエラーです。
           Excel 2021以降では SORT / SORTBY 関数でこのリスクを根本的に排除できます。</p>
 <div class="method-card">
@@ -663,10 +677,10 @@
 <p>大量の検索数式がある場合、パターン①②のように各数式内でSORT/SORTBYを呼ぶと、
             <strong>数式の数だけSORT処理が繰り返されてしまいます</strong>。
             作業シートにSORT結果をスピルで1回だけ出力し、各XLOOKUPはその結果を参照するのが最も効率的です。</p>
-<div class="code-block" data-lang="excel"><span class="code-line">/* 作業シートのA1セルに入力（1回だけ） */</span></div>
+<p class="formula-note">作業シートのA1セルに入力（1回だけ）</p>
 <div class="code-block" data-lang="excel"><span class="code-line">=SORTBY(マスタ!A2:C500000, マスタ!A2:A500000, 1)</span></div>
-<div class="code-block" data-lang="excel"><span class="code-line">/* 各シートのXLOOKUP &horbar; ソート済みスピル範囲を参照 */</span></div>
-<div class="code-block" data-lang="excel"><span class="code-line">=XLOOKUP(A2, 作業!A1#, CHOOSECOLS(作業!A1#, 2, 3), "未登録", 0, 2)</span></div>
+<p class="formula-note">各シートのXLOOKUP ― ソート済みスピル範囲を参照</p>
+<div class="code-block" data-lang="excel"><span class="code-line">=XLOOKUP(A2, CHOOSECOLS(作業!A1#, 1), CHOOSECOLS(作業!A1#, 2, 3), "未登録", 0, 2)</span></div>
 <div class="xdemo-note-good">
 <strong>✅ この方法が最も実用的な3つの理由</strong><br>
             ① <strong>SORT処理は1回だけ</strong>：XLOOKUPが1,000行あっても、SORTBYの計算は作業シートの更新時の1回のみ。
@@ -688,7 +702,7 @@
          【8】最終まとめ
       ========================================================= -->
 <section class="comparison-section">
-<h3>【8】最終まとめ &horbar; 速度・メモリ・保守性の総合判断</h3>
+<h2 id="sec-8">【8】最終まとめ &horbar; 速度・メモリ・保守性の総合判断</h2>
 <div class="xdemo-note-danger" style="margin-bottom:16px;">
 <strong>🔴 繰り返しになりますが：「ベンチマーク上の順位 &ne; 最適な関数」</strong><br>
           32ビットExcel環境では、ブック全体のメモリ使用量が利用可能範囲に近づくと、関数単体のベンチマーク順位よりメモリ不足の影響が大きくなる場合があります。
@@ -706,8 +720,8 @@
 </div>
 <div class="xdemo-wrap">
 <div class="xdemo-step-label">総合比較まとめ</div>
-<table class="formula-count-table" style="max-width:100%;">
-<thead><tr><th>項目</th><th>VLOOKUP</th><th>INDEX+MATCH</th><th>XLOOKUP<br>（線形）</th><th>XLOOKUP<br>（バイナリ）</th></tr></thead>
+<table class="formula-count-table" style="max-width:100%;"><caption class="sr-only">総合比較まとめ</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">VLOOKUP</th><th scope="col">INDEX+MATCH</th><th scope="col">XLOOKUP<br>（線形）</th><th scope="col">XLOOKUP<br>（バイナリ）</th></tr></thead>
 <tbody>
 <tr>
 <td>速度</td>
@@ -780,7 +794,7 @@
 <section class="related-articles-section" style="margin-top:40px;border-top:2px dashed #ccc;padding-top:20px;">
 <h2><span class="icon">🔗</span> 関連記事</h2>
 <div style="background:#f5f8ff;padding:15px;border-radius:8px;margin-top:15px;">
-<h4 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;" aria-level="3">検索関数の詳細解説</h4>
+<h3 style="margin-top:0;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">検索関数の詳細解説</h3>
 <ul style="line-height:1.8;">
 <li>XLOOKUPシリーズ &horbar; 全4編の一覧</li>
         <li><a href="../../functions/latest/article_xlookup_basic.html">XLOOKUP 基本編 &horbar; 構文と動作を理解</a></li>
@@ -789,7 +803,7 @@
         <li><a href="../../functions/old/article_index_match.html">INDEX + MATCH &horbar; Excel 2016以降対応の王道テクニック</a></li>
         <li><a href="../../functions/latest/article_sort.html">SORT / SORTBY &horbar; 数式での自動並び替え</a></li>
 </ul>
-<h4 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">速度・パフォーマンス</h4>
+<h3 style="margin-top:20px;color:#1565c0;border-bottom:1px solid #bbdefb;padding-bottom:5px;">速度・パフォーマンス</h3>
 <ul style="line-height:1.8;">
 <li><a href="../#list-others-speed">速度カテゴリ &horbar; 計算速度・パフォーマンス最適化の全記事一覧</a></li>
 </ul>
@@ -805,18 +819,10 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

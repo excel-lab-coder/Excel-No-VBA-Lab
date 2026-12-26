@@ -21,8 +21,8 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_select_input_range.html" property="og:url">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_select_input_range.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -31,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-27",
-  "dateModified": "2026-06-27",
+  "dateModified": "2026-12-24",
   "headline": "Excelで入力欄だけ範囲選択して初期化する方法｜数式を消さずDelete",
   "description": "処理票などのExcel様式で、数式を残したまま入力欄だけを選択し、Deleteキーで安全に初期化する方法を解説。",
   "mainEntityOfPage": {
@@ -39,7 +39,8 @@
     "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_select_input_range.html"
   },
   "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
-  "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"}
+  "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab"},
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp"
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -50,7 +51,8 @@
     {"@type": "ListItem", "position": 3, "name": "入力欄だけ範囲選択して初期化", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/others/ui/article_select_input_range.html"}
   ]
 }</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_others_ui_plain-1024.webp" property="og:image">
+<meta property="og:image:alt" content="入力・操作を助けるExcelの機能">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -71,11 +73,11 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/" aria-current="true">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-  <a href="../../">ホーム</a><span>&gt;</span>
-  <a href="../">現場実務ラボ</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+  <a href="../">現場実務ラボ</a><span aria-hidden="true">&gt;</span>
   <strong>入力欄だけ範囲選択して初期化</strong>
-</div>
+</nav>
 
 <article class="article-body">
 <div class="article-header">
@@ -83,13 +85,29 @@
     <span class="badge badge-all">Excel 2016以降対応</span>
     <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
     <span style="display:inline-block;background:#2e7d32;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">数式を保護</span>
-    <span class="article-date">更新日: 2026-06-27</span>
+    <span class="article-date">更新日: 2026-12-24</span>
   </div>
   <h1 class="article-title">Excelで入力欄だけ範囲選択して初期化する方法<br>&horbar; 数式を消さずDeleteで入力値だけ消す</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（11項目）</summary>
+<ol>
+<li><a href="#sec-1">処理票の入力値だけを安全に消したい</a></li>
+<li><a href="#sec-2">先に重要：数式セルを選択範囲へ入れない</a></li>
+<li><a href="#sec-3">STEP 1 Ctrlキーで複数範囲を選び、名前を付ける</a></li>
+<li><a href="#sec-4">STEP 2 名前ボックスから入力範囲を選択する</a></li>
+<li><a href="#sec-5">Delete・クリア・セル削除の違い</a></li>
+<li><a href="#sec-6">離れた入力欄も一度に範囲選択できる</a></li>
+<li><a href="#sec-7">数式セルが入力欄の途中にある場合</a></li>
+<li><a href="#sec-8">名前付き範囲を選択する3つの方法</a></li>
+<li><a href="#sec-9">現場向けのおすすめ表示</a></li>
+<li><a href="#sec-10">よくある失敗</a></li>
+<li><a href="#sec-11">まとめ：選択と削除を分けるから安全</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> 処理票の入力値だけを安全に消したい</h2>
+<h2 id="sec-1"><span class="icon">💡</span> 処理票の入力値だけを安全に消したい</h2>
 <p>処理票、受付票、点検表などを繰り返し使うとき、前回入力した氏名・日付・数量・備考を消して初期状態へ戻します。しかし、シートの途中には合計式、判定式、参照式などがあり、広く選択してDeleteすると数式まで消してしまいます。</p>
 <p>そこで、手入力するセルだけを<strong>名前付き範囲</strong>として登録します。離れた入力欄は、<strong>Ctrlキーを押しながら追加選択</strong>すれば1つの名前にまとめられます。以後は名前ボックスから1回選ぶだけで、消してよい入力欄をまとめて範囲選択できます。</p>
 
@@ -108,12 +126,12 @@
 </section>
 
 <section class="method-section">
-<h3>先に重要：数式セルを選択範囲へ入れない</h3>
+<h2 id="sec-2">先に重要：数式セルを選択範囲へ入れない</h2>
 <p>Deleteキーは、選択されたセルの内容を消します。入力値だけでなく、選択範囲内の数式も消えます。したがって、最初に「消してよいセルだけの範囲」を正しく作ることが最重要です。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>セル</th><th>初期化時の扱い</th><th>名前付き範囲</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">先に重要：数式セルを選択範囲へ入れない</caption>
+<thead><tr><th scope="col">セル</th><th scope="col">初期化時の扱い</th><th scope="col">名前付き範囲</th></tr></thead>
 <tbody>
 <tr><td>氏名、日付、数量、備考</td><td>毎回入力し直す</td><td><strong>含める</strong></td></tr>
 <tr><td>合計、判定、検索などの数式</td><td>次回も使う</td><td><strong>含めない</strong></td></tr>
@@ -130,7 +148,7 @@
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 1</span> Ctrlキーで複数範囲を選び、名前を付ける</h3>
+<h2 id="sec-3"><span class="step-badge">STEP 1</span> Ctrlキーで複数範囲を選び、名前を付ける</h2>
 <p>例として、Sheet4のC2:C6とC8:C12が手入力欄で、C7には消してはいけない数式が入っているものとします。</p>
 
 <ol class="line-height-2">
@@ -143,8 +161,8 @@
 <figure class="extract-figure">
 <figcaption>名前の定義：セル番地ではなく用途で範囲を管理する</figcaption>
 <div class="table-wrapper">
-<table class="xdemo-table">
-<thead><tr><th>名前</th><th>参照範囲</th><th>意味</th></tr></thead>
+<table class="xdemo-table"><caption class="sr-only">名前の定義：セル番地ではなく用途で範囲を管理する</caption>
+<thead><tr><th scope="col">名前</th><th scope="col">参照範囲</th><th scope="col">意味</th></tr></thead>
 <tbody>
 <tr><td class="xd-result">入力クリア範囲</td><td><code>=Sheet4!$C$2:$C$6,Sheet4!$C$8:$C$12</code></td><td>C7の数式を除き、上下の入力欄を1つの名前へ登録</td></tr>
 </tbody>
@@ -164,7 +182,7 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3><span class="step-badge">STEP 2</span> 名前ボックスから入力範囲を選択する</h3>
+<h2 id="sec-4"><span class="step-badge">STEP 2</span> 名前ボックスから入力範囲を選択する</h2>
 <p>数式バーの左側にある名前ボックスの▼を開き、<strong>入力クリア範囲</strong>を選びます。登録した手入力セルだけが一度に選択されます。</p>
 
 <div class="extract-checklist">
@@ -181,10 +199,10 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>Delete・クリア・セル削除の違い</h3>
+<h2 id="sec-5">Delete・クリア・セル削除の違い</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>操作</th><th>結果</th><th>初期化で使用</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">Delete・クリア・セル削除の違い</caption>
+<thead><tr><th scope="col">操作</th><th scope="col">結果</th><th scope="col">初期化で使用</th></tr></thead>
 <tbody>
 <tr><td><strong>Deleteキー</strong></td><td>内容を消す。セルの書式やコメントは残る</td><td class="xd-result">おすすめ</td></tr>
 <tr><td>ホーム→クリア→数式と値のクリア</td><td>内容だけを消す</td><td>使用可能</td></tr>
@@ -198,12 +216,12 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>離れた入力欄も一度に範囲選択できる</h3>
+<h2 id="sec-6">離れた入力欄も一度に範囲選択できる</h2>
 <p>Ctrlキーを押しながら基本情報・明細・備考を追加選択し、まとめて1つの名前を付けます。名前ボックスから1回選ぶだけで、すべての範囲が同時に選択されます。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>入力場所</th><th>範囲例</th><th>1つの名前へまとめる参照</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">離れた入力欄も一度に範囲選択できる（入力場所・範囲例・1つの名前へまとめる参照）</caption>
+<thead><tr><th scope="col">入力場所</th><th scope="col">範囲例</th><th scope="col">1つの名前へまとめる参照</th></tr></thead>
 <tbody>
 <tr><td>基本情報</td><td><code>B4:E8</code></td><td rowspan="3"><code>=処理票!$B$4:$E$8,処理票!$B$12:$E$20,処理票!$B$24:$E$26</code></td></tr>
 <tr><td>明細</td><td><code>B12:E20</code></td></tr>
@@ -219,12 +237,12 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>数式セルが入力欄の途中にある場合</h3>
+<h2 id="sec-7">数式セルが入力欄の途中にある場合</h2>
 <p>次の順で安全性を上げます。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>対策</th><th>内容</th><th>おすすめ度</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">数式セルが入力欄の途中にある場合（対策・内容・おすすめ度）</caption>
+<thead><tr><th scope="col">対策</th><th scope="col">内容</th><th scope="col">おすすめ度</th></tr></thead>
 <tbody>
 <tr><td>複数範囲を1つの名前へ登録</td><td>Ctrlキーで数式行の上・下を追加選択し、数式セルだけ除外する</td><td>★★★★★</td></tr>
 <tr><td>入力セルを別列へ整理</td><td>手入力列と計算列を分離する</td><td>★★★★★</td></tr>
@@ -234,7 +252,7 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </table>
 </div>
 
-<h4>シート保護を併用する手順</h4>
+<h3>シート保護を併用する手順</h3>
 <ol class="line-height-2">
 <li>手入力セルを選択します。</li>
 <li>Ctrl+1→「保護」→「ロック」のチェックを外します。</li>
@@ -246,12 +264,12 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>名前付き範囲を選択する3つの方法</h3>
+<h2 id="sec-8">名前付き範囲を選択する3つの方法</h2>
 <p>普段は名前ボックスを使います。キーボード中心で操作する場合はF5またはCtrl+Gも便利です。</p>
 
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>方法</th><th>操作</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">名前付き範囲を選択する3つの方法</caption>
+<thead><tr><th scope="col">方法</th><th scope="col">操作</th></tr></thead>
 <tbody>
 <tr><td>名前ボックス</td><td>数式バー左の一覧から「入力クリア範囲」を選択</td></tr>
 <tr><td>ジャンプ</td><td>F5またはCtrl+G→「入力クリア範囲」→OK</td></tr>
@@ -262,10 +280,10 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>現場向けのおすすめ表示</h3>
+<h2 id="sec-9">現場向けのおすすめ表示</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>表示する案内</th><th>役割</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">現場向けのおすすめ表示</caption>
+<thead><tr><th scope="col">表示する案内</th><th scope="col">役割</th></tr></thead>
 <tbody>
 <tr><td>① 名前ボックスから「入力クリア範囲」を選択</td><td>消すセルだけを一括選択</td></tr>
 <tr><td>② 選択範囲を確認</td><td>数式セルが含まれていないか確認</td></tr>
@@ -277,10 +295,10 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="method-section">
-<h3>よくある失敗</h3>
+<h2 id="sec-10">よくある失敗</h2>
 <div class="table-wrapper">
-<table class="compare-table">
-<thead><tr><th>失敗</th><th>原因</th><th>対策</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">よくある失敗</caption>
+<thead><tr><th scope="col">失敗</th><th scope="col">原因</th><th scope="col">対策</th></tr></thead>
 <tbody>
 <tr><td>数式まで消えた</td><td>名前付き範囲に数式セルが含まれていた</td><td>範囲を分割し、数式を除外</td></tr>
 <tr><td>違う範囲が選ばれた</td><td>名前の参照先が古い</td><td>名前の管理で参照先を修正</td></tr>
@@ -293,7 +311,7 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
 </section>
 
 <section class="legacy-section">
-<h3>まとめ：選択と削除を分けるから安全</h3>
+<h2 id="sec-11">まとめ：選択と削除を分けるから安全</h2>
 <div class="xdemo-note">
 <strong>安全な初期化の基本</strong><br>
 1．手入力セルだけを、複数範囲も含めて1つの名前へ登録する<br>
@@ -326,17 +344,11 @@ Ctrlキーで複数範囲を選んで名前を付けると、「名前の管理�
     <p><strong>免責:</strong> 掲載手順はバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。</p>
     <p class="site-footer-links"><strong>関連:</strong> <a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-<p class="site-footer-legal-links">
-  <a href="../../about.html">運営者情報</a><span>|</span>
-  <a href="../../disclaimer.html">免責事項</a><span>|</span>
-  <a href="../../privacy.html">プライバシーポリシー</a>
-</p>
+<p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

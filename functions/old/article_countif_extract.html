@@ -22,8 +22,8 @@
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countif_extract.html" property="og:url">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countif_extract.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -32,43 +32,23 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-05-03",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-25",
   "headline": "旧ExcelでFILTER関数の代わりに複数抽出する方法",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "Excel 2019以前でもFILTER関数のように複数行抽出する方法を解説。VBA不要・CSE不要。COUNTIF、ROW+SMALL、AGGREGATE、上行参照方式、FIND/SEARCHによるあいまい検索まで比較。"
+  "description": "Excel 2019以前でもFILTER関数のように複数行抽出する方法を解説。VBA不要・CSE不要。COUNTIF、ROW+SMALL、AGGREGATE、上行参照方式、FIND/SEARCHによるあいまい検索まで比較。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countif_extract.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "旧ExcelでFILTER関数の代わりに複数抽出する方法",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countif_extract.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"旧ExcelでFILTER代替","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_countif_extract.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="article-video.css">
+<link rel="stylesheet" href="article-video.css?v=1c4a806e72">
 </head>
 
 <body class="article-layout">
@@ -86,9 +66,9 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-  <a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>旧ExcelでFILTER代替</strong>
-</div>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>旧ExcelでFILTER代替</strong>
+</nav>
 
 <article class="article-body">
 
@@ -98,7 +78,7 @@
       <span class="badge badge-all">Excel 2016以降対応</span>
       <span style="display:inline-block;background:#e53935;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">CSE不要</span>
       <span style="display:inline-block;background:#1976d2;color:#fff;font-size:.7em;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:5px;">VBA不要</span>
-      <span class="article-date">更新日: 2026-11-29</span>
+      <span class="article-date">更新日: 2026-12-25</span>
     </div>
     <h1 class="article-title">旧ExcelでFILTER関数の代わりに複数抽出する方法<br>&horbar; 分かりやすさと計算負荷を比較して解説</h1>
   </div>
@@ -107,16 +87,33 @@
       <img src="https://i.ytimg.com/vi/7mgTZuxWgpI/mqdefault.jpg"
            srcset="https://i.ytimg.com/vi/7mgTZuxWgpI/mqdefault.jpg 320w, https://i.ytimg.com/vi/7mgTZuxWgpI/maxresdefault.jpg 1280w"
            sizes="(max-width: 410px) calc(100vw - 40px), (max-width: 760px) 360px, 320px"
-           width="320" height="180" alt="" referrerpolicy="no-referrer">
+           width="320" height="180" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       <span class="extract-video-play">▶</span>
     </span>
     <span class="extract-video-caption">参考動画をYouTubeで見る</span>
     <span class="sr-only">（別タブで開きます）</span>
   </a>
 </div>
+<details class="auto-toc" open>
+<summary>目次（12項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">先に結論：基本はROW + SMALL + INDEX</a></li>
+<li><a href="#sec-3">サンプルデータ</a></li>
+<li><a href="#sec-4">抽出条件の作り方：完全一致・部分一致・あいまい検索</a></li>
+<li><a href="#sec-5">方法比較：どれを使うべきか</a></li>
+<li><a href="#sec-6">理解用・非推奨方法1：COUNTIF + INDEX + MATCH</a></li>
+<li><a href="#sec-7">基本のおすすめ方法2：対象行だけROW + SMALL + INDEX</a></li>
+<li><a href="#sec-8">元データの作業列不要方法3：AGGREGATEで行番号だけ抽出 + INDEX</a></li>
+<li><a href="#sec-9">低負荷候補・上級者向け方法4：上行参照で連番 + INDEX + MATCH</a></li>
+<li><a href="#sec-10">なぜCOUNTIFが重いのか</a></li>
+<li><a href="#sec-11">最終的な使い分け</a></li>
+<li><a href="#sec-12">FILTER関数が使えるならFILTERが最短</a></li>
+</ol>
+</details>
 
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 
 <p>Excel 2021 / Microsoft 365 では、FILTER関数を使えば条件に合うデータをまとめて抽出できます。</p>
 
@@ -150,7 +147,7 @@
 </section>
 
 <section class="method-section">
-<h3>先に結論：基本はROW + SMALL + INDEX</h3>
+<h2 id="sec-2">先に結論：基本はROW + SMALL + INDEX</h2>
 
 <div class="xdemo-note-good">
 <strong>迷ったら方法2がおすすめです。</strong><br>
@@ -192,24 +189,24 @@
 </section>
 
 <section class="method-section">
-<h3>サンプルデータ</h3>
+<h2 id="sec-3">サンプルデータ</h2>
 <p>以下の表から、部署が「営業部」の行だけを抽出します。</p>
 
 <div class="xdemo-wrap">
 <div class="table-wrapper">
 <table class="xdemo-table">
 <caption>元データ</caption>
-<tr><td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td></tr>
-<tr><td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td></tr>
-<tr><td class="xd-row">8</td><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td></tr>
-<tr><td class="xd-row">9</td><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td></tr>
-<tr><td class="xd-row">10</td><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td></tr>
+<tr><td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th></tr>
+<tr><th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td></tr>
+<tr><th scope="row" class="xd-row">8</th><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td></tr>
+<tr><th scope="row" class="xd-row">9</th><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td></tr>
+<tr><th scope="row" class="xd-row">10</th><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td></tr>
 </table>
 </div>
 </div>
@@ -218,14 +215,14 @@
 </section>
 
 <section class="method-section">
-<h3>抽出条件の作り方：完全一致・部分一致・あいまい検索</h3>
+<h2 id="sec-4">抽出条件の作り方：完全一致・部分一致・あいまい検索</h2>
 
 <p>旧関数でFILTER代替を作る場合、重要なのは「条件式」の作り方です。<br>
 完全一致なら <code>B2="営業部"</code> で済みますが、部分一致やあいまい検索をしたい場合は、FIND関数やSEARCH関数を使います。</p>
 
 <table class="condition-table">
 <caption>条件式の使い分け</caption>
-<tr><th>やりたいこと</th><th>条件式の例</th><th>説明</th></tr>
+<tr><th scope="col">やりたいこと</th><th scope="col">条件式の例</th><th scope="col">説明</th></tr>
 <tr><td>完全一致</td><td><code>B2="営業部"</code></td><td>B2セルが営業部と完全に一致する行だけを抽出します。</td></tr>
 <tr><td>部分一致<br>大文字小文字を区別する</td><td><code>ISNUMBER(FIND("営業",B2))</code></td><td>FINDは大文字小文字を区別します。</td></tr>
 <tr><td>部分一致<br>大文字小文字を区別しない</td><td><code>ISNUMBER(SEARCH("営業",B2))</code></td><td>SEARCHは大文字小文字を区別しません。</td></tr>
@@ -245,7 +242,7 @@
 </section>
 
 <section class="method-section">
-<h3>方法比較：どれを使うべきか</h3>
+<h2 id="sec-5">方法比較：どれを使うべきか</h2>
 
 <p>ここでは、あえて「分かりやすいが重い方法」から「参照負荷を抑えやすい方法」へ並べています。<br>
 1つずつ問題点を解決していく流れで見ると、なぜ速くなるのかが分かりやすくなります。</p>
@@ -255,22 +252,22 @@
 <table class="compare-table">
 <caption>旧ExcelでFILTER代替を作る方法の比較</caption>
 <tr>
-<th class="compare-row-head">比較項目</th>
-<th class="method-mid"><span class="method-title">方法1</span><span class="method-sub">COUNTIF<br>+ INDEX + MATCH</span></th>
-<th class="method-good"><span class="method-title">方法2</span><span class="method-sub">対象行だけROW<br>+ SMALL + INDEX</span></th>
-<th class="method-light"><span class="method-title">方法3</span><span class="method-sub">AGGREGATEで行番号<br>+ INDEX参照</span></th>
-<th class="method-best"><span class="method-title">方法4</span><span class="method-sub">上行参照で連番<br>+ INDEX + MATCH</span></th>
+<th scope="col" class="compare-row-head">比較項目</th>
+<th scope="col" class="method-mid"><span class="method-title">方法1</span><span class="method-sub">COUNTIF<br>+ INDEX + MATCH</span></th>
+<th scope="col" class="method-good"><span class="method-title">方法2</span><span class="method-sub">対象行だけROW<br>+ SMALL + INDEX</span></th>
+<th scope="col" class="method-light"><span class="method-title">方法3</span><span class="method-sub">AGGREGATEで行番号<br>+ INDEX参照</span></th>
+<th scope="col" class="method-best"><span class="method-title">方法4</span><span class="method-sub">上行参照で連番<br>+ INDEX + MATCH</span></th>
 </tr>
-<tr><td class="compare-row-head">位置づけ</td><td class="method-mid">理解用<br>基本は使わない</td><td class="method-good">第1候補<br>通常の基本</td><td class="method-light">元データの<br>作業列が不要</td><td class="method-best">第2候補<br>速度特化の上級版</td></tr>
-<tr><td class="compare-row-head">おすすめ度</td><td class="method-mid"><span class="mark-mid">★☆☆☆☆</span><br>分かりやすさだけ</td><td class="method-good"><span class="mark-good">★★★★★</span><br>基本のおすすめ</td><td class="method-light"><span class="mark-good">★★★★☆</span><br>作業列を置けない場合</td><td class="method-best"><span class="mark-good">★★★★☆</span><br>高速化する場合</td></tr>
-<tr><td class="compare-row-head">計算負荷の傾向</td><td class="method-mid">高め<br>COUNTIFがボトルネックになりやすい</td><td class="method-good">中程度<br>SMALLの順位計算が必要</td><td class="method-light">中〜低め<br>行番号だけなら実用的</td><td class="method-best">低め<br>COUNTIFもSMALLも使わない</td></tr>
-<tr><td class="compare-row-head">作業列</td><td class="method-mid">元データ左側に必要</td><td class="method-good">元データ左側に必要</td><td class="method-light">元データ側は不要<br>抽出側左に行番号列</td><td class="method-best">元データ左側に必要</td></tr>
-<tr><td class="compare-row-head">ファイルサイズ</td><td class="method-mid">作業列1列分増える</td><td class="method-good">作業列1列分増える</td><td class="method-light"><span class="mark-good">小さくしやすい</span><br>元データ側に大量の作業列を持たない</td><td class="method-best">作業列1列分増える</td></tr>
-<tr><td class="compare-row-head">完全一致</td><td class="method-mid"><code>=IF(C2="営業部",COUNTIF($C$2:C2,"営業部"),"")</code></td><td class="method-good"><code>=IF(C2="営業部",ROW(),"")</code></td><td class="method-light"><code>ROW範囲/(部署範囲="営業部")</code></td><td class="method-best"><code>=IF(C3="営業部",A2+1,A2)</code></td></tr>
-<tr><td class="compare-row-head">あいまい検索</td><td class="method-mid">COUNTIFのワイルドカードで可能<br>ただし範囲拡張が重い</td><td class="method-good"><code>=IF(ISNUMBER(SEARCH($M$1,C2)),ROW(),"")</code></td><td class="method-light"><code>ROW範囲/ISNUMBER(SEARCH($M$1,部署範囲))</code></td><td class="method-best"><code>=IF(ISNUMBER(SEARCH($M$1,C3)),A2+1,A2)</code></td></tr>
-<tr><td class="compare-row-head">メリット</td><td class="method-mid">連番が分かりやすい<br>学習用に向く</td><td class="method-good">対象行だけROWで分かりやすい<br>あいまい検索に強い</td><td class="method-light">作業列が少ない<br>ファイルサイズを小さくしやすい</td><td class="method-best">参照負荷を抑えやすい<br>大量データでの候補</td></tr>
-<tr><td class="compare-row-head">デメリット</td><td class="method-mid">COUNTIFの範囲拡張が重い</td><td class="method-good">抽出側でSMALLを使う</td><td class="method-light">AGGREGATE式が長い<br>速度優先の方式ではない</td><td class="method-best">作業列の番号の考え方が少し難しい</td></tr>
-<tr><td class="compare-row-head">向いている場面</td><td class="method-mid">小規模データ<br>仕組み説明</td><td class="method-good">あいまい検索<br>COUNTIF回避</td><td class="method-light">ファイル軽量化<br>元表を崩したくない</td><td class="method-best">10万行級の住所録・顧客リスト・明細</td></tr>
+<tr><th scope="row" class="compare-row-head">位置づけ</th><td class="method-mid">理解用<br>基本は使わない</td><td class="method-good">第1候補<br>通常の基本</td><td class="method-light">元データの<br>作業列が不要</td><td class="method-best">第2候補<br>速度特化の上級版</td></tr>
+<tr><th scope="row" class="compare-row-head">おすすめ度</th><td class="method-mid"><span class="mark-mid">★☆☆☆☆</span><br>分かりやすさだけ</td><td class="method-good"><span class="mark-good">★★★★★</span><br>基本のおすすめ</td><td class="method-light"><span class="mark-good">★★★★☆</span><br>作業列を置けない場合</td><td class="method-best"><span class="mark-good">★★★★☆</span><br>高速化する場合</td></tr>
+<tr><th scope="row" class="compare-row-head">計算負荷の傾向</th><td class="method-mid">高め<br>COUNTIFがボトルネックになりやすい</td><td class="method-good">中程度<br>SMALLの順位計算が必要</td><td class="method-light">中〜低め<br>行番号だけなら実用的</td><td class="method-best">低め<br>COUNTIFもSMALLも使わない</td></tr>
+<tr><th scope="row" class="compare-row-head">作業列</th><td class="method-mid">元データ左側に必要</td><td class="method-good">元データ左側に必要</td><td class="method-light">元データ側は不要<br>抽出側左に行番号列</td><td class="method-best">元データ左側に必要</td></tr>
+<tr><th scope="row" class="compare-row-head">ファイルサイズ</th><td class="method-mid">作業列1列分増える</td><td class="method-good">作業列1列分増える</td><td class="method-light"><span class="mark-good">小さくしやすい</span><br>元データ側に大量の作業列を持たない</td><td class="method-best">作業列1列分増える</td></tr>
+<tr><th scope="row" class="compare-row-head">完全一致</th><td class="method-mid"><code>=IF(C2="営業部",COUNTIF($C$2:C2,"営業部"),"")</code></td><td class="method-good"><code>=IF(C2="営業部",ROW(),"")</code></td><td class="method-light"><code>ROW範囲/(部署範囲="営業部")</code></td><td class="method-best"><code>=IF(C3="営業部",A2+1,A2)</code></td></tr>
+<tr><th scope="row" class="compare-row-head">あいまい検索</th><td class="method-mid">COUNTIFのワイルドカードで可能<br>ただし範囲拡張が重い</td><td class="method-good"><code>=IF(ISNUMBER(SEARCH($M$1,C2)),ROW(),"")</code></td><td class="method-light"><code>ROW範囲/ISNUMBER(SEARCH($M$1,部署範囲))</code></td><td class="method-best"><code>=IF(ISNUMBER(SEARCH($M$1,C3)),A2+1,A2)</code></td></tr>
+<tr><th scope="row" class="compare-row-head">メリット</th><td class="method-mid">連番が分かりやすい<br>学習用に向く</td><td class="method-good">対象行だけROWで分かりやすい<br>あいまい検索に強い</td><td class="method-light">作業列が少ない<br>ファイルサイズを小さくしやすい</td><td class="method-best">参照負荷を抑えやすい<br>大量データでの候補</td></tr>
+<tr><th scope="row" class="compare-row-head">デメリット</th><td class="method-mid">COUNTIFの範囲拡張が重い</td><td class="method-good">抽出側でSMALLを使う</td><td class="method-light">AGGREGATE式が長い<br>速度優先の方式ではない</td><td class="method-best">作業列の番号の考え方が少し難しい</td></tr>
+<tr><th scope="row" class="compare-row-head">向いている場面</th><td class="method-mid">小規模データ<br>仕組み説明</td><td class="method-good">あいまい検索<br>COUNTIF回避</td><td class="method-light">ファイル軽量化<br>元表を崩したくない</td><td class="method-best">10万行級の住所録・顧客リスト・明細</td></tr>
 </table>
 </div>
 </div>
@@ -320,18 +317,18 @@ COUNTIFで作業列を作るときに、広がる範囲を各行で何度も数�
 </section>
 
 <section class="method-section">
-<h3><span class="speed-rank rank-rec">理解用・非推奨</span>方法1：COUNTIF + INDEX + MATCH</h3>
+<h2 id="sec-6"><span class="speed-rank rank-rec">理解用・非推奨</span>方法1：COUNTIF + INDEX + MATCH</h2>
 
-<table class="mini-procon">
-<tr><th>向いている</th><td class="best">仕組みの学習や説明だけ。新しく実務用の式を作る場合は、基本的に方法2を使います。</td></tr>
-<tr><th>メリット</th><td class="pro">・条件に合う行だけに「1件目、2件目、3件目」と連番が出る<br>・考え方を目で追いやすい</td></tr>
-<tr><th>デメリット</th><td class="con">・COUNTIFの範囲拡張が重い<br>・行数が増えるほど急激に遅くなる<br>・10万行級では実務上かなり厳しくなることがある</td></tr>
+<table class="mini-procon"><caption class="sr-only">理解用・非推奨方法1：COUNTIF + INDEX + MATCH</caption>
+<tr><th scope="row">向いている</th><td class="best">仕組みの学習や説明だけ。新しく実務用の式を作る場合は、基本的に方法2を使います。</td></tr>
+<tr><th scope="row">メリット</th><td class="pro">・条件に合う行だけに「1件目、2件目、3件目」と連番が出る<br>・考え方を目で追いやすい</td></tr>
+<tr><th scope="row">デメリット</th><td class="con">・COUNTIFの範囲拡張が重い<br>・行数が増えるほど急激に遅くなる<br>・10万行級では実務上かなり厳しくなることがある</td></tr>
 </table>
 
 <p>考え方だけは一番分かりやすい方法です。<br>
 COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX + MATCHで取り出します。</p>
 
-<h4><span class="step-badge">STEP 1</span> 作業列を左側に追加する</h4>
+<h3><span class="step-badge">STEP 1</span> 作業列を左側に追加する</h3>
 
 <p>元データの左に作業列を追加します。<br>
 作業列A、名前B、部署C、売上D、年齢Eという配置にします。</p>
@@ -353,7 +350,7 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 
 <table class="helper-display-table">
 <caption>COUNTIF方式：左側に作業列を表示</caption>
-<tr><th>行</th><th class="helper-left">A列：抽出番号</th><th>B列：名前</th><th>C列：部署</th><th>D列：売上</th><th>E列：年齢</th></tr>
+<tr><th scope="col">行</th><th scope="col" class="helper-left">A列：抽出番号</th><th scope="col">B列：名前</th><th scope="col">C列：部署</th><th scope="col">D列：売上</th><th scope="col">E列：年齢</th></tr>
 <tr class="hit-row"><td>2</td><td class="helper-left">1</td><td>田中</td><td class="data-hit">営業部</td><td>120</td><td>28</td></tr>
 <tr><td>3</td><td class="helper-left helper-blank"></td><td>佐藤</td><td>企画部</td><td>80</td><td>35</td></tr>
 <tr class="hit-row"><td>4</td><td class="helper-left">2</td><td>鈴木</td><td class="data-hit">営業部</td><td>200</td><td>42</td></tr>
@@ -381,7 +378,7 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 つまり、部分一致にしてもCOUNTIFの重さは残ります。
 </div>
 
-<h4><span class="step-badge">STEP 2</span> INDEX + MATCHで抽出する</h4>
+<h3><span class="step-badge">STEP 2</span> COUNTIFの連番を使ってINDEX + MATCHで抽出する</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">名前</div><div class="formula-copy-code">=IFERROR(INDEX(B:B,MATCH(ROW(A1),A:A,0)),"")</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -398,18 +395,18 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 </section>
 
 <section class="method-section">
-<h3><span class="speed-rank rank-rec">基本のおすすめ</span>方法2：対象行だけROW + SMALL + INDEX</h3>
+<h2 id="sec-7"><span class="speed-rank rank-rec">基本のおすすめ</span>方法2：対象行だけROW + SMALL + INDEX</h2>
 
-<table class="mini-procon">
-<tr><th>向いている</th><td class="best">COUNTIFを避けたい場合、あいまい検索を分かりやすく作りたい場合、対象行だけを見える形にしたい場合</td></tr>
-<tr><th>メリット</th><td class="pro">・COUNTIFを使わない<br>・各行の判定だけなので作業列が軽い<br>・対象行だけROW番号が出るため見た目が分かりやすい<br>・FIND関数やSEARCH関数で部分一致にも対応しやすい</td></tr>
-<tr><th>デメリット</th><td class="con">・作業列が必要<br>・抽出側でSMALLを使う<br>・抽出列が多いとSMALLの回数が増える<br>・速度最優先なら上行参照方式に劣る</td></tr>
+<table class="mini-procon"><caption class="sr-only">基本のおすすめ方法2：対象行だけROW + SMALL + INDEX</caption>
+<tr><th scope="row">向いている</th><td class="best">COUNTIFを避けたい場合、あいまい検索を分かりやすく作りたい場合、対象行だけを見える形にしたい場合</td></tr>
+<tr><th scope="row">メリット</th><td class="pro">・COUNTIFを使わない<br>・各行の判定だけなので作業列が軽い<br>・対象行だけROW番号が出るため見た目が分かりやすい<br>・FIND関数やSEARCH関数で部分一致にも対応しやすい</td></tr>
+<tr><th scope="row">デメリット</th><td class="con">・作業列が必要<br>・抽出側でSMALLを使う<br>・抽出列が多いとSMALLの回数が増える<br>・速度最優先なら上行参照方式に劣る</td></tr>
 </table>
 
 <p>COUNTIFが重いなら、まずCOUNTIFをやめます。<br>
 この方法では、作業列に「対象行なら実際の行番号、対象外なら空白」を出します。</p>
 
-<h4><span class="step-badge">STEP 1</span> 完全一致：対象行だけROWを出す</h4>
+<h3><span class="step-badge">STEP 1</span> 完全一致：対象行だけROWを出す</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row">
@@ -419,7 +416,7 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 </div>
 </div>
 
-<h4>部分一致・あいまい検索：SEARCHまたはFINDを使う</h4>
+<h3>部分一致・あいまい検索：SEARCHまたはFINDを使う</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">SEARCH</div><div class="formula-copy-code">=IF(ISNUMBER(SEARCH($M$1,C2)),ROW(),"")</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -429,7 +426,7 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 
 <table class="helper-display-table">
 <caption>ROW方式：左側に作業列を表示</caption>
-<tr><th>行</th><th class="helper-left">A列：抽出行</th><th>B列：名前</th><th>C列：部署</th><th>D列：売上</th><th>E列：年齢</th></tr>
+<tr><th scope="col">行</th><th scope="col" class="helper-left">A列：抽出行</th><th scope="col">B列：名前</th><th scope="col">C列：部署</th><th scope="col">D列：売上</th><th scope="col">E列：年齢</th></tr>
 <tr class="hit-row"><td>2</td><td class="helper-left">2</td><td>田中</td><td class="data-hit">営業部</td><td>120</td><td>28</td></tr>
 <tr><td>3</td><td class="helper-left helper-blank"></td><td>佐藤</td><td>企画部</td><td>80</td><td>35</td></tr>
 <tr class="hit-row"><td>4</td><td class="helper-left">4</td><td>鈴木</td><td class="data-hit">営業部</td><td>200</td><td>42</td></tr>
@@ -441,7 +438,8 @@ COUNTIFで「条件に合う行が何件目か」を作業列に出し、INDEX +
 <tr><td>10</td><td class="helper-left helper-blank"></td><td>小林</td><td>企画部</td><td>110</td><td>29</td></tr>
 </table>
 
-<h4><span class="step-badge">STEP 2</span> SMALL + INDEXで抽出する</h4>
+<h3><span class="step-badge">STEP 2</span> SMALL + INDEXで抽出する</h3>
+<p><a href="../../samples/filter-extraction.csv" download>営業部を抽出する練習用CSV（8人分）</a>は、A列が作業欄でB～D列が元データです。「営業部」に一致する4人の売上合計は650です。抽出結果の行数に合わせて印刷する場合は、<a data-ga-next href="../../others/print/article_print_area.html#filter-print">最終行を使って印刷範囲を決める例</a>をご覧ください。</p>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">名前</div><div class="formula-copy-code">=IFERROR(INDEX(B:B,SMALL($A:$A,ROW(A1))),"")</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -468,12 +466,12 @@ SMALL方式を軽くするには、<code>$A:$A</code> ではなく <code>$A$2:$A
 </section>
 
 <section class="method-section">
-<h3><span class="speed-rank rank-rec">元データの作業列不要</span>方法3：AGGREGATEで行番号だけ抽出 + INDEX</h3>
+<h2 id="sec-8"><span class="speed-rank rank-rec">元データの作業列不要</span>方法3：AGGREGATEで行番号だけ抽出 + INDEX</h2>
 
-<table class="mini-procon">
-<tr><th>向いている</th><td class="best">元データ側に作業列を追加したくない場合、ファイルサイズを小さくしたい場合、表の構造を崩したくない場合</td></tr>
-<tr><th>メリット</th><td class="pro">・元データ側に作業列が不要<br>・CSE不要で複数抽出できる<br>・行番号だけAGGREGATEで出せば計算回数を減らせる<br>・作業列が少ないためファイルサイズを小さくしやすい<br>・完全一致もあいまい検索も対応できる</td></tr>
-<tr><th>デメリット</th><td class="con">・AGGREGATEの数式が長い<br>・各列に直接AGGREGATEを書くと重い<br>・速度最優先では上行参照方式に劣る<br>・抽出側に行番号列は必要になる</td></tr>
+<table class="mini-procon"><caption class="sr-only">元データの作業列不要方法3：AGGREGATEで行番号だけ抽出 + INDEX</caption>
+<tr><th scope="row">向いている</th><td class="best">元データ側に作業列を追加したくない場合、ファイルサイズを小さくしたい場合、表の構造を崩したくない場合</td></tr>
+<tr><th scope="row">メリット</th><td class="pro">・元データ側に作業列が不要<br>・CSE不要で複数抽出できる<br>・行番号だけAGGREGATEで出せば計算回数を減らせる<br>・作業列が少ないためファイルサイズを小さくしやすい<br>・完全一致もあいまい検索も対応できる</td></tr>
+<tr><th scope="row">デメリット</th><td class="con">・AGGREGATEの数式が長い<br>・各列に直接AGGREGATEを書くと重い<br>・速度最優先では上行参照方式に劣る<br>・抽出側に行番号列は必要になる</td></tr>
 </table>
 
 <p>元データ側に作業列を追加したくない場合は、AGGREGATE関数を使います。<br>
@@ -487,7 +485,7 @@ AGGREGATEは便利ですが、各列に何度も書くと同じ条件判定を�
 また、元データ側に大量の作業列数式を持たないため、<strong>ブックのファイルサイズを小さくしやすい</strong>というメリットもあります。
 </div>
 
-<h4><span class="step-badge">STEP 1</span> 抽出結果の左側に行番号列を作る</h4>
+<h3><span class="step-badge">STEP 1</span> 抽出結果の左側に行番号列を作る</h3>
 
 <p>例として、元データはA:D、部署はB列にある前提です。<br>
 抽出結果側の左にG列を作り、G2セルに以下を入力して下へコピーします。</p>
@@ -501,7 +499,7 @@ AGGREGATEは便利ですが、各列に何度も書くと同じ条件判定を�
 
 <table class="helper-display-table">
 <caption>AGGREGATE方式：抽出結果の左側に行番号列を表示</caption>
-<tr><th class="helper-left">G列：抽出行番号</th><th class="result-col">H列：名前</th><th class="result-col">I列：部署</th><th class="result-col">J列：売上</th><th class="result-col">K列：年齢</th></tr>
+<tr><th scope="col" class="helper-left">G列：抽出行番号</th><th scope="col" class="result-col">H列：名前</th><th scope="col" class="result-col">I列：部署</th><th scope="col" class="result-col">J列：売上</th><th scope="col" class="result-col">K列：年齢</th></tr>
 <tr><td class="helper-left">2</td><td>田中</td><td class="data-hit">営業部</td><td>120</td><td>28</td></tr>
 <tr><td class="helper-left">4</td><td>鈴木</td><td class="data-hit">営業部</td><td>200</td><td>42</td></tr>
 <tr><td class="helper-left">6</td><td>伊藤</td><td class="data-hit">営業部</td><td>150</td><td>25</td></tr>
@@ -514,7 +512,7 @@ AGGREGATEの最後の引数は「何番目に小さい値を返すか」です�
 <code>ROWS($G$2:G2)</code> はG2では1、G3では2、G4では3……と増えます。
 </div>
 
-<h4><span class="step-badge">STEP 2</span> 行番号を参照して各列を取り出す</h4>
+<h3><span class="step-badge">STEP 2</span> 行番号を参照して各列を取り出す</h3>
 
 <p>G列には、表の中で何番目かではなく、<strong>実際のシート行番号</strong> が入ります。<br>
 そのため、取り出し側は列全体を参照するとズレません。</p>
@@ -534,7 +532,7 @@ AGGREGATEの最後の引数は「何番目に小さい値を返すか」です�
 一方、<code>INDEX(A2:A1000,$G2)</code> のようにデータ範囲だけを指定すると、G2の値が実際の行番号であるため、1行ずれることがあります。
 </div>
 
-<h4>範囲指定で取り出したい場合：相対番号方式</h4>
+<h3>範囲指定で取り出したい場合：相対番号方式</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">相対番号</div><div class="formula-copy-code">=IFERROR(AGGREGATE(15,6,(ROW($B$2:$B$1000)-ROW($B$2)+1)/ISNUMBER(SEARCH($M$1,$B$2:$B$1000)),ROWS($G$2:G2)),"")</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -549,12 +547,12 @@ AGGREGATE方式は速度だけを優先する方法ではありません。<br>
 </section>
 
 <section class="method-section">
-<h3><span class="speed-rank rank-fast">低負荷候補・上級者向け</span>方法4：上行参照で連番 + INDEX + MATCH</h3>
+<h2 id="sec-9"><span class="speed-rank rank-fast">低負荷候補・上級者向け</span>方法4：上行参照で連番 + INDEX + MATCH</h2>
 
-<table class="mini-procon">
-<tr><th>向いている</th><td class="best">大量データ、速度最優先、再計算を軽くしたいブック、10万行級の住所録・顧客リスト・明細データ</td></tr>
-<tr><th>メリット</th><td class="pro">・COUNTIFを使わない<br>・SMALLも使わない<br>・各行の計算が軽い<br>・抽出側もINDEX + MATCHで高速<br>・完全一致もあいまい検索も対応できる</td></tr>
-<tr><th>デメリット</th><td class="con">・作業列が必要<br>・条件外行にも番号が残る<br>・COUNTIF方式より連番の作り方が少し分かりにくい</td></tr>
+<table class="mini-procon"><caption class="sr-only">低負荷候補・上級者向け方法4：上行参照で連番 + INDEX + MATCH</caption>
+<tr><th scope="row">向いている</th><td class="best">大量データ、速度最優先、再計算を軽くしたいブック、10万行級の住所録・顧客リスト・明細データ</td></tr>
+<tr><th scope="row">メリット</th><td class="pro">・COUNTIFを使わない<br>・SMALLも使わない<br>・各行の計算が軽い<br>・抽出側もINDEX + MATCHで高速<br>・完全一致もあいまい検索も対応できる</td></tr>
+<tr><th scope="row">デメリット</th><td class="con">・作業列が必要<br>・条件外行にも番号が残る<br>・COUNTIF方式より連番の作り方が少し分かりにくい</td></tr>
 </table>
 
 <p>最後に、本記事の比較では負荷を抑えやすい方式です。<br>
@@ -566,14 +564,14 @@ COUNTIF方式は「何件目か」を数えるので分かりやすいです。<
 一方、上行参照方式は、条件に合わない行にも直前の番号が残ります。
 </div>
 
-<h4><span class="step-badge">STEP 1</span> 完全一致で作業列を作る</h4>
+<h3><span class="step-badge">STEP 1</span> 完全一致で作業列を作る</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">A2</div><div class="formula-copy-code">=IF(C2="営業部",1,0)</div><button class="formula-copy-btn" type="button">コピー</button></div>
 <div class="formula-copy-row"><div class="formula-copy-label">A3以降</div><div class="formula-copy-code">=IF(C3="営業部",A2+1,A2)</div><button class="formula-copy-btn" type="button">コピー</button></div>
 </div>
 
-<h4>部分一致・あいまい検索にする場合</h4>
+<h3>部分一致・あいまい検索にする場合</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">A2 SEARCH</div><div class="formula-copy-code">=IF(ISNUMBER(SEARCH($M$1,C2)),1,0)</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -583,7 +581,7 @@ COUNTIF方式は「何件目か」を数えるので分かりやすいです。<
 
 <table class="helper-display-table">
 <caption>上行参照方式：左側に作業列を表示</caption>
-<tr><th>行</th><th class="helper-left">A列：連番</th><th>B列：名前</th><th>C列：部署</th><th>D列：売上</th><th>E列：年齢</th></tr>
+<tr><th scope="col">行</th><th scope="col" class="helper-left">A列：連番</th><th scope="col">B列：名前</th><th scope="col">C列：部署</th><th scope="col">D列：売上</th><th scope="col">E列：年齢</th></tr>
 <tr class="hit-row"><td>2</td><td class="helper-left">1</td><td>田中</td><td class="data-hit">営業部</td><td>120</td><td>28</td></tr>
 <tr><td>3</td><td class="helper-left dup-row">1</td><td>佐藤</td><td>企画部</td><td>80</td><td>35</td></tr>
 <tr class="hit-row"><td>4</td><td class="helper-left">2</td><td>鈴木</td><td class="data-hit">営業部</td><td>200</td><td>42</td></tr>
@@ -602,7 +600,7 @@ MATCH関数は上から探して最初に見つかった位置を返すため問
 「2」を探せば、最初に2が出る4行目、つまり鈴木の行が取得されます。
 </div>
 
-<h4><span class="step-badge">STEP 2</span> INDEX + MATCHで抽出する</h4>
+<h3><span class="step-badge">STEP 2</span> 上の行を参照した連番でINDEX + MATCHを使う</h3>
 
 <div class="formula-copy-list">
 <div class="formula-copy-row"><div class="formula-copy-label">名前</div><div class="formula-copy-code">=IFERROR(INDEX(B:B,MATCH(ROW(A1),A:A,0)),"")</div><button class="formula-copy-btn" type="button">コピー</button></div>
@@ -619,7 +617,7 @@ COUNTIFもSMALLも使わないため参照負荷を抑えやすい一方、条�
 </section>
 
 <section class="method-section">
-<h3>なぜCOUNTIFが重いのか</h3>
+<h2 id="sec-10">なぜCOUNTIFが重いのか</h2>
 
 <p>COUNTIFで連番を作るとき、よく以下のような式を使います。</p>
 
@@ -636,12 +634,12 @@ COUNTIFもSMALLも使わないため参照負荷を抑えやすい一方、条�
 <div class="table-wrapper">
 <table class="xdemo-table">
 <caption>COUNTIFの参照範囲</caption>
-<tr><td class="xd-head">行</td><td class="xd-head">数式</td><td class="xd-head">確認するセル数</td></tr>
-<tr><td class="xd-row">2</td><td class="xd-master">COUNTIF($C$2:C2,"営業部")</td><td class="xd-master">1</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-master">COUNTIF($C$2:C3,"営業部")</td><td class="xd-master">2</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-master">COUNTIF($C$2:C4,"営業部")</td><td class="xd-master">3</td></tr>
-<tr><td class="xd-row">...</td><td class="xd-master">...</td><td class="xd-master">...</td></tr>
-<tr><td class="xd-row">10001</td><td class="xd-master">COUNTIF($C$2:C10001,"営業部")</td><td class="xd-master">10,000</td></tr>
+<tr><th scope="col" class="xd-head">行</th><th scope="col" class="xd-head">数式</th><th scope="col" class="xd-head">確認するセル数</th></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-master">COUNTIF($C$2:C2,"営業部")</td><td class="xd-master">1</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-master">COUNTIF($C$2:C3,"営業部")</td><td class="xd-master">2</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-master">COUNTIF($C$2:C4,"営業部")</td><td class="xd-master">3</td></tr>
+<tr><th scope="row" class="xd-row">...</th><td class="xd-master">...</td><td class="xd-master">...</td></tr>
+<tr><th scope="row" class="xd-row">10001</th><td class="xd-master">COUNTIF($C$2:C10001,"営業部")</td><td class="xd-master">10,000</td></tr>
 </table>
 </div>
 
@@ -663,7 +661,7 @@ COUNTIFもSMALLも使わないため参照負荷を抑えやすい一方、条�
 </section>
 
 <section class="method-section">
-<h3>最終的な使い分け</h3>
+<h2 id="sec-11">最終的な使い分け</h2>
 
 <div class="choice-grid">
 
@@ -719,7 +717,7 @@ SEARCH/FINDで条件判定し、対象行だけROW番号を出します。<br>
 </section>
 
 <section class="legacy-section">
-<h3>FILTER関数が使えるならFILTERが最短</h3>
+<h2 id="sec-12">FILTER関数が使えるならFILTERが最短</h2>
 
 <p>
 ここまで紹介した方法は、FILTER関数が使えない旧Excel向けの代替手段です。<br>
@@ -788,19 +786,11 @@ FILTER関数が使える環境では、基本的にはFILTER関数を使うの�
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

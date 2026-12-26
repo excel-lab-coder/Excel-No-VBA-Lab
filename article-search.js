@@ -26,6 +26,19 @@
     });
     text = text.replace(/(?:になる|になってしまう|になった)?(?:のはなぜ|の原因|原因は|の直し方|を教えて|でしょうか|ですか|になる)$/g,'')
       .replace(/(住所|郵便番号)から/g,'$1 ')
+      .replace(/(毎月|月別)の(?=\s*csv)/g,'$1 ')
+      .replace(/(?:社員|従業員)(?:が|を)?(?:横に並んだ|横に並ぶ|横並び|横向き)(?:の|に)?/g,' 社員 横並び ')
+      .replace(/(?:毎月|月ごとに|月によって)(?:給与の)?手当(?:の項目)?が(?:違う|変わる|異なる|増える|増減する)/g,' 手当 増減 ')
+      .replace(/(?:列|項目)(?:の順番)?が(?:異なる|違う)(?:表|テーブル)(?:を)?(?:まとめる|まとめたい|結合したい|追加する)?/g,' 列が違う テーブル ')
+      .replace(/(?:他の|別の|別)(?:excel\s*)?(?:ブック|ファイル)(?:から|を|の|で)?/g,' 別ブック ')
+      .replace(/(?:開かずに|閉じたまま|閉じた)(?:の)?(?=.*(?:検索|抽出|住所録|別ブック))/g,' 閉じたまま ')
+      .replace(/フォルダ[ー]?(?:から|を|の)?(?=一括結合|結合|取り込み)/g,'フォルダー ')
+      .replace(/(?:先頭|最初|上)(?:の|から)?(?:1|一)?行(?:目)?を?(?:取り除く|消す|消したい|削除)/g,' 先頭 行 削除 ')
+      .replace(/(?:から)?(?:対象)?年月(?:を|の)?(?:取り出す|取り出したい|取得|追加|抽出)/g,' 対象年月 ')
+      .replace(/(?:縦横|横縦|行と?列)(?:の|を)?(?:入れ?替え[るた]?|入れ?換え[るた]?|変換|交換)(?:たい|い)?/g,' 転置 ')
+      .replace(/(横に並んだ|横長の|横向きの)(給与表?|社員)/g,' 横長 $2 ')
+      .replace(/(給与表?|社員)を縦に/g,' $1 転置 ')
+      .replace(/(csv)\s*(?:を|の)?\s*(?:まとめたい|まとめる|一つにしたい)/g,'$1 結合 ')
       .replace(/(変えたら|変わると|変わったら|変えたい|変更したら)/g,' 変更 ')
       .replace(/使わずに|使わないで/g,' 代替 ')
       .replace(/複数シートを?まとめたい/g,'複数シート まとめ')
@@ -98,6 +111,9 @@
         const keywords = entry.fields[1];
         const direct = query.terms.every(term => match(keywords,term));
         if (direct && query.terms.length > 1) score += 18;
+        // Prefer an introductory walkthrough for a generic import query.
+        if (a.search_intro && query.terms.includes('csv') &&
+            query.terms.every(t=>['powerquery','売上','毎月','月別','csv','フォルダー','結合','一括結合','基本'].includes(t))) score+=12;
         // A lesson that merely mentions a function may not answer a compatibility question.
         if (query.terms.some(t=>t==='filter' || t==='xlookup') && query.terms.some(t=>['代替','使えない','ない'].includes(t))) {
           if (!direct && !partial && !entry.fields[0].includes('代替')) return;

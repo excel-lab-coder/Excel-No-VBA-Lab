@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_filter.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -36,21 +36,14 @@
     "author": {"@type": "Organization", "name": "Excel × No VBA Lab"},
     "publisher": {"@type": "Organization", "name": "Excel × No VBA Lab", "logo": {"@type": "ImageObject", "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg"}},
     "datePublished": "2023-10-01",
-    "dateModified": "2026-12-13"
+    "dateModified": "2026-12-24",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_filter.html"}
   }
   </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},
-      {"@type": "ListItem", "position": 2, "name": "関数", "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},
-      {"@type": "ListItem", "position": 3, "name": "FILTER関数"}
-    ]
-  }
-  </script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"FILTER","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/latest/article_filter.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_latest_365-1024.webp" property="og:image">
+<meta property="og:image:alt" content="モダンExcel関数・動的配列の活用">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -70,55 +63,66 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span><a href="../../functions/">関数</a><span>&gt;</span><strong>FILTER</strong>
-</div>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span><strong>FILTER</strong>
+</nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-12-13</span></div>
+<div class="article-meta"><span class="badge badge-2021">2021～</span><span class="badge badge-365" style="margin-left:5px;">365</span><span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">FILTER：条件に合うすべてのデータを動的に一括抽出する</h1>
 </div>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<ol>
+<li><a href="#sec-1">やりたいこと</a></li>
+<li><a href="#sec-2">サンプルデータ（この記事で使う元テーブル）</a></li>
+<li><a href="#sec-3">新関数での解決法：FILTER関数での動的抽出</a></li>
+<li><a href="#sec-4">FILTER関数 実践パターン集</a></li>
+<li><a href="#sec-5">旧バージョンでの代替法</a></li>
+<li><a href="#sec-6">まとめ</a></li>
+</ol>
+</details>
 <aside class="tip-box"><strong>関連する複数行抽出</strong><p>条件を変えた後、好きなタイミングで更新して結果を値で受け取りたいときは、Power Queryでも複数行を抽出できます。</p><a href="../../powerquery/advanced/article_pq_address_search.html">パラメータクエリ実践｜12万件の住所をセル1つで検索する →</a></aside>
 <!-- ========== やりたいこと ========== -->
 <section class="goal-section">
-<h2><span class="icon">💡</span> やりたいこと</h2>
+<h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>「営業部のデータ<strong>だけ</strong>を全部抜き出したい」<br>
         「売上100万以上の行<strong>だけ</strong>を別シートに自動一覧化させたい」<br>
         1件だけ（XLOOKUP）ではなく、複数件該当するデータを全て引っ張ってきたい。</p>
 </section>
 <!-- ========== サンプルデータ ========== -->
 <section class="method-section">
-<h3>サンプルデータ（この記事で使う元テーブル）</h3>
+<h2 id="sec-2">サンプルデータ（この記事で使う元テーブル）</h2>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">サンプルデータ（この記事で使う元テーブル）</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td></tr>
-<tr><td class="xd-row">8</td><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td></tr>
-<tr><td class="xd-row">9</td><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td></tr>
-<tr><td class="xd-row">10</td><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td></tr>
+<tr><th scope="row" class="xd-row">8</th><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td></tr>
+<tr><th scope="row" class="xd-row">9</th><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td></tr>
+<tr><th scope="row" class="xd-row">10</th><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td></tr>
 </table></div>
 </div>
 <p>以下、すべてこのデータを使って説明します。B列のオレンジ色が「営業部」のヒット行です。</p>
 </section>
 <!-- ========== FILTER関数の基本 ========== -->
 <section class="method-section">
-<h3>新関数での解決法：FILTER関数での動的抽出</h3>
+<h2 id="sec-3">新関数での解決法：FILTER関数での動的抽出</h2>
 <p>XLOOKUPが「1件見つけて終わり」なのに対し、FILTER関数は「条件を満たす<strong>すべての行と列（配列全体）</strong>」をスピル機能で展開してくれます。<br>
         長年VBAマクロ（AutoFilterのコピペ処理）で作られてきた機能の多くを、この数式1つで置き換えられます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(抽出したい配列, 含む条件, [空の場合])</span>
 </div>
-<h4>基本例：「営業部」だけ全行抽出</h4>
+<h3>基本例：「営業部」だけ全行抽出</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(A2:D10, B2:B10="営業部", "該当データなし")</span>
 </div>
@@ -127,17 +131,17 @@
           数式を入力するのは左上の1セルだけでOK。下方向・右方向へ全データが自動展開（スピル）されます。
         </p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">基本例：「営業部」だけ全行抽出</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">F</td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
 </table></div>
 </div>
 <div class="xdemo-note-info">
@@ -146,9 +150,9 @@
 </section>
 <!-- ========== FILTER 実践パターン集 ========== -->
 <section class="method-section">
-<h3>FILTER関数 実践パターン集</h3>
+<h2 id="sec-4">FILTER関数 実践パターン集</h2>
 <!-- パターン1: AND条件 -->
-<h4>パターン1：AND条件（「かつ」）&boxh;&boxh; 「*」で掛け算する</h4>
+<h3>パターン1：AND条件（「かつ」）&boxh;&boxh; 「*」で掛け算する</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(A2:D10, (B2:B10="営業部") * (C2:C10&gt;=150), "該当なし")</span>
 </div>
@@ -159,7 +163,7 @@
           2つの条件を <code>*</code> で掛けると「1&times;1＝1（両方TRUE）」だけが残り、「1&times;0＝0」や「0&times;0＝0」は除外されます。これがAND条件の仕組みです。
         </div>
 <!-- パターン2: OR条件 -->
-<h4>パターン2：OR条件（「または」）&boxh;&boxh; 「+」で足し算する</h4>
+<h3>パターン2：OR条件（「または」）&boxh;&boxh; 「+」で足し算する</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(A2:D10, (B2:B10="営業部") + (B2:B10="企画部"), "該当なし")</span>
 </div>
@@ -170,25 +174,25 @@
           つまり「どちらか片方でもTRUEなら残る」＝OR条件になります。
         </div>
 <!-- パターン3: 範囲指定 -->
-<h4>パターン3：数値の範囲指定 &boxh;&boxh;「25以上35以下」を抜き出す</h4>
+<h3>パターン3：数値の範囲指定 &boxh;&boxh;「25以上35以下」を抜き出す</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(A2:D10, (D2:D10&gt;=25) * (D2:D10&lt;=35), "該当なし")</span>
 </div>
 <p class="code-comment">年齢（D列）が「25歳以上 かつ 35歳以下」の人だけ抽出</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">パターン3：数値の範囲指定 ──「25以上35以下」を抜き出す</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">F</td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">佐藤</td><td class="xd-spill">企画部</td><td class="xd-spill">80</td><td class="xd-spill">35</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">高橋</td><td class="xd-spill">総務部</td><td class="xd-spill">60</td><td class="xd-spill">30</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-spill">小林</td><td class="xd-spill">企画部</td><td class="xd-spill">110</td><td class="xd-spill">29</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">佐藤</td><td class="xd-spill">企画部</td><td class="xd-spill">80</td><td class="xd-spill">35</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">高橋</td><td class="xd-spill">総務部</td><td class="xd-spill">60</td><td class="xd-spill">30</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-spill">小林</td><td class="xd-spill">企画部</td><td class="xd-spill">110</td><td class="xd-spill">29</td></tr>
 </table></div>
 </div>
 <div class="xdemo-note-info">
@@ -198,24 +202,24 @@
           と書くだけで「スライダー感覚」で条件を切り替えられます。
         </div>
 <!-- パターン4: ANDとORの合わせ技 -->
-<h4>パターン4：ANDとORの合わせ技</h4>
+<h3>パターン4：ANDとORの合わせ技</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(A2:D10, ((B2:B10="営業部")+(B2:B10="企画部")) * (C2:C10&gt;=100), "該当なし")</span>
 </div>
 <p class="code-comment">（「営業部」<strong>または</strong>「企画部」）<strong>かつ</strong>「売上100以上」</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">パターン4：ANDとORの合わせ技</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">F</td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">F</th><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
-<tr><td class="xd-row">6</td><td class="xd-spill">小林</td><td class="xd-spill">企画部</td><td class="xd-spill">110</td><td class="xd-spill">29</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-spill">小林</td><td class="xd-spill">企画部</td><td class="xd-spill">110</td><td class="xd-spill">29</td></tr>
 </table></div>
 </div>
 <div class="xdemo-note-info">
@@ -223,7 +227,7 @@
           「OR &rarr; 足し算(+)をカッコで囲む」「AND &rarr; カッコ同士を掛け算(*)」と覚えれば迷いません。
         </div>
 <!-- パターン5: 特定列だけ抽出 -->
-<h4>パターン5：必要な列だけ選んで抽出</h4>
+<h3>パターン5：必要な列だけ選んで抽出</h3>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=FILTER(CHOOSECOLS(A2:D10,1,3), B2:B10="営業部", "該当なし")</span>
 </div>
@@ -235,10 +239,10 @@
 </section>
 <!-- ========== 旧バージョンでの代替法 ========== -->
 <section class="legacy-section">
-<h3>旧バージョンでの代替法</h3>
+<h2 id="sec-5">旧バージョンでの代替法</h2>
 <p>FILTER関数が登場する前のExcelでは、「条件に合う複数行を全部抜き出す」ために、大きく2つの方法が取られていました。</p>
 <!-- ── 方法1: 配列数式 ── -->
-<h4>方法1：配列数式（CSE数式）&boxh;&boxh; 玄人向きだが大きな表では重くなりやすい</h4>
+<h3>方法1：配列数式（CSE数式）&boxh;&boxh; 玄人向きだが大きな表では重くなりやすい</h3>
 <div class="xdemo-note-warn">
 <strong>⚠️ 従来の方法：INDEX + SMALL + IF + ROW</strong><br>
           「一致する行の一覧を、上から詰めて表示する」ために、以下のような長い式を数十行〜数百行分コピーペーストしていました。
@@ -261,10 +265,10 @@
           さらに、後任者がセルをダブルクリックして普通にEnterを押すと <code>{}</code> が外れて数式が壊れる事故（通称：CSE崩壊）も頻発しました。
         </div>
 <!-- ── 方法2: 作業列方式（推奨） ── -->
-<h4>方法2：作業列方式（ROW関数）&boxh;&boxh; 軽量・安全・読みやすい</h4>
+<h3>方法2：作業列方式（ROW関数）&boxh;&boxh; 軽量・安全・読みやすい</h3>
 <p>元の表の横に1列「作業列」を追加するだけで、配列数式を使わずに済みます。<br>
 <strong>COUNTIFで連番を振る方式もありますが、COUNTIFは全行を対象にした範囲拡張カウントになるため行数が増えると重くなります。</strong>ここでは<strong>ROW関数</strong>を使い、各セルが自分の行番号だけを返す（他の行を参照しない）判定の軽い方法を紹介します。</p>
-<h5>ステップ1：作業列に条件判定＋行番号を入れる</h5>
+<h4>ステップ1：作業列に条件判定＋行番号を入れる</h4>
 <p>E列を作業列として使います。E2セルに以下を入力し、E10まで下へコピーします。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(B2="営業部", ROW(), "")</span>
@@ -272,28 +276,28 @@
 <p class="code-comment">B列が「営業部」なら自分の行番号を表示。違えば空白。<br>
         ROW() は自分の行番号を返すだけなので、他のセルを参照する計算負荷がゼロです。</p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">ステップ1：作業列に条件判定＋行番号を入れる</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">A</td><td class="xd-col">B</td><td class="xd-col">C</td><td class="xd-col">D</td><td class="xd-col">E（作業列）</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">A</th><th scope="col" class="xd-col">B</th><th scope="col" class="xd-col">C</th><th scope="col" class="xd-col">D</th><th scope="col" class="xd-col">E（作業列）</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td><td class="xd-head">判定</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th><th scope="col" class="xd-head">判定</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td><td class="xd-hit">2</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td><td class="xd-master"></td></tr>
-<tr><td class="xd-row">4</td><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td><td class="xd-hit">4</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td><td class="xd-master"></td></tr>
-<tr><td class="xd-row">6</td><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td><td class="xd-hit">6</td></tr>
-<tr><td class="xd-row">7</td><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td><td class="xd-master"></td></tr>
-<tr><td class="xd-row">8</td><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td><td class="xd-master"></td></tr>
-<tr><td class="xd-row">9</td><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td><td class="xd-hit">9</td></tr>
-<tr><td class="xd-row">10</td><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td><td class="xd-master"></td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-master">田中</td><td class="xd-hit">営業部</td><td class="xd-master">120</td><td class="xd-master">28</td><td class="xd-hit">2</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-master">佐藤</td><td class="xd-master">企画部</td><td class="xd-master">80</td><td class="xd-master">35</td><td class="xd-master"></td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-master">鈴木</td><td class="xd-hit">営業部</td><td class="xd-master">200</td><td class="xd-master">42</td><td class="xd-hit">4</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-master">高橋</td><td class="xd-master">総務部</td><td class="xd-master">60</td><td class="xd-master">30</td><td class="xd-master"></td></tr>
+<tr><th scope="row" class="xd-row">6</th><td class="xd-master">伊藤</td><td class="xd-hit">営業部</td><td class="xd-master">150</td><td class="xd-master">25</td><td class="xd-hit">6</td></tr>
+<tr><th scope="row" class="xd-row">7</th><td class="xd-master">渡辺</td><td class="xd-master">企画部</td><td class="xd-master">90</td><td class="xd-master">38</td><td class="xd-master"></td></tr>
+<tr><th scope="row" class="xd-row">8</th><td class="xd-master">山本</td><td class="xd-master">総務部</td><td class="xd-master">45</td><td class="xd-master">50</td><td class="xd-master"></td></tr>
+<tr><th scope="row" class="xd-row">9</th><td class="xd-master">中村</td><td class="xd-hit">営業部</td><td class="xd-master">180</td><td class="xd-master">33</td><td class="xd-hit">9</td></tr>
+<tr><th scope="row" class="xd-row">10</th><td class="xd-master">小林</td><td class="xd-master">企画部</td><td class="xd-master">110</td><td class="xd-master">29</td><td class="xd-master"></td></tr>
 </table></div>
 </div>
 <div class="xdemo-note">
           E列に「2, 4, 6, 9」という行番号がポツポツと並びます。これが「営業部がいる行の住所録」です。
         </div>
-<h5>ステップ2：抽出先にSMALL + INDEXで取り出す</h5>
+<h4>ステップ2：抽出先にSMALL + INDEXで取り出す</h4>
 <p>抽出先（例えばG列）のG2セルに以下を入力し、下へコピーします。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IFERROR(INDEX(A:A, SMALL(E:E, ROW(A1))), "")</span>
@@ -310,17 +314,17 @@
           抽出式の <code>E:E</code> は、実務では範囲を絞って指定します（例：<code>$E$2:$E$1000</code>）。
         </p>
 <div class="xdemo-wrap">
-<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="xdemo-table"><caption class="sr-only">ステップ2：抽出先にSMALL + INDEXで取り出す</caption>
 <tr>
-<td class="xd-col"></td><td class="xd-col">G</td><td class="xd-col">H</td><td class="xd-col">I</td><td class="xd-col">J</td>
+<td class="xd-col"></td><th scope="col" class="xd-col">G</th><th scope="col" class="xd-col">H</th><th scope="col" class="xd-col">I</th><th scope="col" class="xd-col">J</th>
 </tr>
 <tr>
-<td class="xd-row">1</td><td class="xd-head">名前</td><td class="xd-head">部署</td><td class="xd-head">売上</td><td class="xd-head">年齢</td>
+<th scope="row" class="xd-row">1</th><th scope="col" class="xd-head">名前</th><th scope="col" class="xd-head">部署</th><th scope="col" class="xd-head">売上</th><th scope="col" class="xd-head">年齢</th>
 </tr>
-<tr><td class="xd-row">2</td><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
-<tr><td class="xd-row">3</td><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
-<tr><td class="xd-row">4</td><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
-<tr><td class="xd-row">5</td><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
+<tr><th scope="row" class="xd-row">2</th><td class="xd-spill-origin">田中</td><td class="xd-spill">営業部</td><td class="xd-spill">120</td><td class="xd-spill">28</td></tr>
+<tr><th scope="row" class="xd-row">3</th><td class="xd-spill">鈴木</td><td class="xd-spill">営業部</td><td class="xd-spill">200</td><td class="xd-spill">42</td></tr>
+<tr><th scope="row" class="xd-row">4</th><td class="xd-spill">伊藤</td><td class="xd-spill">営業部</td><td class="xd-spill">150</td><td class="xd-spill">25</td></tr>
+<tr><th scope="row" class="xd-row">5</th><td class="xd-spill">中村</td><td class="xd-spill">営業部</td><td class="xd-spill">180</td><td class="xd-spill">33</td></tr>
 </table></div>
 </div>
 <div class="xdemo-note-good">
@@ -330,7 +334,7 @@
           1000行程度なら体感差はわずかですが、1万行・10万行になると<strong>COUNTIFの範囲拡張は目に見えて重くなる</strong>ので、最初からROW方式で作っておくのが安全です。
         </div>
 <!-- ── COUNTIF方式との比較 ── -->
-<h5>参考：COUNTIF連番方式（非推奨）との違い</h5>
+<h4>参考：COUNTIF連番方式（非推奨）との違い</h4>
 <p>参考までに、COUNTIF連番方式の作業列はこう書きます。</p>
 <div class="code-block" data-lang="excel">
 <span class="code-line">=IF(B2="営業部", COUNTIF($B$2:B2,"営業部"), "")</span>
@@ -341,7 +345,7 @@
         </p>
 <!-- ── 比較表 ── -->
 <h4>3方式の比較</h4>
-<div class="table-wrapper"><table class="vs-table"><caption class="sr-only">データテーブル</caption>
+<div class="table-wrapper"><table class="vs-table"><caption class="sr-only">3方式の比較</caption>
 <tr>
 <th scope="col"></th>
 <th scope="col">配列数式（CSE）</th>
@@ -381,7 +385,7 @@
 </section>
 <!-- ========== まとめ ========== -->
 <section class="method-section">
-<h3>まとめ</h3>
+<h2 id="sec-6">まとめ</h2>
 <p>FILTER関数が使える環境（Excel 2021 / 2024 / Microsoft 365など）であれば、迷わずFILTER関数を使いましょう。数式1本、CSE不要、スピルで自動展開、条件変更も即反映。旧来の苦労がすべて過去のものになります。</p>
 <p>やむを得ず旧バージョン（Excel 2019以前）を使う場合は、配列数式の長い式を使うよりも、<strong>作業列＋ROW方式</strong>を使ってください。読みやすく、軽く、CSE崩壊の心配もありません。</p>
 <p>詳しい手順は<a href="../old/article_small_row_index_extract.html">ROW・SMALL・INDEXで複数行抽出する方法</a>を、再計算が重い場合の上行参照方式を含む方式の比較は<a href="../old/article_countif_extract.html">旧Excelの複数抽出の比較</a>をご覧ください。</p>
@@ -405,17 +409,9 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div><p>&copy; Excel × No VBA Lab &horbar; コンテンツは随時追加中です</p>  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab &horbar; コンテンツは随時追加中です</p>  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

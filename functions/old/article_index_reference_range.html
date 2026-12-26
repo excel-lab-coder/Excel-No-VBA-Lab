@@ -20,62 +20,31 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_reference_range.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <meta content="Excel × No VBA Lab" property="og:site_name">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_reference_range.html" property="og:url">
-<style>
-  /* ===== ページ固有スタイル：セル図解 ===== */
-  .ix-grid{border-collapse:collapse;font-size:.88em;margin:0;width:auto}
-  .ix-grid th,.ix-grid td{border:1px solid #cfd8dc;padding:5px 9px;text-align:center;white-space:nowrap;background:#fff;color:#263238}
-  .ix-grid th{background:#eceff1;font-weight:700}
-  .article-body table.ix-grid td.ix-on{background:#c8e6c9 !important;color:#1b5e20;font-weight:700}
-  .article-body table.ix-grid td.ix-edge{background:#81c784 !important;color:#10381a;font-weight:700;outline:2px solid #2e7d32;outline-offset:-2px}
-  .article-body table.ix-grid td.ix-hit{background:#ffe082 !important;color:#5d4037;font-weight:700;outline:2px solid #f57c00;outline-offset:-2px}
-  .ix-grid td.ix-out{color:#90a4ae}
-  .ix-caption{font-size:.88em;font-weight:700;margin:14px 0 6px;color:#37474f}
-  .ix-steps{margin:12px 0 18px;padding-left:1.5em;line-height:1.9}
-</style>
+<link rel="stylesheet" href="index-diagram.css?v=1cbb79cd00">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-24",
   "headline": "INDEX:INDEXで可変範囲を作る：SUMとMATCHで使う参照の仕組み",
   "author": {
     "@type": "Person",
     "name": "Excel × No VBA Lab"
   },
-  "description": "ExcelのINDEXは値だけでなくセル参照も返します。INDEX:INDEXで集計範囲や検索範囲を数式で切り替える方法を、Excel 2016以降向けに図解します。"
+  "description": "ExcelのINDEXは値だけでなくセル参照も返します。INDEX:INDEXで集計範囲や検索範囲を数式で切り替える方法を、Excel 2016以降向けに図解します。",
+  "image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp",
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_reference_range.html"}
 }</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "関数リファレンス",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "INDEX:INDEXで可変範囲を作る",
-      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_reference_range.html"
-    }
-  ]
-}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"INDEX:INDEXで可変範囲を作る","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_index_reference_range.html"}]}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -96,16 +65,16 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">関数</a><span aria-hidden="true">&gt;</span>
 <strong>INDEX:INDEXで可変範囲を作る</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">Excel 2016以降</span>
-<span class="article-date">更新日: 2026-11-05</span></div>
+<span class="article-date">更新日: 2026-12-24</span></div>
 <h1 class="article-title">INDEX:INDEXで可変範囲を作る：SUMとMATCHで使う参照の仕組み</h1>
 </div>
 
@@ -136,8 +105,8 @@
 <p>A2:E2に 10、20、30、40、50 が入っているとします。次の2つの数式は、どちらもINDEXを使っていますが、やっていることが違います。</p>
 <p class="ix-caption">使用する表（2行目）</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">A2からE2に10から50が入った表</caption>
-<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
-<tbody><tr><th>2</th><td>10</td><td class="ix-edge">20</td><td class="ix-on">30</td><td class="ix-on">40</td><td class="ix-edge">50</td></tr></tbody>
+<thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
+<tbody><tr><th scope="row">2</th><td>10</td><td class="ix-edge">20</td><td class="ix-on">30</td><td class="ix-on">40</td><td class="ix-edge">50</td></tr></tbody>
 </table></div>
 <div class="code-block" data-lang="excel" data-label="Excel 2016以降・通常のEnter">
 <span class="code-line">=INDEX(A2:E2,1,3)</span>
@@ -151,7 +120,7 @@
 <h3>参照を返していることを確かめる</h3>
 <p>行番号や列番号を返す関数に渡すと、値ではなくセルの位置が渡っていることが分かります。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEXの参照を確認する数式と結果</caption>
-<thead><tr><th>数式（Excel 2016以降）</th><th>結果</th><th>読み方</th></tr></thead>
+<thead><tr><th scope="col">数式（Excel 2016以降）</th><th scope="col">結果</th><th scope="col">読み方</th></tr></thead>
 <tbody>
 <tr><td><code>=ROW(INDEX(A2:E2,1,3))</code></td><td>2</td><td>C2の行番号</td></tr>
 <tr><td><code>=COLUMN(INDEX(A2:E2,1,3))</code></td><td>3</td><td>C2の列番号</td></tr>
@@ -162,7 +131,7 @@
 <h3>配列形式とセル範囲形式</h3>
 <p>Microsoftの説明では、INDEXには配列形式とセル範囲形式があります。第1引数に渡すものによって、返るものが変わります。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEXの配列形式とセル範囲形式の比較</caption>
-<thead><tr><th>形式</th><th>構文</th><th>第1引数の例</th><th>返るもの</th><th>「:」でつなぐと</th></tr></thead>
+<thead><tr><th scope="col">形式</th><th scope="col">構文</th><th scope="col">第1引数の例</th><th scope="col">返るもの</th><th scope="col">「:」でつなぐと</th></tr></thead>
 <tbody>
 <tr><td>セル範囲形式</td><td><code>INDEX(reference, row_num, [column_num], [area_num])</code></td><td><code>A2:E2</code></td><td>セル参照</td><td>範囲になる（結果 140）</td></tr>
 <tr><td>配列形式</td><td><code>INDEX(array, row_num, [column_num])</code></td><td><code>{1,2,3}</code>、<code>A2:E2+1</code></td><td>値</td><td><code>#VALUE!</code></td></tr>
@@ -179,7 +148,7 @@
 <h2 id="sec-operators">2. 「:」「&amp;」「+」は別の演算子</h2>
 <p>「INDEXを結合する」という言い方では、次の3つの違いが分かりません。どの記号を使うかで、結果はまったく変わります。A2:E2は上と同じです。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">コロン、アンド、プラスの違い</caption>
-<thead><tr><th>記号</th><th>数式（Excel 2016以降）</th><th>結果</th><th>何をしているか</th></tr></thead>
+<thead><tr><th scope="col">記号</th><th scope="col">数式（Excel 2016以降）</th><th scope="col">結果</th><th scope="col">何をしているか</th></tr></thead>
 <tbody>
 <tr><td><strong>:</strong>（参照演算子）</td><td><code>=SUM(INDEX(A2:E2,1,2):INDEX(A2:E2,1,5))</code></td><td>140</td><td>2つの参照の間の<strong>セル範囲</strong>を作る</td></tr>
 <tr><td><strong>&amp;</strong>（文字列演算子）</td><td><code>=INDEX(A2:E2,1,2)&amp;INDEX(A2:E2,1,5)</code></td><td>2050</td><td>2つの値を<strong>文字列</strong>としてつなぐ</td></tr>
@@ -208,18 +177,18 @@
 </div>
 <p class="ix-caption">図1：M2=2、N2=6のとき（C2:G2、合計 2000）</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">C2からG2までが対象になった状態</caption>
-<thead><tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr></thead>
+<thead><tr><th></th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th></tr></thead>
 <tbody>
-<tr><th>1</th><td>4月</td><td>5月</td><td>6月</td><td>7月</td><td>8月</td><td>9月</td><td>10月</td><td>11月</td><td>12月</td><td>1月</td></tr>
-<tr><th>2</th><td class="ix-out">100</td><td class="ix-edge">200</td><td class="ix-on">300</td><td class="ix-on">400</td><td class="ix-on">500</td><td class="ix-edge">600</td><td class="ix-out">700</td><td class="ix-out">800</td><td class="ix-out">900</td><td class="ix-out">1000</td></tr>
+<tr><th scope="row">1</th><td>4月</td><td>5月</td><td>6月</td><td>7月</td><td>8月</td><td>9月</td><td>10月</td><td>11月</td><td>12月</td><td>1月</td></tr>
+<tr><th scope="row">2</th><td class="ix-out">100</td><td class="ix-edge">200</td><td class="ix-on">300</td><td class="ix-on">400</td><td class="ix-on">500</td><td class="ix-edge">600</td><td class="ix-out">700</td><td class="ix-out">800</td><td class="ix-out">900</td><td class="ix-out">1000</td></tr>
 </tbody>
 </table></div>
 <p class="ix-caption">図2：M2=4、N2=8に書き換えたとき（E2:I2、合計 3000）</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">E2からI2までが対象になった状態</caption>
-<thead><tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr></thead>
+<thead><tr><th></th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th></tr></thead>
 <tbody>
-<tr><th>1</th><td>4月</td><td>5月</td><td>6月</td><td>7月</td><td>8月</td><td>9月</td><td>10月</td><td>11月</td><td>12月</td><td>1月</td></tr>
-<tr><th>2</th><td class="ix-out">100</td><td class="ix-out">200</td><td class="ix-out">300</td><td class="ix-edge">400</td><td class="ix-on">500</td><td class="ix-on">600</td><td class="ix-on">700</td><td class="ix-edge">800</td><td class="ix-out">900</td><td class="ix-out">1000</td></tr>
+<tr><th scope="row">1</th><td>4月</td><td>5月</td><td>6月</td><td>7月</td><td>8月</td><td>9月</td><td>10月</td><td>11月</td><td>12月</td><td>1月</td></tr>
+<tr><th scope="row">2</th><td class="ix-out">100</td><td class="ix-out">200</td><td class="ix-out">300</td><td class="ix-edge">400</td><td class="ix-on">500</td><td class="ix-on">600</td><td class="ix-on">700</td><td class="ix-edge">800</td><td class="ix-out">900</td><td class="ix-out">1000</td></tr>
 </tbody>
 </table></div>
 
@@ -270,7 +239,7 @@ INDEX:INDEXは両端の間にあるセルをすべて含みます。「5月」�
 <p>MATCHが返すのは<strong>渡された範囲の中での位置</strong>です。下の図の500はA6にあります。同じセルでも、基準によって数字が変わります。</p>
 <p class="ix-caption">図3：同じセルを指す3つの番号</p>
 <div class="table-wrapper"><table class="ix-grid"><caption class="sr-only">シート行、元の範囲の位置、切り出した範囲の位置の対応</caption>
-<thead><tr><th>シートの行</th><th>A列の値</th><th>A2:A100での位置</th><th>A4:A11での位置</th></tr></thead>
+<thead><tr><th scope="col">シートの行</th><th scope="col">A列の値</th><th scope="col">A2:A100での位置</th><th scope="col">A4:A11での位置</th></tr></thead>
 <tbody>
 <tr><td class="ix-out">2</td><td class="ix-out">100</td><td class="ix-out">1</td><td class="ix-out">－</td></tr>
 <tr><td class="ix-out">3</td><td class="ix-out">200</td><td class="ix-out">2</td><td class="ix-out">－</td></tr>
@@ -314,7 +283,7 @@ INDEX:INDEXは両端の間にあるセルをすべて含みます。「5月」�
 <h3>実務での使い方：位置を別のセルに置く</h3>
 <p>開始位置と終了位置をセルに分けると、数式が短くなり、途中の結果も目で確かめられます。作業列を使うことになりますが、1本の式より直しやすくなります。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">開始位置と終了位置をセルに分けた例</caption>
-<thead><tr><th>セル</th><th>数式（Excel 2016以降・通常のEnter）</th><th>結果</th></tr></thead>
+<thead><tr><th scope="col">セル</th><th scope="col">数式（Excel 2016以降・通常のEnter）</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>M2（開始位置）</td><td><code>=MATCH(J2,$A$2:$A$100,0)</code></td><td>3</td></tr>
 <tr><td>N2（終了位置）</td><td><code>=MATCH(K2,$A$2:$A$100,0)</code></td><td>9</td></tr>
@@ -328,7 +297,7 @@ INDEX:INDEXは両端の間にあるセルをすべて含みます。「5月」�
 <h2 id="sec-edge">5. 逆転・未一致・重複の動作</h2>
 <p>データは図3と同じです（A2:A15に100〜1400、ただしA11は重複する500）。確認した環境での結果です。</p>
 <div class="table-wrapper"><table class="ref-table"><caption class="sr-only">INDEX:INDEXとMATCHの特殊な条件での結果</caption>
-<thead><tr><th>条件</th><th>数式の要点</th><th>結果</th><th>解説</th></tr></thead>
+<thead><tr><th scope="col">条件</th><th scope="col">数式の要点</th><th scope="col">結果</th><th scope="col">解説</th></tr></thead>
 <tbody>
 <tr><td>開始と終了が逆</td><td><code>MATCH(500,INDEX(…,MATCH(900,…)):INDEX(…,MATCH(300,…)),0)</code></td><td>3</td><td>範囲はA4:A10として扱われ、相対位置は上から数えます。SUMも逆順で同じ合計になります。</td></tr>
 <tr><td>逆のまま元の位置へ変換</td><td><code>MATCH(900,…)-1+相対位置</code></td><td class="xd-hit">11（誤り）</td><td>エラーにならず、誤った位置になります。</td></tr>
@@ -399,19 +368,11 @@ MATCHの照合の種類が0（完全一致）なら、検索範囲は並べ替�
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
 
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>

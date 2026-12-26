@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -33,7 +33,7 @@
     .compare-table .highlight-cell{background:#fff3e0;font-weight:700}
     .formula-breakdown{background:#f8f8f8;border:1px solid #ddd;border-radius:8px;padding:18px 20px;margin:16px 0;font-size:.9em;line-height:2.2}
     .formula-breakdown .fb-line{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-    .formula-breakdown .fb-code{font-family:"Consolas","Courier New",monospace;background:#e8eaf6;padding:2px 8px;border-radius:3px;font-weight:700;white-space:nowrap}
+    .formula-breakdown .fb-code{font-family:"Consolas","Courier New",monospace;background:#e8eaf6;padding:2px 8px;border-radius:3px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
     .formula-breakdown .fb-arrow{color:#1565c0;font-weight:700;flex-shrink:0}
     .formula-breakdown .fb-desc{color:#444}
     .formula-breakdown .fb-highlight{color:#c62828;font-weight:700}
@@ -59,7 +59,7 @@
     .match-miss{color:#c62828;font-size:.82em}
     .match-ruler{background:linear-gradient(90deg,#1565c0 0%,#1565c0 var(--pct),#e2e8f0 var(--pct),#e2e8f0 100%);height:10px;border-radius:5px;margin:4px 0 2px}
     .caution-banner{background:linear-gradient(135deg,#fff4e0 0%,#fff9ee 100%);border-left:5px solid #e6a817;border-radius:6px;padding:16px 20px;margin-bottom:28px}
-    .caution-banner h3{color:#b07d0a;font-size:.98em;margin-bottom:6px}
+    .caution-banner :is(h2,h3){color:#b07d0a;font-size:.98em;margin-bottom:6px}
     .caution-banner p{font-size:.88em;color:#5a4e30;line-height:1.75}
     .disclaimer-banner{background:linear-gradient(135deg,#fce4ec 0%,#fff0f0 100%);border-left:5px solid #c62828;border-radius:6px;padding:16px 20px;margin-top:24px}
     .disclaimer-banner h3{color:#b71c1c;font-size:.98em;margin-bottom:6px}
@@ -67,13 +67,15 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-18", "headline":"Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要","description":"Excel関数（INDEX・MATCH・MAX・LEFT・LEN）だけで住所から郵便番号を逆引きする方法。最長一致検索のほうが精度が高い理由、安全装置の付け方まで丁寧に解説。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-05-03", "dateModified": "2026-12-25", "headline":"Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要","description":"Excel関数（INDEX・MATCH・MAX・LEFT・LEN）だけで住所から郵便番号を逆引きする方法。最長一致検索のほうが精度が高い理由、安全装置の付け方まで丁寧に解説。VBA不要。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_functions_standard_clean-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Excel 2016でも使える定番の関数">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html" property="og:url">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"Excel関数テクニック","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"旧式の関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":4,"name":"Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"},{"@type":"ListItem","position":2,"name":"Excel関数テクニック","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/"},{"@type":"ListItem","position":3,"name":"旧式の関数","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/#shelf-standard"},{"@type":"ListItem","position":4,"name":"Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要","item":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/functions/old/article_zip_reverse.html"}]}</script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -85,26 +87,27 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/" aria-current="true">関数</a><a href="../../powerquery/">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../functions/">Excel関数テクニック</a><span>&gt;</span>
-<a href="../../functions/">旧式の関数</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/">Excel関数テクニック</a><span aria-hidden="true">&gt;</span>
+<a href="../../functions/#shelf-standard">旧式の関数</a><span aria-hidden="true">&gt;</span>
 <strong>Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要</strong>
-</div>
+</nav>
 <article class="article-body">
 <div class="article-header">
-<div class="article-meta"><span class="badge badge-classic">Excel 2016以降対応</span><span class="badge badge-classic">Excel 2016でも可</span><span class="article-date">更新日: 2026-12-18</span></div>
+<div class="article-meta"><span class="badge badge-classic">Excel 2016以降対応</span><span class="badge badge-classic">Excel 2016でも可</span><span class="article-date">更新日: 2026-12-25</span></div>
 <h1 class="article-title">Excelで住所から郵便番号を調べる方法｜関数で逆引き・VBA不要</h1>
 </div>
-<details class="auto-toc" open><summary>目次（13項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 やりたいこと</a></li><li><a href="#sec-2">シート構成（2つだけ）</a></li><li><a href="#sec-3">最長一致検索のアイデア</a></li><li><a href="#sec-4">数式（たった2つ）</a></li><li><a href="#sec-5">1つのセルで何が起きているか &boxh;&boxh; 処理トレース</a></li><li><a href="#sec-6">ここから先：精度を上げる・安全装置をつける</a></li><li><a href="#sec-7">郵便番号簿シートの準備（utf_all.csv）</a></li><li><a href="#sec-8">入力住所の正規化（精度を上げるための前処理）</a></li><li><a href="#sec-9">安全装置 &boxh;&boxh; 問題のある行を自動で検知する</a></li><li><a href="#sec-10">既知の落とし穴</a></li><li><a href="#sec-11">パフォーマンスの注意</a></li><li><a href="#sec-12">推奨ワークフロー</a></li><li><a href="#sec-13">まとめ</a></li></ol></nav></details>
+<details class="auto-toc" open><summary>目次（13項目）</summary><nav aria-label="記事内の目次"><ol><li><a href="#sec-1">💡 やりたいこと</a></li><li><a href="#sec-2">シート構成（2つだけ）</a></li><li><a href="#sec-3">最長一致検索のアイデア</a></li><li><a href="#sec-4">数式（たった2つ）</a></li><li><a href="#sec-5">2つのセルで何が起きているか &boxh;&boxh; 処理トレース</a></li><li><a href="#sec-6">ここから先：精度を上げる・安全装置をつける</a></li><li><a href="#sec-7">郵便番号簿シートの準備（utf_all.csv）</a></li><li><a href="#sec-8">入力住所の正規化（精度を上げるための前処理）</a></li><li><a href="#sec-9">安全装置 &boxh;&boxh; 問題のある行を自動で検知する</a></li><li><a href="#sec-10">既知の落とし穴</a></li><li><a href="#sec-11">パフォーマンスの注意</a></li><li><a href="#sec-12">推奨ワークフロー</a></li><li><a href="#sec-13">まとめ</a></li></ol></nav></details>
 <div class="caution-banner">
-<h3 aria-level="2">⚠ このテクニックは「完璧」ではありません</h3>
-<p>巷の簡易的なVLOOKUP方式やワイルドカード方式と比べて<strong>かなり高い精度</strong>を出せますが、日本の住所体系の複雑さにより100%の正解は保証できません。必ず少数テストから始め、結果を目視確認しながら段階的に展開してください。完全に一致しない・おかしな結果が出る場合のために、あえてエラーや警告が出る安全装置も後半で紹介します。</p>
+<h2>⚠ このテクニックは「完璧」ではありません</h2>
+<p>この式は、住所の先頭が郵便番号簿のどの行と一致するかを調べます。市区町村までしか一致しない場合や、同じ住所に候補が複数ある場合は、郵便番号が返っても確認が必要です。まず少数の住所で結果を照合してください。</p>
 </div>
 <!-- ===== やりたいこと ===== -->
 <section class="goal-section">
 <h2 id="sec-1"><span class="icon">💡</span> やりたいこと</h2>
 <p>手元にある住所データから、<strong>郵便番号を自動で逆引き</strong>したい。VBAは使わず、関数だけで。</p>
+<p>例として「東京都府中市宮西町２−２４」を入れると、町名までの9文字が一致して <strong>1830022</strong> が返ります。「府中市宮西町２−２４」のように都道府県を省くと、下の見本では「一致なし」です。<a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=1830022">日本郵便で宮西町の候補を確認する</a></p>
 </section>
 <!-- ===== シート構成 ===== -->
 <section class="method-section">
@@ -114,15 +117,15 @@
 <div class="excel-sheet-tabs">
 <span class="excel-sheet-tab excel-sheet-tab-active">郵便番号簿</span>
 </div>
-<table class="excel-grid">
-<thead><tr><th></th><th style="min-width:80px">A（郵便番号）</th><th style="min-width:200px">B（住所）</th></tr></thead>
+<table class="excel-grid"><caption class="sr-only">① 郵便番号簿シート ── A列＝郵便番号、B列＝住所</caption>
+<thead><tr><th></th><th scope="col" style="min-width:80px">A（郵便番号）</th><th scope="col" style="min-width:200px">B（住所）</th></tr></thead>
 <tbody>
-<tr><td class="row-header">1</td><td style="font-weight:700;background:#e3edf9;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td></tr>
-<tr><td class="row-header">2</td><td class="cell-zip">1830022</td><td class="cell-text">東京都府中市宮西町</td></tr>
-<tr><td class="row-header">3</td><td class="cell-zip">7260004</td><td class="cell-text">広島県府中市府川町</td></tr>
-<tr><td class="row-header">4</td><td class="cell-zip">6048141</td><td class="cell-text">京都府京都市中京区泉正寺町</td></tr>
-<tr><td class="row-header">5</td><td class="cell-zip">9300106</td><td class="cell-text">富山県富山市高木東</td></tr>
-<tr><td class="row-header">6</td><td class="cell-zip">9300106</td><td class="cell-text">富山県富山市高木西</td></tr>
+<tr><th scope="row" class="row-header">1</th><td style="font-weight:700;background:#e3edf9;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td></tr>
+<tr><th scope="row" class="row-header">2</th><td class="cell-zip">1830022</td><td class="cell-text">東京都府中市宮西町</td></tr>
+<tr><th scope="row" class="row-header">3</th><td class="cell-zip">7260004</td><td class="cell-text">広島県府中市府川町</td></tr>
+<tr><th scope="row" class="row-header">4</th><td class="cell-zip">6048141</td><td class="cell-text">京都府京都市中京区泉正寺町</td></tr>
+<tr><th scope="row" class="row-header">5</th><td class="cell-zip">9300106</td><td class="cell-text">富山県富山市高木東</td></tr>
+<tr><th scope="row" class="row-header">6</th><td class="cell-zip">9300106</td><td class="cell-text">富山県富山市高木西</td></tr>
 </tbody>
 </table>
 </div>
@@ -135,13 +138,13 @@
 <span class="excel-sheet-tab excel-sheet-tab-active">入力シート</span>
 <span class="excel-sheet-tab excel-sheet-tab-inactive">郵便番号簿</span>
 </div>
-<table class="excel-grid">
-<thead><tr><th></th><th style="min-width:220px">A（住所）</th><th style="min-width:80px">B（郵便番号）</th><th style="min-width:40px">C（一致数）</th></tr></thead>
+<table class="excel-grid"><caption class="sr-only">② 入力シート ── A列＝住所（検索したいデータ）</caption>
+<thead><tr><th></th><th scope="col" style="min-width:220px">A（住所）</th><th scope="col" style="min-width:80px">B（郵便番号）</th><th scope="col" style="min-width:40px">C（一致数）</th></tr></thead>
 <tbody>
-<tr><td class="row-header">1</td><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td><td style="font-weight:700;background:#fff3e0;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e8f5e9;font-size:.76em">一致文字数</td></tr>
-<tr><td class="row-header">2</td><td class="cell-text">東京都府中市宮西町２&minus;２４</td><td class="cell-zip">1830022</td><td class="cell-result">10</td></tr>
-<tr><td class="row-header">3</td><td class="cell-text">広島県府中市府川町３１５</td><td class="cell-zip">7260004</td><td class="cell-result">9</td></tr>
-<tr><td class="row-header">4</td><td class="cell-text">京都府京都市中京区泉正寺町３３４</td><td class="cell-zip">6048141</td><td class="cell-result">11</td></tr>
+<tr><th scope="row" class="row-header">1</th><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td><td style="font-weight:700;background:#fff3e0;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e8f5e9;font-size:.76em">一致文字数</td></tr>
+<tr><th scope="row" class="row-header">2</th><td class="cell-text">東京都府中市宮西町２&minus;２４</td><td class="cell-zip">1830022</td><td class="cell-result">9</td></tr>
+<tr><th scope="row" class="row-header">3</th><td class="cell-text">広島県府中市府川町３１５</td><td class="cell-zip">7260004</td><td class="cell-result">9</td></tr>
+<tr><th scope="row" class="row-header">4</th><td class="cell-text">京都府京都市中京区泉正寺町３３４</td><td class="cell-zip">6048141</td><td class="cell-result">13</td></tr>
 </tbody>
 </table>
 </div>
@@ -156,25 +159,19 @@
 <h2 id="sec-3">最長一致検索のアイデア</h2>
 <div class="xdemo-note-info" style="border-left-color: #9c27b0; background: #f3e5f5;">
 <strong>📜 なぜ「最長一致」なのか？</strong><br>
-        郵便番号は町域レベルまでしか設定されていないのに、入力住所には番地・建物名まで入っている。完全一致では絶対にヒットしない。かといって短い文字列で探すと大雑把すぎて別の場所がヒットしてしまう。だから「一番長く一致するもの＝一番詳しいもの」を探す。
+        郵便番号簿には町名まで、入力住所には番地まで入っている例です。市区町村だけの候補と町名までの候補の両方に合えば、より長く一致したほうを選びます。
       </div>
 <h3>右端から1文字ずつ「食べていく」イメージ</h3>
 <div class="match-demo">
-<div class="match-step"><span class="match-step-num">15文字</span><span class="match-active">東京都府中市宮西町２&minus;２４</span><span class="match-arrow">&rarr;</span><span class="match-miss">該当なし</span></div>
-<div class="match-step"><span class="match-step-num">14文字</span><span class="match-active">東京都府中市宮西町２&minus;２</span><span class="match-trimmed">４</span><span class="match-arrow">&rarr;</span><span class="match-miss">該当なし</span></div>
+<div class="match-step"><span class="match-step-num">13文字</span><span class="match-active">東京都府中市宮西町２&minus;２４</span><span class="match-arrow">&rarr;</span><span class="match-miss">該当なし</span></div>
+<div class="match-step"><span class="match-step-num">12文字</span><span class="match-active">東京都府中市宮西町２&minus;２</span><span class="match-trimmed">４</span><span class="match-arrow">&rarr;</span><span class="match-miss">該当なし</span></div>
 <div class="match-step"><span class="match-step-num">&hellip;</span><span style="color:#94a3b8;font-size:.82em">（省略）</span></div>
-<div class="match-step"><span class="match-step-num">10文字</span><span class="match-active">東京都府中市宮西町</span><span class="match-trimmed">２&minus;２４</span><span class="match-arrow">&rarr;</span><span class="match-result">&starf; ヒット！ &rarr; 1830022</span></div>
+<div class="match-step"><span class="match-step-num">9文字</span><span class="match-active">東京都府中市宮西町</span><span class="match-trimmed">２&minus;２４</span><span class="match-arrow">&rarr;</span><span class="match-result">&starf; ヒット！ &rarr; 1830022</span></div>
 </div>
 <p>番地・建物名は右から削る過程で自動的に捨てられます。これが最長一致検索の強みです。</p>
-<h3>逆に短い方から探すと&hellip;（最短一致がダメな理由）</h3>
-<div class="code-block" data-lang="もし最短一致なら&hellip;">
-<span class="code-line">「東」     &rarr; ヒット（東京都？東大阪市？） &larr; 全然違う！</span>
-<span class="code-line">「東京」   &rarr; ヒット（東京都全域？）       &larr; まだ曖昧</span>
-<span class="code-line"></span>
-<span class="code-line">&rarr; 短い方から見つけると大雑把すぎて使えない。</span>
-<span class="code-line">&rarr; だから長い方から探して「一番詳しくマッチしたもの」を採用する！</span>
-</div>
-<h3>数式は「1つのセルの中」でこれをまとめて行う</h3>
+<h3>短い候補と長い候補の違い</h3>
+<p>「愛知県名古屋市東区泉」なら、郵便番号簿に「愛知県名古屋市東区」と「愛知県名古屋市東区泉」の両方があるとき、前者は9文字、後者は10文字が一致します。10文字の方を選ぶと、町域「泉」の番号が得られます。</p>
+<h3>式では各行の住所の長さを一括で比較する</h3>
 <div class="flow-diagram">
 <span class="flow-step">入力住所<br><span style="font-size:.72em;font-weight:400">A2セル</span></span>
 <span class="flow-arrow">&rarr;</span>
@@ -199,33 +196,24 @@
         ・郵便番号簿の<strong>A列＝郵便番号</strong>、<strong>B列＝住所</strong>（2行目からデータ開始）<br>
         ・入力シートの<strong>A列＝検索したい住所</strong>
 </div>
-<h3>B2 &boxh;&boxh; 郵便番号を返す</h3>
-<div class="code-block" data-lang="B2セル（郵便番号）">
-<span class="code-line">=INDEX(郵便番号簿!A$2:A$125000,</span>
-<span class="code-line">  MATCH(</span>
-<span class="code-line">    LEFT(A2,</span>
-<span class="code-line">      MAX(</span>
-<span class="code-line">        (LEFT(A2,LEN(郵便番号簿!B$2:B$125000))=郵便番号簿!B$2:B$125000)</span>
-<span class="code-line">        *LEN(郵便番号簿!B$2:B$125000)</span>
-<span class="code-line">      )</span>
-<span class="code-line">    ),</span>
-<span class="code-line">    郵便番号簿!B$2:B$125000,</span>
-<span class="code-line">    0</span>
-<span class="code-line">  )</span>
-<span class="code-line">)</span>
-</div>
-<h3>C2 &boxh;&boxh; 一致文字数（確認用）</h3>
+<p>次の式は例として125000行目までを参照します。実際の郵便番号簿の最終行に合わせて、A列・B列と後半の判定で使うI列の下端をそろえてください。上の5件で試すなら、式中の <code>$125000</code> をすべて <code>$6</code> にします。</p>
+<h3>先にC2で一致文字数を求める</h3>
 <div class="code-block" data-lang="C2セル（一致文字数）">
 <span class="code-line">=MAX(</span>
 <span class="code-line">  (LEFT(A2,LEN(郵便番号簿!B$2:B$125000))=郵便番号簿!B$2:B$125000)</span>
 <span class="code-line">  *LEN(郵便番号簿!B$2:B$125000)</span>
 <span class="code-line">)</span>
 </div>
-<table class="compare-table">
-<thead><tr><th>バージョン</th><th>確定方法</th></tr></thead>
+<h3>次にB2で郵便番号を返す</h3>
+<div class="code-block" data-lang="B2セル（郵便番号）">
+<span class="code-line">=IF(A2="","",IF(C2=0,"一致なし",INDEX(郵便番号簿!A$2:A$125000,MATCH(LEFT(A2,C2),郵便番号簿!B$2:B$125000,0))))</span>
+</div>
+<p>入力が空ならB2も空欄、一致する候補がなければ「一致なし」です。これで、見本の下に空行があっても空の住所を検索しません。候補が同じ長さで複数あれば最初の行が返るため、重複を別途確認してください。B2は通常のEnterで確定し、C2だけ次の表に合わせます。</p>
+<table class="compare-table"><caption class="sr-only">数式（たった2つ）</caption>
+<thead><tr><th scope="col">バージョン</th><th scope="col">確定方法</th></tr></thead>
 <tbody>
 <tr><td>Excel 2019以前</td><td><strong>Ctrl+Shift+Enter</strong>（数式バーに { } が付く）</td></tr>
-<tr><td>Excel 2021 ／ 365</td><td>普通に <strong>Enter</strong></td></tr>
+<tr><td>Excel 2021 ／ 2024 ／ 365</td><td>普通に <strong>Enter</strong></td></tr>
 </tbody>
 </table>
 <h3>数式の分解（6パーツ）</h3>
@@ -242,15 +230,15 @@
 <!--  処理トレース                                                     -->
 <!-- ================================================================ -->
 <section class="method-section">
-<h2 id="sec-5">1つのセルで何が起きているか &boxh;&boxh; 処理トレース</h2>
+<h2 id="sec-5">2つのセルで何が起きているか &boxh;&boxh; 処理トレース</h2>
 <h3>A2 = 「東京都府中市宮西町２&minus;２４」の場合</h3>
 <div class="step-grid">
 <div class="step-num">❶</div>
-<div class="step-body"><strong>LEN</strong> &rarr; 郵便番号簿の各住所の文字数を取得。「東京都府中市宮西町」は10文字、「広島県府中市府川町」は9文字&hellip;。</div>
+<div class="step-body"><strong>LEN</strong> &rarr; 郵便番号簿の各住所の文字数を取得。「東京都府中市宮西町」は9文字、「広島県府中市府川町」は9文字&hellip;。</div>
 </div>
 <div class="step-grid">
 <div class="step-num">❷</div>
-<div class="step-body"><strong>LEFT</strong> &rarr; 入力住所から各文字数ぶん先頭を切り出す。10文字なら「東京都府中市宮西町」。</div>
+<div class="step-body"><strong>LEFT</strong> &rarr; 入力住所から各文字数ぶん先頭を切り出す。9文字なら「東京都府中市宮西町」。</div>
 </div>
 <div class="step-grid">
 <div class="step-num">❸</div>
@@ -258,11 +246,11 @@
 </div>
 <div class="step-grid">
 <div class="step-num">❹❺</div>
-<div class="step-body"><strong>&times;LEN &rarr; MAX</strong> &rarr; TRUE&times;10=<strong>10</strong>。全配列の最大値=10。</div>
+<div class="step-body"><strong>&times;LEN &rarr; MAX</strong> &rarr; TRUE&times;9=<strong>9</strong>。全配列の最大値=9。</div>
 </div>
 <div class="step-grid">
 <div class="step-num">❻</div>
-<div class="step-body"><strong>LEFT(A2,10)</strong>&rarr;「東京都府中市宮西町」&rarr; MATCH &rarr; INDEX &rarr; <strong>1830022</strong></div>
+<div class="step-body"><strong>LEFT(A2,9)</strong>&rarr;「東京都府中市宮西町」&rarr; MATCH &rarr; INDEX &rarr; <strong>1830022</strong></div>
 </div>
 </section>
 <!-- ================================================================ -->
@@ -282,11 +270,10 @@
 <p>ダウンロード先：<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html" rel="noopener" target="_blank">日本郵便：郵便番号データダウンロード</a></p>
 <div class="xdemo-note-info">
 <strong>なぜ utf_all.csv？</strong><br>
-        従来の KEN_ALL.CSV は町域名が長い場合に<strong>複数行に分割される</strong>悪名高い仕様でした。UTF-8版では1レコード1行に統一されており、前処理が不要です。
+        この形式では1レコードが1行にまとまっています。列の意味は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-readme.html">日本郵便のデータ説明</a>で確認できます。
       </div>
-<h3>⚠ そのまま開くと文字化けする</h3>
-<p>utf_all.csv は<strong>UTF-8</strong>で保存されています。Excelでダブルクリックして開くと Shift-JIS として解釈されて<strong>文字化け</strong>します。</p>
-<h4>方法① データの取得から読み込む（推奨）</h4>
+<h3>日本語と先頭の0を保って取り込む</h3>
+<h4>テキストまたはCSVから読み込む</h4>
 <div class="step-grid">
 <div class="step-num">1</div>
 <div class="step-body">Excelで新規ブック &rarr; <strong>「データ」タブ</strong> &rarr; <strong>「テキストまたはCSVから」</strong></div>
@@ -301,27 +288,15 @@
 </div>
 <div class="step-grid">
 <div class="step-num">4</div>
-<div class="step-body">「読み込み」で完了</div>
+<div class="step-body">［データの変換］を選びます。3列目の郵便番号は<strong>テキスト型</strong>で取り込みます。自動の型変換で先頭の0が消えた場合は、その変換を外してから設定し直します。</div>
 </div>
-<h4>方法② メモ帳で開いてANSIで保存し直す</h4>
-<div class="step-grid">
-<div class="step-num">1</div>
-<div class="step-body">utf_all.csv を<strong>メモ帳</strong>で開く（右クリック &rarr;「プログラムから開く」&rarr; メモ帳）</div>
-</div>
-<div class="step-grid">
-<div class="step-num">2</div>
-<div class="step-body">「ファイル」&rarr;「名前を付けて保存」&rarr; 文字コードを<strong>「ANSI」</strong>にして保存</div>
-</div>
-<div class="step-grid">
-<div class="step-num">3</div>
-<div class="step-body">保存したファイルをExcelで普通に開く &rarr; 文字化けしない</div>
-</div>
+<p>先頭の住所が見出しになっていないことを確認し、［閉じて読み込む］で元データを別シートに出します。シート「郵便番号簿」を用意し、1行目を見出し、2行目からをデータにします。元データのC列をA列に、G～I列は同じG～I列に、全行を同じ順序で値として貼り付けます。先頭ゼロを保つためA列は事前に文字列に設定します。</p>
 <h3>B列（住所）の作り方</h3>
 <p>utf_all.csv のG列（都道府県名）、H列（市区町村名）、I列（町域名）を結合します。括弧は除去し、「以下に掲載がない場合」は町域を空にします。</p>
 <div class="code-block" data-lang="B列の数式（郵便番号簿シート）">
 <span class="code-line">=G2&H2&IF(I2="以下に掲載がない場合","",IF(FIND("（",I2&"（")&lt;=LEN(I2),LEFT(I2,FIND("（",I2)-1),I2))</span>
 </div>
-<p class="code-comment">A列にはC列（郵便番号）をそのまま配置。シート名を「郵便番号簿」に変更。</p>
+<p class="code-comment">B2の式は最終行までコピーします。元データを更新したら、貼り替えと最終行の見直しも行ってください。</p>
 </section>
 <!-- ================================================================ -->
 <!--  正規化                                                           -->
@@ -329,8 +304,8 @@
 <section class="method-section">
 <h2 id="sec-8">入力住所の正規化（精度を上げるための前処理）</h2>
 <p>入力住所と郵便番号簿の表記が食い違っていると一致しません。主な対策：</p>
-<table class="compare-table">
-<thead><tr><th>対策</th><th>数式例</th><th>注意</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">入力住所の正規化（精度を上げるための前処理）（対策・数式例・注意）</caption>
+<thead><tr><th scope="col">対策</th><th scope="col">数式例</th><th scope="col">注意</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">半角&rarr;全角統一</td><td><code>=JIS(A2)</code></td><td>郵便番号簿が全角なので合わせる</td></tr>
 <tr><td class="highlight-cell">旧字体&rarr;新字体</td><td><code>=SUBSTITUTE(&hellip;,"飛弾","飛騨")</code></td><td>必要な置換だけ。過剰にやらない</td></tr>
@@ -342,7 +317,7 @@
 <strong>⚠ 「大字」除去は事故が多い</strong><br>
         愛知県知多郡阿久比町「植大」のように、地名の末尾が「大」で次に「字」が来ると「大字」と誤認識して地名が壊れます。「大字」「字」の除去は最初から入れず、必要性が確認できてから慎重に追加してください。
       </div>
-<p>正規化を入れる場合は入力シートに列を追加して、B列の数式のA2を正規化列に変更します。</p>
+<p>正規化を入れる場合は入力シートに列を追加して、B列・C列と、次のD列の式で、A2をその正規化列のセルに変更します。</p>
 </section>
 <!-- ================================================================ -->
 <!--  安全装置                                                         -->
@@ -355,12 +330,12 @@
 <div class="excel-sheet-tabs">
 <span class="excel-sheet-tab excel-sheet-tab-active">郵便番号簿シート（イメージ）</span>
 </div>
-<table class="excel-grid">
-<thead><tr><th></th><th style="min-width:80px">A（郵便番号）</th><th style="min-width:200px">B（住所）</th></tr></thead>
+<table class="excel-grid"><caption class="sr-only">「以下に掲載がない場合」がフォールバック先になる（A（郵便番号）・B（住所））</caption>
+<thead><tr><th></th><th scope="col" style="min-width:80px">A（郵便番号）</th><th scope="col" style="min-width:200px">B（住所）</th></tr></thead>
 <tbody>
-<tr><td class="row-header">&hellip;</td><td class="cell-zip">4610000</td><td class="cell-text" style="font-weight:700;color:#1565c0">愛知県名古屋市東区</td></tr>
-<tr><td class="row-header">&hellip;</td><td class="cell-zip">4610001</td><td class="cell-text">愛知県名古屋市東区泉</td></tr>
-<tr><td class="row-header">&hellip;</td><td class="cell-zip">4610002</td><td class="cell-text">愛知県名古屋市東区代官町</td></tr>
+<tr><th scope="row" class="row-header">&hellip;</th><td class="cell-zip">4610000</td><td class="cell-text" style="font-weight:700;color:#1565c0">愛知県名古屋市東区</td></tr>
+<tr><th scope="row" class="row-header">&hellip;</th><td class="cell-zip">4610001</td><td class="cell-text">愛知県名古屋市東区泉</td></tr>
+<tr><th scope="row" class="row-header">&hellip;</th><td class="cell-zip">4610002</td><td class="cell-text">愛知県名古屋市東区代官町</td></tr>
 </tbody>
 </table>
 </div>
@@ -379,7 +354,7 @@
 <strong>前提：</strong>判定列で「以下に掲載がない場合」を検出するには、郵便番号簿シートに<strong>元のI列（町域名）が残っている必要があります</strong>。utf_all.csv を読み込んだ際にI列を削除せず残しておいてください。
       </div>
 <div class="code-block" data-lang="D2セル（判定）">
-<span class="code-line">=IF(C2=0,"一致なし",</span>
+<span class="code-line">=IF(A2="","",IF(C2=0,"一致なし",</span>
 <span class="code-line">  IF(C2&lt;6,"要確認（一致"&C2&"文字）",</span>
 <span class="code-line">    IF(INDEX(郵便番号簿!I$2:I$125000,</span>
 <span class="code-line">         MATCH(LEFT(A2,C2),郵便番号簿!B$2:B$125000,0)</span>
@@ -388,26 +363,27 @@
 <span class="code-line">      ""</span>
 <span class="code-line">    )</span>
 <span class="code-line">  )</span>
-<span class="code-line">)</span>
+<span class="code-line">))</span>
 </div>
 <h3>安全装置つき完成イメージ</h3>
 <div class="excel-sheet">
 <div class="excel-sheet-tabs">
 <span class="excel-sheet-tab excel-sheet-tab-active">入力シート（D列追加）</span>
 </div>
-<table class="excel-grid">
-<thead><tr><th></th><th style="min-width:200px">A</th><th style="min-width:70px">B</th><th style="min-width:30px">C</th><th style="min-width:130px">D</th></tr></thead>
+<table class="excel-grid"><caption class="sr-only">安全装置つき完成イメージ</caption>
+<thead><tr><th></th><th scope="col" style="min-width:200px">A</th><th scope="col" style="min-width:70px">B</th><th scope="col" style="min-width:30px">C</th><th scope="col" style="min-width:130px">D</th></tr></thead>
 <tbody>
-<tr><td class="row-header">1</td><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td><td style="font-weight:700;background:#fff3e0;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e8f5e9;font-size:.76em">一致数</td><td style="font-weight:700;background:#fce4ec;font-size:.76em">判定</td></tr>
-<tr><td class="row-header">2</td><td class="cell-text" style="font-size:.78em">東京都府中市宮西町２&minus;２４</td><td class="cell-zip">1830022</td><td class="cell-result">10</td><td style="background:#e8f5e9;text-align:center;font-size:.78em"></td></tr>
-<tr><td class="row-header">3</td><td class="cell-text" style="font-size:.78em">広島県府中市府川町３１５</td><td class="cell-zip">7260004</td><td class="cell-result">9</td><td style="background:#e8f5e9;text-align:center;font-size:.78em"></td></tr>
-<tr><td class="row-header">4</td><td class="cell-text" style="font-size:.78em">愛知県名古屋市東区&cir;&cir;町&hellip;</td><td class="cell-zip">4610000</td><td style="background:#fce4ec;font-weight:700;color:#c62828;text-align:center">8</td><td style="background:#fce4ec;font-weight:700;color:#c62828;text-align:center;font-size:.72em">要確認（市区町村止まり）</td></tr>
+<tr><th scope="row" class="row-header">1</th><td style="font-weight:700;background:#e3edf9;font-size:.76em">住所</td><td style="font-weight:700;background:#fff3e0;font-size:.76em">郵便番号</td><td style="font-weight:700;background:#e8f5e9;font-size:.76em">一致数</td><td style="font-weight:700;background:#fce4ec;font-size:.76em">判定</td></tr>
+<tr><th scope="row" class="row-header">2</th><td class="cell-text" style="font-size:.78em">東京都府中市宮西町２&minus;２４</td><td class="cell-zip">1830022</td><td class="cell-result">9</td><td style="background:#e8f5e9;text-align:center;font-size:.78em"></td></tr>
+<tr><th scope="row" class="row-header">3</th><td class="cell-text" style="font-size:.78em">広島県府中市府川町３１５</td><td class="cell-zip">7260004</td><td class="cell-result">9</td><td style="background:#e8f5e9;text-align:center;font-size:.78em"></td></tr>
+<tr><th scope="row" class="row-header">4</th><td class="cell-text" style="font-size:.78em">愛知県名古屋市東区&cir;&cir;町&hellip;</td><td class="cell-zip">4610000</td><td style="background:#fce4ec;font-weight:700;color:#c62828;text-align:center">9</td><td style="background:#fce4ec;font-weight:700;color:#c62828;text-align:center;font-size:.72em">要確認（市区町村止まり）</td></tr>
 </tbody>
 </table>
 </div>
 <div class="xdemo-note-info" style="border-left-color: #009688; background: #e0f2f1;">
 <strong>💡 D列の使い方：</strong>D列が空白でない行だけフィルタで抽出すれば「要確認行の一覧」が得られます。正規化を修正すると判定が消え、改善状況が可視化されます。
       </div>
+<p class="verify-note">2026年12月25日にWindows版Excel 16.0（ビルド20729）で、町域までの一致、市区町村止まり、該当なし、空欄、先頭が0の番号を含む8例を確認しました。日本全国の住所を照合した結果ではありません。</p>
 <h3>IFERRORで隠してはいけない</h3>
 <div class="xdemo-note-danger">
 <strong>⚠ IFERROR(&hellip;,"") は逆効果</strong><br>
@@ -419,8 +395,8 @@
 <!-- ================================================================ -->
 <section class="method-section">
 <h2 id="sec-10">既知の落とし穴</h2>
-<table class="compare-table">
-<thead><tr><th>落とし穴</th><th>内容</th><th>対策</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">既知の落とし穴</caption>
+<thead><tr><th scope="col">落とし穴</th><th scope="col">内容</th><th scope="col">対策</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">同名市町村</td><td>府中市（東京/広島）、伊達市（北海道/福島）など</td><td>都道府県名を必ず補完</td></tr>
 <tr><td class="highlight-cell">京都の通り名</td><td>「上る/下る」の独自体系で町域と一致しない</td><td>参考値として扱い目視確認必須</td></tr>
@@ -438,8 +414,8 @@
 <div class="xdemo-note-warn" style="border-left-color:#ff9800;background:#fff3e0;">
 <strong>🔶 この数式は重い</strong> &boxh;&boxh; 1セルにつき約12万回の比較が走ります。
       </div>
-<table class="compare-table">
-<thead><tr><th>工夫</th><th>効果</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">パフォーマンスの注意（工夫・効果）</caption>
+<thead><tr><th scope="col">工夫</th><th scope="col">効果</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">手動計算モード</td><td>数式タブ&rarr;「手動」。F9で必要なときだけ再計算</td></tr>
 <tr><td class="highlight-cell">都道府県フィルタ</td><td>郵便番号簿を都道府県別に分割で大幅高速化</td></tr>
@@ -478,11 +454,11 @@
 <!-- ================================================================ -->
 <section class="method-section">
 <h2 id="sec-13">まとめ</h2>
-<table class="compare-table">
-<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">まとめ</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
 <tbody>
 <tr><td class="highlight-cell">基本アイデア</td><td>入力住所の先頭と郵便番号簿を照合し、最も長く一致した行の郵便番号を採用</td></tr>
-<tr><td class="highlight-cell">使用関数</td><td>INDEX・MATCH・MAX・LEFT・LEN（全バージョン共通）</td></tr>
+<tr><td class="highlight-cell">使用関数</td><td>IF・INDEX・MATCH・MAX・LEFT・LEN</td></tr>
 <tr><td class="highlight-cell">郵便番号簿</td><td>A列＝郵便番号、B列＝住所（都道府県＋市区町村＋町域を結合）</td></tr>
 <tr><td class="highlight-cell">入力シート</td><td>A列＝住所、B列＝郵便番号（数式）、C列＝一致文字数（数式）</td></tr>
 <tr><td class="highlight-cell">確定方法</td><td>2019以前：Ctrl+Shift+Enter ／ 2021・365：Enter</td></tr>
@@ -503,8 +479,8 @@
 <!-- ================================================================ -->
 <section class="legacy-section">
 <h3>バージョン互換性</h3>
-<table class="compare-table">
-<thead><tr><th>バージョン</th><th>対応</th><th>確定方法</th></tr></thead>
+<table class="compare-table"><caption class="sr-only">バージョン互換性</caption>
+<thead><tr><th scope="col">バージョン</th><th scope="col">対応</th><th scope="col">確定方法</th></tr></thead>
 <tbody>
 <tr><td>Excel 2007〜2019</td><td style="background:#e8f5e9;text-align:center;font-weight:700">&cir;</td><td>Ctrl+Shift+Enter（CSE配列数式）</td></tr>
 <tr><td>Excel 2021</td><td style="background:#e8f5e9;text-align:center;font-weight:700">&cir;</td><td>Enter のみ（スピル対応）</td></tr>
@@ -530,19 +506,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; コンテンツは随時追加中です</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

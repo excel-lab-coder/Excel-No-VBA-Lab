@@ -21,8 +21,8 @@
 <meta content="ja_JP" property="og:locale">
 <meta content="index, follow" name="robots">
 <link href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_powerquery_advanced.html" rel="canonical">
-<link href="../../common.css?v=20261103" rel="stylesheet">
-<link href="../../article.css?v=20261103" rel="stylesheet">
+<link href="../../common.css?v=2d2f9c0d44" rel="stylesheet">
+<link href="../../article.css?v=da1d160320" rel="stylesheet">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
@@ -35,12 +35,12 @@
     .xdemo-note-warn{font-size:.85em;color:#444;margin-top:10px;padding:10px 15px;background:#fff8e1;border-left:4px solid #ffc107;line-height:1.75}
     .xdemo-note-fire{font-size:.85em;color:#444;margin-top:10px;padding:10px 15px;background:#fce4ec;border-left:4px solid #e53935;line-height:1.75}
     .toc-box{background:#f5f8ff;border:1px solid #c5cae9;border-radius:8px;padding:18px 24px;margin:24px 0}
-    .toc-box h3{margin:0 0 10px;font-size:1em;color:#1565c0}
+    .toc-box :is(h2,h3){margin:0 0 10px;font-size:1em;color:#1565c0}
     .toc-box ol{margin:0;padding-left:1.4em;line-height:2}
     .toc-box a{text-decoration:none;color:#1565c0}
     .toc-box a:hover{text-decoration:underline}
     .scenario-box{background:#f9fbe7;border:1px solid #c5e1a5;border-radius:8px;padding:18px 22px;margin:20px 0}
-    .scenario-box h4{margin:0 0 8px;color:#558b2f}
+    .scenario-box :is(h3,h4){margin:0 0 8px;color:#558b2f}
     .diff-table{border-collapse:collapse;font-size:.88em;margin:20px 0;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.1)}
     .diff-table th,.diff-table td{border:1px solid #ddd;padding:11px 14px;text-align:center}
     .diff-table th{background-color:#455a64;color:#fff;font-weight:700}
@@ -66,8 +66,10 @@
   </style>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-04-23", "headline":"パワークエリでPDFを取り込む ― 実践・進化編― 複数テーブル結合・フォルダー一括処理・M言語制御・不規則PDF対応まで全網羅 ―","description":"Power QueryでPDF取り込みの難ケース（レイアウト崩れ・文字化け）への対処法を応用編として解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_powerquery_advanced.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"}}</script>
-<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_ogp-1200.jpg" property="og:image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","datePublished": "2026-04-23", "dateModified": "2026-12-24", "headline":"パワークエリでPDFを取り込む ― 実践・進化編― 複数テーブル結合・フォルダー一括処理・M言語制御・不規則PDF対応まで全網羅 ―","description":"Power QueryでPDF取り込みの難ケース（レイアウト崩れ・文字化け）への対処法を応用編として解説。","mainEntityOfPage":{"@type":"WebPage","@id":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/basic/article_pdf_powerquery_advanced.html"},"author":{"@type":"Organization","name":"Excel × No VBA Lab"},"publisher":{"@type":"Organization","name":"Excel × No VBA Lab"},"image":"https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp"}</script>
+<meta content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/hero_pq-1024.webp" property="og:image">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:image:alt" content="Power Queryでデータを整える">
 <meta content="summary_large_image" name="twitter:card">
 <link rel="icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -89,24 +91,24 @@
 <nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
 
 <main class="main-content article-layout" id="main-content">
-<div class="breadcrumb">
-<a href="../../">ホーム</a><span>&gt;</span>
-<a href="../../powerquery/">パワークエリ</a><span>&gt;</span>
-<a href="article_pdf_overview.html">PDF取得テクニック</a><span>&gt;</span>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="../../">ホーム</a><span aria-hidden="true">&gt;</span>
+<a href="../../powerquery/">パワークエリ</a><span aria-hidden="true">&gt;</span>
+<a href="article_pdf_overview.html">PDF取得テクニック</a><span aria-hidden="true">&gt;</span>
 <strong>パワークエリ実践・進化編</strong>
-</div>
+</nav>
 <article class="article-body">
 <p>この記事はWindows版Microsoft 365で「データ → データの取得 → ファイルから → PDFから」が利用できる環境を中心に説明します。Power Query本体の搭載とPDFコネクタの搭載は別です。Office 2019の買い切り版にはPDFコネクタがありません。2021 / 2024などの買い切り版は版・エディションと実際のメニューを確認してください。<a href="https://support.microsoft.com/en-us/excel/power-query-data-sources-in-excel-versions" target="_blank" rel="noopener">Microsoft公式対応表</a></p>
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-all">PDFコネクタ利用環境</span>
-<span class="article-date">更新日: 2026-04-23</span>
+<span class="article-date">更新日: 2026-12-24</span>
 </div>
 <h1 class="article-title">パワークエリでPDFを取り込む &horbar; 実践・進化編<br><span style="font-size:.55em;font-weight:400;color:#666;">&horbar; 複数テーブル結合・フォルダー一括処理・M言語制御・不規則PDF対応まで全網羅 &horbar;</span></h1>
 </div>
 <!-- ========== 目次 ========== -->
 <div class="toc-box">
-<h3 aria-level="2">この記事の内容</h3>
+<h2>この記事の内容</h2>
 <ol>
 <li><a href="#sec-position">この記事の位置づけ</a></li>
 <li><a href="#sec-combine">テクニック① 複数テーブルの自動結合</a></li>
@@ -133,7 +135,7 @@
 <section class="method-section" id="sec-combine">
 <h2>【2】テクニック① 複数テーブルの自動結合</h2>
 <div class="scenario-box">
-<h4 aria-level="3">シナリオ：1つのPDFに3ページ分の同じ構造の表がある</h4>
+<h3>シナリオ：1つのPDFに3ページ分の同じ構造の表がある</h3>
 <p style="margin:8px 0 0;font-size:.88em">月次レポートPDFで、1ページ目に1月の売上、2ページ目に2月、3ページ目に3月のデータが入っている場合、ナビゲーターには Table001・Table002・Table003 が表示されます。これらを1つのテーブルに統合します。</p>
 </div>
 <p><strong>STEP 1</strong> &mdash; ナビゲーターで3つのテーブルすべてにチェックを入れ、「データの変換」をクリック。</p>
@@ -161,7 +163,7 @@
 <section class="method-section" id="sec-folder">
 <h2>【4】テクニック③ フォルダー内の複数PDFを一括取り込み</h2>
 <div class="scenario-box">
-<h4 aria-level="3">シナリオ：月ごとの請求書PDF（12ファイル）を一括で取り込む</h4>
+<h3>シナリオ：月ごとの請求書PDF（12ファイル）を一括で取り込む</h3>
 </div>
 <div class="flow-box">
 <div class="flow-step folder">フォルダー<br>12個のPDF</div>
@@ -296,8 +298,8 @@
 <section class="method-section" id="sec-limit">
 <h2>【9】パワークエリの限界と代替手段</h2>
 <p>パワークエリはPDFデータ取得の最有力手段ですが、万能ではありません。以下のケースでは別の手段を検討する必要があります。</p>
-<table class="diff-table">
-<tr><th style="width:22%">ケース</th><th style="width:38%">パワークエリの状況</th><th style="width:40%">代替手段</th></tr>
+<table class="diff-table"><caption class="sr-only">【9】パワークエリの限界と代替手段（ケース・パワークエリの状況・代替手段）</caption>
+<tr><th scope="col" style="width:22%">ケース</th><th scope="col" style="width:38%">パワークエリの状況</th><th scope="col" style="width:40%">代替手段</th></tr>
 <tr>
 <td class="col-item">画像PDF（スキャン文書）</td>
 <td><span class="diff-ng">テキスト情報がないため取り込み不可</span></td>
@@ -334,8 +336,8 @@
 <p>複数テーブルの自動結合（クエリの追加）、ページまたぎの表の統合、フォルダー内の複数PDFの一括取り込み（フォルダーから）、M言語による特定テーブルの指定や全テーブルの自動結合、パラメータクエリによるファイルパスの動的切り替え、そして不規則なPDF（タイトル行混在、合計行、横長の表、テーブル未検出）への対応パターンです。</p>
 <p>PDFコネクタの機能・検出結果は版、ビルド、更新チャネルと対象PDFで変わります。ただし、画像PDFやパスワード保護PDF、極端に複雑なレイアウトには対応できないため、これらのケースではOCR処理やサードパーティツールとの組み合わせが必要になります。</p>
 <h3>テクニック早見表</h3>
-<table class="diff-table">
-<tr><th class="w-30">テクニック</th><th style="width:45%">用途</th><th class="w-25">操作レベル</th></tr>
+<table class="diff-table"><caption class="sr-only">テクニック早見表</caption>
+<tr><th scope="col" class="w-30">テクニック</th><th scope="col" style="width:45%">用途</th><th scope="col" class="w-25">操作レベル</th></tr>
 <tr><td class="col-item">① 複数テーブル結合</td><td class="text-left">ページ別のテーブルを1つに統合</td><td>基本</td></tr>
 <tr><td class="col-item">② ページまたぎ統合</td><td class="text-left">ページ境界で分割された表を結合</td><td>基本</td></tr>
 <tr><td class="col-item">③ フォルダー一括取り込み</td><td class="text-left">月次PDFなど複数ファイルの一括処理</td><td>中級</td></tr>
@@ -344,8 +346,8 @@
 <tr><td class="col-item">⑥ 不規則PDF対応</td><td class="text-left">テーブル未検出、タイトル行、合計行の処理</td><td>中級〜上級</td></tr>
 </table>
 <h3>M言語リファレンス</h3>
-<table class="diff-table">
-<tr><th style="width:45%">M関数</th><th style="width:55%">用途</th></tr>
+<table class="diff-table"><caption class="sr-only">M言語リファレンス</caption>
+<tr><th scope="col" style="width:45%">M関数</th><th scope="col" style="width:55%">用途</th></tr>
 <tr><td class="col-item" style="font-family:Consolas,'Courier New',monospace;font-size:.85em">Pdf.Tables(binary)</td><td class="text-left">PDFのバイナリからテーブル一覧を取得</td></tr>
 <tr><td class="col-item" style="font-family:Consolas,'Courier New',monospace;font-size:.85em">File.Contents(path)</td><td class="text-left">ファイルパスからバイナリを取得</td></tr>
 <tr><td class="col-item" style="font-family:Consolas,'Courier New',monospace;font-size:.85em">Table.Combine(tables)</td><td class="text-left">複数テーブルを縦結合</td></tr>
@@ -372,19 +374,11 @@
     <p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。操作結果や運用判断は利用環境に合わせて確認してください。</p>
     <p class="site-footer-links"><strong>公式参照:</strong> <a href="https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb" rel="noopener" target="_blank">Microsoft Excel関数一覧</a><a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" rel="noopener" target="_blank">XLOOKUP公式説明</a><a href="https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b433a85-ddfb-420b-9cda-fe0e60b82a94" rel="noopener" target="_blank">Power Query公式ヘルプ</a><a href="https://learn.microsoft.com/en-us/powerquery-m/" rel="noopener" target="_blank">Power Query M言語リファレンス</a><a href="../../samples/">サンプルデータ</a></p>
   </div>
-<div class="footer-contact-wrap">
-<a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ (Google Forms)</a>
-</div>
+<div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div>
 <p>&copy; Excel &times; No VBA Lab &horbar; 制限環境こそが最高の教師。</p>
-  <p class="site-footer-legal-links">
-    <a href="../../about.html">運営者情報</a>
-    <span>|</span>
-    <a href="../../disclaimer.html">免責事項</a>
-    <span>|</span>
-    <a href="../../privacy.html">プライバシーポリシー</a>
-  </p>
+  <p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p>
 </footer>
-<script src="../../script.js?v=20261103"></script>
+<script src="../../script.js?v=58706ed009"></script>
 </body>
 </html>
 

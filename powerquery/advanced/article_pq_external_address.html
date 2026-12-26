@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Queryで閉じた別ブックの住所録をセルの値で検索する｜Excel × No VBA Lab</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-596JZ3M97H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-596JZ3M97H');</script>
+<meta name="description" content="住所録を開かずに、検索用ブックのB3を条件にして住所を部分一致で抽出。郵便番号の先頭ゼロ、更新のタイミング、移動したファイルの直し方も確認します。">
+<meta name="difficulty" content="4">
+<link rel="canonical" href="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_external_address.html">
+<meta property="og:title" content="Power Queryで閉じた別ブックの住所録をセルの値で検索する">
+<meta property="og:description" content="住所録を開かずに、検索用ブックのB3を条件にして住所を部分一致で抽出。郵便番号の先頭ゼロ、更新のタイミング、移動したファイルの直し方も確認します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_external_address.html">
+<meta property="og:site_name" content="Excel × No VBA Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-address/365.webp">
+<meta property="og:image:alt" content="検索条件を1つの値にする操作">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../common.css?v=2d2f9c0d44">
+<link rel="stylesheet" href="../../article.css?v=da1d160320">
+<link rel="stylesheet" href="../csv-practice.css?v=bb8e846bad">
+<link rel="stylesheet" href="../../article-images.css?v=e2abe5dcea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Power Queryで閉じた別ブックの住所録をセルの値で検索する",
+  "description": "住所録を開かずに、検索用ブックのB3を条件にして住所を部分一致で抽出。郵便番号の先頭ゼロ、更新のタイミング、移動したファイルの直し方も確認します。",
+  "image": [
+    "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/image/pq-address/365.webp"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_external_address.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Excel × No VBA Lab",
+    "url": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Power Query",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "閉じた住所録を検索する",
+      "item": "https://excel-lab-coder.github.io/Excel-No-VBA-Lab/powerquery/advanced/article_pq_external_address.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+<header class="site-header"><div class="header-inner"><div class="header-brand"><div class="site-title"><a href="../../">Excel × No VBA Lab</a></div><p class="site-subtitle"><span class="sub-quote">パワークエリ</span></p></div></div></header>
+<nav class="site-quicknav" aria-label="サイト内の主なページ"><a class="site-quicknav-search" href="../../#article-finder">🔍 記事を探す</a><a href="../../functions/">関数</a><a href="../../powerquery/" aria-current="true">Power Query</a><a href="../../cobol/">COBOL帳票</a><a href="../../qr/">QR入力</a><a href="../../others/word/">Word差し込み</a><a href="../../others/">現場実務</a><a href="../../thinking/">技術の流れ</a><a href="../../unlocked/">VBA・AI</a><a href="../../troubleshoot/">困りごと索引</a></nav>
+<main class="main-content" id="main-content">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">ホーム</a><span aria-hidden="true">&gt;</span><a href="../">Power Query</a><span aria-hidden="true">&gt;</span><strong>閉じた住所録を検索する</strong></nav>
+<article class="article-body pq-practice">
+<header class="article-header"><div class="article-meta"><span class="pq-kicker">セルで住所検索　別ブック編</span><span class="article-date">更新日: 2026-12-26</span></div>
+<h1 class="article-title">Power Queryで閉じた別ブックの住所録をセルの値で検索する</h1>
+<p class="article-summary" data-seo-lead="true">住所録を管理する人は一覧を保存。検索する人は<strong>B3の地名を変え、結果の表を右クリックして［更新］</strong>します。検索するたびに住所録を開く必要はありません。</p>
+</header>
+<div class="pq-flow"><div><span>管理する人</span><strong>住所一覧.xlsx</strong>「郵便番号」テーブルを保存</div><span aria-hidden="true">→</span><div><span>検索する人</span><strong>検索用.xlsx</strong>B3に入力してA7の表を更新</div></div><aside class="pq-check"><strong>この例で使うもの</strong><p>Windows版Excel 2016以降と、読み取り権限がある2つのブックを使います。1つのブックで試したい方は<a href="article_pq_address_search.html">同じブックの中で住所を検索する手順</a>から始められます。</p></aside>
+<details class="auto-toc" open>
+<summary>目次（6項目）</summary>
+<nav aria-label="記事内の目次"><ol>
+  <li><a href="#prepare">最初に3件だけの住所録を作る</a></li>
+  <li><a href="#parameter">検索用ブックのB3を「検索」という値にする</a></li>
+  <li><a href="#workbook">閉じたファイルから「郵便番号」テーブルを指定する</a></li>
+  <li><a href="#filter">仮の地名をB3のクエリ名に置き換える</a></li>
+  <li><a href="#test">A7に出力し、Enterと更新の違いを確認する</a></li>
+  <li><a href="#move">住所録を移動したときと、更新が通らないとき</a></li>
+</ol></nav>
+</details>
+<section class="method-section">
+<h2 id="prepare">最初に3件だけの住所録を作る</h2>
+<p>新しいブックのシート名を「住所」にします。A列を先に［文字列］にして、次の3件を見出しと一緒にA1から入力します。下のテキストをまとめてコピーし、ExcelのA1に貼り付けても試せます。</p>
+<pre class="pq-copy"><code>郵便番号	住所
+2890116	千葉県成田市名古屋
+0600000	北海道札幌市中央区以下に掲載がない場合
+1000001	東京都千代田区千代田</code></pre>
+<ol class="pq-steps">
+  <li>A1:B4を選び、Ctrl＋Tで［先頭行をテーブルの見出しとして使用する］をオンにします。</li>
+  <li>［テーブル デザイン］のテーブル名を<strong>郵便番号</strong>にします。見出しの「郵便番号」は列の名前、ここで付けた「郵便番号」は住所列を含む表全体の名前です。</li>
+  <li><strong>住所一覧.xlsx</strong>として保存し、閉じます。別の空のブックを作り、シートを「抽出」にして<strong>検索用.xlsx</strong>として保存します。</li>
+</ol>
+</section>
+<section class="method-section">
+<h2 id="parameter">検索用ブックのB3を「検索」という値にする</h2>
+<ol class="pq-steps">
+  <li>「抽出」のB2に「検索」、B3に「名古屋」と入力し、B2:B3を選択してCtrl＋Tを押します。先頭行を見出しにして、テーブル名も「検索」にします。</li>
+  <li>B3を選び、［データ］→［テーブルまたは範囲から］を押します。Power Queryで見出しの下の「名古屋」を右クリックし、［ドリルダウン］を選びます。</li>
+  <li>表の枠が消えたら、右上の<strong>クエリ名</strong>を「検索」にします。末尾ステップの「検索1」と区別してください。［ホーム］→［閉じて読み込む］の▼→［閉じて次に読み込む…］→［接続の作成のみ］を選びます。</li>
+</ol>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" src="../../image/pq-address/365.webp" width="400" height="100" alt="「名古屋」だけが表示されれば、条件に使う文字列を取り出せています。"><figcaption>「名古屋」だけが表示されれば、条件に使う文字列を取り出せています。</figcaption></figure></div>
+</section>
+<section class="method-section">
+<h2 id="workbook">閉じたファイルから「郵便番号」テーブルを指定する</h2>
+<ol class="pq-steps">
+  <li>検索用ブックで［データ］→［データの取得］→［ファイルから］→<strong>［Excel ブックから］</strong>を押し、保存した住所一覧.xlsxを選びます。</li>
+  <li>ナビゲーターではシート「住所」とテーブル「郵便番号」が並びます。<strong>郵便番号</strong>を選び、プレビューに住所列もあることを確認して［データの変換］へ進みます。</li>
+  <li>［郵便番号］の型が整数なら［テキスト］にして、自動の数値化ステップを［現在のものを置換］で置き換えます。0600000の先頭の0が残ったか確認します。</li>
+</ol>
+<div class="table-wrapper"><table class="pq-example "><caption>参照先が変わったときに見る2か所</caption><thead><tr><th scope="col">適用したステップ</th><th scope="col">指定しているもの</th></tr></thead>
+<tbody><tr><th scope="row">ソース</th><td>住所一覧.xlsx の保存場所</td></tr>
+<tr><th scope="row">ナビゲーション</th><td>ファイル内の「郵便番号」テーブル</td></tr></tbody></table></div>
+<aside class="pq-check"><strong>0が戻らないとき</strong><p>元のブックに600000という数値が入り、表示形式だけで7桁に見せていないか確認します。数値になった後で文字列に変えても、消えた桁は復元されません。元のファイルで7桁の文字列として保存してください。</p></aside>
+</section>
+<section class="method-section">
+<h2 id="filter">仮の地名をB3のクエリ名に置き換える</h2>
+<ol class="pq-steps">
+  <li>［住所］の▼→［テキスト フィルター］→［指定の値を含む］。3件の例では「千代田」を入れて確定します。動画では元の住所録にある「旭町」を使っています。</li>
+  <li>［フィルターされた行］を選び、数式バーの<strong>「"千代田"」の二重引用符を含む部分</strong>だけを <code>検索</code> に直します。数式バーが見えないときは［表示］から有効にします。</li>
+  <li>式の最後のかっこは残して確定します。住所が「千葉県成田市名古屋」に変われば、B3が条件として使われています。</li>
+</ol>
+<div class="pq-check"><strong>式の比較</strong><p>変更前　<code>Text.Contains([住所], "千代田")</code></p><p>変更後　<code>Text.Contains([住所], 検索)</code></p></div>
+<div class="pq-shots"><figure class="article-screenshot"><img loading="lazy" src="../../image/pq-address/578.webp" width="704" height="106" alt="引用符を外した検索はクエリ名です。前のステップ名はご自身の画面のまま残します。"><figcaption>引用符を外した検索はクエリ名です。前のステップ名はご自身の画面のまま残します。</figcaption></figure></div>
+<p>空の検索語で全件を出したくない場合は、フィルター式の <code>each</code> 以降の条件に <code>検索 &lt;&gt; null and Text.Trim(検索) &lt;&gt; "" and [住所] &lt;&gt; null and Text.Contains([住所], Text.Trim(検索))</code> を使えます。検索クエリと住所列はテキストとして扱います。</p>
+</section>
+<section class="method-section">
+<h2 id="test">A7に出力し、Enterと更新の違いを確認する</h2>
+<ol class="pq-steps">
+  <li>［閉じて次に読み込む…］を開き、今度は［テーブル］と［既存のワークシート］を選択し、「抽出」のA7を指定します。7行目が見出し、8行目以降が結果です。</li>
+  <li>B3を「札幌市中央区」に変えてEnterで確定します。この時点の結果は前のままです。A7から始まる<strong>結果表の中</strong>を右クリックして［更新］します。</li>
+  <li>郵便番号が0600000なら成功です。B3を「名古屋市」に変えて更新し、成田市名古屋が含まれないことも確認します。</li>
+</ol>
+<div class="table-wrapper"><table class="pq-example "><caption>「指定の値を含む」は住所の途中でも一致します。</caption><thead><tr><th scope="col">B3の文字</th><th scope="col">3件の練習例</th><th scope="col">動画の住所録</th></tr></thead>
+<tbody><tr><th scope="row">名古屋</th><td>1件</td><td>1,924件</td></tr>
+<tr><th scope="row">札幌市中央区</th><td>1件</td><td>89件</td></tr>
+<tr><th scope="row">千葉県成田市名古屋</th><td>1件</td><td>1件</td></tr></tbody></table></div>
+<p>「名古屋」には千葉県成田市名古屋も一致します。愛知県の名古屋市を探すときは「愛知県名古屋市」まで入力します。3件の練習例では0件が正解です。</p>
+</section>
+<section class="method-section">
+<h2 id="move">住所録を移動したときと、更新が通らないとき</h2>
+<ol class="pq-steps">
+  <li>［データ］→［クエリと接続］で住所を取り込むクエリをダブルクリックします。検索条件の「検索」ではありません。</li>
+  <li>［ソース］の歯車→［参照］で移動先の住所一覧.xlsxを選び直します。［ナビゲーション］にエラーがあればテーブル名を、型の変更で止まれば列名を確認します。</li>
+  <li>最後のステップを選んでプレビューを確認し、閉じて読み込んだら検索用ブックも保存します。元のブックを直した場合は保存してから検索結果を更新します。</li>
+</ol>
+<aside class="pq-check"><strong>社内で共有する場合</strong><p>検索用ブックには出力済みの住所が残ります。抽出条件は閲覧権限の代わりにはなりません。保存場所と共有範囲を確認し、プライバシーレベルの警告が出たときは組織の設定に従います。結果表に直接書いた訂正やメモは更新で失われることがあるため、訂正は元表で行います。</p></aside>
+</section>
+<nav class="series-nav pq-next" aria-label="住所検索の関連記事"><h2>住所を検索する仕組みを作る</h2><ol><li><a href="article_pq_address_search.html">同じブックで住所を検索する</a></li><li><span aria-current="page">閉じた住所録を別ブックから検索する</span></li><li><a href="article_pq_parameter_query.html">パラメータクエリの仕組みと応用を読む</a></li></ol></nav>
+<p class="pq-sources"><strong>確認した範囲</strong>　動画の元表124,845件から、指定文字を含む件数と先頭ゼロを再照合しました。掲載件数は撮影用データに対する値で、住所録の版によって異なります。</p>
+<p class="pq-sources">参考　Microsoft Learn の <a href="https://learn.microsoft.com/ja-jp/powerquery-m/excel-workbook">Excel.Workbook</a>、<a href="https://learn.microsoft.com/ja-jp/powerquery-m/text-contains">Text.Contains</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="site-footer-trust" aria-label="運営情報と検証方針"><p><strong>運営:</strong> Excel × No VBA Lab 運営者（個人）。VBA禁止環境でのExcel関数、Power Query、QRリーダー連携、COBOL帳票整形の実務検証メモを公開しています。</p><p><strong>想定する環境:</strong> Windows版 Excel 2016以降・Microsoft 365 の Power Query を想定しています。</p><p><strong>免責:</strong> 掲載手順は業務適用前のバックアップ、権限者の承認、個人情報・機密情報を除外した検証を前提にしています。画面の名前や位置は、バージョンや更新状況によって変わることがあります。</p></div><div class="footer-contact-wrap"><a class="footer-contact-btn" href="https://forms.gle/6SnCHNWK6EcRy1XG8" rel="noopener" target="_blank">✉ お問い合わせ（Google Forms）</a></div><p>&copy; Excel × No VBA Lab — コンテンツは随時追加中です</p><p class="site-footer-legal-links"><a href="../../sitemap.html">サイトマップ・全記事一覧</a><span aria-hidden="true">|</span><a href="../../voice/">読者の声・質問箱</a><span aria-hidden="true">|</span><a href="../../about.html">運営者情報</a><span aria-hidden="true">|</span><a href="../../disclaimer.html">免責事項</a><span aria-hidden="true">|</span><a href="../../privacy.html">プライバシーポリシー</a></p></footer>
+<script src="../../script.js?v=58706ed009"></script>
+<script src="../../article-images.js?v=5487555139"></script>
+</body>
+</html>
