@@ -89,6 +89,10 @@ const locations = file => [...fs.readFileSync(path.join(root, file), 'utf8').mat
 const indexUrls = locations('sitemap-index.xml');
 if (indexUrls.length !== 1 || indexUrls[0] !== base + 'sitemap.xml') issues.push('Check sitemap index target');
 const xmlUrls = locations('sitemap.xml');
+const pqMap = locations('powerquery/sitemap.xml');
+const expectedPQ = new Set(xmlUrls.filter(url => url.startsWith(base + 'powerquery/')));
+if (!expectedPQ.size || pqMap.length !== expectedPQ.size || new Set(pqMap).size !== pqMap.length ||
+    pqMap.some(url => !expectedPQ.has(url))) issues.push('Refresh powerquery/sitemap.xml with node scripts/build-html-sitemap.cjs');
 const xmlSet = new Set(xmlUrls);
 if (!xmlUrls.length || xmlSet.size !== xmlUrls.length || new Set(sitemapUrls).size !== sitemapUrls.length ||
     xmlUrls.length !== sitemapUrls.length || sitemapUrls.some(url => !xmlSet.has(url) || !url.startsWith(base)))

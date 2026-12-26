@@ -87,6 +87,18 @@ ${more.join('\n')}
 </body>
 </html>
 `.replace(/\r\n/g,'\n'));
-if(process.argv.includes('--check')){
-  if(read('sitemap.html').replace(/\r\n/g,'\n')!==page)throw Error('Run node scripts/build-html-sitemap.cjs');
-}else fs.writeFileSync(path.join(dir,'sitemap.html'),page);
+// A separate Search Console report for the Power Query section. Always use
+// the same canonical list as the main sitemap, without a second set of dates.
+const pqUrls = list.filter(url => url.startsWith('powerquery/'));
+if (!pqUrls.length || new Set(pqUrls).size !== pqUrls.length) throw Error('Check Power Query sitemap URLs');
+const pqXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...pqUrls.map(url => '  <url><loc>' + escape(base + url) + '</loc></url>'),
+  '</urlset>', ''
+].join('\n');
+for (const [name, output] of [['sitemap.html', page], ['powerquery/sitemap.xml', pqXml]]) {
+  if (process.argv.includes('--check')) {
+    if (read(name).replace(/\r\n/g,'\n') !== output) throw Error(name + ': run node scripts/build-html-sitemap.cjs');
+  } else fs.writeFileSync(path.join(dir,name),output);
+}
